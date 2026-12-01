@@ -6,20 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve | Yuchen You</title>
-<meta name="keywords" content="mlsys">
-<meta name="description" content="Prefill vs. Decode
+<meta name="keywords" content="llm_inference">
+<meta name="description" content="Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.
+Prefill vs. Decode
 Prefill 阶段做了什么
-prefill = 对整个 prompt 做一次完整的 transformer forward。
+prefill = 对整个 prompt 做一次完整的 transformer forward.
 包括了:
 
 对所有输入 token 一起做 embedding
 过每一层的 attention
 过每一层的 FFN
 同时把每层对应的 K/V 写入 KV cache
-最后根据最后位置的 hidden state 过 lm head，得到 next-token logits
-采样 / greedy / top-k / top-p，选出第一个输出 token
+最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits
+采样 / greedy / top-k / top-p, 选出第一个输出 token
 
-这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.">
+较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.">
 <meta name="author" content="Yuchen You">
 <link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
@@ -81,21 +82,23 @@ prefill = 对整个 prompt 做一次完整的 transformer forward。
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/">
   <meta property="og:site_name" content="Yuchen You">
   <meta property="og:title" content="Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve">
-  <meta property="og:description" content="Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
+  <meta property="og:description" content="Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.
+Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.
 包括了:
-对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.">
+对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-05-20T06:00:23+08:00">
     <meta property="article:modified_time" content="2026-05-20T06:00:23+08:00">
-    <meta property="article:tag" content="Mlsys">
+    <meta property="article:tag" content="Llm_inference">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve">
-  <meta name="twitter:description" content="Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
+  <meta name="twitter:description" content="Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.
+Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.
 包括了:
-对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.">
+对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.">
 
 
 <script type="application/ld+json">
@@ -124,12 +127,12 @@ prefill = 对整个 prompt 做一次完整的 transformer forward。
   "@type": "BlogPosting",
   "headline": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
   "name": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
-  "description": "Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。\n包括了:\n对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.\n",
+  "description": "Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.\nPrefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.\n包括了:\n对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.\n",
   "keywords": [
-    "mlsys"
+    "llm_inference"
   ],
-  "articleBody": "Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。\n包括了:\n对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.\nDecode 阶段做了什么 对每一个新的 token (这里来看类似于一个单词的 向量表示), 来计算他们预测的下一个单词输出，这里应该会经过多个阶段，分别是\nlinear 阶段，也就是从 token X 处理得到 Q, K, V attention 阶段，也就是通过 QKV, softmax 等计算得到 attention 得分 FFN 阶段，也就是两个 linear forwarding layer + 一个 非线性层 这些称为一个 iteration, 然后别的一些论文研究了怎么做到 per-iteration batching 也就是在调度上实现精细化调度来支持不同 iteration 之间的独立运算组合 (高效可插拔设计)，具体会在 Orca, vLLM 这些论文看到\n这个过程如果是 naive 实现的版本是每次只能处理一个 token (因为所有的 token 都从因果关系上依赖于前面的每一个 token), 所以会比较慢，但是理想情况下我们会扩大 batch size 来让多个不同请求同时并发处理 token 预测，这样互不干扰，但是结果就是 memory-bound 因为会受到当前 batch size 的影响以及我们整个 gpu 的 mem capacity 的容量影响\n现有的两种调度系统 Prefill-prioritizing Decode-prioritizing Pros better throughput low TBT, not affect ongoing Cons high latency, generation stall low throughput Example Orca, vLLM FasterTransformer Feature\n有请求到达的时候就直接放入 prefill 阶段开始执行，只要 gpu 上面显存还有资源，因此可能会导致类似抢占现在正在推理的 decoding 阶段请求 新的请求必须等上一轮的 batch 中的所有请求都被处理完成了之后再开始执行下一轮的请求 generation stall 现象 用于定量描述推理性能的两个指标:\nTTFT (Time-to-First-Token) 表示从发送请求到第一个 token 生成的时间 TBT (Time-between-Tokens) 表示连续生成的 token 之间的时间 不过也有从 utilization 角度描述性能的参数工具:\nModel FLOP’s Utilization (对应 CPU bound) Model Bandwidth Utilization (对应 Memory bound) 在上文中提到了 prefill-prioritizing 的问题，就是会倾向于让新来的请求直接下场抢断 decoding phase work, 并且由于我们的 request token 尺寸无法知道，所以我们很难知道这里的计算时长，如果很长的话会导致一段时间内 decode 抢不到活，出现所谓的 generation stall\n类似的现象在 Orca 的 pipeline stall/bubbles 中也会提到;\n各自阶段的负载对比 原论文 Figure 4: Mistral-7B 在单张 A100 上 prefill / decode 阶段的耗时拆分, 横轴左半是 prefill 的 sequence length, 右半是 decode 的 batch size; 每根柱被拆成 linear (绿) / attention (橙) / others (灰) 三部分; 重点是 linear 在两个阶段都占绝大头, 而且 1 个 decode token 的 linear 成本和 128 个 prefill token 接近, 这就是为什么 prefill 是 compute-bound 而 decode 是 memory-bound — decode 把 GPU 的算力浪费在了高度未饱和的小 GEMM 上;\n也就是两个结论:\nprefill 阶段受到 batch size 并行影响不大因为本来已经被 saturated 了，增加并行度没有更多并行运算，且 prefill 天生运算效率和运算量都比 decode 大 linear 部分占据了大部分的时间，这里 linear 指的是从 token X 变成 QKV 矩阵的过程，也就是类似 $Q := XW_Q$ 这样的计算过程; 但是由于 decode 阶段的 gpu 利用率太低了，所以我们并行多个 decode 请求的时候会发现这里的 linear time 都不大 不过现在可能会有一个小问题: 在同一个 gpu 上同时处理不同请求 (不同上下文等) 的计算的时候除了 token 不一样，其他的 QKV 也不同吧？如何高效管理这个问题呢？这就是另一篇论文 Orca 讨论的内容了;\nSarathi-Serve System 核心的两个设计理念是 chunked-prefill 和 stall-free\n",
-  "wordCount" : "1188",
+  "articleBody": "Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.\nPrefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.\n包括了:\n对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.\nDecode 阶段做了什么 每轮 decode 使用前一轮生成的 token 作为输入, 计算下一个 token 的分布, 主要经过以下阶段:\nLinear 阶段, 从 token 的 hidden state 计算 Q, K, V. Attention 阶段, 结合 Q/K/V, softmax 和已有 KV cache 完成 attention 运算. FFN 阶段, 经过线性层和非线性层. 一次 token 生成对应一个 iteration. Per-iteration batching 允许调度器在每轮结束后调整 batch 中的请求, 已完成的请求退出, 新请求加入. Orca 和 vLLM 的笔记会进一步讨论这种调度方式.\n每个请求在一次 decode iteration 中只生成一个新 token. 可以扩大 batch size, 让多个请求一起执行线性层, 提高共享模型权重的复用程度. 小 batch 的 decode 算术强度低, 容易受到显存带宽限制, 因而表现为 memory-bound. 显存容量则限制了可容纳的模型, KV cache 和并发请求数, 是另一项约束.\n现有的两种调度系统 下面的对比对应论文评测时的调度策略和软件版本.\nPrefill-prioritizing Decode-prioritizing Pros better throughput low TBT, not affect ongoing Cons high latency, generation stall low throughput Example Orca, vLLM FasterTransformer Feature\n显存有资源时优先安排新请求的 prefill, 因而可能推迟正在进行的 decode 当前 batch 中的请求全部完成后, 才开始处理下一批请求 Figure 2 用示意图表达吞吐与 TBT 的取舍, 图中的位置不代表统一配置下的定量性能排名.\ngeneration stall 现象 用于定量描述推理性能的两个指标:\nTTFT (Time-to-First-Token) 表示从发送请求到第一个 token 生成的时间 TBT (Time-between-Tokens) 表示连续生成的 token 之间的时间 不过也有从 utilization 角度描述性能的参数工具:\nModel FLOPs Utilization (计算利用率) Model Bandwidth Utilization (对应 Memory bound) Prefill-prioritizing 会优先处理新请求的 prefill. Prompt 长度虽然在请求到达后已知, 但不同请求的长度和计算时长差异很大. 一次长 prefill 可能让已有请求的 decode 等待较久, 形成 generation stall.\nPipeline stalls 与 bubbles 使用 pipeline parallelism 时, 模型按层分到不同 GPU, 各 stage 依次处理 micro-batch. 含有长 prefill 的 micro-batch 和 decode-only micro-batch 耗时可能相差很大, 相邻 stage 因此发生等待, 形成 pipeline bubbles. 所以调度除了要避免让 decode 长时间等待, 还要尽量减小不同 micro-batch 的计算量差异.\n各自阶段的负载对比 这组实验中, 增大 batch size 对 prefill token 吞吐的帮助有限, 对 decode 吞吐的帮助则很明显. Prefill 已有较高的计算利用率, decode 更需要 batching 来摊薄权重读取成本. 这个趋势取决于模型, 硬件和输入形状, 不应理解成任意配置下都严格线性.\nFigure 4: Mistral-7B 在单张 A100 上的耗时拆分. 左侧横轴是 prefill sequence length, 右侧是 decode batch size. 在这个实验中, linear 占据两个阶段的大部分时间, 1 个 decode token 的 linear 耗时与 128 个 prefill token 接近.\n也就是两个结论:\n当 prefill 已接近计算饱和时, 继续增大 batch 不一定能提高单位 token 的处理效率. 把长 prefill 切成较小的块, 则有机会缩短单次 iteration 的耗时. Linear 包括 Q/K/V 投影, attention output projection 和 FFN 中的线性层. Decode 可以把多个请求的 token 向量拼接起来共同执行这些层, 在一定 batch 范围内处理更多 token, 而耗时增长较小. 不同请求的 attention 仍需使用各自的上下文和 KV cache; 这也对应 Orca 的 selective batching 思路. Sarathi-Serve System 核心的两个设计理念是 chunked-prefill 和 stall-free\nChunked-prefill 把一个长 prompt 的 prefill 拆成多个 chunk, 分散到多个 iteration 中执行. 这样可以控制单轮新增的 prefill 工作量, 避免一次完整的长 prefill 长时间占住执行资源.\nTable 2 展示的是论文的 openchat_sharegpt4 和 arxiv_summarization 两个评测数据集的 prompt/output 长度分布. 其中 prompt 长度的差异解释了为什么固定按请求数组织 batch, 难以约束每轮的工作量.\nStall-free scheduling 调度时先安排正在运行的 decode, 再用当前轮剩余的 token budget 容纳 prefill chunk. 新请求可以逐步加入 batch, 持续运行的 decode 每轮都能推进. 这里的 stall-free 指避免长 prefill 导致的 generation stall, 单轮 decode 的耗时仍会受到混合 batch 的影响.\n让各轮混合 batch 的工作量更接近, 也能缓解 pipeline parallelism 中不同 micro-batch 耗时不均造成的 bubbles. Chunked-prefill 与这种调度策略共同构成 Sarathi-Serve 的方法.\n",
+  "wordCount" : "1453",
   "inLanguage": "en",
   "datePublished": "2026-05-20T06:00:23+08:00",
   "dateModified": "2026-05-20T06:00:23+08:00",
@@ -240,38 +243,49 @@ prefill = 对整个 prompt 做一次完整的 transformer forward。
             <li>
                 <a href="#generation-stall-%e7%8e%b0%e8%b1%a1" aria-label="generation stall 现象">generation stall 现象</a></li>
             <li>
+                <a href="#pipeline-stalls-%e4%b8%8e-bubbles" aria-label="Pipeline stalls 与 bubbles">Pipeline stalls 与 bubbles</a></li>
+            <li>
                 <a href="#%e5%90%84%e8%87%aa%e9%98%b6%e6%ae%b5%e7%9a%84%e8%b4%9f%e8%bd%bd%e5%af%b9%e6%af%94" aria-label="各自阶段的负载对比">各自阶段的负载对比</a></li></ul>
             </li>
             <li>
-                <a href="#sarathi-serve-system" aria-label="Sarathi-Serve System">Sarathi-Serve System</a>
+                <a href="#sarathi-serve-system" aria-label="Sarathi-Serve System">Sarathi-Serve System</a><ul>
+                    
+            <li>
+                <a href="#chunked-prefill" aria-label="Chunked-prefill">Chunked-prefill</a></li>
+            <li>
+                <a href="#stall-free-scheduling" aria-label="Stall-free scheduling">Stall-free scheduling</a>
             </li>
+        </ul>
+        </li>
         </ul>
     </div>
 </details>
 
-  <div class="post-content md-content"><h2 id="prefill-vs-decode">Prefill vs. Decode<a hidden class="anchor" aria-hidden="true" href="#prefill-vs-decode">#</a></h2>
+  <div class="post-content md-content"><p>Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. <a href="https://www.usenix.org/conference/osdi24/presentation/agrawal">原论文, OSDI 2024</a>.</p>
+<h2 id="prefill-vs-decode">Prefill vs. Decode<a hidden class="anchor" aria-hidden="true" href="#prefill-vs-decode">#</a></h2>
 <h3 id="prefill-阶段做了什么">Prefill 阶段做了什么<a hidden class="anchor" aria-hidden="true" href="#prefill-阶段做了什么">#</a></h3>
-<p><strong>prefill = 对整个 prompt 做一次完整的 transformer forward。</strong><br>
+<p><strong>prefill = 对整个 prompt 做一次完整的 transformer forward.</strong><br>
 包括了:</p>
 <ul>
 <li>对所有输入 token 一起做 embedding</li>
 <li>过每一层的 attention</li>
 <li>过每一层的 FFN</li>
 <li>同时把每层对应的 K/V 写入 KV cache</li>
-<li>最后根据最后位置的 hidden state 过 lm head，得到 next-token logits</li>
-<li>采样 / greedy / top-k / top-p，选出第一个输出 token</li>
+<li>最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits</li>
+<li>采样 / greedy / top-k / top-p, 选出第一个输出 token</li>
 </ul>
-<p>这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 <strong>compute-bound</strong>.</p>
+<p>较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 <strong>compute-bound</strong>.</p>
 <h3 id="decode-阶段做了什么">Decode 阶段做了什么<a hidden class="anchor" aria-hidden="true" href="#decode-阶段做了什么">#</a></h3>
-<p>对每一个新的 token (这里来看类似于一个单词的 向量表示), 来计算他们预测的下一个单词输出，这里应该会经过多个阶段，分别是</p>
+<p>每轮 decode 使用前一轮生成的 token 作为输入, 计算下一个 token 的分布, 主要经过以下阶段:</p>
 <ol>
-<li>linear 阶段，也就是从 token X 处理得到 Q, K, V</li>
-<li>attention 阶段，也就是通过 QKV, softmax 等计算得到 attention 得分</li>
-<li>FFN 阶段，也就是两个 linear forwarding layer + 一个 非线性层</li>
+<li>Linear 阶段, 从 token 的 hidden state 计算 Q, K, V.</li>
+<li>Attention 阶段, 结合 Q/K/V, softmax 和已有 KV cache 完成 attention 运算.</li>
+<li>FFN 阶段, 经过线性层和非线性层.</li>
 </ol>
-<p>这些称为一个 iteration, 然后别的一些论文研究了怎么做到 per-iteration batching 也就是在调度上实现精细化调度来支持不同 iteration 之间的独立运算组合 (高效可插拔设计)，具体会在 Orca, vLLM 这些论文看到</p>
-<p>这个过程如果是 naive 实现的版本是每次只能处理一个 token (因为所有的 token 都从因果关系上依赖于前面的每一个 token), 所以会比较慢，但是理想情况下我们会扩大 batch size 来让多个不同请求同时并发处理 token 预测，这样互不干扰，但是结果就是 <strong>memory-bound</strong> 因为会受到当前 batch size 的影响以及我们整个 gpu 的 mem capacity 的容量影响</p>
+<p>一次 token 生成对应一个 iteration. Per-iteration batching 允许调度器在每轮结束后调整 batch 中的请求, 已完成的请求退出, 新请求加入. Orca 和 vLLM 的笔记会进一步讨论这种调度方式.</p>
+<p>每个请求在一次 decode iteration 中只生成一个新 token. 可以扩大 batch size, 让多个请求一起执行线性层, 提高共享模型权重的复用程度. 小 batch 的 decode 算术强度低, 容易受到显存带宽限制, 因而表现为 <strong>memory-bound</strong>. 显存容量则限制了可容纳的模型, KV cache 和并发请求数, 是另一项约束.</p>
 <h3 id="现有的两种调度系统">现有的两种调度系统<a hidden class="anchor" aria-hidden="true" href="#现有的两种调度系统">#</a></h3>
+<p>下面的对比对应论文评测时的调度策略和软件版本.</p>
 <table>
 	<thead>
 			<tr>
@@ -298,11 +312,13 @@ prefill = 对整个 prompt 做一次完整的 transformer forward。
 			</tr>
 			<tr>
 					<td>Feature<br></td>
-					<td>有请求到达的时候就直接放入 prefill 阶段开始执行，只要 gpu 上面显存还有资源，因此可能会导致类似抢占现在正在推理的 decoding 阶段请求</td>
-					<td>新的请求必须等上一轮的 batch 中的所有请求都被处理完成了之后再开始执行下一轮的请求</td>
+					<td>显存有资源时优先安排新请求的 prefill, 因而可能推迟正在进行的 decode</td>
+					<td>当前 batch 中的请求全部完成后, 才开始处理下一批请求</td>
 			</tr>
 	</tbody>
 </table>
+<p><img alt="sarathi-serve_tradeoff.png" loading="lazy" src="/images/sarathi-serve_tradeoff.png"></p>
+<p>Figure 2 用示意图表达吞吐与 TBT 的取舍, 图中的位置不代表统一配置下的定量性能排名.</p>
 <h3 id="generation-stall-现象">generation stall 现象<a hidden class="anchor" aria-hidden="true" href="#generation-stall-现象">#</a></h3>
 <p>用于定量描述推理性能的两个指标:</p>
 <ul>
@@ -311,29 +327,38 @@ prefill = 对整个 prompt 做一次完整的 transformer forward。
 </ul>
 <p>不过也有从 <strong>utilization</strong> 角度描述性能的参数工具:</p>
 <ul>
-<li>Model FLOP&rsquo;s Utilization (对应 CPU bound)</li>
+<li>Model FLOPs Utilization (计算利用率)</li>
 <li>Model Bandwidth Utilization (对应 Memory bound)</li>
 </ul>
-<p>在上文中提到了 prefill-prioritizing 的问题，就是会倾向于让新来的请求直接下场抢断 decoding phase work, 并且由于我们的 request token 尺寸无法知道，所以我们很难知道这里的计算时长，如果很长的话会导致一段时间内 decode 抢不到活，出现所谓的 generation stall</p>
-<p>类似的现象在 Orca 的 pipeline stall/bubbles 中也会提到;</p>
+<p>Prefill-prioritizing 会优先处理新请求的 prefill. Prompt 长度虽然在请求到达后已知, 但不同请求的长度和计算时长差异很大. 一次长 prefill 可能让已有请求的 decode 等待较久, 形成 generation stall.</p>
+<h3 id="pipeline-stalls-与-bubbles">Pipeline stalls 与 bubbles<a hidden class="anchor" aria-hidden="true" href="#pipeline-stalls-与-bubbles">#</a></h3>
+<p>使用 pipeline parallelism 时, 模型按层分到不同 GPU, 各 stage 依次处理 micro-batch. 含有长 prefill 的 micro-batch 和 decode-only micro-batch 耗时可能相差很大, 相邻 stage 因此发生等待, 形成 pipeline bubbles. 所以调度除了要避免让 decode 长时间等待, 还要尽量减小不同 micro-batch 的计算量差异.</p>
 <h3 id="各自阶段的负载对比">各自阶段的负载对比<a hidden class="anchor" aria-hidden="true" href="#各自阶段的负载对比">#</a></h3>
+<p><img alt="sarathi-serve_pd_batch_influence.png" loading="lazy" src="/images/sarathi-serve_pd_batch_influence.png"></p>
+<p>这组实验中, 增大 batch size 对 prefill token 吞吐的帮助有限, 对 decode 吞吐的帮助则很明显. Prefill 已有较高的计算利用率, decode 更需要 batching 来摊薄权重读取成本. 这个趋势取决于模型, 硬件和输入形状, 不应理解成任意配置下都严格线性.</p>
 <p><img alt="sarathi_serve_phase_cost.png" loading="lazy" src="/images/sarathi_serve_phase_cost.png"></p>
-<blockquote><p>原论文 Figure 4: Mistral-7B 在单张 A100 上 prefill / decode 阶段的耗时拆分, 横轴左半是 prefill 的 sequence length, 右半是 decode 的 batch size; 每根柱被拆成 linear (绿) / attention (橙) / others (灰) 三部分; 重点是 <strong>linear 在两个阶段都占绝大头</strong>, 而且 1 个 decode token 的 linear 成本和 128 个 prefill token 接近, 这就是为什么 prefill 是 compute-bound 而 decode 是 memory-bound — decode 把 GPU 的算力浪费在了高度未饱和的小 GEMM 上;</p>
-</blockquote><p>也就是两个结论:</p>
+<p>Figure 4: Mistral-7B 在单张 A100 上的耗时拆分. 左侧横轴是 prefill sequence length, 右侧是 decode batch size. 在这个实验中, linear 占据两个阶段的大部分时间, 1 个 decode token 的 linear 耗时与 128 个 prefill token 接近.</p>
+<p>也就是两个结论:</p>
 <ol>
-<li>prefill 阶段受到 batch size 并行影响不大因为本来已经被 saturated 了，增加并行度没有更多并行运算，且 prefill 天生运算效率和运算量都比 decode 大</li>
-<li>linear 部分占据了大部分的时间，这里 linear 指的是从 token X 变成 QKV 矩阵的过程，也就是类似 $Q := XW_Q$ 这样的计算过程; 但是由于 decode 阶段的 gpu 利用率太低了，所以我们并行多个 decode 请求的时候会发现这里的 linear time 都不大</li>
+<li>当 prefill 已接近计算饱和时, 继续增大 batch 不一定能提高单位 token 的处理效率. 把长 prefill 切成较小的块, 则有机会缩短单次 iteration 的耗时.</li>
+<li>Linear 包括 Q/K/V 投影, attention output projection 和 FFN 中的线性层. Decode 可以把多个请求的 token 向量拼接起来共同执行这些层, 在一定 batch 范围内处理更多 token, 而耗时增长较小. 不同请求的 attention 仍需使用各自的上下文和 KV cache; 这也对应 Orca 的 selective batching 思路.</li>
 </ol>
-<p>不过现在可能会有一个小问题: 在同一个 gpu 上同时处理不同请求 (不同上下文等) 的计算的时候除了 token 不一样，其他的 QKV 也不同吧？如何高效管理这个问题呢？这就是另一篇论文 Orca 讨论的内容了;</p>
 <h2 id="sarathi-serve-system">Sarathi-Serve System<a hidden class="anchor" aria-hidden="true" href="#sarathi-serve-system">#</a></h2>
 <p>核心的两个设计理念是 <strong>chunked-prefill</strong> 和 <strong>stall-free</strong></p>
+<h3 id="chunked-prefill">Chunked-prefill<a hidden class="anchor" aria-hidden="true" href="#chunked-prefill">#</a></h3>
+<p>把一个长 prompt 的 prefill 拆成多个 chunk, 分散到多个 iteration 中执行. 这样可以控制单轮新增的 prefill 工作量, 避免一次完整的长 prefill 长时间占住执行资源.</p>
+<p><img alt="sarathi-serve_median_prompt_length.png" loading="lazy" src="/images/sarathi-serve_median_prompt_length.png"></p>
+<p>Table 2 展示的是论文的 <code>openchat_sharegpt4</code> 和 <code>arxiv_summarization</code> 两个评测数据集的 prompt/output 长度分布. 其中 prompt 长度的差异解释了为什么固定按请求数组织 batch, 难以约束每轮的工作量.</p>
+<h3 id="stall-free-scheduling">Stall-free scheduling<a hidden class="anchor" aria-hidden="true" href="#stall-free-scheduling">#</a></h3>
+<p>调度时先安排正在运行的 decode, 再用当前轮剩余的 token budget 容纳 prefill chunk. 新请求可以逐步加入 batch, 持续运行的 decode 每轮都能推进. 这里的 stall-free 指避免长 prefill 导致的 generation stall, 单轮 decode 的耗时仍会受到混合 batch 的影响.</p>
+<p>让各轮混合 batch 的工作量更接近, 也能缓解 pipeline parallelism 中不同 micro-batch 耗时不均造成的 bubbles. Chunked-prefill 与这种调度策略共同构成 Sarathi-Serve 的方法.</p>
 
 
   </div>
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://www.whoami-wesleyyou.top/tags/mlsys/">Mlsys</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/llm_inference/">Llm_inference</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/">

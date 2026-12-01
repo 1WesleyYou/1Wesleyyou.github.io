@@ -158,23 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">6. File System
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>文件系统抽象 File System Abstraction attribute Hardware Reality OS abstraction interface heterogeneous uniform storage objects a few (disks) many (files) name structure simple numeric name (id) rich name (symbolic, hierarchical, unified) access speed slow fast crash resilience unreliable reliable 硬件层到 os 的转变方式 Heterogeneity 原因: many i/o devices, each with its own idiosyncrasy Solution: abstraction build a common interface (Application 层和 File System 层之间设置统一接口 POSIX) write device driver for each device Linux src code 70% is drivers Disk interface 硬件接口表现为 linear array of sectors (扇区) 扇区为最小的物理存储单位, 每个扇区为512字节 (typically) write atomically, 要么全部写入要么全部没有写入 4KB in advanced format disk disk 会将逻辑 sector 映射到物理 sector 逻辑 sector: 由 OS 决定 物理 sector: 由 disk 决定 os 不知道 mapping 机械硬盘结构 Disk Geometry/Structure Platter: 磁盘盘片 Data is stored by inducing magnetic changes to it Each platter has 2 sides, each called a surface Spindle: 磁盘主轴 围绕 spindle 旋转 Spindle rotates the platters at a constant speed (unit RPM) Track: 磁道 A circular path on a platter (Concentric circles of sectors) All tracks at the same distance from the spindle form a cylinder 每个 surface 包含上千个 track Cylinder: 柱面 A stack of tracks of fixed radius Heads record and sense data along cylinders
-(不同层的head指向同一个 xy 坐标位置) Generally only one head active at a time 分区的最小单位 ext2 文件系统分区结构体: struct partition{ u8 drive; // 0x80 u8 head; u8 sector; u8 cylinder; u8 sys_type; //分区类型 5为扩展分区 u8 end_head; u8 end_sector; u8 end_cylinder; u32 start_sector; //起始扇区开始计数的第n个扇区 u32 nr_sectors; //分区中的扇区个数 } 磁盘分区是告诉操作系统&#34;我这块磁盘在此分区可以访问的区域是A柱面到B柱面之间的块&#34;,
-这样操作系统就知道它可以在所指定的块内进行文件数据的读, 写, 查找等操作;磁盘分区即指定分区的起始与结束柱面 机械硬盘访问 disk 的方式 流程: Seek, Rotate, Transfer Seek: 移动磁头到指定 track 花费时间: 1-10ms 是一个物理运动过程, 很难减少时间 Rotate: 等待 disk 旋转到读写头的位置上 花费时间: 取决于 rpm 转速, 一般 $(rpm/2)^{-1}$ 用来表示平均等待时间 Transfer: 读写数据 最终的 io 操作 非常快, 依赖于 rpm 和 sector density 能达到 100 MB/s 的最大传输速度 优化 i/o 性能 General Strategy Avoid doing I/O (disk is slow) 方法: 使用 write-back cache Reduce overhead (particularly seek time) 放置数据的位置很重要 disk 角度要用更好的 scheduler 来改变内存访问顺序 Amortize overhead over larger requests Disk Scheduling FIFO: 容易出现左右不断摇摆的情况, 读写头路程过大 SSTF (Shortest seek time first): 选取距离目前读写头最近的 track 访问 优点: 减少 seek time 缺点: 会导致 starvation SCAN: 电梯调度算法 Sweep across disk, servicing all requests passed Like SSTF, but next seek must be in same direction Switch directions only if no further requests 优点: 避免 starvation 缺点: 会导致某些 track 无法访问 CSCAN: only sweep in one direction Amortizing Overhead: Efficiency = transfer time / (overhead &#43; transfer time) 为了达到 50% efficiency, 固态硬盘的结构 Solid State Disk (SSD, flash memory)
-Increasing popular storage medium remembering data by storing charge Low power consumption No mechanical seek time (better random read performance) Better shock resistance (抗冲击性) limited times of overwrite possible limited durability ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-26T14:56:38+08:00'>2025-03-26</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. File System" href="https://www.whoami-wesleyyou.top/2025/03/26/computer_system_basics/os/6.%20File%20System/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">8. 隐私权限 privacy
     </h2>
   </header>
@@ -385,6 +368,23 @@ passive: only eavesdrops active: can see inject modify or block TLS 功能 confi
 
 <span title='2025-02-13T16:49:47+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 3. HTTP 攻击防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Web 攻击与防御
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;
+示例代码:
+&lt;script&gt; function addTodo(text) { var newitem = document.createElement(&#34;li&#34;); newitem.textContent = text; document.getElementById(&#34;todo&#34;).appendChild(newitem); } &lt;/script&gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-02-13T16:47:23+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Web 攻击与防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -143,21 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Xen and the Art of Virtualization
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>背景 应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-15T20:16:57+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Xen and the Art of Virtualization" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">Disco: Running Commodity Operating Systems on Scalable Multiprocessors
     </h2>
   </header>
@@ -355,6 +340,24 @@ A study of metastable failures in the wild that confirms metastable failures are
 
 <span title='2025-05-22T21:33:26+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 4. Metastable Failures in the Wild" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>When a failure occurs in production systems, the highest priority is to quickly mitigate(缓解) it.
+Failure Mitigation (FM) is done in a reactive and ad-hoc way, namely taking some fixed actions only after a severe symptom is observed.
+Propose a preventive and adaptive failure mitigation service, NARYA, that is integraed in a production cloud, Microsoft Azure’s compute platform
+Narya predicts imminent(迫在眉睫的) host failures based on multi-layer system signals then decides smart mitigation actions goal: avert(避免) VM failures Narya’s decision engine takes a novel online experimentation approach to continually explore the best mitigation action. enhances the adaptive decision capability through reinforcement learning. Introduction key question
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-13T16:01:27+08:00'>2025-05-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions" href="https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

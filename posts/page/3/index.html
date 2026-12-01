@@ -158,21 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">ZeRO - memory optimizations toward training trillion parameter models
     </h2>
   </header>
@@ -191,9 +176,10 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
+    <p>Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.
+Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.
 包括了:
-对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.
+对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -359,6 +345,23 @@ for(i = 0; i &lt; 100; i&#43;&#43;) z[i] = A * x[i] &#43; y[i]; 很显然这一�
 
 <span title='2025-12-13T17:00:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 7. Eventual Consistency" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. 从 FLP 不可能到 CAP 和 PACELC
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分布式系统的不稳定性 综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:
+故障模型 (Failure Model) 在这个模型中, 对节点和网络特性的定义如下:
+节点(Nodes): 它们可以无限期地失败; 它们在恢复时不会丢失持久状态; 对任何特定的计算, 它们都没有时间限制; 网络(Network): 网络可以丢弃 drop 或延迟 latency 消息; 消息可能被无限期地延迟; 网络也可能对消息进行重新排序; 异步模型 (Asynchronous Model) 上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

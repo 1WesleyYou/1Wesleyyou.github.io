@@ -153,23 +153,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">6. 从 FLP 不可能到 CAP 和 PACELC
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>分布式系统的不稳定性 综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:
-故障模型 (Failure Model) 在这个模型中, 对节点和网络特性的定义如下:
-节点(Nodes): 它们可以无限期地失败; 它们在恢复时不会丢失持久状态; 对任何特定的计算, 它们都没有时间限制; 网络(Network): 网络可以丢弃 drop 或延迟 latency 消息; 消息可能被无限期地延迟; 网络也可能对消息进行重新排序; 异步模型 (Asynchronous Model) 上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">9. 分布式事务系统与 Spanner
     </h2>
   </header>
@@ -353,6 +336,23 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
 
 <span title='2025-09-25T21:20:55+08:00'>2025-09-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 3.PB-Replication &amp; Linearizability" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">My VM is Lighter (and Safer) than your Container
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 背景
+容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
+结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
+分析 Xen 性能瓶颈, 重构控制面: 移除 XenStore (noxs), 消除中心化瓶颈; 新工具链 chaos/libchaos &#43; split toolstack; 提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel; 实现 LightVM ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-23T19:03:49+08:00'>2025-09-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to My VM is Lighter (and Safer) than your Container" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

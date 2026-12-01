@@ -158,23 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. Web 攻击与防御
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;
-示例代码:
-&lt;script&gt; function addTodo(text) { var newitem = document.createElement(&#34;li&#34;); newitem.textContent = text; document.getElementById(&#34;todo&#34;).appendChild(newitem); } &lt;/script&gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-02-13T16:47:23+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. Web 攻击与防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">2. 传输层
     </h2>
   </header>
@@ -376,6 +359,27 @@ DRAM 动态随机访问内存 每一个 bit 用一个 三极管和一个电容�
 
 <span title='2024-10-29T21:45:09+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 8. 缓存 cache" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/computer_composition/8.%20%E7%BC%93%E5%AD%98%20cache/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. NP-Hardness
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>NP-hard 定义 一个语言 $L$ 是 NP-hard 若对任意 NP 中的语言 X 存在关系 $X\le_p L$
+定义这个关系为：at least as hard as
+并不要求 NP-hard 问题属于 NP
+NP-complete 定义语言 $L$ 是 NP-complete 的如果 1. $L\in$ NP 且 2. $L\in$ NP-hard
+从简单上来认识这个 class，可以理解为这是最难解决的 NP 问题
+NP-hard 的复杂度性质 如果对于任何一个 NP-hard 的问题，存在一个 多项式复杂度的解 那么任何 NP 问题都可以在 P 时间内解决
+因此有两种可能性:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-10-29T21:23:34+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. NP-Hardness" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -143,18 +143,52 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. FlashAttention
+    <h2 class="entry-hint-parent">LoRA 与 QLoRA
     </h2>
   </header>
   <div class="entry-content">
-    <p>复杂度分析：从 FLOPS 到 HBM IOs 传统计算的优化，比如 gemm 的 cublas 实现分析都是专注于减少一个计算中 gpu flops 的数量，但是实际上 gpu 的高速内存 SRAM 和相对低速内存 HBM 的读写 IO 率也是影响整体程序性能的重要的因素；因此本文提出做一个 IO-aware attention kernel 来减少 IO 吞吐数量
-Tiling 传统 gemm 中的 tiling 是指每次处理一个 block 而不是完整读写一整个行向量，这样可以提升 io 的连续性从而提升性能；但是这里的 attention 计算不能直接用 gemm 的优化，因为存在一个 需要全局 reduce 的 softmax 函数，并且需要用到全局最大值来做 max trick，这个其实是很不利于 tiling 这样分块的实现的
+    <p>LoRA LoRA (Low-Rank Adaptation): 保留原来的权重, 只学习一个由两个小矩阵表示的更新量.
+令 $y = W_0x$. Fine-tuning (FT) 时, 将权重 $W_0$ 更新为 $W_0 &#43; \Delta W$, 其中:
+$$
+\Delta W = sBA.
+$$...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+08:00'>2026-11-02</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to LoRA 与 QLoRA" href="https://www.whoami-wesleyyou.top/2026/11/02/mlsys/lora-qlora/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ZeRO - memory optimizations toward training trillion parameter models
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 并行理论的黑称 Vertical Split: 竖切, PP Horizontal Split: 横切, TP 消耗显存的模块分类 Part Category Included Items Description 1 Model states optimizer states, gradients, parameters For large models, the majority of the memory is occupied by model states. 2 Residual states activation, temporary buffers, unusable fragmented memory The remaining memory is consumed by residual states. Model State 不足分析 &#43; ZeRO-DP 性能 Parallelism Method Why Compute Efficiency Is High / Low Why Memory Efficiency Is High / Low Core Mechanism Main Problem Data Parallelism (DP) High compute efficiency because each GPU runs the full model independently on its own mini-batch, so computation is large-grained and continuous, and communication is mainly limited to gradient synchronization. Low memory efficiency because each GPU stores a full copy of all model states, including parameters, gradients, and optimizer states. Replicate the full model on every GPU, split data across GPUs, then synchronize gradients. Heavy memory redundancy across GPUs. Model Parallelism (MP) Low compute efficiency because one model computation is split across multiple GPUs, which introduces fine-grained coordination, frequent synchronization, and expensive communication on the critical path. High memory efficiency because each GPU stores only a partition of the model states instead of the full model. Partition the model itself across GPUs so each GPU holds only part of the parameters / states. Communication overhead, synchronization cost, and reduced scalability. ZeRO-DP Tries to retain the high compute efficiency of DP by preserving DP-style computation granularity and communication pattern as much as possible. Tries to achieve the high memory efficiency of MP by partitioning model states across data-parallel processes instead of fully replicating them. Keep DP-style training flow, but partition optimizer states, gradients, and eventually parameters to remove redundancy. More complex state management and dynamic communication scheduling. ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T06:00:30+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to ZeRO - memory optimizations toward training trillion parameter models" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Attention 计算的线性代数问题 attention 和 FFN 的关系 如果记某层输入为 x, 那么可以粗略理解成:
+attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34; FFN 输出: 给 x 补充局部计算后的新特征, - 像&#34;你自己在脑子里消化, 归纳, 形成判断&#34;
+如果我们尝试把一个 FFN 层变成一个 attention 层, 结果就是可能会更加适合长距离语义传输但是缺少本地语义特征变换器 多层 attention-FFN 结构 可以理解为不断重复&#34;交换信息 $\rightarrow$ 消化信息 $\rightarrow$ 再交换 $\rightarrow$ 再消化&#34;
+也就是说各自对本 token 处于上下文的含义理解之后再次进行交换分享，让整体的文意理解更加深刻
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-07-15T21:30:24+08:00'>2026-07-15</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. FlashAttention" href="https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/"></a>
+<span title='2026-05-20T05:34:48+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Megatron-LM%20-%20Training%20Multi-Billion%20Parameter%20Language%20Models%20Using%20Model%20Parallelism/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -171,6 +205,24 @@ Tiling 传统 gemm 中的 tiling 是指每次处理一个 block 而不是完整�
 
 <span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Distributed Data Parallel
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DDP 是什么 DDP(Distributed Data Parallel)是 PyTorch 官方提供的分布式数据并行训练机制;
+它的核心思想是:
+让多个训练进程各自持有同一个模型的副本, 分别处理不同的数据子集, 并在反向传播阶段自动同步梯度, 从而保持所有模型副本的一致更新;
+DDP 要解决什么问题 深度学习训练通常面临两个核心限制:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-03-19T12:45:37+08:00'>2026-03-19</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Distributed Data Parallel" href="https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/"></a>
 </article>
     </main>
     

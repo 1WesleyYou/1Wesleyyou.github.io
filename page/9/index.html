@@ -153,27 +153,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. NP-Hardness
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>NP-hard 定义 一个语言 $L$ 是 NP-hard 若对任意 NP 中的语言 X 存在关系 $X\le_p L$
-定义这个关系为：at least as hard as
-并不要求 NP-hard 问题属于 NP
-NP-complete 定义语言 $L$ 是 NP-complete 的如果 1. $L\in$ NP 且 2. $L\in$ NP-hard
-从简单上来认识这个 class，可以理解为这是最难解决的 NP 问题
-NP-hard 的复杂度性质 如果对于任何一个 NP-hard 的问题，存在一个 多项式复杂度的解 那么任何 NP 问题都可以在 P 时间内解决
-因此有两种可能性:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-10-29T21:23:34+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. NP-Hardness" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">1. 计算的复杂性 complexity
     </h2>
   </header>
@@ -362,6 +341,25 @@ lower_bound(), upper_bound() 进行坐标确定，其中 lower_bouund 能从右�
 
 <span title='2024-09-24T13:42:44+08:00'>2024-09-24</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 10. 堆，优先队列与堆排序" href="https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8. STL 的使用
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>std::move() 将参数转换为右值引用，在调用移动构造函数或移动赋值操作符时可以进行资源的转移而非拷贝，从而提高效率
+std::swap() 实现 template&lt;typename T&gt; void swap(T&amp; a, T&amp; b) { T temp = std::move(a); a = std::move(b); b = std::move(temp); } 功能 可以交换两个动态数组，但是实际上是交换两个数组的指针，操作量非常小，效率非常高
+也常常用于所谓需要 “copy” 的地方，特别是需要硬拷贝的类的赋值
+一般类的赋值涉及指针的时候，需要额外 new 一个新的指针进行等于，且在判断是否 new 的时候需要判断输入对象和执行对象不相同（相同的话在析构的时候会将当前的数组指针释放且会重复申请同一个数值的多个指针）
+使用这个 swap 函数进行 就不需要担心这个问题
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

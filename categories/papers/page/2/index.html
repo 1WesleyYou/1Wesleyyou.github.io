@@ -143,21 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">ZeRO - memory optimizations toward training trillion parameter models
     </h2>
   </header>
@@ -176,9 +161,10 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
+    <p>Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. 原论文, OSDI 2024.
+Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward.
 包括了:
-对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.
+对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits 采样 / greedy / top-k / top-p, 选出第一个输出 token 较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 compute-bound.
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -341,6 +327,21 @@ Fidelity(保真性) Software on the VMM executes identically to its execution on
 
 <span title='2025-09-21T20:22:43+08:00'>2025-09-21</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to A Comparison of Software and Hardware Techniques for x86 Virtualization" href="https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Xen and the Art of Virtualization
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>背景 应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-15T20:16:57+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Xen and the Art of Virtualization" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

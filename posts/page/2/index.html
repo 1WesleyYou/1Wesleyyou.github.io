@@ -192,22 +192,6 @@ Frontend with DSL Runtime (Radix Attention) 解决的问题 还是针对 KV cach
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Sarathi-Serve: PD 分离架构
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>背景故事 书接上回，在 orca 这篇论文的笔记最后我们发现了 Orca 的 batching 调度的一个局限性; 如果把 prefill 和 decode 阶段的操作 batch 到一起可能会存在比较大的性能差异, 往往 decode 阶段是更快的，而 prefill 阶段会把同批次的 decode 请求拉慢;
-根据分类，使用诸如 Orca/vLLM 的 iteration level batching (也叫 continuous batching), 其实可以理解为优先处理所有请求的 prefill 部分 (只要 GPU 资源有空就拿来处理新请求的 prefill 部分)，所以在这篇论文中称之为 prefill-prioritize.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-08T19:44:51+08:00'>2026-07-08</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Sarathi-Serve: PD 分离架构" href="https://www.whoami-wesleyyou.top/2026/07/08/mlsys/InferenceEngine/4.sarathi-serve/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">3. PagedAttention and the vLLM Engine
     </h2>
   </header>
@@ -345,6 +329,21 @@ Frontend with DSL Runtime (Radix Attention) 解决的问题 还是针对 KV cach
 
 <span title='2026-05-25T00:00:00+08:00'>2026-05-25</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to Unix 电源管理" href="https://www.whoami-wesleyyou.top/2026/05/25/computer_system_basics/os/7.%20Unix%20%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

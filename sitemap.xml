@@ -38,9 +38,6 @@
     <loc>https://www.whoami-wesleyyou.top/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/</loc>
     <lastmod>2026-11-04T00:00:00+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/mlsys/</loc>
-    <lastmod>2026-11-04T00:00:00+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/optimization/</loc>
     <lastmod>2026-11-04T00:00:00+08:00</lastmod>
   </url><url>
@@ -57,6 +54,9 @@
     <lastmod>2026-11-02T00:00:00+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/11/02/mlsys/lora-qlora/</loc>
+    <lastmod>2026-11-02T00:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://www.whoami-wesleyyou.top/tags/ml_training/</loc>
     <lastmod>2026-11-02T00:00:00+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/quantization/</loc>
@@ -122,17 +122,11 @@
     <loc>https://www.whoami-wesleyyou.top/tags/gpu_kernel/</loc>
     <lastmod>2026-07-15T21:30:24+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/ml_training/</loc>
-    <lastmod>2026-07-15T21:30:24+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/</loc>
     <lastmod>2026-07-14T11:05:09+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/07/11/mlsys/InferenceEngine/6.sglang/</loc>
     <lastmod>2026-07-11T20:57:19+08:00</lastmod>
-  </url><url>
-    <loc>https://www.whoami-wesleyyou.top/2026/07/08/mlsys/InferenceEngine/4.sarathi-serve/</loc>
-    <lastmod>2026-07-08T19:44:51+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/</loc>
     <lastmod>2026-07-07T23:27:49+08:00</lastmod>

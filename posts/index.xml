@@ -164,16 +164,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;还是针对 KV cache 的计算角度，sglang 希望能解决不同 request 之间的 prefix 共享问题，尤其是在 system prompt 存在的情况下，很多时候的 system prompt 是大多数请求共享的，并不需要每次都计算，这样可以节省很多计算量;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>4. Sarathi-Serve: PD 分离架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/08/mlsys/InferenceEngine/4.sarathi-serve/</link>
-      <pubDate>Wed, 08 Jul 2026 19:44:51 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/08/mlsys/InferenceEngine/4.sarathi-serve/</guid>
-      <description>&lt;h2 id=&#34;背景故事&#34;&gt;背景故事&lt;/h2&gt;
-&lt;p&gt;书接上回，在 orca 这篇论文的笔记最后我们发现了 Orca 的 batching 调度的一个局限性; 如果把 prefill 和 decode 阶段的操作 batch 到一起可能会存在比较大的性能差异, 往往 decode 阶段是更快的，而 prefill 阶段会把同批次的 decode 请求拉慢;&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&#34;sarathi-serve_tradeoff.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/sarathi-serve_tradeoff.png&#34;&gt;&lt;/p&gt;
-&lt;p&gt;根据分类，使用诸如 Orca/vLLM 的 iteration level batching (也叫 continuous batching), 其实可以理解为优先处理所有请求的 prefill 部分 (只要 GPU 资源有空就拿来处理新请求的 prefill 部分)，所以在这篇论文中称之为 prefill-prioritize.&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>3. PagedAttention and the vLLM Engine</title>
       <link>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/</link>
       <pubDate>Tue, 07 Jul 2026 23:27:49 +0800</pubDate>
@@ -514,19 +504,20 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
       <link>https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/</link>
       <pubDate>Wed, 20 May 2026 06:00:23 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/</guid>
-      <description>&lt;h2 id=&#34;prefill-vs-decode&#34;&gt;Prefill vs. Decode&lt;/h2&gt;
+      <description>&lt;p&gt;Sarathi-Serve 把 prefill 分块, 再与正在运行的 decode 请求混合调度, 目标是兼顾吞吐与 token 生成延迟. 这里讨论的是同一 serving 系统中的调度方式, prefill/decode 可以在同一个 batch 中执行. &lt;a href=&#34;https://www.usenix.org/conference/osdi24/presentation/agrawal&#34;&gt;原论文, OSDI 2024&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;prefill-vs-decode&#34;&gt;Prefill vs. Decode&lt;/h2&gt;
 &lt;h3 id=&#34;prefill-阶段做了什么&#34;&gt;Prefill 阶段做了什么&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;prefill = 对整个 prompt 做一次完整的 transformer forward。&lt;/strong&gt;&lt;br&gt;
+&lt;p&gt;&lt;strong&gt;prefill = 对整个 prompt 做一次完整的 transformer forward.&lt;/strong&gt;&lt;br&gt;
 包括了:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;对所有输入 token 一起做 embedding&lt;/li&gt;
 &lt;li&gt;过每一层的 attention&lt;/li&gt;
 &lt;li&gt;过每一层的 FFN&lt;/li&gt;
 &lt;li&gt;同时把每层对应的 K/V 写入 KV cache&lt;/li&gt;
-&lt;li&gt;最后根据最后位置的 hidden state 过 lm head，得到 next-token logits&lt;/li&gt;
-&lt;li&gt;采样 / greedy / top-k / top-p，选出第一个输出 token&lt;/li&gt;
+&lt;li&gt;最后根据最后位置的 hidden state 过 lm head, 得到 next-token logits&lt;/li&gt;
+&lt;li&gt;采样 / greedy / top-k / top-p, 选出第一个输出 token&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 &lt;strong&gt;compute-bound&lt;/strong&gt;.&lt;/p&gt;</description>
+&lt;p&gt;较长的 prompt 提供了足够多可以一起计算的 token, 能提高矩阵运算的算术强度. 在论文讨论的配置下, prefill 通常表现为 &lt;strong&gt;compute-bound&lt;/strong&gt;.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism</title>
