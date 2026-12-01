@@ -5,11 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Kernel | Yuchen You</title>
+<title>Os_kernel | Yuchen You</title>
 <meta name="keywords" content="">
 <meta name="description" content="Notes on ML systems, distributed computing, and research.">
 <meta name="author" content="Yuchen You">
-<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/kernel/">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/os_kernel/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
@@ -18,8 +18,8 @@
 <link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/kernel/index.xml" title="rss">
-<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/kernel/">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/os_kernel/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/os_kernel/">
 <noscript>
     <style>
         #theme-toggle,
@@ -65,15 +65,15 @@
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/kernel/">
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/os_kernel/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="Kernel">
+  <meta property="og:title" content="Os_kernel">
   <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Kernel">
+  <meta name="twitter:title" content="Os_kernel">
   <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
 
 </head>
@@ -137,25 +137,9 @@
 <main class="main"> 
 <header class="page-header">
   <h1>
-    Kernel
+    Os_kernel
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">2. FlashAttention
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>复杂度分析：从 FLOPS 到 HBM IOs 传统计算的优化，比如 gemm 的 cublas 实现分析都是专注于减少一个计算中 gpu flops 的数量，但是实际上 gpu 的高速内存 SRAM 和相对低速内存 HBM 的读写 IO 率也是影响整体程序性能的重要的因素；因此本文提出做一个 IO-aware attention kernel 来减少 IO 吞吐数量
-Tiling 传统 gemm 中的 tiling 是指每次处理一个 block 而不是完整读写一整个行向量，这样可以提升 io 的连续性从而提升性能；但是这里的 attention 计算不能直接用 gemm 的优化，因为存在一个 需要全局 reduce 的 softmax 函数，并且需要用到全局最大值来做 max trick，这个其实是很不利于 tiling 这样分块的实现的
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-15T21:30:24+08:00'>2026-07-15</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. FlashAttention" href="https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/"></a>
-</article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>9.exokernel | Yuchen You</title>
-<meta name="keywords" content="operating_system, kernel">
+<meta name="keywords" content="operating_system, os_kernel">
 <meta name="description" content="Exokernel: An Operating System Architecture for Application-Level Resource Management
 “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)
 Motivation
@@ -80,7 +80,7 @@ Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程�
     <meta property="article:published_time" content="2025-09-13T16:04:42+08:00">
     <meta property="article:modified_time" content="2025-09-13T16:04:42+08:00">
     <meta property="article:tag" content="Operating_system">
-    <meta property="article:tag" content="Kernel">
+    <meta property="article:tag" content="Os_kernel">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="9.exokernel">
@@ -116,7 +116,7 @@ Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程�
   "name": "9.exokernel",
   "description": "Exokernel: An Operating System Architecture for Application-Level Resource Management “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)\nMotivation 传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化\n",
   "keywords": [
-    "operating_system", "kernel"
+    "operating_system", "os_kernel"
   ],
   "articleBody": "Exokernel: An Operating System Architecture for Application-Level Resource Management “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)\nMotivation 传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化\n并且作者观察到 原语的级别越低，它的实现效率越高，并且它赋予高级抽象实现者更大的自由度\n一个系统的目的应该是：\nOS (包括 microkernel + server):= protection + abstraction\nexokernel := 内核只负责 protection/security (mechanisms), 让 libOS 来负责 abstraction 以及 policy\n微内核的受众是 OS developer ，因此理想的 microkernel 抽象的接口是提供给 OS developer 写的 FS, Driver 等外部原系统程序的\n而 exokernel 则是提供给一般 开发者写的程序\n类似的提供 emulate hardware 接口的，比如在虚拟机设计中的 Hyprvisor, 比 VMM 更低一级用来模拟 hostOS 的硬件资源来提供给上层的 guestOS, 不过这里的 hyprvisor 的目标是尽量模仿地很像真的硬件接口，而 exokernel 目标并不是模仿得像，而是让上层能直接访问到对应的物理硬件\n而且 hyprvisor 的上层就是一整个完整的 OS，包括 kernel 层, 而 exokernel 对应的 libOS 其本身不是一个完整的 OS，所以当调用 syscall 的时候，虚拟机是在本系统内向 guestOS 直接发送 syscall (也就是存在 distinction) 而在 exokernel 中则是直接向 libOS 发送请求，但是这里少了一个 protection 检查\n设计原理 Principle separation the protection from (resources) management\nmake the resources abstraction as low-level as possible\n尽量让 libOS 能得到更多的硬件等底层信息 (allocation, name, revokation)\nProtection: Secure Binding 只在 bind 的时候检查是否具有权限 (capability)，而在建立之后就不再检查是否具有对应的权限了\ndecouple the authorization with the access process bind at page granularity\ndownloading code into kernel: 将外部代码下载到 kernel 中进行运行，通过 code inspect 和 sandbox 来确保安全执行并且达到高效\n不同 libOS 之间是有安全隔离的，但是两个位于同一个 libOS 上的进程缺少安全隔离 (至少是 exokernel 没有提供隔离)\n缺点 这里的实验都只做了 microbenchmark，而没有涉及 macrobenchmark，也就是只注重了每个小步骤的效率，但是没有考虑大步骤的例如 compilation 级别整体任务的 效率\n这里的 performance 并不一定是操作系统设计的第一目标\n",
   "wordCount" : "742",
@@ -296,7 +296,7 @@ Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程�
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="https://www.whoami-wesleyyou.top/tags/operating_system/">Operating_system</a></li>
-      <li><a href="https://www.whoami-wesleyyou.top/tags/kernel/">Kernel</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/os_kernel/">Os_kernel</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/">

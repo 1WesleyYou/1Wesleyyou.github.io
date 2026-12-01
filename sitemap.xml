@@ -122,10 +122,7 @@
     <loc>https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/</loc>
     <lastmod>2026-07-15T21:30:24+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/cuda/</loc>
-    <lastmod>2026-07-15T21:30:24+08:00</lastmod>
-  </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/kernel/</loc>
+    <loc>https://www.whoami-wesleyyou.top/tags/gpu_kernel/</loc>
     <lastmod>2026-07-15T21:30:24+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/ml_training/</loc>
@@ -297,6 +294,9 @@
     <lastmod>2025-10-01T20:38:57+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/</loc>
+    <lastmod>2025-09-30T21:23:07+08:00</lastmod>
+  </url><url>
+    <loc>https://www.whoami-wesleyyou.top/tags/os_kernel/</loc>
     <lastmod>2025-09-30T21:23:07+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/schedule/</loc>
