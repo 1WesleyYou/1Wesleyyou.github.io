@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>14.turtle_IBM.md | Yuchen You</title>
+<title>The Turtles Project: Design and Implementation of Nested Virtualization | Yuchen You</title>
 <meta name="keywords" content="operating_system, os_kernel, virtual_machine">
 <meta name="description" content="Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
 
@@ -133,7 +133,7 @@ Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\right
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="14.turtle_IBM.md">
+  <meta property="og:title" content="The Turtles Project: Design and Implementation of Nested Virtualization">
   <meta property="og:description" content="Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
 1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力&#34;复用&#34;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX &amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;">
   <meta property="og:locale" content="zh_CN">
@@ -146,7 +146,7 @@ Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\right
     <meta property="article:tag" content="Virtual_machine">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="14.turtle_IBM.md">
+  <meta name="twitter:title" content="The Turtles Project: Design and Implementation of Nested Virtualization">
   <meta name="twitter:description" content="Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
 1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力&#34;复用&#34;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX &amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;">
 
@@ -165,7 +165,7 @@ Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\right
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "14.turtle_IBM.md",
+      "name": "The Turtles Project: Design and Implementation of Nested Virtualization",
       "item": "https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/"
     }
   ]
@@ -175,8 +175,8 @@ Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\right
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "14.turtle_IBM.md",
-  "name": "14.turtle_IBM.md",
+  "headline": "The Turtles Project: Design and Implementation of Nested Virtualization",
+  "name": "The Turtles Project: Design and Implementation of Nested Virtualization",
   "description": "Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center\n1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力\u0026quot;复用\u0026quot;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX \u0026amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\\rightarrow$ L0 trap handler $\\rightarrow$ L0 转发给 L1;\n",
   "keywords": [
     "operating_system", "os_kernel", "virtual_machine"
@@ -268,7 +268,7 @@ Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\right
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      14.turtle_IBM.md
+      The Turtles Project: Design and Implementation of Nested Virtualization
     </h1>
     <div class="post-meta">
 
@@ -606,11 +606,11 @@ GPA $\rightarrow$ HPA (EPT/NPT)</p>
 <nav class="paginav">
   <a class="prev" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/">
     <span class="title">« Prev</span>
-    <span>15.vm_lighter_than_container</span>
+    <span>My VM is Lighter (and Safer) than your Container</span>
   </a>
   <a class="next" href="https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/">
     <span class="title">Next »</span>
-    <span>13.x86virt_comp</span>
+    <span>A Comparison of Software and Hardware Techniques for x86 Virtualization</span>
   </a>
 </nav>
 

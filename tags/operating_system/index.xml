@@ -194,7 +194,7 @@
 &lt;/ul&gt;</description>
     </item>
     <item>
-      <title>18.vmware_esx_mem</title>
+      <title>Memory Resource Management in VMware ESX Server</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/</link>
       <pubDate>Mon, 29 Sep 2025 13:19:27 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/</guid>
@@ -227,7 +227,7 @@
 &lt;p&gt;&lt;img alt=&#34;esx_balloon.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/esx_balloon.png&#34;&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>15.vm_lighter_than_container</title>
+      <title>My VM is Lighter (and Safer) than your Container</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</link>
       <pubDate>Tue, 23 Sep 2025 19:03:49 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</guid>
@@ -288,7 +288,7 @@
 &lt;/ul&gt;</description>
     </item>
     <item>
-      <title>14.turtle_IBM.md</title>
+      <title>The Turtles Project: Design and Implementation of Nested Virtualization</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/</link>
       <pubDate>Mon, 22 Sep 2025 12:50:08 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/</guid>
@@ -360,7 +360,7 @@
 &lt;p&gt;&lt;strong&gt;Trap 流程&lt;/strong&gt;: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>13.x86virt_comp</title>
+      <title>A Comparison of Software and Hardware Techniques for x86 Virtualization</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/</link>
       <pubDate>Sun, 21 Sep 2025 20:22:43 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/</guid>
@@ -397,7 +397,7 @@
 &lt;/ul&gt;</description>
     </item>
     <item>
-      <title>12.xen</title>
+      <title>Xen and the Art of Virtualization</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/</link>
       <pubDate>Mon, 15 Sep 2025 20:16:57 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/</guid>
@@ -405,7 +405,7 @@
 &lt;p&gt;应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别&lt;/p&gt;</description>
     </item>
     <item>
-      <title>11.disco</title>
+      <title>Disco: Running Commodity Operating Systems on Scalable Multiprocessors</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/</link>
       <pubDate>Mon, 15 Sep 2025 13:17:28 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/</guid>
@@ -485,7 +485,7 @@
 &lt;p&gt;作者观点: 虽然这些缺点依然存在, 但通过结合现代操作系统对分布式环境的支持, 以及 VMM 的新设计技巧, 它们的影响可以大大减轻;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>6.Mach</title>
+      <title>Mach: A New Kernel Foundation For UNIX Development</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/</link>
       <pubDate>Sat, 13 Sep 2025 16:04:59 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/</guid>
@@ -496,7 +496,7 @@
 通过这些硬件, Mach 展示了良好的可移植性和对对称多处理器 (SMP) 的支持, 并能在有限资源下探索虚拟内存与分布式操作系统的先进机制;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>7.micro-Kernel</title>
+      <title>On μ-Kernel Construction</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/</link>
       <pubDate>Sat, 13 Sep 2025 16:04:51 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/</guid>
@@ -530,7 +530,7 @@
 &lt;p&gt;从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的&lt;/p&gt;</description>
     </item>
     <item>
-      <title>9.exokernel</title>
+      <title>Exokernel: An Operating System Architecture for Application-Level Resource Management</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/</link>
       <pubDate>Sat, 13 Sep 2025 16:04:42 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/</guid>
@@ -540,7 +540,7 @@
 &lt;p&gt;传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化&lt;/p&gt;</description>
     </item>
     <item>
-      <title>5.Plan9_9P</title>
+      <title>Plan 9 from Bell Labs</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/</link>
       <pubDate>Sat, 13 Sep 2025 16:04:35 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/</guid>
@@ -590,7 +590,7 @@
 &lt;/ul&gt;</description>
     </item>
     <item>
-      <title>8.L4</title>
+      <title>The Performance of μ-Kernel-Based Systems</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/</link>
       <pubDate>Mon, 08 Sep 2025 16:30:05 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/</guid>

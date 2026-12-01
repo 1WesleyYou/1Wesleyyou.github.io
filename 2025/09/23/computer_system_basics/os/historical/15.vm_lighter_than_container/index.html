@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>15.vm_lighter_than_container | Yuchen You</title>
+<title>My VM is Lighter (and Safer) than your Container | Yuchen You</title>
 <meta name="keywords" content="virtual_machine, operating_system, os_kernel, container">
 <meta name="description" content="Introduction
 
@@ -122,7 +122,7 @@
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="15.vm_lighter_than_container">
+  <meta property="og:title" content="My VM is Lighter (and Safer) than your Container">
   <meta property="og:description" content="Introduction 背景
 容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
 结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
@@ -138,7 +138,7 @@
     <meta property="article:tag" content="Container">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="15.vm_lighter_than_container">
+  <meta name="twitter:title" content="My VM is Lighter (and Safer) than your Container">
   <meta name="twitter:description" content="Introduction 背景
 容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
 结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
@@ -159,7 +159,7 @@
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "15.vm_lighter_than_container",
+      "name": "My VM is Lighter (and Safer) than your Container",
       "item": "https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"
     }
   ]
@@ -169,8 +169,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "15.vm_lighter_than_container",
-  "name": "15.vm_lighter_than_container",
+  "headline": "My VM is Lighter (and Safer) than your Container",
+  "name": "My VM is Lighter (and Safer) than your Container",
   "description": "Introduction 背景\n容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400+ syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要\u0026quot;容器运行在 VM 内\u0026quot;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标\n结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献\n分析 Xen 性能瓶颈, 重构控制面: 移除 XenStore (noxs), 消除中心化瓶颈; 新工具链 chaos/libchaos + split toolstack; 提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel; 实现 LightVM ",
   "keywords": [
     "virtual_machine", "operating_system", "os_kernel", "container"
@@ -262,7 +262,7 @@
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      15.vm_lighter_than_container
+      My VM is Lighter (and Safer) than your Container
     </h1>
     <div class="post-meta">
 
@@ -869,7 +869,7 @@
   </a>
   <a class="next" href="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/">
     <span class="title">Next »</span>
-    <span>14.turtle_IBM.md</span>
+    <span>The Turtles Project: Design and Implementation of Nested Virtualization</span>
   </a>
 </nav>
 

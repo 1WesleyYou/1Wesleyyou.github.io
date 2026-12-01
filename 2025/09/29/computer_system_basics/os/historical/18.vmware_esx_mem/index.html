@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>18.vmware_esx_mem | Yuchen You</title>
+<title>Memory Resource Management in VMware ESX Server | Yuchen You</title>
 <meta name="keywords" content="operating_system, os_memory">
 <meta name="description" content="Introduction
 VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
@@ -94,7 +94,7 @@ Balloon 机制
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="18.vmware_esx_mem">
+  <meta property="og:title" content="Memory Resource Management in VMware ESX Server">
   <meta property="og:description" content="Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
 In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.
 machine addr: real hardware address physical addr: guest OS’s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -&gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制">
@@ -107,7 +107,7 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
     <meta property="article:tag" content="Os_memory">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="18.vmware_esx_mem">
+  <meta name="twitter:title" content="Memory Resource Management in VMware ESX Server">
   <meta name="twitter:description" content="Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
 In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.
 machine addr: real hardware address physical addr: guest OS’s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -&gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制">
@@ -127,7 +127,7 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "18.vmware_esx_mem",
+      "name": "Memory Resource Management in VMware ESX Server",
       "item": "https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"
     }
   ]
@@ -137,8 +137,8 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "18.vmware_esx_mem",
-  "name": "18.vmware_esx_mem",
+  "headline": "Memory Resource Management in VMware ESX Server",
+  "name": "Memory Resource Management in VMware ESX Server",
   "description": "Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture\nIn contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.\nmachine addr: real hardware address physical addr: guest OS\u0026rsquo;s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -\u0026gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制 ",
   "keywords": [
     "operating_system", "os_memory"
@@ -230,7 +230,7 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      18.vmware_esx_mem
+      Memory Resource Management in VMware ESX Server
     </h1>
     <div class="post-meta">
 

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>7.micro-Kernel | Yuchen You</title>
+<title>On μ-Kernel Construction | Yuchen You</title>
 <meta name="keywords" content="operating_system, os_kernel">
 <meta name="description" content="On $\mu$-Kernel Construction
 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
@@ -95,7 +95,7 @@ Address Space
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="7.micro-Kernel">
+  <meta property="og:title" content="On μ-Kernel Construction">
   <meta property="og:description" content="On $\mu$-Kernel Construction 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
 以及为什么当前已有的 measurement 很难说明这一点
 设计目标 微内核支持 modular 外部系统可以使用 micro kernel 提供的 mechanism 微内核系统更加 flexible 和 tailorable 明确 target 决定整个 $\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality 也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务 系统应该能支持 protection independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption 这里的子系统指的是进程, 也就是用户态的资源分割单位 integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信 Address Space 从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的">
@@ -108,7 +108,7 @@ Address Space
     <meta property="article:tag" content="Os_kernel">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="7.micro-Kernel">
+  <meta name="twitter:title" content="On μ-Kernel Construction">
   <meta name="twitter:description" content="On $\mu$-Kernel Construction 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
 以及为什么当前已有的 measurement 很难说明这一点
 设计目标 微内核支持 modular 外部系统可以使用 micro kernel 提供的 mechanism 微内核系统更加 flexible 和 tailorable 明确 target 决定整个 $\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality 也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务 系统应该能支持 protection independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption 这里的子系统指的是进程, 也就是用户态的资源分割单位 integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信 Address Space 从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的">
@@ -128,7 +128,7 @@ Address Space
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "7.micro-Kernel",
+      "name": "On μ-Kernel Construction",
       "item": "https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/"
     }
   ]
@@ -138,8 +138,8 @@ Address Space
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "7.micro-Kernel",
-  "name": "7.micro-Kernel",
+  "headline": "On μ-Kernel Construction",
+  "name": "On μ-Kernel Construction",
   "description": "On $\\mu$-Kernel Construction 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency\n以及为什么当前已有的 measurement 很难说明这一点\n设计目标 微内核支持 modular 外部系统可以使用 micro kernel 提供的 mechanism 微内核系统更加 flexible 和 tailorable 明确 target 决定整个 $\\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality 也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务 系统应该能支持 protection independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption 这里的子系统指的是进程, 也就是用户态的资源分割单位 integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信 Address Space 从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的\n",
   "keywords": [
     "operating_system", "os_kernel"
@@ -231,7 +231,7 @@ Address Space
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      7.micro-Kernel
+      On μ-Kernel Construction
     </h1>
     <div class="post-meta">
 
@@ -422,11 +422,11 @@ IPC/通知</li>
 <nav class="paginav">
   <a class="prev" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/">
     <span class="title">« Prev</span>
-    <span>6.Mach</span>
+    <span>Mach: A New Kernel Foundation For UNIX Development</span>
   </a>
   <a class="next" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/">
     <span class="title">Next »</span>
-    <span>9.exokernel</span>
+    <span>Exokernel: An Operating System Architecture for Application-Level Resource Management</span>
   </a>
 </nav>
 

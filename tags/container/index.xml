@@ -29,7 +29,7 @@
 &lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>15.vm_lighter_than_container</title>
+      <title>My VM is Lighter (and Safer) than your Container</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</link>
       <pubDate>Tue, 23 Sep 2025 19:03:49 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</guid>

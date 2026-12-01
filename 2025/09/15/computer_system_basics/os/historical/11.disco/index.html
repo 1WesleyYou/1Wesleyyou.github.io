@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>11.disco | Yuchen You</title>
+<title>Disco: Running Commodity Operating Systems on Scalable Multiprocessors | Yuchen You</title>
 <meta name="keywords" content="operating_system, os_kernel">
 <meta name="description" content="这篇论文是 VMware 的基石论文
 历史背景和硬件
@@ -141,7 +141,7 @@ Communication and Sharing(通信与共享困难)
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="11.disco">
+  <meta property="og:title" content="Disco: Running Commodity Operating Systems on Scalable Multiprocessors">
   <meta property="og:description" content="这篇论文是 VMware 的基石论文
 历史背景和硬件 在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:
 在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离
@@ -156,7 +156,7 @@ Stanford FLASH shared memory multiprocessor experimental cache coherent non-unif
     <meta property="article:tag" content="Os_kernel">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="11.disco">
+  <meta name="twitter:title" content="Disco: Running Commodity Operating Systems on Scalable Multiprocessors">
   <meta name="twitter:description" content="这篇论文是 VMware 的基石论文
 历史背景和硬件 在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:
 在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离
@@ -178,7 +178,7 @@ Stanford FLASH shared memory multiprocessor experimental cache coherent non-unif
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "11.disco",
+      "name": "Disco: Running Commodity Operating Systems on Scalable Multiprocessors",
       "item": "https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/"
     }
   ]
@@ -188,8 +188,8 @@ Stanford FLASH shared memory multiprocessor experimental cache coherent non-unif
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "11.disco",
-  "name": "11.disco",
+  "headline": "Disco: Running Commodity Operating Systems on Scalable Multiprocessors",
+  "name": "Disco: Running Commodity Operating Systems on Scalable Multiprocessors",
   "description": "这篇论文是 VMware 的基石论文\n历史背景和硬件 在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:\n在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离\n这里的硬件背景:\nStanford FLASH shared memory multiprocessor experimental cache coherent non-uniform memory architecture (ccNUMA) 传统的不足 硬件的革新需要 significant OS changes OS 本体代码量过大并不适合修改来适配硬件 buggy/incompatible system software can significantly impact the success of such machines commodity OS system software 具有 constraints + inflexibility 的缺点 关键词 scalable: 设计的系统可以适配不同的(未来的)硬件 意味着系统设计能随着处理器数量的增加(几十到几百个 CPU)依然保持良好性能 传统系统只有少量 cpu 并且用一条总线通信, 但是随着 cpu 数量增加, 总线会成为瓶颈 UMA: 统一内存访问, 所有 cpu 访问内存的速度相同, 也就是用上文的总线通信, 随着 cpu 数量增加, 总线压力增大, 性能下降 NUMA: 非统一内存访问, 每个 cpu 有自己的本地内存, 访问本地内存速度快, 访问其他 cpu 的内存速度慢, 这样随着 cpu 数量增加, 性能下降不明显 ccNUMA 的 cc: cache-coherent, 每个 cpu 有自己的缓存, 但是缓存之间需要保持一致性, 这样可以提高性能,但是也增加了复杂度 常见方式是 目录协议 (directory-based coherence), 每个内存块有一个目录记录谁缓存了它, 当有更新时通知或失效这些缓存 flexible: 可以适配不同的 OS (注意 scalable 强调的是硬件的多样性, flexible 强调的是软件的多样性) 系统能支持多样化的使用场景, 工作负载和配置, 而不是只能针对单一情况优化 这里着重强调对 variety of workloads 的支持, 例如 cpu 密集型, io 密集型, 内存密集型等 commodity OS: 现成的, 广泛使用的操作系统, 例如 Linux, Windows, 能应对各种应用场景, 但缺乏针对特定硬件的优化 specialized OS: 针对特定硬件或应用场景优化的操作系统, 例如实时操作系统, 嵌入式系统, 但缺乏通用性 shared memory multiprocessor: 多个处理器可以访问同一块内存 所有处理器访问 同一个全局内存地址空间(不像分布式系统那样各有独立内存); 好处: 编程模型更简单(多个 CPU 看起来就像在同一个大内存上操作); 问题: 容易出现 内存访问冲突 和 一致性问题; FLASH 硬件: 多个节点, 每个节点有 CPU, 内存和 I/O, 通过高速互连组成; 采用目录协议保持缓存一致性, 因此对软件呈现的是一个 共享内存多处理器, 带有 NUMA 特性 VM 方案的缺点 Overheads(性能开销) 需要软件模拟特权指令, 虚拟化 I/O, 带来额外异常处理和执行开销; 每个 VM 都要复制 OS 和应用的代码/数据, 还会重复维护大内存结构(如文件系统 buffer cache), 导致内存浪费; Resource Management (资源管理问题) VMM 缺乏操作系统的高层语义, 只能\u0026quot;盲目\u0026quot;调度; 例如无法区分 idle loop (busy waiting 对 vmm 层透明) 与有效计算, 可能浪费 CPU 时间; 也无法知道某页内存是否已不再使用, 导致内存分配效率低; Communication and Sharing(通信与共享困难) 不同 VM 之间的文件, 磁盘, 应用难以共享; 例如在 VM/370 上, 一个用户的虚拟磁盘若被一个 VM 占用, 另一个 VM 无法访问; 作者观点: 虽然这些缺点依然存在, 但通过结合现代操作系统对分布式环境的支持, 以及 VMM 的新设计技巧, 它们的影响可以大大减轻;\n",
   "keywords": [
     "operating_system", "os_kernel"
@@ -281,7 +281,7 @@ Stanford FLASH shared memory multiprocessor experimental cache coherent non-unif
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      11.disco
+      Disco: Running Commodity Operating Systems on Scalable Multiprocessors
     </h1>
     <div class="post-meta">
 
@@ -690,7 +690,7 @@ Stanford FLASH shared memory multiprocessor experimental cache coherent non-unif
   </a>
   <a class="next" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/">
     <span class="title">Next »</span>
-    <span>6.Mach</span>
+    <span>Mach: A New Kernel Foundation For UNIX Development</span>
   </a>
 </nav>
 
