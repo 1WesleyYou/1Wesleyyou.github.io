@@ -25,7 +25,7 @@
       <description>MILP 的上下界, LP Relaxation, 逻辑约束与 Big-M, 以及 AllGather 建模, SAT/SMT 和程序合成的手写笔记整理.</description>
     </item>
     <item>
-      <title>Theseus</title>
+      <title>Theseus: Runtime-Adaptive GPU Collective Communication with Hot-Swappable Schedules</title>
       <link>https://www.whoami-wesleyyou.top/2026/11/04/mlsys/theseus/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/11/04/mlsys/theseus/</guid>
