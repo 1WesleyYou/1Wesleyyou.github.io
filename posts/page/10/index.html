@@ -158,6 +158,25 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">8. STL 的使用
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>std::move() 将参数转换为右值引用，在调用移动构造函数或移动赋值操作符时可以进行资源的转移而非拷贝，从而提高效率
+std::swap() 实现 template&lt;typename T&gt; void swap(T&amp; a, T&amp; b) { T temp = std::move(a); a = std::move(b); b = std::move(temp); } 功能 可以交换两个动态数组，但是实际上是交换两个数组的指针，操作量非常小，效率非常高
+也常常用于所谓需要 “copy” 的地方，特别是需要硬拷贝的类的赋值
+一般类的赋值涉及指针的时候，需要额外 new 一个新的指针进行等于，且在判断是否 new 的时候需要判断输入对象和执行对象不相同（相同的话在析构的时候会将当前的数组指针释放且会重复申请同一个数值的多个指针）
+使用这个 swap 函数进行 就不需要担心这个问题
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">9. 图的最短路径
     </h2>
   </header>
@@ -338,24 +357,6 @@ a = 0x2020; a = a &amp; 0x00F0; 如果要将这几位输出，我们就要 a = a
 
 <span title='2024-09-01T10:39:31+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 1. Bit Manipulation" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">3. 基础容器的实现
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>在使用抽象数据类型的时候，我们往往会需要考虑数据结构的存取api的使用逻辑，这我就需要考虑栈和队列了
-数据的存储有两种形式: 连续的 array 型存储 和 离散的 linked list 型存储，我们接下来也会对比二者的效果
-栈 Stack 栈的存储顺序是 LIFO, 即 last in - first out
-需要两个指针: 指向栈底的 base_ptr 与 指向栈顶的 top_ptr , 其中 top_ptr 指向的是栈顶的下一个位置(悬空)
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-08-31T13:03:55+08:00'>2024-08-31</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. 基础容器的实现" href="https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/structure_algorithm/3.%20%E5%9F%BA%E7%A1%80%E5%AE%B9%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

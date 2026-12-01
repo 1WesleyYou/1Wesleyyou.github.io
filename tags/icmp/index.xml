@@ -20,7 +20,8 @@
 &lt;li&gt;RTT: Round-Trip Time, 一来一回的总时延;&lt;/li&gt;
 &lt;li&gt;Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文;&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-icmp-在协议栈中的位置&#34;&gt;前置: ICMP 在协议栈中的位置&lt;/h2&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;icmp-协议与报文&#34;&gt;ICMP 协议与报文&lt;/h2&gt;
+&lt;h3 id=&#34;前置-icmp-在协议栈中的位置&#34;&gt;前置: ICMP 在协议栈中的位置&lt;/h3&gt;
 &lt;p&gt;ICMP 经常被人当成&amp;quot;网络层之上的小协议&amp;quot;, 但它实际上是 &lt;strong&gt;IP 协议的一个直接附庸&lt;/strong&gt;, 跑在 IP 之上, 但属于 network layer 的控制平面;&lt;/p&gt;</description>
     </item>
   </channel>

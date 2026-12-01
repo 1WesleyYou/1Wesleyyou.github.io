@@ -147,8 +147,9 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.
-起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.
+    <p>这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线.
+代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.
+实验动机与实现 起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G.
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -163,8 +164,8 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>先区分 topo, graph, channel 和 connection NCCL 建立连接的主线可以记成 发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.
-例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 [0, 1] 和 [2, 3], 将两段拼成 0 → 1 → 2 → 3 → 0. 此时 rank 1 知道自己的 prev = 0, next = 2. 随后再分别为这两条边准备本地 GPU 通路或跨机网络通路.
+    <p>初始化: 从硬件拓扑到可用连接 先区分 topo, graph, channel 和 connection NCCL 建立连接的主线可以记成 发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.
+例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 [0, 1] 和 [2, 3], 将两段拼成 0 → 1 → 2 → 3 → 0.
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -179,7 +180,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
+    <p>资源对象与完成结果 从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
 以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.
 ...</p>
   </div>
@@ -213,7 +214,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
+    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -228,7 +229,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
+    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; Linux 网络设备与隔离基础 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -243,7 +244,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>性质 基本职能 成帧 Framing: encapsulate network layer data 数据链路层会将来自网络层(第三层)的数据进行分组, 添加头部和尾部信息, 以形成一个个帧(Frame) 链路访问 Link Access: Medium access control (MAC) protocol defines when to transmit frames 在多点接入的介质 (例如共享式以太网, 无线网络等) 中, 多个设备可能需要同时传输数据 需要负责决定什么时候由哪一个设备向链路发送数据 可靠交付 Reliable Delivery: Primarily for mediums with high error rates (wireless) 某些网络环境中可能会受到干扰而导致帧丢失或损坏 数据链路层可以提供重传, 确认等机制, 确保帧能可靠地到达接收方 虽然TCP/IP协议栈中大多由传输层(TCP)来保证可靠性, 但一些链路层协议(如PPP)也会提供基本的可靠性功能 差错检测与纠正 Error detection and correction 帧的尾部通常会包含检错码(例如CRC校验), 用于检测帧在传输过程中是否出错 ...</p>
+    <p>链路层与以太网 性质 基本职能 成帧 Framing: encapsulate network layer data 数据链路层会将来自网络层(第三层)的数据进行分组, 添加头部和尾部信息, 以形成一个个帧(Frame) 链路访问 Link Access: Medium access control (MAC) protocol defines when to transmit frames 在多点接入的介质 (例如共享式以太网, 无线网络等) 中, 多个设备可能需要同时传输数据 需要负责决定什么时候由哪一个设备向链路发送数据 可靠交付 Reliable Delivery: Primarily for mediums with high error rates (wireless) 某些网络环境中可能会受到干扰而导致帧丢失或损坏 数据链路层可以提供重传, 确认等机制, 确保帧能可靠地到达接收方 虽然TCP/IP协议栈中大多由传输层(TCP)来保证可靠性, 但一些链路层协议(如PPP)也会提供基本的可靠性功能 差错检测与纠正 Error detection and correction 帧的尾部通常会包含检错码(例如CRC校验), 用于检测帧在传输过程中是否出错 ...</p>
   </div>
   <footer class="entry-footer">
 
@@ -257,7 +258,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>网络层基础 核心功能:
+    <p>IP 基础与报文格式 网络层基础 核心功能:
 寻址(Addressing) 转发(Forwarding): 将数据包定向到正确接口(基于本地转发表); 路由(Routing): 全局计算转发表(通过路由协议); 架构分层:
 数据平面(Data Plane): 处理单个数据包的转发(快速, 本地决策); 控制平面(Control Plane): 计算转发表的分布式算法(全局, 慢速); IP协议核心设计 IP数据包结构:
 Header:
@@ -288,8 +289,27 @@ IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重
   </div>
   <footer class="entry-footer">
 
-<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 2. 传输层" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">TCP 流量控制与拥塞控制
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>本文从 传输层笔记 拆出, 集中整理接收窗口 RWND, 拥塞窗口 CWND 与拥塞控制算法. 端口, UDP, 可靠传输模型和 TCP 连接管理见原篇.
+TCP 流控制 Flow Control 指传输过程不涉及流量拥塞的情况下对数据流量进行控制
+RWND 用来防止 sender 的窗口尺寸 &gt; receiver 的窗口尺寸
+receiver 在 ack 中会指定对应的 rwnd 尺寸, 因此 sender 方要保证空中运输的数据尺寸大小不超过 rwnd, 即 rwnd 表示当前 buffer 剩余空间, 会收到新接受数据和应用层消耗数据的影响而改变, 由于发送端的发送速度以 byte/sec 为单位, 因此发送速度不能超过 rwnd/rtt (即在未来一个回路时间内发包不能超过 rwnd 的限制)
+指定的 rwnd 尺寸存在 tcp header 的 Advertised Window 部分
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to TCP 流量控制与拥塞控制" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/tcp-flow-congestion-control/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -298,10 +318,8 @@ IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重
     </h2>
   </header>
   <div class="entry-content">
-    <p>Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
-socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);
+    <p>Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
+socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -316,7 +334,7 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息&#43;路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
+    <p>网络分层与设计原则 概述 网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息&#43;路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
 低层级 (后面的不需要知道前面发生了什么) 每一层只负责该层任务以及与相邻层的 api 交互 同层之间遵循同样的协议，可以互相交流
 分层的优缺点 优点 reduce complexity improve flexibility better manageability increase redundancy (冗余多): 每一层都有自己的恢复措施，因此可靠性更强 缺点 high overhead cross layer information is often useful speed decreased 封装形式 Header: 每一层协议，除了物理层都会给数据包在前面 append 一个表头表示 instructions on how to process payload. Payload: 表示有效的数据部分 semantic message Protocol 表示的是不同端共用的交流途径
 传输模型 在网络数据传输模型中，只有两端的 end system (host) 可以拥有上面两层 application 和 transport 层，每一个 node 都会有下 3 层，其中链路交换机 (switch) 和路由器 (router) 有以下不同

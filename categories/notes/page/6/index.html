@@ -143,6 +143,24 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">1. 计算的复杂性 complexity
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>P 类 多项式可解类 定义 P class:= 所有的 decidable 的 problem 中可以在多项式中决定的集合
+即若有 $L\in P$, 那么就会存在图灵机 $M$ decides $L$, 且 $M$ 的时间复杂度是 $O(n^k)$
+难以解决的问题-例: traveling salesperson problem (TSP) 旅行商问题 在一个图中，是否存在一条路径经过每个点一次且路径权值和小于常数 b ?
+这个问题的求解步骤或许非常麻烦，但是当我们提出一种解之后，我们很容易就可以根据定义来进行验证其真伪，我们称这类容易验证的问题为 efficiently verifiable
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-10-29T21:23:14+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. 计算的复杂性 complexity" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/1.%20%E8%AE%A1%E7%AE%97%E7%9A%84%E5%A4%8D%E6%9D%82%E6%80%A7%20complexity/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">7. 流水线指令 pipeline
     </h2>
   </header>
@@ -332,23 +350,6 @@ std::swap() 实现 template&lt;typename T&gt; void swap(T&amp; a, T&amp; b) { T 
 
 <span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">9. 图的最短路径
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>问题背景阐述以及分类 在一个有权有向图(weighted directed graph)中，我们想知道从一个节点到其他某一个节点的路径的权和，注意权重可能是负数，我们这里假设图本身没有形成环
-那么问题会被分成两类
-Single-Source Shortest Paths (SSSP): 单个源出发到达某一节点的最短路径 All-pairs Shortest Paths (ASAP): 任意一对节点之间的最短路径 两则引理 引理1 如果从 $s$ 到 $t$ 的最短路径经过 $v$ 节点，那么 $s$ 到 $v$ 和 $v$ 到 $t$ 均为最短路径
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-19T22:56:49+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 9. 图的最短路径" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

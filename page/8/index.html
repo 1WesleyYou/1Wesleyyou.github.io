@@ -163,8 +163,27 @@ IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重
   </div>
   <footer class="entry-footer">
 
-<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 2. 传输层" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">TCP 流量控制与拥塞控制
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>本文从 传输层笔记 拆出, 集中整理接收窗口 RWND, 拥塞窗口 CWND 与拥塞控制算法. 端口, UDP, 可靠传输模型和 TCP 连接管理见原篇.
+TCP 流控制 Flow Control 指传输过程不涉及流量拥塞的情况下对数据流量进行控制
+RWND 用来防止 sender 的窗口尺寸 &gt; receiver 的窗口尺寸
+receiver 在 ack 中会指定对应的 rwnd 尺寸, 因此 sender 方要保证空中运输的数据尺寸大小不超过 rwnd, 即 rwnd 表示当前 buffer 剩余空间, 会收到新接受数据和应用层消耗数据的影响而改变, 由于发送端的发送速度以 byte/sec 为单位, 因此发送速度不能超过 rwnd/rtt (即在未来一个回路时间内发包不能超过 rwnd 的限制)
+指定的 rwnd 尺寸存在 tcp header 的 Advertised Window 部分
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to TCP 流量控制与拥塞控制" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/tcp-flow-congestion-control/"></a>
 </article>
 
 <article class="post-entry"> 
@@ -213,10 +232,8 @@ address space (memory) code (text) data (global -&gt; heap) stack (运行状态)
     </h2>
   </header>
   <div class="entry-content">
-    <p>Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
-socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);
+    <p>Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
+socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -248,7 +265,7 @@ MITM 模型 传输部分 并不完全相信网络的信息的真实性 希望 Bo
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息&#43;路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
+    <p>网络分层与设计原则 概述 网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息&#43;路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
 低层级 (后面的不需要知道前面发生了什么) 每一层只负责该层任务以及与相邻层的 api 交互 同层之间遵循同样的协议，可以互相交流
 分层的优缺点 优点 reduce complexity improve flexibility better manageability increase redundancy (冗余多): 每一层都有自己的恢复措施，因此可靠性更强 缺点 high overhead cross layer information is often useful speed decreased 封装形式 Header: 每一层协议，除了物理层都会给数据包在前面 append 一个表头表示 instructions on how to process payload. Payload: 表示有效的数据部分 semantic message Protocol 表示的是不同端共用的交流途径
 传输模型 在网络数据传输模型中，只有两端的 end system (host) 可以拥有上面两层 application 和 transport 层，每一个 node 都会有下 3 层，其中链路交换机 (switch) 和路由器 (router) 有以下不同
@@ -354,27 +371,6 @@ DRAM 动态随机访问内存 每一个 bit 用一个 三极管和一个电容�
 
 <span title='2024-10-29T21:45:09+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 8. 缓存 cache" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/computer_composition/8.%20%E7%BC%93%E5%AD%98%20cache/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">2. NP-Hardness
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>NP-hard 定义 一个语言 $L$ 是 NP-hard 若对任意 NP 中的语言 X 存在关系 $X\le_p L$
-定义这个关系为：at least as hard as
-并不要求 NP-hard 问题属于 NP
-NP-complete 定义语言 $L$ 是 NP-complete 的如果 1. $L\in$ NP 且 2. $L\in$ NP-hard
-从简单上来认识这个 class，可以理解为这是最难解决的 NP 问题
-NP-hard 的复杂度性质 如果对于任何一个 NP-hard 的问题，存在一个 多项式复杂度的解 那么任何 NP 问题都可以在 P 时间内解决
-因此有两种可能性:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-10-29T21:23:34+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. NP-Hardness" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

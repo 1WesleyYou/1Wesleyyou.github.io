@@ -13,9 +13,10 @@
       <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</link>
       <pubDate>Mon, 19 Oct 2026 20:10:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</guid>
-      <description>&lt;h2 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;初始化-从硬件拓扑到可用连接&#34;&gt;初始化: 从硬件拓扑到可用连接&lt;/h2&gt;
+&lt;h3 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h3&gt;
 &lt;p&gt;NCCL 建立连接的主线可以记成 &lt;strong&gt;发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接&lt;/strong&gt;. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.&lt;/p&gt;
-&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;. 此时 rank 1 知道自己的 &lt;code&gt;prev = 0&lt;/code&gt;, &lt;code&gt;next = 2&lt;/code&gt;. 随后再分别为这两条边准备本地 GPU 通路或跨机网络通路.&lt;/p&gt;</description>
+&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -7,7 +7,8 @@
 <meta name="robots" content="index, follow">
 <title>网络 Socket 编程 | Yuchen You</title>
 <meta name="keywords" content="network">
-<meta name="description" content="Socket 定义
+<meta name="description" content="Socket 概念与调用流程
+Socket 定义
 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
 
 socket是对网络通信的一种抽象
@@ -21,16 +22,9 @@ socket是对网络通信的一种抽象
 工作流解读
 SC 交互
 
+创建, 绑定与连接
 socket() 构造
-参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET
-type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM
-protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt;
-
-bind() 绑定
-参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);">
+参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的">
 <meta name="author" content="Yuchen You">
 <link rel="canonical" href="https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
@@ -92,10 +86,8 @@ bind() 绑定
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/">
   <meta property="og:site_name" content="Yuchen You">
   <meta property="og:title" content="网络 Socket 编程">
-  <meta property="og:description" content="Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
-socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);">
+  <meta property="og:description" content="Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
+socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -105,10 +97,8 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="网络 Socket 编程">
-  <meta name="twitter:description" content="Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
-socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);">
+  <meta name="twitter:description" content="Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
+socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的">
 
 
 <script type="application/ld+json">
@@ -137,12 +127,12 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
   "@type": "BlogPosting",
   "headline": "网络 Socket 编程",
   "name": "网络 Socket 编程",
-  "description": "Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器\nsocket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的\ndomain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可\n整个函数定义在 \u0026lt;sys/socket.h\u0026gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);\n",
+  "description": "Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器\nsocket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的\n",
   "keywords": [
     "network"
   ],
-  "articleBody": "Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器\nsocket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的\ndomain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可\n整个函数定义在 bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);\nsockfd: 上文构造的 socket 对象 addr 定义了一些参数包括 port 编号等 如果 addr 设置为 0 那 OS 会选择一个 port addrlen: sizeof(addr)\n整个函数返回一个 int 表示状态，0 为成功，-1 为失败 port 的定义 是一种逻辑通道，与 IP 地址绑定一同用于寻路来完成一定的服务或者应用\nErrors and errno 定义在 或者 在输入的时候为一个数字，使用 strerror 函数使之变成一个有效错误码\nlisten() 监听类 参数为 listen(int sockfd, int backlog)\nbacklog 表示等待queue可以长到的最大长度\n返回 0 表示成功 -1 表示失败 accept() 接收类 (server 端用) 参数为 accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);\n用于服务器端进行接受client的请求连接\n• sockfd：这是监听socket的文件描述符，即你之前调用socket创建，然后用bind和listen设置好的socket。\n• addr：这是一个指向sockaddr结构的指针，该结构用于接收连接方的协议地址。当连接建立时，这个结构将被填充。\n• addrlen：这是一个指向socklen_t变量的指针，该变量在调用时表示addr的大小，调用返回时表示实际存储在addr中的地址的大小。\n返回值：\n• 成功：返回一个新的socket文件描述符，一般命名为 client_fd，用于与新连接的客户端通信。这个新的文件描述符与监听socket是分开的，后者继续监听其他的连接请求。\n• 失败：返回-1，并设置errno以指示错误发生的原因。\n至此之后使用 fd 相关的地方都用 client_fd 而不再是 sockfd\nconnect() 连接类 (client 端用) 参数为 connect(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen)\n用于客户端连接服务器进行的处理\n成功返回 0 失败返回 -1\nsend() 发送类 函数 ssize_t send(int sockfd, const void *buf, size_t len, int flags)\n其中数据类型 ssize_t 表示 signed size_t 即数值可以为 \u003c0 的数值\nbuf 指向数据的一个 指针 len 传输数据的长度 (byte) flags 额外发送选项，一般 0 就是标准发送流程\n返回数值为发送的 byte 数量，返回 -1 表示发生 error 发送示例代码 recv() 接收类 函数 ssize_t recv(int sockfd, void *buf, size_t len, int flags)\n其中 void* 是通用类型指针，可以指向任意类型的变量\nbuf 表示接受保存的地址 len 表示接受的最大长度 byte flags 可以用 MSG_WAITALL 来等待接受长度为 len byte 的数据包之后再返回\n注意这里的 MSG_WAITALL 的目的是填满 buffer，因此buffer的大小应当和发送包的大小对齐\n返回数值为 接受到byte的数量，0表示end-of-stream (connection closed) 或者 -1 表示 error 常见错误 由于使用 std::vector\u003c\u003e 的时候其单个内存很难用 sizeof() 正确识别，所以不建议使用这个函数进行识别\nclose() 关闭类 参数为 close(int sockfd);\n成功 0 失败 -1\n不同端存储结构的通信 本地端需要将数据统一转换成 network-order (big-endian) 也就是使用 库函数进行加工\nntohl network 2 host long ntohs net 2 host short htonl host 2 network long htons host 2 network short\n一般常常用在地址的解析过程\nserver_addr.sin_addr.s_addr = htonl(INADDR_ANY); ",
-  "wordCount" : "1199",
+  "articleBody": "Socket 概念与调用流程 Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器\nsocket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 创建, 绑定与连接 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的\ndomain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可\n整个函数定义在 bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);\nsockfd: 上文构造的 socket 对象 addr 定义了一些参数包括 port 编号等 如果 addr 设置为 0 那 OS 会选择一个 port addrlen: sizeof(addr)\n整个函数返回一个 int 表示状态，0 为成功，-1 为失败 port 的定义 是一种逻辑通道，与 IP 地址绑定一同用于寻路来完成一定的服务或者应用\nErrors and errno 定义在 或者 在输入的时候为一个数字，使用 strerror 函数使之变成一个有效错误码\nlisten() 监听类 参数为 listen(int sockfd, int backlog)\nbacklog 表示等待queue可以长到的最大长度\n返回 0 表示成功 -1 表示失败 accept() 接收类 (server 端用) 参数为 accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);\n用于服务器端进行接受client的请求连接\n• sockfd：这是监听socket的文件描述符，即你之前调用socket创建，然后用bind和listen设置好的socket。\n• addr：这是一个指向sockaddr结构的指针，该结构用于接收连接方的协议地址。当连接建立时，这个结构将被填充。\n• addrlen：这是一个指向socklen_t变量的指针，该变量在调用时表示addr的大小，调用返回时表示实际存储在addr中的地址的大小。\n返回值：\n• 成功：返回一个新的socket文件描述符，一般命名为 client_fd，用于与新连接的客户端通信。这个新的文件描述符与监听socket是分开的，后者继续监听其他的连接请求。\n• 失败：返回-1，并设置errno以指示错误发生的原因。\n至此之后使用 fd 相关的地方都用 client_fd 而不再是 sockfd\nconnect() 连接类 (client 端用) 参数为 connect(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen)\n用于客户端连接服务器进行的处理\n成功返回 0 失败返回 -1\n数据收发与关闭 send() 发送类 函数 ssize_t send(int sockfd, const void *buf, size_t len, int flags)\n其中数据类型 ssize_t 表示 signed size_t 即数值可以为 \u003c0 的数值\nbuf 指向数据的一个 指针 len 传输数据的长度 (byte) flags 额外发送选项，一般 0 就是标准发送流程\n返回数值为发送的 byte 数量，返回 -1 表示发生 error 发送示例代码 recv() 接收类 函数 ssize_t recv(int sockfd, void *buf, size_t len, int flags)\n其中 void* 是通用类型指针，可以指向任意类型的变量\nbuf 表示接受保存的地址 len 表示接受的最大长度 byte flags 可以用 MSG_WAITALL 来等待接受长度为 len byte 的数据包之后再返回\n注意这里的 MSG_WAITALL 的目的是填满 buffer，因此buffer的大小应当和发送包的大小对齐\n返回数值为 接受到byte的数量，0表示end-of-stream (connection closed) 或者 -1 表示 error 常见错误 由于使用 std::vector\u003c\u003e 的时候其单个内存很难用 sizeof() 正确识别，所以不建议使用这个函数进行识别\nclose() 关闭类 参数为 close(int sockfd);\n成功 0 失败 -1\n字节序与数据表示 不同端存储结构的通信 本地端需要将数据统一转换成 network-order (big-endian) 也就是使用 库函数进行加工\nntohl network 2 host long ntohs net 2 host short htonl host 2 network long htons host 2 network short\n一般常常用在地址的解析过程\nserver_addr.sin_addr.s_addr = htonl(INADDR_ANY); ",
+  "wordCount" : "1230",
   "inLanguage": "en",
   "datePublished": "2025-01-19T12:14:16+08:00",
   "dateModified": "2025-01-19T12:14:16+08:00",
@@ -242,6 +232,9 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
 
     <div class="inner"><ul>
             <li>
+                <a href="#socket-%e6%a6%82%e5%bf%b5%e4%b8%8e%e8%b0%83%e7%94%a8%e6%b5%81%e7%a8%8b" aria-label="Socket 概念与调用流程">Socket 概念与调用流程</a><ul>
+                    
+            <li>
                 <a href="#socket-%e5%ae%9a%e4%b9%89" aria-label="Socket 定义">Socket 定义</a></li>
             <li>
                 <a href="#%e6%9c%8d%e5%8a%a1%e5%99%a8%e5%b7%a5%e4%bd%9c%e6%b5%81-server-flow" aria-label="服务器工作流 server flow">服务器工作流 server flow</a></li>
@@ -251,7 +244,12 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
                 <a href="#%e5%b7%a5%e4%bd%9c%e6%b5%81%e8%a7%a3%e8%af%bb" aria-label="工作流解读">工作流解读</a><ul>
                     
             <li>
-                <a href="#sc-%e4%ba%a4%e4%ba%92" aria-label="SC 交互">SC 交互</a></li>
+                <a href="#sc-%e4%ba%a4%e4%ba%92" aria-label="SC 交互">SC 交互</a></li></ul>
+            </li></ul>
+            </li>
+            <li>
+                <a href="#%e5%88%9b%e5%bb%ba-%e7%bb%91%e5%ae%9a%e4%b8%8e%e8%bf%9e%e6%8e%a5" aria-label="创建, 绑定与连接">创建, 绑定与连接</a><ul>
+                    
             <li>
                 <a href="#socket-%e6%9e%84%e9%80%a0" aria-label="socket() 构造">socket() 构造</a></li>
             <li>
@@ -267,7 +265,11 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
             <li>
                 <a href="#accept-%e6%8e%a5%e6%94%b6%e7%b1%bb-server-%e7%ab%af%e7%94%a8" aria-label="accept() 接收类 (server 端用)">accept() 接收类 (server 端用)</a></li>
             <li>
-                <a href="#connect-%e8%bf%9e%e6%8e%a5%e7%b1%bb-client-%e7%ab%af%e7%94%a8" aria-label="connect() 连接类 (client 端用)">connect() 连接类 (client 端用)</a></li>
+                <a href="#connect-%e8%bf%9e%e6%8e%a5%e7%b1%bb-client-%e7%ab%af%e7%94%a8" aria-label="connect() 连接类 (client 端用)">connect() 连接类 (client 端用)</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%95%b0%e6%8d%ae%e6%94%b6%e5%8f%91%e4%b8%8e%e5%85%b3%e9%97%ad" aria-label="数据收发与关闭">数据收发与关闭</a><ul>
+                    
             <li>
                 <a href="#send-%e5%8f%91%e9%80%81%e7%b1%bb" aria-label="send() 发送类">send() 发送类</a><ul>
                     
@@ -284,26 +286,33 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
                 <a href="#close-%e5%85%b3%e9%97%ad%e7%b1%bb" aria-label="close() 关闭类">close() 关闭类</a></li></ul>
             </li>
             <li>
+                <a href="#%e5%ad%97%e8%8a%82%e5%ba%8f%e4%b8%8e%e6%95%b0%e6%8d%ae%e8%a1%a8%e7%a4%ba" aria-label="字节序与数据表示">字节序与数据表示</a><ul>
+                    
+            <li>
                 <a href="#%e4%b8%8d%e5%90%8c%e7%ab%af%e5%ad%98%e5%82%a8%e7%bb%93%e6%9e%84%e7%9a%84%e9%80%9a%e4%bf%a1" aria-label="不同端存储结构的通信">不同端存储结构的通信</a>
             </li>
+        </ul>
+        </li>
         </ul>
     </div>
 </details>
 
-  <div class="post-content md-content"><h2 id="socket-定义">Socket 定义<a hidden class="anchor" aria-hidden="true" href="#socket-定义">#</a></h2>
+  <div class="post-content md-content"><h2 id="socket-概念与调用流程">Socket 概念与调用流程<a hidden class="anchor" aria-hidden="true" href="#socket-概念与调用流程">#</a></h2>
+<h3 id="socket-定义">Socket 定义<a hidden class="anchor" aria-hidden="true" href="#socket-定义">#</a></h3>
 <p>socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器</p>
 <ul>
 <li>socket是对网络通信的一种抽象</li>
 <li>提供了数据交换的 api</li>
 <li>去处了一些网卡交互的细节</li>
 </ul>
-<h2 id="服务器工作流-server-flow">服务器工作流 server flow<a hidden class="anchor" aria-hidden="true" href="#服务器工作流-server-flow">#</a></h2>
+<h3 id="服务器工作流-server-flow">服务器工作流 server flow<a hidden class="anchor" aria-hidden="true" href="#服务器工作流-server-flow">#</a></h3>
 <p><img alt="server_socket_flow.png" loading="lazy" src="/images/server_socket_flow.png"></p>
-<h2 id="用户工作流-client-flow">用户工作流 client flow<a hidden class="anchor" aria-hidden="true" href="#用户工作流-client-flow">#</a></h2>
+<h3 id="用户工作流-client-flow">用户工作流 client flow<a hidden class="anchor" aria-hidden="true" href="#用户工作流-client-flow">#</a></h3>
 <p><img alt="client_socket_flow.png" loading="lazy" src="/images/client_socket_flow.png"></p>
-<h2 id="工作流解读">工作流解读<a hidden class="anchor" aria-hidden="true" href="#工作流解读">#</a></h2>
-<h3 id="sc-交互">SC 交互<a hidden class="anchor" aria-hidden="true" href="#sc-交互">#</a></h3>
+<h3 id="工作流解读">工作流解读<a hidden class="anchor" aria-hidden="true" href="#工作流解读">#</a></h3>
+<h4 id="sc-交互">SC 交互<a hidden class="anchor" aria-hidden="true" href="#sc-交互">#</a></h4>
 <p><img alt="sc_interact.png" loading="lazy" src="/images/sc_interact.png"></p>
+<h2 id="创建-绑定与连接">创建, 绑定与连接<a hidden class="anchor" aria-hidden="true" href="#创建-绑定与连接">#</a></h2>
 <h3 id="socket-构造"><code>socket()</code> 构造<a hidden class="anchor" aria-hidden="true" href="#socket-构造">#</a></h3>
 <p>参数为 <code>socket(int domain, int type, int protocol</code>, 都使用宏定义进行输入的</p>
 <ul>
@@ -349,6 +358,7 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
 <p>参数为 <code>connect(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen)</code><br>
 用于客户端连接服务器进行的处理<br>
 成功返回 0 失败返回 -1</p>
+<h2 id="数据收发与关闭">数据收发与关闭<a hidden class="anchor" aria-hidden="true" href="#数据收发与关闭">#</a></h2>
 <h3 id="send-发送类"><code>send()</code> 发送类<a hidden class="anchor" aria-hidden="true" href="#send-发送类">#</a></h3>
 <p>函数 <code>ssize_t send(int sockfd, const void *buf, size_t len, int flags)</code><br>
 其中数据类型 <code>ssize_t</code> 表示 <code>signed size_t</code> 即数值可以为 &lt;0 的数值</p>
@@ -375,7 +385,8 @@ domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流
 <h3 id="close-关闭类"><code>close()</code> 关闭类<a hidden class="anchor" aria-hidden="true" href="#close-关闭类">#</a></h3>
 <p>参数为 <code>close(int sockfd);</code><br>
 成功 0 失败 -1</p>
-<h2 id="不同端存储结构的通信">不同端存储结构的通信<a hidden class="anchor" aria-hidden="true" href="#不同端存储结构的通信">#</a></h2>
+<h2 id="字节序与数据表示">字节序与数据表示<a hidden class="anchor" aria-hidden="true" href="#字节序与数据表示">#</a></h2>
+<h3 id="不同端存储结构的通信">不同端存储结构的通信<a hidden class="anchor" aria-hidden="true" href="#不同端存储结构的通信">#</a></h3>
 <p>本地端需要将数据统一转换成 network-order (big-endian) 也就是使用 <code>&lt;arpa/inet.h&gt;</code> 库函数进行加工</p>
 <ul>
 <li><code>ntohl</code> network 2 host long</li>

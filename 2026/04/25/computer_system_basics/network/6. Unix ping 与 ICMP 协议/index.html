@@ -14,7 +14,8 @@ ICMP: Internet Control Message Protocol, IP 层的&quot;控制/反馈&quot;协�
 RTT: Round-Trip Time, 一来一回的总时延;
 Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文;
 
-  前置: ICMP 在协议栈中的位置
+  ICMP 协议与报文
+前置: ICMP 在协议栈中的位置
 ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;">
 <meta name="author" content="Yuchen You">
 <link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/">
@@ -77,7 +78,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/">
   <meta property="og:site_name" content="Yuchen You">
   <meta property="og:title" content="6. Unix ping 与 ICMP 协议">
-  <meta property="og:description" content="术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;">
+  <meta property="og:description" content="术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -88,7 +89,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="6. Unix ping 与 ICMP 协议">
-  <meta name="twitter:description" content="术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;">
+  <meta name="twitter:description" content="术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;">
 
 
 <script type="application/ld+json">
@@ -117,12 +118,12 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
   "@type": "BlogPosting",
   "headline": "6. Unix ping 与 ICMP 协议",
   "name": "6. Unix ping 与 ICMP 协议",
-  "description": " 术语别名 ICMP: Internet Control Message Protocol, IP 层的\u0026quot;控制/反馈\u0026quot;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成\u0026quot;网络层之上的小协议\u0026quot;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;\n",
+  "description": " 术语别名 ICMP: Internet Control Message Protocol, IP 层的\u0026quot;控制/反馈\u0026quot;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成\u0026quot;网络层之上的小协议\u0026quot;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;\n",
   "keywords": [
     "network", "icmp"
   ],
-  "articleBody": " 术语别名 ICMP: Internet Control Message Protocol, IP 层的\"控制/反馈\"协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成\"网络层之上的小协议\", 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;\nIP 包的 header 里 Protocol 字段为 1 时, 上层就是 ICMP (对比 TCP=6, UDP=17); ICMP 报文不走传输层, 没有端口号; 它的\"复用\"由 ICMP type + code 这两个字节自己完成; ICMP 的存在意义是给 IP 这个 best-effort 协议一个反馈信道, 比如告诉 src “你这个包 TTL 跑光了”, “目标不可达”, “需要分片但 DF 置位了”; 所以 ICMP 本质上是 网络层在跨主机之间互相吐槽的协议, 它不保证可靠, 也不保证一定会被回复;\nICMP 报文结构 最小的 ICMP header 只有 8 bytes:\n0 1 2 3 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 +---------------+---------------+-------------------------------+ | Type | Code | Checksum | +---------------+---------------+-------------------------------+ | Rest of Header (4 bytes) | +---------------------------------------------------------------+ | Data ... | +---------------------------------------------------------------+ Type: 报文大类, 例如 8 = Echo Request, 0 = Echo Reply, 3 = Destination Unreachable, 11 = Time Exceeded, 5 = Redirect; Code: 在同一 type 下细化原因, 例如 type 3 下 code 0 = network unreachable, code 1 = host unreachable, code 4 = fragmentation needed but DF set; Checksum: 覆盖整个 ICMP 报文 (不仅 header); Rest of Header: 对 Echo 来说是 Identifier + Sequence Number, 这两个字段是 ping 用来配对请求和回复的关键; 下面这张表是 ping 平时最常碰到的几种 ICMP 类型:\nType Code 例子 含义 谁会发 0 0 Echo Reply 被 ping 的 host 8 0 Echo Request 发起 ping 的 host 3 0/1/3/4 Destination Unreachable 中间路由器或目标 host 11 0 Time Exceeded (TTL=0) 中间路由器 5 0/1 Redirect, 提示更优网关 路由器 ping 命令究竟在做什么 ping example.com 在 Unix 下做的事情按时序展开是这样的:\n通过 DNS (应用层, UDP/53 或 TCP/53) 把域名解析成 IP; 这一步不算 ping 的延迟, 但很多新手会把 DNS 抖动算到 ping 头上; 进程构造一个 ICMP Echo Request, type=8, code=0, 填好 Identifier (一般是 PID) 和 Sequence Number (从 0 递增); 报文交给内核, 内核走 IP 层 (填 src IP, dst IP, TTL, 算 checksum), 再下沉到 link layer (ARP 查 MAC, 封以太网帧), 然后从 NIC 发出去; 中间每跳路由器只看 IP header 做转发, 不关心载荷是 ICMP 还是 TCP; 目标 host 收到包, 内核 IP 层根据 protocol=1 投递给 ICMP 模块, ICMP 模块识别 type=8 后直接构造一个 type=0 的 Echo Reply, 把原 payload 原样塞回去送回 src; src 内核收到 Echo Reply, 通过 Identifier + Sequence Number 配对, 计算从发出到收到的时间差, 这就是 RTT; ping 不需要目标进程参与, Echo Reply 是目标 host 的 kernel 直接回的; 这是为什么 ping 通了不代表上层服务能通, 反过来 ping 不通也不一定代表服务挂了;\nping 测试的到底是哪部分网络 这是这篇笔记最想说清楚的事情, 因为很多 debug 场景下大家把 ping 当万能探针用, 其实它的覆盖面是很有限的:\n层 ping 是否覆盖 说明 物理层 / 链路层 ✅ 必须有线路 + ARP 能解析 MAC, 否则连第一跳都出不去 网络层 (IP 路由) ✅ ping 测的核心就是这一层的双向可达性 传输层 (TCP/UDP) ❌ ICMP 不走 TCP/UDP, 所以 TCP 端口被防火墙封了 ping 仍能通 应用层 ❌ 服务进程死活与 ping 无关 具体一点说, ping 实际验证的是:\nIP 层 forward path 能把包送到目标 host; IP 层 reverse path 能把 reply 送回来; 目标 host 的 kernel 没有完全屏蔽 ICMP; 所以 ping 是一个 L3 双向连通性 + RTT 探针, 它和 curl http://... 不在一个语义层级:\n单向丢包不会被 ping 准确反映, ping 看到的是两段路径合在一起的丢包率; 现代 cloud / CDN / 企业网关经常会对 ICMP 做 rate limit 或静默丢弃, 导致 ping 抖动甚至完全不通, 但 TCP 业务一切正常; 这时 ping 的失败结果不能直接推论\"网络坏了\"; 反过来, ping 100% 通也不代表 TCP 三次握手没问题, 因为 stateful firewall 可能只放行 ICMP; 结论: ping 只是 IP 层的 sanity check, 不要拿它来证明应用层的健康;\nRTT 延迟由哪些部分组成 ping 给出的那个 time=23.4 ms 数字, 是一个 包括去和回两段路径 的累加延迟, 把每一跳拆开看, 单跳延迟由四部分组成:\n$$ d_{\\text{hop}} = d_{\\text{proc}} + d_{\\text{queue}} + d_{\\text{trans}} + d_{\\text{prop}} $$ 组成 物理意义 主要影响因素 量级直觉 Processing delay $d_{\\text{proc}}$ 路由器/host 解析 header, 查转发表, 算 checksum 的时间 设备性能, 是否软件转发 $\\mu s$ 级 Queueing delay $d_{\\text{queue}}$ 包在出端口缓冲队列里排队的时间 链路负载, buffer 占用 0 到几百 ms (拥塞时主导) Transmission delay $d_{\\text{trans}}$ 把包的所有比特推到线上的时间, $= L / R$ 包大小 $L$, 链路带宽 $R$ ping 默认 64B, 在 Gbps 链路上 ns 级 Propagation delay $d_{\\text{prop}}$ 信号在介质中传播的时间, $= d / v$ 物理距离 $d$, 介质中光速 $v \\approx 2 \\times 10^8 m/s$ 跨洲一般 100ms+ 整条 ping RTT 把去回两端所有跳累加起来:\n$$ \\text{RTT} = \\sum_{i=1}^{N_{\\text{forward}}} d_{\\text{hop}, i}^{\\rightarrow} + d_{\\text{reply-gen}} + \\sum_{j=1}^{N_{\\text{reverse}}} d_{\\text{hop}, j}^{\\leftarrow} $$ 其中 $d_{\\text{reply-gen}}$ 是目标 host 内核构造 Echo Reply 那一下的开销, 一般 $\\mu s$ 级, 可以忽略, 但在目标主机被 CPU 打满或 ICMP rate-limit 排队时会显著抬高;\n各部分的实际占比 本机到同 LAN 设备: $d_{\\text{prop}}$ 几乎为 0, RTT 几乎全是 $d_{\\text{proc}} + d_{\\text{trans}}$, 0.x ms 级; 跨城: $d_{\\text{prop}}$ 开始上场, 北京到上海光纤约 1300 km, 单程 propagation $\\approx \\frac{1.3 \\times 10^6}{2 \\times 10^8} = 6.5$ ms, RTT 物理下限就在 13 ms 左右; 跨洲: 美西到东亚单程 propagation 大约 70-80 ms, RTT 下限 150 ms 左右; 这个值是光速级硬下限, 砸钱也降不了, 除非走更短的物理路径; 拥塞场景: $d_{\\text{queue}}$ 主导, ping 时延会从平时的 30 ms 跳到几百 ms, 而且方差极大 (mdev 字段会爆炸); WiFi / 移动网络第一跳: 无线接入这一跳的 retransmission 和 contention 会让 $d_{\\text{queue}} + d_{\\text{trans}}$ 浮动很大, 这就是为什么家里 ping 网关都能看到 1-50 ms 跳; 一些 ping 输出里值得读的字段 典型 Linux ping 输出:\n64 bytes from 142.250.198.14: icmp_seq=1 ttl=115 time=23.4 ms ... --- google.com ping statistics --- 10 packets transmitted, 10 received, 0% packet loss, time 9012ms rtt min/avg/max/mdev = 22.871/24.103/26.512/1.054 ms icmp_seq: Echo Request 的 Sequence Number, 用来发现丢包和乱序; ttl=115: 这是回程包到达 src 时剩余的 TTL; 大多数 OS 默认初始 TTL 是 64/128/255, 用 初始值 - 当前值 可以反推回程经过了多少跳, 这里 128 - 115 = 13 跳是常见解读; time=23.4 ms: 这一发包的 RTT; mdev: mean deviation, 抖动指标; 这个比 avg 更值得盯, 抖动大说明路径上某段在排队; 0% packet loss: 双向合计的丢包率, 不区分去丢还是回丢; ping 的几个常见误用 用 ping 判断带宽: 不行, ping 包小, $d_{\\text{trans}}$ 几乎为 0, 它根本不在带宽瓶颈上跑; 用 ping 判断业务健康: 不行, ICMP 经常被单独 rate-limit, 业务 TCP 才是真相; 看到 RTT 抖动就归因为\"网络坏了\": 抖动可能来自目标 host CPU 打满导致 ICMP 回复排队, 不一定是路径问题; 想区分用 mtr 或 traceroute 看每跳的延迟分布; 以为 ping 不通就 host 不在: 很多公网主机默认 drop ICMP, 比如 AWS 默认 SG 不放 ICMP 入站; 这种情况下 host 活得好好的, 只是不和你聊 ICMP; 这一篇要带走的几句话 ping 是一个 L3 层的双向可达性 + RTT 探针, 它走 ICMP 而不是 TCP/UDP; ping 验证的是 IP forward path + reverse path + 目标 kernel 愿意回 ICMP, 不验证任何应用层服务; RTT 由 processing / queueing / transmission / propagation 四段组成, 拥塞时 queueing 主导, 跨洲时 propagation 是硬下限; ping 不通 ≠ host 死, ping 通 ≠ 服务好, ICMP 经常被独立 rate-limit 或 drop; 想看每跳延迟用 mtr 或 traceroute, 想测端到端服务用 TCP 探针 (curl, nc -zv); ",
-  "wordCount" : "2365",
+  "articleBody": " 术语别名 ICMP: Internet Control Message Protocol, IP 层的\"控制/反馈\"协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成\"网络层之上的小协议\", 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;\nIP 包的 header 里 Protocol 字段为 1 时, 上层就是 ICMP (对比 TCP=6, UDP=17); ICMP 报文不走传输层, 没有端口号; 它的\"复用\"由 ICMP type + code 这两个字节自己完成; ICMP 的存在意义是给 IP 这个 best-effort 协议一个反馈信道, 比如告诉 src “你这个包 TTL 跑光了”, “目标不可达”, “需要分片但 DF 置位了”; 所以 ICMP 本质上是 网络层在跨主机之间互相吐槽的协议, 它不保证可靠, 也不保证一定会被回复;\nICMP 报文结构 最小的 ICMP header 只有 8 bytes:\n0 1 2 3 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 +---------------+---------------+-------------------------------+ | Type | Code | Checksum | +---------------+---------------+-------------------------------+ | Rest of Header (4 bytes) | +---------------------------------------------------------------+ | Data ... | +---------------------------------------------------------------+ Type: 报文大类, 例如 8 = Echo Request, 0 = Echo Reply, 3 = Destination Unreachable, 11 = Time Exceeded, 5 = Redirect; Code: 在同一 type 下细化原因, 例如 type 3 下 code 0 = network unreachable, code 1 = host unreachable, code 4 = fragmentation needed but DF set; Checksum: 覆盖整个 ICMP 报文 (不仅 header); Rest of Header: 对 Echo 来说是 Identifier + Sequence Number, 这两个字段是 ping 用来配对请求和回复的关键; 下面这张表是 ping 平时最常碰到的几种 ICMP 类型:\nType Code 例子 含义 谁会发 0 0 Echo Reply 被 ping 的 host 8 0 Echo Request 发起 ping 的 host 3 0/1/3/4 Destination Unreachable 中间路由器或目标 host 11 0 Time Exceeded (TTL=0) 中间路由器 5 0/1 Redirect, 提示更优网关 路由器 ping 的执行过程与测试范围 ping 命令究竟在做什么 ping example.com 在 Unix 下做的事情按时序展开是这样的:\n通过 DNS (应用层, UDP/53 或 TCP/53) 把域名解析成 IP; 这一步不算 ping 的延迟, 但很多新手会把 DNS 抖动算到 ping 头上; 进程构造一个 ICMP Echo Request, type=8, code=0, 填好 Identifier (一般是 PID) 和 Sequence Number (从 0 递增); 报文交给内核, 内核走 IP 层 (填 src IP, dst IP, TTL, 算 checksum), 再下沉到 link layer (ARP 查 MAC, 封以太网帧), 然后从 NIC 发出去; 中间每跳路由器只看 IP header 做转发, 不关心载荷是 ICMP 还是 TCP; 目标 host 收到包, 内核 IP 层根据 protocol=1 投递给 ICMP 模块, ICMP 模块识别 type=8 后直接构造一个 type=0 的 Echo Reply, 把原 payload 原样塞回去送回 src; src 内核收到 Echo Reply, 通过 Identifier + Sequence Number 配对, 计算从发出到收到的时间差, 这就是 RTT; ping 不需要目标进程参与, Echo Reply 是目标 host 的 kernel 直接回的; 这是为什么 ping 通了不代表上层服务能通, 反过来 ping 不通也不一定代表服务挂了;\nping 测试的到底是哪部分网络 这是这篇笔记最想说清楚的事情, 因为很多 debug 场景下大家把 ping 当万能探针用, 其实它的覆盖面是很有限的:\n层 ping 是否覆盖 说明 物理层 / 链路层 ✅ 必须有线路 + ARP 能解析 MAC, 否则连第一跳都出不去 网络层 (IP 路由) ✅ ping 测的核心就是这一层的双向可达性 传输层 (TCP/UDP) ❌ ICMP 不走 TCP/UDP, 所以 TCP 端口被防火墙封了 ping 仍能通 应用层 ❌ 服务进程死活与 ping 无关 具体一点说, ping 实际验证的是:\nIP 层 forward path 能把包送到目标 host; IP 层 reverse path 能把 reply 送回来; 目标 host 的 kernel 没有完全屏蔽 ICMP; 所以 ping 是一个 L3 双向连通性 + RTT 探针, 它和 curl http://... 不在一个语义层级:\n单向丢包不会被 ping 准确反映, ping 看到的是两段路径合在一起的丢包率; 现代 cloud / CDN / 企业网关经常会对 ICMP 做 rate limit 或静默丢弃, 导致 ping 抖动甚至完全不通, 但 TCP 业务一切正常; 这时 ping 的失败结果不能直接推论\"网络坏了\"; 反过来, ping 100% 通也不代表 TCP 三次握手没问题, 因为 stateful firewall 可能只放行 ICMP; 结论: ping 只是 IP 层的 sanity check, 不要拿它来证明应用层的健康;\nRTT 与输出解读 RTT 延迟由哪些部分组成 ping 给出的那个 time=23.4 ms 数字, 是一个 包括去和回两段路径 的累加延迟, 把每一跳拆开看, 单跳延迟由四部分组成:\n$$ d_{\\text{hop}} = d_{\\text{proc}} + d_{\\text{queue}} + d_{\\text{trans}} + d_{\\text{prop}} $$ 组成 物理意义 主要影响因素 量级直觉 Processing delay $d_{\\text{proc}}$ 路由器/host 解析 header, 查转发表, 算 checksum 的时间 设备性能, 是否软件转发 $\\mu s$ 级 Queueing delay $d_{\\text{queue}}$ 包在出端口缓冲队列里排队的时间 链路负载, buffer 占用 0 到几百 ms (拥塞时主导) Transmission delay $d_{\\text{trans}}$ 把包的所有比特推到线上的时间, $= L / R$ 包大小 $L$, 链路带宽 $R$ ping 默认 64B, 在 Gbps 链路上 ns 级 Propagation delay $d_{\\text{prop}}$ 信号在介质中传播的时间, $= d / v$ 物理距离 $d$, 介质中光速 $v \\approx 2 \\times 10^8 m/s$ 跨洲一般 100ms+ 整条 ping RTT 把去回两端所有跳累加起来:\n$$ \\text{RTT} = \\sum_{i=1}^{N_{\\text{forward}}} d_{\\text{hop}, i}^{\\rightarrow} + d_{\\text{reply-gen}} + \\sum_{j=1}^{N_{\\text{reverse}}} d_{\\text{hop}, j}^{\\leftarrow} $$ 其中 $d_{\\text{reply-gen}}$ 是目标 host 内核构造 Echo Reply 那一下的开销, 一般 $\\mu s$ 级, 可以忽略, 但在目标主机被 CPU 打满或 ICMP rate-limit 排队时会显著抬高;\n各部分的实际占比 本机到同 LAN 设备: $d_{\\text{prop}}$ 几乎为 0, RTT 几乎全是 $d_{\\text{proc}} + d_{\\text{trans}}$, 0.x ms 级; 跨城: $d_{\\text{prop}}$ 开始上场, 北京到上海光纤约 1300 km, 单程 propagation $\\approx \\frac{1.3 \\times 10^6}{2 \\times 10^8} = 6.5$ ms, RTT 物理下限就在 13 ms 左右; 跨洲: 美西到东亚单程 propagation 大约 70-80 ms, RTT 下限 150 ms 左右; 这个值是光速级硬下限, 砸钱也降不了, 除非走更短的物理路径; 拥塞场景: $d_{\\text{queue}}$ 主导, ping 时延会从平时的 30 ms 跳到几百 ms, 而且方差极大 (mdev 字段会爆炸); WiFi / 移动网络第一跳: 无线接入这一跳的 retransmission 和 contention 会让 $d_{\\text{queue}} + d_{\\text{trans}}$ 浮动很大, 这就是为什么家里 ping 网关都能看到 1-50 ms 跳; 一些 ping 输出里值得读的字段 典型 Linux ping 输出:\n64 bytes from 142.250.198.14: icmp_seq=1 ttl=115 time=23.4 ms ... --- google.com ping statistics --- 10 packets transmitted, 10 received, 0% packet loss, time 9012ms rtt min/avg/max/mdev = 22.871/24.103/26.512/1.054 ms icmp_seq: Echo Request 的 Sequence Number, 用来发现丢包和乱序; ttl=115: 这是回程包到达 src 时剩余的 TTL; 大多数 OS 默认初始 TTL 是 64/128/255, 用 初始值 - 当前值 可以反推回程经过了多少跳, 这里 128 - 115 = 13 跳是常见解读; time=23.4 ms: 这一发包的 RTT; mdev: mean deviation, 抖动指标; 这个比 avg 更值得盯, 抖动大说明路径上某段在排队; 0% packet loss: 双向合计的丢包率, 不区分去丢还是回丢; 使用边界与排查 ping 的几个常见误用 用 ping 判断带宽: 不行, ping 包小, $d_{\\text{trans}}$ 几乎为 0, 它根本不在带宽瓶颈上跑; 用 ping 判断业务健康: 不行, ICMP 经常被单独 rate-limit, 业务 TCP 才是真相; 看到 RTT 抖动就归因为\"网络坏了\": 抖动可能来自目标 host CPU 打满导致 ICMP 回复排队, 不一定是路径问题; 想区分用 mtr 或 traceroute 看每跳的延迟分布; 以为 ping 不通就 host 不在: 很多公网主机默认 drop ICMP, 比如 AWS 默认 SG 不放 ICMP 入站; 这种情况下 host 活得好好的, 只是不和你聊 ICMP; 这一篇要带走的几句话 ping 是一个 L3 层的双向可达性 + RTT 探针, 它走 ICMP 而不是 TCP/UDP; ping 验证的是 IP forward path + reverse path + 目标 kernel 愿意回 ICMP, 不验证任何应用层服务; RTT 由 processing / queueing / transmission / propagation 四段组成, 拥塞时 queueing 主导, 跨洲时 propagation 是硬下限; ping 不通 ≠ host 死, ping 通 ≠ 服务好, ICMP 经常被独立 rate-limit 或 drop; 想看每跳延迟用 mtr 或 traceroute, 想测端到端服务用 TCP 探针 (curl, nc -zv); ",
+  "wordCount" : "2395",
   "inLanguage": "en",
   "datePublished": "2026-04-25T13:50:00+08:00",
   "dateModified": "2026-04-25T13:50:00+08:00",
@@ -222,13 +223,24 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 
     <div class="inner"><ul>
             <li>
+                <a href="#icmp-%e5%8d%8f%e8%ae%ae%e4%b8%8e%e6%8a%a5%e6%96%87" aria-label="ICMP 协议与报文">ICMP 协议与报文</a><ul>
+                    
+            <li>
                 <a href="#%e5%89%8d%e7%bd%ae-icmp-%e5%9c%a8%e5%8d%8f%e8%ae%ae%e6%a0%88%e4%b8%ad%e7%9a%84%e4%bd%8d%e7%bd%ae" aria-label="前置: ICMP 在协议栈中的位置">前置: ICMP 在协议栈中的位置</a></li>
             <li>
-                <a href="#icmp-%e6%8a%a5%e6%96%87%e7%bb%93%e6%9e%84" aria-label="ICMP 报文结构">ICMP 报文结构</a></li>
+                <a href="#icmp-%e6%8a%a5%e6%96%87%e7%bb%93%e6%9e%84" aria-label="ICMP 报文结构">ICMP 报文结构</a></li></ul>
+            </li>
+            <li>
+                <a href="#ping-%e7%9a%84%e6%89%a7%e8%a1%8c%e8%bf%87%e7%a8%8b%e4%b8%8e%e6%b5%8b%e8%af%95%e8%8c%83%e5%9b%b4" aria-label="ping 的执行过程与测试范围">ping 的执行过程与测试范围</a><ul>
+                    
             <li>
                 <a href="#ping-%e5%91%bd%e4%bb%a4%e7%a9%b6%e7%ab%9f%e5%9c%a8%e5%81%9a%e4%bb%80%e4%b9%88" aria-label="ping 命令究竟在做什么">ping 命令究竟在做什么</a></li>
             <li>
-                <a href="#ping-%e6%b5%8b%e8%af%95%e7%9a%84%e5%88%b0%e5%ba%95%e6%98%af%e5%93%aa%e9%83%a8%e5%88%86%e7%bd%91%e7%bb%9c" aria-label="ping 测试的到底是哪部分网络">ping 测试的到底是哪部分网络</a></li>
+                <a href="#ping-%e6%b5%8b%e8%af%95%e7%9a%84%e5%88%b0%e5%ba%95%e6%98%af%e5%93%aa%e9%83%a8%e5%88%86%e7%bd%91%e7%bb%9c" aria-label="ping 测试的到底是哪部分网络">ping 测试的到底是哪部分网络</a></li></ul>
+            </li>
+            <li>
+                <a href="#rtt-%e4%b8%8e%e8%be%93%e5%87%ba%e8%a7%a3%e8%af%bb" aria-label="RTT 与输出解读">RTT 与输出解读</a><ul>
+                    
             <li>
                 <a href="#rtt-%e5%bb%b6%e8%bf%9f%e7%94%b1%e5%93%aa%e4%ba%9b%e9%83%a8%e5%88%86%e7%bb%84%e6%88%90" aria-label="RTT 延迟由哪些部分组成">RTT 延迟由哪些部分组成</a><ul>
                     
@@ -236,10 +248,16 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
                 <a href="#%e5%90%84%e9%83%a8%e5%88%86%e7%9a%84%e5%ae%9e%e9%99%85%e5%8d%a0%e6%af%94" aria-label="各部分的实际占比">各部分的实际占比</a></li></ul>
             </li>
             <li>
-                <a href="#%e4%b8%80%e4%ba%9b-ping-%e8%be%93%e5%87%ba%e9%87%8c%e5%80%bc%e5%be%97%e8%af%bb%e7%9a%84%e5%ad%97%e6%ae%b5" aria-label="一些 ping 输出里值得读的字段">一些 ping 输出里值得读的字段</a></li>
+                <a href="#%e4%b8%80%e4%ba%9b-ping-%e8%be%93%e5%87%ba%e9%87%8c%e5%80%bc%e5%be%97%e8%af%bb%e7%9a%84%e5%ad%97%e6%ae%b5" aria-label="一些 ping 输出里值得读的字段">一些 ping 输出里值得读的字段</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e4%bd%bf%e7%94%a8%e8%be%b9%e7%95%8c%e4%b8%8e%e6%8e%92%e6%9f%a5" aria-label="使用边界与排查">使用边界与排查</a><ul>
+                    
             <li>
                 <a href="#ping-%e7%9a%84%e5%87%a0%e4%b8%aa%e5%b8%b8%e8%a7%81%e8%af%af%e7%94%a8" aria-label="ping 的几个常见误用">ping 的几个常见误用</a>
             </li>
+        </ul>
+        </li>
         </ul>
     </div>
 </details>
@@ -251,7 +269,8 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li>RTT: Round-Trip Time, 一来一回的总时延;</li>
 <li>Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文;</li>
 </ul></div>
-  </aside><h2 id="前置-icmp-在协议栈中的位置">前置: ICMP 在协议栈中的位置<a hidden class="anchor" aria-hidden="true" href="#前置-icmp-在协议栈中的位置">#</a></h2>
+  </aside><h2 id="icmp-协议与报文">ICMP 协议与报文<a hidden class="anchor" aria-hidden="true" href="#icmp-协议与报文">#</a></h2>
+<h3 id="前置-icmp-在协议栈中的位置">前置: ICMP 在协议栈中的位置<a hidden class="anchor" aria-hidden="true" href="#前置-icmp-在协议栈中的位置">#</a></h3>
 <p>ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上是 <strong>IP 协议的一个直接附庸</strong>, 跑在 IP 之上, 但属于 network layer 的控制平面;</p>
 <ul>
 <li>IP 包的 header 里 <code>Protocol</code> 字段为 <code>1</code> 时, 上层就是 ICMP (对比 TCP=6, UDP=17);</li>
@@ -259,7 +278,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li>ICMP 的存在意义是给 IP 这个 best-effort 协议一个反馈信道, 比如告诉 src &ldquo;你这个包 TTL 跑光了&rdquo;, &ldquo;目标不可达&rdquo;, &ldquo;需要分片但 DF 置位了&rdquo;;</li>
 </ul>
 <p>所以 ICMP 本质上是 <strong>网络层在跨主机之间互相吐槽的协议</strong>, 它不保证可靠, 也不保证一定会被回复;</p>
-<h2 id="icmp-报文结构">ICMP 报文结构<a hidden class="anchor" aria-hidden="true" href="#icmp-报文结构">#</a></h2>
+<h3 id="icmp-报文结构">ICMP 报文结构<a hidden class="anchor" aria-hidden="true" href="#icmp-报文结构">#</a></h3>
 <p>最小的 ICMP header 只有 8 bytes:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"> 0               1               2               3
 </span></span><span class="line"><span class="cl"> 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7
@@ -319,7 +338,8 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 			</tr>
 	</tbody>
 </table>
-<h2 id="ping-命令究竟在做什么">ping 命令究竟在做什么<a hidden class="anchor" aria-hidden="true" href="#ping-命令究竟在做什么">#</a></h2>
+<h2 id="ping-的执行过程与测试范围">ping 的执行过程与测试范围<a hidden class="anchor" aria-hidden="true" href="#ping-的执行过程与测试范围">#</a></h2>
+<h3 id="ping-命令究竟在做什么">ping 命令究竟在做什么<a hidden class="anchor" aria-hidden="true" href="#ping-命令究竟在做什么">#</a></h3>
 <p><code>ping example.com</code> 在 Unix 下做的事情按时序展开是这样的:</p>
 <ol>
 <li>通过 DNS (应用层, UDP/53 或 TCP/53) 把域名解析成 IP; 这一步<strong>不算 ping 的延迟</strong>, 但很多新手会把 DNS 抖动算到 ping 头上;</li>
@@ -330,7 +350,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li>src 内核收到 Echo Reply, 通过 Identifier + Sequence Number 配对, 计算从发出到收到的时间差, 这就是 RTT;</li>
 </ol>
 <p><strong>ping 不需要目标进程参与, Echo Reply 是目标 host 的 kernel 直接回的;</strong> 这是为什么 ping 通了不代表上层服务能通, 反过来 ping 不通也不一定代表服务挂了;</p>
-<h2 id="ping-测试的到底是哪部分网络">ping 测试的到底是哪部分网络<a hidden class="anchor" aria-hidden="true" href="#ping-测试的到底是哪部分网络">#</a></h2>
+<h3 id="ping-测试的到底是哪部分网络">ping 测试的到底是哪部分网络<a hidden class="anchor" aria-hidden="true" href="#ping-测试的到底是哪部分网络">#</a></h3>
 <p>这是这篇笔记最想说清楚的事情, 因为很多 debug 场景下大家把 ping 当万能探针用, 其实它的覆盖面是很有限的:</p>
 <table>
 	<thead>
@@ -376,7 +396,8 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li>反过来, ping 100% 通也不代表 TCP 三次握手没问题, 因为 stateful firewall 可能只放行 ICMP;</li>
 </ul>
 <p><strong>结论: ping 只是 IP 层的 sanity check, 不要拿它来证明应用层的健康;</strong></p>
-<h2 id="rtt-延迟由哪些部分组成">RTT 延迟由哪些部分组成<a hidden class="anchor" aria-hidden="true" href="#rtt-延迟由哪些部分组成">#</a></h2>
+<h2 id="rtt-与输出解读">RTT 与输出解读<a hidden class="anchor" aria-hidden="true" href="#rtt-与输出解读">#</a></h2>
+<h3 id="rtt-延迟由哪些部分组成">RTT 延迟由哪些部分组成<a hidden class="anchor" aria-hidden="true" href="#rtt-延迟由哪些部分组成">#</a></h3>
 <p>ping 给出的那个 <code>time=23.4 ms</code> 数字, 是一个 <strong>包括去和回两段路径</strong> 的累加延迟, 把每一跳拆开看, 单跳延迟由四部分组成:</p>
 <div class="math-display">$$&#10;d_{\text{hop}} = d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}}&#10;$$</div>
 <table>
@@ -418,7 +439,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <p>整条 ping RTT 把去回两端所有跳累加起来:</p>
 <div class="math-display">$$&#10;\text{RTT} = \sum_{i=1}^{N_{\text{forward}}} d_{\text{hop}, i}^{\rightarrow} + d_{\text{reply-gen}} + \sum_{j=1}^{N_{\text{reverse}}} d_{\text{hop}, j}^{\leftarrow}&#10;$$</div>
 <p>其中 $d_{\text{reply-gen}}$ 是目标 host 内核构造 Echo Reply 那一下的开销, 一般 $\mu s$ 级, 可以忽略, 但在目标主机被 CPU 打满或 ICMP rate-limit 排队时会显著抬高;</p>
-<h3 id="各部分的实际占比">各部分的实际占比<a hidden class="anchor" aria-hidden="true" href="#各部分的实际占比">#</a></h3>
+<h4 id="各部分的实际占比">各部分的实际占比<a hidden class="anchor" aria-hidden="true" href="#各部分的实际占比">#</a></h4>
 <ul>
 <li><strong>本机到同 LAN 设备</strong>: $d_{\text{prop}}$ 几乎为 0, RTT 几乎全是 $d_{\text{proc}} + d_{\text{trans}}$, 0.x ms 级;</li>
 <li><strong>跨城</strong>: $d_{\text{prop}}$ 开始上场, 北京到上海光纤约 1300 km, 单程 propagation $\approx \frac{1.3 \times 10^6}{2 \times 10^8} = 6.5$ ms, RTT 物理下限就在 13 ms 左右;</li>
@@ -426,7 +447,7 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li><strong>拥塞场景</strong>: $d_{\text{queue}}$ 主导, ping 时延会从平时的 30 ms 跳到几百 ms, 而且方差极大 (<code>mdev</code> 字段会爆炸);</li>
 <li><strong>WiFi / 移动网络第一跳</strong>: 无线接入这一跳的 retransmission 和 contention 会让 $d_{\text{queue}} + d_{\text{trans}}$ 浮动很大, 这就是为什么家里 ping 网关都能看到 1-50 ms 跳;</li>
 </ul>
-<h2 id="一些-ping-输出里值得读的字段">一些 ping 输出里值得读的字段<a hidden class="anchor" aria-hidden="true" href="#一些-ping-输出里值得读的字段">#</a></h2>
+<h3 id="一些-ping-输出里值得读的字段">一些 ping 输出里值得读的字段<a hidden class="anchor" aria-hidden="true" href="#一些-ping-输出里值得读的字段">#</a></h3>
 <p>典型 Linux <code>ping</code> 输出:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">64 bytes from 142.250.198.14: icmp_seq=1 ttl=115 time=23.4 ms
 </span></span><span class="line"><span class="cl">...
@@ -440,7 +461,8 @@ ICMP 经常被人当成&quot;网络层之上的小协议&quot;, 但它实际上�
 <li><code>mdev</code>: mean deviation, 抖动指标; 这个比 avg 更值得盯, 抖动大说明路径上某段在排队;</li>
 <li><code>0% packet loss</code>: 双向合计的丢包率, 不区分去丢还是回丢;</li>
 </ul>
-<h2 id="ping-的几个常见误用">ping 的几个常见误用<a hidden class="anchor" aria-hidden="true" href="#ping-的几个常见误用">#</a></h2>
+<h2 id="使用边界与排查">使用边界与排查<a hidden class="anchor" aria-hidden="true" href="#使用边界与排查">#</a></h2>
+<h3 id="ping-的几个常见误用">ping 的几个常见误用<a hidden class="anchor" aria-hidden="true" href="#ping-的几个常见误用">#</a></h3>
 <ul>
 <li><strong>用 ping 判断带宽</strong>: 不行, ping 包小, $d_{\text{trans}}$ 几乎为 0, 它根本不在带宽瓶颈上跑;</li>
 <li><strong>用 ping 判断业务健康</strong>: 不行, ICMP 经常被单独 rate-limit, 业务 TCP 才是真相;</li>

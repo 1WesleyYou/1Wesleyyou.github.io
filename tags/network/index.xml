@@ -13,25 +13,29 @@
       <link>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</link>
       <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</guid>
-      <description>&lt;p&gt;这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 &lt;code&gt;dpu_shaper&lt;/code&gt;, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: &lt;strong&gt;把限速从网卡里搬出来以后, 发送方就看不见它了&lt;/strong&gt;.&lt;/p&gt;
-&lt;h2 id=&#34;起因-vf-限速是个假的-25g&#34;&gt;起因: VF 限速是个假的 25G&lt;/h2&gt;
-&lt;p&gt;实验要模拟 &amp;ldquo;某个节点网卡变慢了&amp;rdquo; (straggler). 最省事的做法是给它的 VF 设 &lt;code&gt;max_tx_rate&lt;/code&gt;, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.&lt;/p&gt;</description>
+      <description>&lt;p&gt;这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 &lt;code&gt;dpu_shaper&lt;/code&gt;, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线.&lt;/p&gt;
+&lt;p&gt;代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: &lt;strong&gt;把限速从网卡里搬出来以后, 发送方就看不见它了&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;实验动机与实现&#34;&gt;实验动机与实现&lt;/h2&gt;
+&lt;h3 id=&#34;起因-vf-限速是个假的-25g&#34;&gt;起因: VF 限速是个假的 25G&lt;/h3&gt;
+&lt;p&gt;实验要模拟 &amp;ldquo;某个节点网卡变慢了&amp;rdquo; (straggler). 最省事的做法是给它的 VF 设 &lt;code&gt;max_tx_rate&lt;/code&gt;, 长期平均看确实是 25G.&lt;/p&gt;</description>
     </item>
     <item>
       <title>NCCL 初始化与连接建立</title>
       <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</link>
       <pubDate>Mon, 19 Oct 2026 20:10:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</guid>
-      <description>&lt;h2 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;初始化-从硬件拓扑到可用连接&#34;&gt;初始化: 从硬件拓扑到可用连接&lt;/h2&gt;
+&lt;h3 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h3&gt;
 &lt;p&gt;NCCL 建立连接的主线可以记成 &lt;strong&gt;发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接&lt;/strong&gt;. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.&lt;/p&gt;
-&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;. 此时 rank 1 知道自己的 &lt;code&gt;prev = 0&lt;/code&gt;, &lt;code&gt;next = 2&lt;/code&gt;. 随后再分别为这两条边准备本地 GPU 通路或跨机网络通路.&lt;/p&gt;</description>
+&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;.&lt;/p&gt;</description>
     </item>
     <item>
       <title>RDMA 基础</title>
       <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/</link>
       <pubDate>Mon, 19 Oct 2026 16:00:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/</guid>
-      <description>&lt;h2 id=&#34;从一次接收理解-rdma&#34;&gt;从一次接收理解 RDMA&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;资源对象与完成结果&#34;&gt;资源对象与完成结果&lt;/h2&gt;
+&lt;h3 id=&#34;从一次接收理解-rdma&#34;&gt;从一次接收理解 RDMA&lt;/h3&gt;
 &lt;p&gt;先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.&lt;/p&gt;
 &lt;p&gt;以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.&lt;/p&gt;</description>
     </item>
@@ -58,7 +62,8 @@
 &lt;li&gt;RTT: Round-Trip Time, 一来一回的总时延;&lt;/li&gt;
 &lt;li&gt;Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文;&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-icmp-在协议栈中的位置&#34;&gt;前置: ICMP 在协议栈中的位置&lt;/h2&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;icmp-协议与报文&#34;&gt;ICMP 协议与报文&lt;/h2&gt;
+&lt;h3 id=&#34;前置-icmp-在协议栈中的位置&#34;&gt;前置: ICMP 在协议栈中的位置&lt;/h3&gt;
 &lt;p&gt;ICMP 经常被人当成&amp;quot;网络层之上的小协议&amp;quot;, 但它实际上是 &lt;strong&gt;IP 协议的一个直接附庸&lt;/strong&gt;, 跑在 IP 之上, 但属于 network layer 的控制平面;&lt;/p&gt;</description>
     </item>
     <item>
@@ -78,7 +83,8 @@
 &lt;li&gt;bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域;&lt;/li&gt;
 &lt;li&gt;DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&amp;quot;出口走主机 IP&amp;quot;的核心;&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h2&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;linux-网络设备与隔离基础&#34;&gt;Linux 网络设备与隔离基础&lt;/h2&gt;
+&lt;h3 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h3&gt;
 &lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
     </item>
     <item>
@@ -86,7 +92,8 @@
       <link>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/</link>
       <pubDate>Wed, 02 Apr 2025 13:31:08 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/</guid>
-      <description>&lt;h2 id=&#34;性质&#34;&gt;性质&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;链路层与以太网&#34;&gt;链路层与以太网&lt;/h2&gt;
+&lt;h3 id=&#34;性质&#34;&gt;性质&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;基本职能&lt;/strong&gt;
 &lt;ul&gt;
@@ -127,7 +134,8 @@
       <link>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/</link>
       <pubDate>Tue, 11 Mar 2025 12:08:08 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/</guid>
-      <description>&lt;h2 id=&#34;网络层基础&#34;&gt;网络层基础&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;ip-基础与报文格式&#34;&gt;IP 基础与报文格式&lt;/h2&gt;
+&lt;h3 id=&#34;网络层基础&#34;&gt;网络层基础&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;核心功能&lt;/strong&gt;:&lt;/p&gt;
@@ -146,7 +154,7 @@
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;ip协议核心设计&#34;&gt;IP协议核心设计&lt;/h2&gt;
+&lt;h3 id=&#34;ip协议核心设计&#34;&gt;IP协议核心设计&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;IP数据包结构&lt;/strong&gt;:&lt;/p&gt;
@@ -269,41 +277,50 @@ response 到src&lt;/li&gt;
 IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重复等, 以及物理线路流量问题(例如流量大的时候如何明智的选择时机发送包), 处理这些问题也可以让应用层避免考虑这些棘手的问题&lt;/p&gt;</description>
     </item>
     <item>
+      <title>TCP 流量控制与拥塞控制</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/tcp-flow-congestion-control/</link>
+      <pubDate>Thu, 13 Feb 2025 16:42:12 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/tcp-flow-congestion-control/</guid>
+      <description>&lt;p&gt;本文从 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/&#34;&gt;传输层笔记&lt;/a&gt; 拆出, 集中整理接收窗口 RWND, 拥塞窗口 CWND 与拥塞控制算法. 端口, UDP, 可靠传输模型和 TCP 连接管理见原篇.&lt;/p&gt;
+&lt;h2 id=&#34;tcp-流控制-flow-control&#34;&gt;TCP 流控制 Flow Control&lt;/h2&gt;
+&lt;p&gt;指传输过程不涉及流量拥塞的情况下对数据流量进行控制&lt;/p&gt;
+&lt;h3 id=&#34;rwnd&#34;&gt;RWND&lt;/h3&gt;
+&lt;p&gt;用来防止 sender 的窗口尺寸 &amp;gt; receiver 的窗口尺寸&lt;br&gt;
+receiver 在 ack 中会指定对应的 rwnd 尺寸, 因此 sender 方要保证空中运输的数据尺寸大小不超过 rwnd, 即 rwnd 表示当前 buffer 剩余空间, 会收到新接受数据和应用层消耗数据的影响而改变, 由于发送端的发送速度以 byte/sec 为单位, 因此发送速度不能超过 rwnd/rtt (即在未来一个回路时间内发包不能超过 rwnd 的限制)&lt;br&gt;
+指定的 rwnd 尺寸存在 tcp header 的 Advertised Window 部分&lt;br&gt;
+&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>网络 Socket 编程</title>
       <link>https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/</link>
       <pubDate>Sun, 19 Jan 2025 12:14:16 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/</guid>
-      <description>&lt;h2 id=&#34;socket-定义&#34;&gt;Socket 定义&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;socket-概念与调用流程&#34;&gt;Socket 概念与调用流程&lt;/h2&gt;
+&lt;h3 id=&#34;socket-定义&#34;&gt;Socket 定义&lt;/h3&gt;
 &lt;p&gt;socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;socket是对网络通信的一种抽象&lt;/li&gt;
 &lt;li&gt;提供了数据交换的 api&lt;/li&gt;
 &lt;li&gt;去处了一些网卡交互的细节&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;服务器工作流-server-flow&#34;&gt;服务器工作流 server flow&lt;/h2&gt;
+&lt;h3 id=&#34;服务器工作流-server-flow&#34;&gt;服务器工作流 server flow&lt;/h3&gt;
 &lt;p&gt;&lt;img alt=&#34;server_socket_flow.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/server_socket_flow.png&#34;&gt;&lt;/p&gt;
-&lt;h2 id=&#34;用户工作流-client-flow&#34;&gt;用户工作流 client flow&lt;/h2&gt;
+&lt;h3 id=&#34;用户工作流-client-flow&#34;&gt;用户工作流 client flow&lt;/h3&gt;
 &lt;p&gt;&lt;img alt=&#34;client_socket_flow.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/client_socket_flow.png&#34;&gt;&lt;/p&gt;
-&lt;h2 id=&#34;工作流解读&#34;&gt;工作流解读&lt;/h2&gt;
-&lt;h3 id=&#34;sc-交互&#34;&gt;SC 交互&lt;/h3&gt;
+&lt;h3 id=&#34;工作流解读&#34;&gt;工作流解读&lt;/h3&gt;
+&lt;h4 id=&#34;sc-交互&#34;&gt;SC 交互&lt;/h4&gt;
 &lt;p&gt;&lt;img alt=&#34;sc_interact.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/sc_interact.png&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;创建-绑定与连接&#34;&gt;创建, 绑定与连接&lt;/h2&gt;
 &lt;h3 id=&#34;socket-构造&#34;&gt;&lt;code&gt;socket()&lt;/code&gt; 构造&lt;/h3&gt;
-&lt;p&gt;参数为 &lt;code&gt;socket(int domain, int type, int protocol&lt;/code&gt;, 都使用宏定义进行输入的&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;domain&lt;/code&gt; 表示交流的范围，对于 IPv4 使用宏 &lt;code&gt;AF_NET&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;type&lt;/code&gt; 定义了交流的semantics, 对于双向交流的 socket，使用宏 &lt;code&gt;SOCK_STREAM&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;protocol&lt;/code&gt; 定义了协议，使用宏 &lt;code&gt;IPPROTO_tCP&lt;/code&gt; 即可&lt;br&gt;
-整个函数定义在 &lt;code&gt;&amp;lt;sys/socket.h&amp;gt;&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;bind-绑定&#34;&gt;&lt;code&gt;bind()&lt;/code&gt; 绑定&lt;/h3&gt;
-&lt;p&gt;参数为 &lt;code&gt;bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);&lt;/code&gt;&lt;/p&gt;</description>
+&lt;p&gt;参数为 &lt;code&gt;socket(int domain, int type, int protocol&lt;/code&gt;, 都使用宏定义进行输入的&lt;/p&gt;</description>
     </item>
     <item>
       <title>1. OSI 概述与应用层</title>
       <link>https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/</link>
       <pubDate>Mon, 13 Jan 2025 19:04:40 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/</guid>
-      <description>&lt;h2 id=&#34;概述&#34;&gt;概述&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;网络分层与设计原则&#34;&gt;网络分层与设计原则&lt;/h2&gt;
+&lt;h3 id=&#34;概述&#34;&gt;概述&lt;/h3&gt;
 &lt;p&gt;网络信息传播需要遵循 应用(Application) -&amp;gt; 封装送货信息+路由选择(Transport) -&amp;gt; 国际地址封装(Network) -&amp;gt; 地区地址封装(Data Link) -&amp;gt; 物理层发送(Physical) 的五层收发结构&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;低层级 (后面的不需要知道前面发生了什么)&lt;/li&gt;
@@ -311,28 +328,28 @@ IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重
 &lt;li&gt;同层之间遵循同样的协议，可以互相交流&lt;br&gt;
 &lt;img alt=&#34;osi_protocol.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/osi_protocol.png&#34;&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&#34;分层的优缺点&#34;&gt;分层的优缺点&lt;/h3&gt;
-&lt;h4 id=&#34;优点&#34;&gt;优点&lt;/h4&gt;
+&lt;h4 id=&#34;分层的优缺点&#34;&gt;分层的优缺点&lt;/h4&gt;
+&lt;h5 id=&#34;优点&#34;&gt;优点&lt;/h5&gt;
 &lt;ul&gt;
 &lt;li&gt;reduce complexity&lt;/li&gt;
 &lt;li&gt;improve flexibility&lt;/li&gt;
 &lt;li&gt;better manageability&lt;/li&gt;
 &lt;li&gt;increase redundancy (冗余多): 每一层都有自己的恢复措施，因此可靠性更强&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h4 id=&#34;缺点&#34;&gt;缺点&lt;/h4&gt;
+&lt;h5 id=&#34;缺点&#34;&gt;缺点&lt;/h5&gt;
 &lt;ul&gt;
 &lt;li&gt;high overhead&lt;/li&gt;
 &lt;li&gt;cross layer information is often useful&lt;/li&gt;
 &lt;li&gt;speed decreased&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&#34;封装形式&#34;&gt;封装形式&lt;/h3&gt;
+&lt;h4 id=&#34;封装形式&#34;&gt;封装形式&lt;/h4&gt;
 &lt;ol&gt;
 &lt;li&gt;Header: 每一层协议，除了物理层都会给数据包在前面 append 一个表头表示 instructions on how to process payload.&lt;/li&gt;
 &lt;li&gt;Payload: 表示有效的数据部分 semantic message&lt;/li&gt;
 &lt;li&gt;Protocol 表示的是不同端共用的交流途径&lt;br&gt;
 &lt;img alt=&#34;header_like.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/header_like.png&#34;&gt;&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3 id=&#34;传输模型&#34;&gt;传输模型&lt;/h3&gt;
+&lt;h4 id=&#34;传输模型&#34;&gt;传输模型&lt;/h4&gt;
 &lt;p&gt;在网络数据传输模型中，只有两端的 end system (host) 可以拥有上面两层 application 和 transport 层，每一个 node 都会有下 3 层，其中链路交换机 (switch) 和路由器 (router) 有以下不同&lt;br&gt;
 &lt;img alt=&#34;net_translate.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/net_translate.png&#34;&gt;&lt;/p&gt;</description>
     </item>

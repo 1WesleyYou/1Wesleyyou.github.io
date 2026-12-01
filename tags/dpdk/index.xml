@@ -13,9 +13,11 @@
       <link>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</link>
       <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</guid>
-      <description>&lt;p&gt;这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 &lt;code&gt;dpu_shaper&lt;/code&gt;, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: &lt;strong&gt;把限速从网卡里搬出来以后, 发送方就看不见它了&lt;/strong&gt;.&lt;/p&gt;
-&lt;h2 id=&#34;起因-vf-限速是个假的-25g&#34;&gt;起因: VF 限速是个假的 25G&lt;/h2&gt;
-&lt;p&gt;实验要模拟 &amp;ldquo;某个节点网卡变慢了&amp;rdquo; (straggler). 最省事的做法是给它的 VF 设 &lt;code&gt;max_tx_rate&lt;/code&gt;, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.&lt;/p&gt;</description>
+      <description>&lt;p&gt;这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 &lt;code&gt;dpu_shaper&lt;/code&gt;, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线.&lt;/p&gt;
+&lt;p&gt;代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: &lt;strong&gt;把限速从网卡里搬出来以后, 发送方就看不见它了&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;实验动机与实现&#34;&gt;实验动机与实现&lt;/h2&gt;
+&lt;h3 id=&#34;起因-vf-限速是个假的-25g&#34;&gt;起因: VF 限速是个假的 25G&lt;/h3&gt;
+&lt;p&gt;实验要模拟 &amp;ldquo;某个节点网卡变慢了&amp;rdquo; (straggler). 最省事的做法是给它的 VF 设 &lt;code&gt;max_tx_rate&lt;/code&gt;, 长期平均看确实是 25G.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

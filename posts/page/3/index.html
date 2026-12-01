@@ -228,7 +228,7 @@ attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
+    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; ICMP 协议与报文 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
 ...</p>
   </div>
   <footer class="entry-footer">
@@ -243,7 +243,7 @@ attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
+    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; Linux 网络设备与隔离基础 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
 ...</p>
   </div>
   <footer class="entry-footer">

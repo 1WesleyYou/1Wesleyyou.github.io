@@ -7,7 +7,8 @@
 <meta name="robots" content="index, follow">
 <title>RDMA 基础 | Yuchen You</title>
 <meta name="keywords" content="network, rdma">
-<meta name="description" content="从一次接收理解 RDMA
+<meta name="description" content="资源对象与完成结果
+从一次接收理解 RDMA
 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
 以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.">
 <meta name="author" content="Yuchen You">
@@ -71,7 +72,7 @@
 <script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/">
   <meta property="og:site_name" content="Yuchen You">
   <meta property="og:title" content="RDMA 基础">
-  <meta property="og:description" content="从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
+  <meta property="og:description" content="资源对象与完成结果 从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
 以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
@@ -83,7 +84,7 @@
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RDMA 基础">
-  <meta name="twitter:description" content="从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
+  <meta name="twitter:description" content="资源对象与完成结果 从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.
 以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.">
 
 
@@ -113,12 +114,12 @@
   "@type": "BlogPosting",
   "headline": "RDMA 基础",
   "name": "RDMA 基础",
-  "description": "从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.\n以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.\n",
+  "description": "资源对象与完成结果 从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.\n以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.\n",
   "keywords": [
     "network", "rdma"
   ],
-  "articleBody": "从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.\n以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.\n下面主要看普通用户态 RDMA, 使用 RC (Reliable Connection) QP 和 SEND/RECV, 暂不涉及 GPU 显存和共享接收队列.\nQP 和 PD 的资源关系 QP 包含 SQ 和 RQ A 和 B 两端各自创建本地 QP (Queue Pair). 一个 QP 包含两个工作队列:\nSQ (Send Queue): 提交发送方向的工作, 如 SEND, RDMA WRITE 和 RDMA READ. RQ (Receive Queue): 提交接收请求, 描述接下来可以往哪里接收数据. 应用构造 WR (Work Request), 通过 ibv_post_send() 或 ibv_post_recv() 提交. provider 将它转换为网卡可以处理的 WQE (Work Queue Element). WR 是应用提交的请求, WQE 是工作队列中的条目. RQ 中放的是接收描述符, 数据本身放在描述符指向的 buffer 中. QP 接口, 接收接口.\nPD 划分资源保护范围 PD (Protection Domain) 可以理解为一个 RDMA 设备内部的逻辑保护域. QP 和 MR 都关联到某个 PD, 网卡据此检查 QP 是否可以使用对应的内存资源.\n例如, PD1 关联 QP1, QP2 和 MR1, PD2 关联 QP3, QP4 和 MR2. QP1 和 QP2 可以在权限与地址范围允许的情况下使用 MR1, 不能直接拿 PD2 的 MR2 来作为自己的本地工作 buffer. 一个 PD 可以关联多个 QP 和多个 MR, 一个 QP 也可以使用同一 PD 下的多个 MR.\nibv_pd 中的 context 和 handle 可以这样理解:\ncontext: 指向打开的 RDMA 设备上下文, 表明这个 PD 关联哪个设备上下文. handle: 用户态结构中标识底层 PD 资源的句柄, 不是 buffer 地址, 也不是应用直接操作网卡的指针. 用户态的 ibv_pd 是资源的表示, 实际保护状态由驱动和网卡配合维护. PD 也不负责分配应用 buffer. PD 接口, rdma-core 数据结构.\nMR 描述已经注册的内存 MR (Memory Region) 是一段已注册内存的描述, 包括地址范围, 访问权限, lkey 和 rkey. 应用通常先分配 buffer, 再调用 ibv_reg_mr(pd, addr, length, access) 注册.\n本地 WR 通过 SGE (Scatter/Gather Element) 指定 addr, length 和 lkey. 对端执行普通 RDMA READ/WRITE 时, 则需要目标地址 remote_addr 和相应的 rkey, 并满足 MR 的远程访问权限. MR 接口.\nCQ 的创建参数使用设备 context, 不使用 PD. QP 创建时指定 send_cq 和 recv_cq, 两者可以是同一个 CQ; 多个 QP 也可以共享 CQ. 因而不能把 CQ 简单画成 PD 下面的一种资源. CQ 接口.\nCQ 和 CQE 如何记录完成结果 CQ (Completion Queue) 是完成队列, CQE (Completion Queue Entry) 是其中的一条完成记录. 可以把它看成生产者和消费者模型:\n网卡生产 CQE, 写入完成队列. 应用调用 ibv_poll_cq() 取出完成结果, 消费相应 CQE. ibv_poll_cq() 返回标准的 ibv_wc (Work Completion) 结构. 常用字段包括 wr_id, status, opcode, byte_len 和 qp_num. 先检查 status, 再解释成功完成对应的字段; 失败时并非所有字段都有意义.\npoll CQ 读取的是完成结果, 实际 payload 仍在 MR 对应的 buffer 中. 应用可以用提交 WR 时设置的 wr_id 找回 buffer 或请求对象. poll 会消费 CQE, 所以多个消费者不能各自假定能读到同一条结果. 完成队列轮询接口.\n发送侧是否为每个成功 WR 产生 CQE, 取决于 sq_sig_all 和 IBV_SEND_SIGNALED 等设置. 提交一个 WR, 不能直接等同于一定收到一个成功 CQE. 发送接口.\n接收侧的完整过程 接收侧的执行顺序可以展开成以下步骤:\n应用提交接收 WR. 例如准备一个 4 KiB buffer, 注册 MR, 再构造 wr_id = 7 的接收 WR, SGE 指向这块 buffer. ibv_post_recv() 将请求提交到 RQ. 网卡消费接收 WQE. A 的 SEND 消息到达 B 后, B 的网卡取出已提交的接收描述符. 网卡写入数据. 如果收到的是 1 KiB 消息, 网卡将这 1 KiB 数据 DMA 写入对应 buffer. 网卡产生 CQE. 数据接收完成后, 网卡向关联的接收 CQ 写入完成记录. 应用获取完成结果. 应用 poll CQ, 检查成功状态, 通过 wr_id = 7 找到 buffer, 根据有效的 byte_len 处理这 1 KiB 数据. 应用补充接收请求. buffer 处理完毕后, 可以重新提交接收 WR. poll CQ 不会自动把已消费的接收 WQE 补回 RQ. 如果采用事件通知, 第 4 步之后还可以通过 completion channel 唤醒应用, 然后应用继续执行第 5 步. 应用也可以直接轮询 CQ, 不使用 channel. 接收 WR 与 buffer 复用.\nCompletion channel 通知应用来检查 CQ 一直 poll CQ 会占用 CPU. Completion channel 提供事件通知机制, 应用可以等待通知, 被唤醒后再检查 CQ.\n创建 CQ 时可以关联一个 channel, 一个 channel 可以服务多个 CQ. ibv_get_cq_event() 返回时, 会告诉应用这次事件对应哪个 CQ. 这里需要区分四个接口:\n接口 作用 ibv_req_notify_cq(cq, 0) 为 CQ 开启下一次完成通知, 本身不等待 ibv_get_cq_event(channel, ...) 等待并取出一个通知事件, 返回对应 CQ ibv_ack_cq_events(cq, n) 确认已经取出的 n 个通知事件 ibv_poll_cq(cq, ...) 取出实际完成结果, 消费 CQE 通知是 one-shot 的, 触发后需要重新 arm. 一次 event 和 CQE 数量不是一一对应关系: 应用被唤醒时, CQ 中可能已经积累多条 CQE; 某些时序下, event 到来后 CQ 也可能已经被 poll 空. ack event 不会消费 CQE, get event 也不会读取 payload. Channel 接口, 通知请求.\n一个常见顺序是:\n准备阶段: 创建 channel 和 CQ req_notify_cq: 在可能产生完成之前, 先 arm 通知 提交工作 处理循环: get_cq_event: 等通知, 得到对应的 CQ ack_cq_events: 确认通知事件 req_notify_cq: 重新 arm 这个 CQ poll_cq: 取出并处理完成结果, 直到 CQ 为空 回到 get_cq_event 这里先重新 arm, 再把 CQ poll 空. 如果反过来, 在最后一次 poll 返回空之后, 重新 arm 之前, 恰好出现一个 CQE, 应用可能错过这条完成的通知并进入等待. ack 可以批量进行, 但每个成功取出的 event 最终都需要被确认. 官方事件处理示例.\nSEND 和普通 RDMA WRITE 的区别 上面的 RQ → buffer → CQ 流程描述的是 SEND/RECV. 对于 RC QP, 几种操作的接收端行为不同:\n操作 接收端是否需要预先 post receive 数据写到哪里 接收端完成通知 SEND/RECV 需要, 消费接收 WQE 接收 WQE 指定的 buffer 产生接收完成 普通 RDMA WRITE 不需要为这次写入准备接收 WQE remote_addr 和 rkey 指定的目标内存 不自动产生接收 CQE RDMA WRITE WITH IMM 需要, 消费接收 WQE 仍写入远程地址指定的内存 产生携带 immediate data 的接收完成 因此, 普通 RDMA WRITE 的目标应用要如何得知新数据已经可用, 需要额外约定通知或同步机制. 发送端看到本地完成, 也不能据此推断远程应用已经处理了数据. 发送操作类型.\nRoCEv2 的 ECN 和 CNP 反馈 再看一个链路速率不同的例子. A 通过 100 Gbps 链路连到交换机, 交换机再通过 25 Gbps 链路连到 B. 两段链路各自有自己的速率. 如果 A 持续以 100 Gbps 向 B 发数据, 交换机朝向 B 的出口只能以 25 Gbps 排出, 数据就会在该出口队列积累.\n在忽略协议开销和其他流量的简化计算中, 队列增长速率为 100 - 25 = 75 Gbps, 即约 9.375 GB/s. 若这个速率差维持 100 us, 就会额外积累约 0.94 MB 数据. 缓冲只能暂时吸收速率差.\nRoCEv2 配合 DCQCN 时, 反馈链路可以记成:\n交换机根据拥塞队列状态, 对经过的数据包进行 ECN 标记. B 的网卡收到被标记的数据包, 按通知规则向 A 发送 CNP (Congestion Notification Packet). A 的网卡收到 CNP, 由 DCQCN 降低相关流的发送速率, 后续再按算法恢复. 所以这条路径是 交换机标记 ECN → 接收端网卡回 CNP → 发送端网卡调速. 它不需要 B 的应用先 poll CQ 再通知 A. 应用提交到 SQ 的速度和网卡真正在线路上发送数据的速度也可以不同. NVIDIA DCQCN 机制说明.\n交换机出口排队和接收端 RQ 耗尽要分开理解. 前者是网络的输入速率超过出口服务能力, 后者是 SEND 到达时没有可用的接收 WQE, 在 RC 中可能引起 RNR (Receiver Not Ready) 及重试. PFC 则是另一种逐跳, 按优先级的暂停机制, 与 ECN/CNP 的端到端反馈不同. 大规模 RDMA 部署经验, 第 7 节.\n",
-  "wordCount" : "2545",
+  "articleBody": "资源对象与完成结果 从一次接收理解 RDMA 先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.\n以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.\n下面主要看普通用户态 RDMA, 使用 RC (Reliable Connection) QP 和 SEND/RECV, 暂不涉及 GPU 显存和共享接收队列.\nQP 和 PD 的资源关系 QP 包含 SQ 和 RQ A 和 B 两端各自创建本地 QP (Queue Pair). 一个 QP 包含两个工作队列:\nSQ (Send Queue): 提交发送方向的工作, 如 SEND, RDMA WRITE 和 RDMA READ. RQ (Receive Queue): 提交接收请求, 描述接下来可以往哪里接收数据. 应用构造 WR (Work Request), 通过 ibv_post_send() 或 ibv_post_recv() 提交. provider 将它转换为网卡可以处理的 WQE (Work Queue Element).\nWR 是应用提交的请求, WQE 是工作队列中的条目. RQ 中放的是接收描述符, 数据本身放在描述符指向的 buffer 中. QP 接口, 接收接口.\nPD 划分资源保护范围 PD (Protection Domain) 可以理解为一个 RDMA 设备内部的逻辑保护域. QP 和 MR 都关联到某个 PD, 网卡据此检查 QP 是否可以使用对应的内存资源.\n例如, PD1 关联 QP1, QP2 和 MR1, PD2 关联 QP3, QP4 和 MR2. QP1 和 QP2 可以在权限与地址范围允许的情况下使用 MR1, 不能直接拿 PD2 的 MR2 来作为自己的本地工作 buffer.\n一个 PD 可以关联多个 QP 和多个 MR, 一个 QP 也可以使用同一 PD 下的多个 MR.\nibv_pd 中的 context 和 handle 可以这样理解:\ncontext: 指向打开的 RDMA 设备上下文, 表明这个 PD 关联哪个设备上下文. handle: 用户态结构中标识底层 PD 资源的句柄, 不是 buffer 地址, 也不是应用直接操作网卡的指针. 用户态的 ibv_pd 是资源的表示, 实际保护状态由驱动和网卡配合维护. PD 也不负责分配应用 buffer. PD 接口, rdma-core 数据结构.\nMR 描述已经注册的内存 MR (Memory Region) 是一段已注册内存的描述, 包括地址范围, 访问权限, lkey 和 rkey. 应用通常先分配 buffer, 再调用 ibv_reg_mr(pd, addr, length, access) 注册.\n本地 WR 通过 SGE (Scatter/Gather Element) 指定 addr, length 和 lkey.\n对端执行普通 RDMA READ/WRITE 时, 则需要目标地址 remote_addr 和相应的 rkey, 并满足 MR 的远程访问权限. MR 接口.\nCQ 的创建参数使用设备 context, 不使用 PD. QP 创建时指定 send_cq 和 recv_cq, 两者可以是同一个 CQ; 多个 QP 也可以共享 CQ.\n因而不能把 CQ 简单画成 PD 下面的一种资源. CQ 接口.\nCQ 和 CQE 如何记录完成结果 CQ (Completion Queue) 是完成队列, CQE (Completion Queue Entry) 是其中的一条完成记录. 可以把它看成生产者和消费者模型:\n网卡生产 CQE, 写入完成队列. 应用调用 ibv_poll_cq() 取出完成结果, 消费相应 CQE. ibv_poll_cq() 返回标准的 ibv_wc (Work Completion) 结构. 常用字段包括 wr_id, status, opcode, byte_len 和 qp_num.\n先检查 status, 再解释成功完成对应的字段; 失败时并非所有字段都有意义.\npoll CQ 读取的是完成结果, 实际 payload 仍在 MR 对应的 buffer 中. 应用可以用提交 WR 时设置的 wr_id 找回 buffer 或请求对象. poll 会消费 CQE, 所以多个消费者不能各自假定能读到同一条结果. 完成队列轮询接口.\n发送侧是否为每个成功 WR 产生 CQE, 取决于 sq_sig_all 和 IBV_SEND_SIGNALED 等设置.\n提交一个 WR, 不能直接等同于一定收到一个成功 CQE. 发送接口.\n接收流程与事件通知 接收侧的完整过程 接收侧的执行顺序可以展开成以下步骤:\n应用提交接收 WR. 例如准备一个 4 KiB buffer, 注册 MR, 再构造 wr_id = 7 的接收 WR, SGE 指向这块 buffer. ibv_post_recv() 将请求提交到 RQ. 网卡消费接收 WQE. A 的 SEND 消息到达 B 后, B 的网卡取出已提交的接收描述符. 网卡写入数据. 如果收到的是 1 KiB 消息, 网卡将这 1 KiB 数据 DMA 写入对应 buffer. 网卡产生 CQE. 数据接收完成后, 网卡向关联的接收 CQ 写入完成记录. 应用获取完成结果. 应用 poll CQ, 检查成功状态, 通过 wr_id = 7 找到 buffer, 根据有效的 byte_len 处理这 1 KiB 数据. 应用补充接收请求. buffer 处理完毕后, 可以重新提交接收 WR. poll CQ 不会自动把已消费的接收 WQE 补回 RQ. 如果采用事件通知, 第 4 步之后还可以通过 completion channel 唤醒应用, 然后应用继续执行第 5 步. 应用也可以直接轮询 CQ, 不使用 channel. 接收 WR 与 buffer 复用.\nCompletion channel 通知应用来检查 CQ 一直 poll CQ 会占用 CPU. Completion channel 提供事件通知机制, 应用可以等待通知, 被唤醒后再检查 CQ.\n创建 CQ 时可以关联一个 channel, 一个 channel 可以服务多个 CQ. ibv_get_cq_event() 返回时, 会告诉应用这次事件对应哪个 CQ. 这里需要区分四个接口:\n接口 作用 ibv_req_notify_cq(cq, 0) 为 CQ 开启下一次完成通知, 本身不等待 ibv_get_cq_event(channel, ...) 等待并取出一个通知事件, 返回对应 CQ ibv_ack_cq_events(cq, n) 确认已经取出的 n 个通知事件 ibv_poll_cq(cq, ...) 取出实际完成结果, 消费 CQE 通知是 one-shot 的, 触发后需要重新 arm. 一次 event 和 CQE 数量不是一一对应关系: 应用被唤醒时, CQ 中可能已经积累多条 CQE; 某些时序下, event 到来后 CQ 也可能已经被 poll 空.\nack event 不会消费 CQE, get event 也不会读取 payload. Channel 接口, 通知请求.\n一个常见顺序是:\n准备阶段: 创建 channel 和 CQ req_notify_cq: 在可能产生完成之前, 先 arm 通知 提交工作 处理循环: get_cq_event: 等通知, 得到对应的 CQ ack_cq_events: 确认通知事件 req_notify_cq: 重新 arm 这个 CQ poll_cq: 取出并处理完成结果, 直到 CQ 为空 回到 get_cq_event 这里先重新 arm, 再把 CQ poll 空. 如果反过来, 在最后一次 poll 返回空之后, 重新 arm 之前, 恰好出现一个 CQE, 应用可能错过这条完成的通知并进入等待. ack 可以批量进行, 但每个成功取出的 event 最终都需要被确认. 官方事件处理示例.\n操作语义与网络拥塞 SEND 和普通 RDMA WRITE 的区别 上面的 RQ → buffer → CQ 流程描述的是 SEND/RECV. 对于 RC QP, 几种操作的接收端行为不同:\n操作 接收端是否需要预先 post receive 数据写到哪里 接收端完成通知 SEND/RECV 需要, 消费接收 WQE 接收 WQE 指定的 buffer 产生接收完成 普通 RDMA WRITE 不需要为这次写入准备接收 WQE remote_addr 和 rkey 指定的目标内存 不自动产生接收 CQE RDMA WRITE WITH IMM 需要, 消费接收 WQE 仍写入远程地址指定的内存 产生携带 immediate data 的接收完成 因此, 普通 RDMA WRITE 的目标应用要如何得知新数据已经可用, 需要额外约定通知或同步机制. 发送端看到本地完成, 也不能据此推断远程应用已经处理了数据. 发送操作类型.\nRoCEv2 的 ECN 和 CNP 反馈 再看一个链路速率不同的例子. A 通过 100 Gbps 链路连到交换机, 交换机再通过 25 Gbps 链路连到 B. 两段链路各自有自己的速率. 如果 A 持续以 100 Gbps 向 B 发数据, 交换机朝向 B 的出口只能以 25 Gbps 排出, 数据就会在该出口队列积累.\n在忽略协议开销和其他流量的简化计算中, 队列增长速率为 100 - 25 = 75 Gbps, 即约 9.375 GB/s. 若这个速率差维持 100 us, 就会额外积累约 0.94 MB 数据. 缓冲只能暂时吸收速率差.\nRoCEv2 配合 DCQCN 时, 反馈链路可以记成:\n交换机根据拥塞队列状态, 对经过的数据包进行 ECN 标记. B 的网卡收到被标记的数据包, 按通知规则向 A 发送 CNP (Congestion Notification Packet). A 的网卡收到 CNP, 由 DCQCN 降低相关流的发送速率, 后续再按算法恢复. 所以这条路径是 交换机标记 ECN → 接收端网卡回 CNP → 发送端网卡调速. 它不需要 B 的应用先 poll CQ 再通知 A.\n应用提交到 SQ 的速度和网卡真正在线路上发送数据的速度也可以不同. NVIDIA DCQCN 机制说明.\n交换机出口排队和接收端 RQ 耗尽要分开理解. 前者是网络的输入速率超过出口服务能力, 后者是 SEND 到达时没有可用的接收 WQE, 在 RC 中可能引起 RNR (Receiver Not Ready) 及重试.\nPFC 则是另一种逐跳, 按优先级的暂停机制, 与 ECN/CNP 的端到端反馈不同. 大规模 RDMA 部署经验, 第 7 节.\n",
+  "wordCount" : "2572",
   "inLanguage": "en",
   "datePublished": "2026-10-19T16:00:00+08:00",
   "dateModified": "2026-10-19T16:00:00+08:00",
@@ -218,6 +219,9 @@
 
     <div class="inner"><ul>
             <li>
+                <a href="#%e8%b5%84%e6%ba%90%e5%af%b9%e8%b1%a1%e4%b8%8e%e5%ae%8c%e6%88%90%e7%bb%93%e6%9e%9c" aria-label="资源对象与完成结果">资源对象与完成结果</a><ul>
+                    
+            <li>
                 <a href="#%e4%bb%8e%e4%b8%80%e6%ac%a1%e6%8e%a5%e6%94%b6%e7%90%86%e8%a7%a3-rdma" aria-label="从一次接收理解 RDMA">从一次接收理解 RDMA</a></li>
             <li>
                 <a href="#qp-%e5%92%8c-pd-%e7%9a%84%e8%b5%84%e6%ba%90%e5%85%b3%e7%b3%bb" aria-label="QP 和 PD 的资源关系">QP 和 PD 的资源关系</a><ul>
@@ -230,56 +234,74 @@
                 <a href="#mr-%e6%8f%8f%e8%bf%b0%e5%b7%b2%e7%bb%8f%e6%b3%a8%e5%86%8c%e7%9a%84%e5%86%85%e5%ad%98" aria-label="MR 描述已经注册的内存">MR 描述已经注册的内存</a></li></ul>
             </li>
             <li>
-                <a href="#cq-%e5%92%8c-cqe-%e5%a6%82%e4%bd%95%e8%ae%b0%e5%bd%95%e5%ae%8c%e6%88%90%e7%bb%93%e6%9e%9c" aria-label="CQ 和 CQE 如何记录完成结果">CQ 和 CQE 如何记录完成结果</a></li>
+                <a href="#cq-%e5%92%8c-cqe-%e5%a6%82%e4%bd%95%e8%ae%b0%e5%bd%95%e5%ae%8c%e6%88%90%e7%bb%93%e6%9e%9c" aria-label="CQ 和 CQE 如何记录完成结果">CQ 和 CQE 如何记录完成结果</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%8e%a5%e6%94%b6%e6%b5%81%e7%a8%8b%e4%b8%8e%e4%ba%8b%e4%bb%b6%e9%80%9a%e7%9f%a5" aria-label="接收流程与事件通知">接收流程与事件通知</a><ul>
+                    
             <li>
                 <a href="#%e6%8e%a5%e6%94%b6%e4%be%a7%e7%9a%84%e5%ae%8c%e6%95%b4%e8%bf%87%e7%a8%8b" aria-label="接收侧的完整过程">接收侧的完整过程</a></li>
             <li>
-                <a href="#completion-channel-%e9%80%9a%e7%9f%a5%e5%ba%94%e7%94%a8%e6%9d%a5%e6%a3%80%e6%9f%a5-cq" aria-label="Completion channel 通知应用来检查 CQ">Completion channel 通知应用来检查 CQ</a></li>
+                <a href="#completion-channel-%e9%80%9a%e7%9f%a5%e5%ba%94%e7%94%a8%e6%9d%a5%e6%a3%80%e6%9f%a5-cq" aria-label="Completion channel 通知应用来检查 CQ">Completion channel 通知应用来检查 CQ</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%93%8d%e4%bd%9c%e8%af%ad%e4%b9%89%e4%b8%8e%e7%bd%91%e7%bb%9c%e6%8b%a5%e5%a1%9e" aria-label="操作语义与网络拥塞">操作语义与网络拥塞</a><ul>
+                    
             <li>
                 <a href="#send-%e5%92%8c%e6%99%ae%e9%80%9a-rdma-write-%e7%9a%84%e5%8c%ba%e5%88%ab" aria-label="SEND 和普通 RDMA WRITE 的区别">SEND 和普通 RDMA WRITE 的区别</a></li>
             <li>
                 <a href="#rocev2-%e7%9a%84-ecn-%e5%92%8c-cnp-%e5%8f%8d%e9%a6%88" aria-label="RoCEv2 的 ECN 和 CNP 反馈">RoCEv2 的 ECN 和 CNP 反馈</a>
             </li>
         </ul>
+        </li>
+        </ul>
     </div>
 </details>
 
-  <div class="post-content md-content"><h2 id="从一次接收理解-rdma">从一次接收理解 RDMA<a hidden class="anchor" aria-hidden="true" href="#从一次接收理解-rdma">#</a></h2>
+  <div class="post-content md-content"><h2 id="资源对象与完成结果">资源对象与完成结果<a hidden class="anchor" aria-hidden="true" href="#资源对象与完成结果">#</a></h2>
+<h3 id="从一次接收理解-rdma">从一次接收理解 RDMA<a hidden class="anchor" aria-hidden="true" href="#从一次接收理解-rdma">#</a></h3>
 <p>先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.</p>
 <p>以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.</p>
 <p>下面主要看普通用户态 RDMA, 使用 RC (Reliable Connection) QP 和 SEND/RECV, 暂不涉及 GPU 显存和共享接收队列.</p>
-<h2 id="qp-和-pd-的资源关系">QP 和 PD 的资源关系<a hidden class="anchor" aria-hidden="true" href="#qp-和-pd-的资源关系">#</a></h2>
-<h3 id="qp-包含-sq-和-rq">QP 包含 SQ 和 RQ<a hidden class="anchor" aria-hidden="true" href="#qp-包含-sq-和-rq">#</a></h3>
+<h3 id="qp-和-pd-的资源关系">QP 和 PD 的资源关系<a hidden class="anchor" aria-hidden="true" href="#qp-和-pd-的资源关系">#</a></h3>
+<h4 id="qp-包含-sq-和-rq">QP 包含 SQ 和 RQ<a hidden class="anchor" aria-hidden="true" href="#qp-包含-sq-和-rq">#</a></h4>
 <p>A 和 B 两端各自创建本地 QP (Queue Pair). 一个 QP 包含两个工作队列:</p>
 <ul>
 <li>SQ (Send Queue): 提交发送方向的工作, 如 SEND, RDMA WRITE 和 RDMA READ.</li>
 <li>RQ (Receive Queue): 提交接收请求, 描述接下来可以往哪里接收数据.</li>
 </ul>
-<p>应用构造 WR (Work Request), 通过 <code>ibv_post_send()</code> 或 <code>ibv_post_recv()</code> 提交. provider 将它转换为网卡可以处理的 WQE (Work Queue Element). <strong>WR 是应用提交的请求, WQE 是工作队列中的条目.</strong> RQ 中放的是接收描述符, 数据本身放在描述符指向的 buffer 中. <a href="https://man7.org/linux/man-pages/man3/ibv_create_qp.3.html">QP 接口</a>, <a href="https://man7.org/linux/man-pages/man3/ibv_post_recv.3.html">接收接口</a>.</p>
-<h3 id="pd-划分资源保护范围">PD 划分资源保护范围<a hidden class="anchor" aria-hidden="true" href="#pd-划分资源保护范围">#</a></h3>
+<p>应用构造 WR (Work Request), 通过 <code>ibv_post_send()</code> 或 <code>ibv_post_recv()</code> 提交. provider 将它转换为网卡可以处理的 WQE (Work Queue Element).</p>
+<p><strong>WR 是应用提交的请求, WQE 是工作队列中的条目.</strong> RQ 中放的是接收描述符, 数据本身放在描述符指向的 buffer 中. <a href="https://man7.org/linux/man-pages/man3/ibv_create_qp.3.html">QP 接口</a>, <a href="https://man7.org/linux/man-pages/man3/ibv_post_recv.3.html">接收接口</a>.</p>
+<h4 id="pd-划分资源保护范围">PD 划分资源保护范围<a hidden class="anchor" aria-hidden="true" href="#pd-划分资源保护范围">#</a></h4>
 <p>PD (Protection Domain) 可以理解为一个 RDMA 设备内部的逻辑保护域. QP 和 MR 都关联到某个 PD, 网卡据此检查 QP 是否可以使用对应的内存资源.</p>
 <p><img alt="RDMA 设备 context 下的 PD, QP, MR 与共享 CQ" loading="lazy" src="/images/rdma-basics/resource-model.svg"></p>
-<p>例如, PD1 关联 QP1, QP2 和 MR1, PD2 关联 QP3, QP4 和 MR2. QP1 和 QP2 可以在权限与地址范围允许的情况下使用 MR1, 不能直接拿 PD2 的 MR2 来作为自己的本地工作 buffer. 一个 PD 可以关联多个 QP 和多个 MR, 一个 QP 也可以使用同一 PD 下的多个 MR.</p>
+<p>例如, PD1 关联 QP1, QP2 和 MR1, PD2 关联 QP3, QP4 和 MR2. QP1 和 QP2 可以在权限与地址范围允许的情况下使用 MR1, 不能直接拿 PD2 的 MR2 来作为自己的本地工作 buffer.</p>
+<p>一个 PD 可以关联多个 QP 和多个 MR, 一个 QP 也可以使用同一 PD 下的多个 MR.</p>
 <p><code>ibv_pd</code> 中的 <code>context</code> 和 <code>handle</code> 可以这样理解:</p>
 <ul>
 <li><code>context</code>: 指向打开的 RDMA 设备上下文, 表明这个 PD 关联哪个设备上下文.</li>
 <li><code>handle</code>: 用户态结构中标识底层 PD 资源的句柄, 不是 buffer 地址, 也不是应用直接操作网卡的指针.</li>
 </ul>
 <p>用户态的 <code>ibv_pd</code> 是资源的表示, 实际保护状态由驱动和网卡配合维护. PD 也不负责分配应用 buffer. <a href="https://man7.org/linux/man-pages/man3/ibv_alloc_pd.3.html">PD 接口</a>, <a href="https://github.com/linux-rdma/rdma-core/blob/master/libibverbs/verbs.h">rdma-core 数据结构</a>.</p>
-<h3 id="mr-描述已经注册的内存">MR 描述已经注册的内存<a hidden class="anchor" aria-hidden="true" href="#mr-描述已经注册的内存">#</a></h3>
+<h4 id="mr-描述已经注册的内存">MR 描述已经注册的内存<a hidden class="anchor" aria-hidden="true" href="#mr-描述已经注册的内存">#</a></h4>
 <p>MR (Memory Region) 是一段已注册内存的描述, 包括地址范围, 访问权限, <code>lkey</code> 和 <code>rkey</code>. 应用通常先分配 buffer, 再调用 <code>ibv_reg_mr(pd, addr, length, access)</code> 注册.</p>
-<p>本地 WR 通过 SGE (Scatter/Gather Element) 指定 <code>addr</code>, <code>length</code> 和 <code>lkey</code>. 对端执行普通 RDMA READ/WRITE 时, 则需要目标地址 <code>remote_addr</code> 和相应的 <code>rkey</code>, 并满足 MR 的远程访问权限. <a href="https://man7.org/linux/man-pages/man3/ibv_reg_mr.3.html">MR 接口</a>.</p>
-<p>CQ 的创建参数使用设备 <code>context</code>, 不使用 PD. QP 创建时指定 <code>send_cq</code> 和 <code>recv_cq</code>, 两者可以是同一个 CQ; 多个 QP 也可以共享 CQ. 因而不能把 CQ 简单画成 PD 下面的一种资源. <a href="https://man7.org/linux/man-pages/man3/ibv_create_cq.3.html">CQ 接口</a>.</p>
-<h2 id="cq-和-cqe-如何记录完成结果">CQ 和 CQE 如何记录完成结果<a hidden class="anchor" aria-hidden="true" href="#cq-和-cqe-如何记录完成结果">#</a></h2>
+<p>本地 WR 通过 SGE (Scatter/Gather Element) 指定 <code>addr</code>, <code>length</code> 和 <code>lkey</code>.</p>
+<p>对端执行普通 RDMA READ/WRITE 时, 则需要目标地址 <code>remote_addr</code> 和相应的 <code>rkey</code>, 并满足 MR 的远程访问权限. <a href="https://man7.org/linux/man-pages/man3/ibv_reg_mr.3.html">MR 接口</a>.</p>
+<p>CQ 的创建参数使用设备 <code>context</code>, 不使用 PD. QP 创建时指定 <code>send_cq</code> 和 <code>recv_cq</code>, 两者可以是同一个 CQ; 多个 QP 也可以共享 CQ.</p>
+<p>因而不能把 CQ 简单画成 PD 下面的一种资源. <a href="https://man7.org/linux/man-pages/man3/ibv_create_cq.3.html">CQ 接口</a>.</p>
+<h3 id="cq-和-cqe-如何记录完成结果">CQ 和 CQE 如何记录完成结果<a hidden class="anchor" aria-hidden="true" href="#cq-和-cqe-如何记录完成结果">#</a></h3>
 <p>CQ (Completion Queue) 是完成队列, CQE (Completion Queue Entry) 是其中的一条完成记录. 可以把它看成生产者和消费者模型:</p>
 <ul>
 <li>网卡生产 CQE, 写入完成队列.</li>
 <li>应用调用 <code>ibv_poll_cq()</code> 取出完成结果, 消费相应 CQE.</li>
 </ul>
-<p><code>ibv_poll_cq()</code> 返回标准的 <code>ibv_wc</code> (Work Completion) 结构. 常用字段包括 <code>wr_id</code>, <code>status</code>, <code>opcode</code>, <code>byte_len</code> 和 <code>qp_num</code>. 先检查 <code>status</code>, 再解释成功完成对应的字段; 失败时并非所有字段都有意义.</p>
+<p><code>ibv_poll_cq()</code> 返回标准的 <code>ibv_wc</code> (Work Completion) 结构. 常用字段包括 <code>wr_id</code>, <code>status</code>, <code>opcode</code>, <code>byte_len</code> 和 <code>qp_num</code>.</p>
+<p>先检查 <code>status</code>, 再解释成功完成对应的字段; 失败时并非所有字段都有意义.</p>
 <p><strong>poll CQ 读取的是完成结果, 实际 payload 仍在 MR 对应的 buffer 中.</strong> 应用可以用提交 WR 时设置的 <code>wr_id</code> 找回 buffer 或请求对象. poll 会消费 CQE, 所以多个消费者不能各自假定能读到同一条结果. <a href="https://man7.org/linux/man-pages/man3/ibv_poll_cq.3.html">完成队列轮询接口</a>.</p>
-<p>发送侧是否为每个成功 WR 产生 CQE, 取决于 <code>sq_sig_all</code> 和 <code>IBV_SEND_SIGNALED</code> 等设置. 提交一个 WR, 不能直接等同于一定收到一个成功 CQE. <a href="https://man7.org/linux/man-pages/man3/ibv_post_send.3.html">发送接口</a>.</p>
-<h2 id="接收侧的完整过程">接收侧的完整过程<a hidden class="anchor" aria-hidden="true" href="#接收侧的完整过程">#</a></h2>
+<p>发送侧是否为每个成功 WR 产生 CQE, 取决于 <code>sq_sig_all</code> 和 <code>IBV_SEND_SIGNALED</code> 等设置.</p>
+<p>提交一个 WR, 不能直接等同于一定收到一个成功 CQE. <a href="https://man7.org/linux/man-pages/man3/ibv_post_send.3.html">发送接口</a>.</p>
+<h2 id="接收流程与事件通知">接收流程与事件通知<a hidden class="anchor" aria-hidden="true" href="#接收流程与事件通知">#</a></h2>
+<h3 id="接收侧的完整过程">接收侧的完整过程<a hidden class="anchor" aria-hidden="true" href="#接收侧的完整过程">#</a></h3>
 <p><img alt="SEND/RECV 接收侧的 RQ, MR, CQ 和可选 completion channel 路径" loading="lazy" src="/images/rdma-basics/receive-flow.svg"></p>
 <p>接收侧的执行顺序可以展开成以下步骤:</p>
 <ol>
@@ -291,7 +313,7 @@
 <li><strong>应用补充接收请求.</strong> buffer 处理完毕后, 可以重新提交接收 WR. poll CQ 不会自动把已消费的接收 WQE 补回 RQ.</li>
 </ol>
 <p>如果采用事件通知, 第 4 步之后还可以通过 completion channel 唤醒应用, 然后应用继续执行第 5 步. 应用也可以直接轮询 CQ, 不使用 channel. <a href="https://man7.org/linux/man-pages/man3/ibv_post_recv.3.html">接收 WR 与 buffer 复用</a>.</p>
-<h2 id="completion-channel-通知应用来检查-cq">Completion channel 通知应用来检查 CQ<a hidden class="anchor" aria-hidden="true" href="#completion-channel-通知应用来检查-cq">#</a></h2>
+<h3 id="completion-channel-通知应用来检查-cq">Completion channel 通知应用来检查 CQ<a hidden class="anchor" aria-hidden="true" href="#completion-channel-通知应用来检查-cq">#</a></h3>
 <p>一直 poll CQ 会占用 CPU. Completion channel 提供事件通知机制, 应用可以等待通知, 被唤醒后再检查 CQ.</p>
 <p>创建 CQ 时可以关联一个 channel, 一个 channel 可以服务多个 CQ. <code>ibv_get_cq_event()</code> 返回时, 会告诉应用这次事件对应哪个 CQ. 这里需要区分四个接口:</p>
 <table>
@@ -320,7 +342,8 @@
 			</tr>
 	</tbody>
 </table>
-<p>通知是 one-shot 的, 触发后需要重新 arm. 一次 event 和 CQE 数量不是一一对应关系: 应用被唤醒时, CQ 中可能已经积累多条 CQE; 某些时序下, event 到来后 CQ 也可能已经被 poll 空. <strong>ack event 不会消费 CQE, get event 也不会读取 payload.</strong> <a href="https://man7.org/linux/man-pages/man3/ibv_create_comp_channel.3.html">Channel 接口</a>, <a href="https://man7.org/linux/man-pages/man3/ibv_req_notify_cq.3.html">通知请求</a>.</p>
+<p>通知是 one-shot 的, 触发后需要重新 arm. 一次 event 和 CQE 数量不是一一对应关系: 应用被唤醒时, CQ 中可能已经积累多条 CQE; 某些时序下, event 到来后 CQ 也可能已经被 poll 空.</p>
+<p><strong>ack event 不会消费 CQE, get event 也不会读取 payload.</strong> <a href="https://man7.org/linux/man-pages/man3/ibv_create_comp_channel.3.html">Channel 接口</a>, <a href="https://man7.org/linux/man-pages/man3/ibv_req_notify_cq.3.html">通知请求</a>.</p>
 <p>一个常见顺序是:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">准备阶段:
 </span></span><span class="line"><span class="cl">  创建 channel 和 CQ
@@ -334,7 +357,8 @@
 </span></span><span class="line"><span class="cl">  poll_cq: 取出并处理完成结果, 直到 CQ 为空
 </span></span><span class="line"><span class="cl">  回到 get_cq_event
 </span></span></code></pre></div><p>这里先重新 arm, 再把 CQ poll 空. 如果反过来, 在最后一次 poll 返回空之后, 重新 arm 之前, 恰好出现一个 CQE, 应用可能错过这条完成的通知并进入等待. ack 可以批量进行, 但每个成功取出的 event 最终都需要被确认. <a href="https://man7.org/linux/man-pages/man3/ibv_get_cq_event.3.html">官方事件处理示例</a>.</p>
-<h2 id="send-和普通-rdma-write-的区别">SEND 和普通 RDMA WRITE 的区别<a hidden class="anchor" aria-hidden="true" href="#send-和普通-rdma-write-的区别">#</a></h2>
+<h2 id="操作语义与网络拥塞">操作语义与网络拥塞<a hidden class="anchor" aria-hidden="true" href="#操作语义与网络拥塞">#</a></h2>
+<h3 id="send-和普通-rdma-write-的区别">SEND 和普通 RDMA WRITE 的区别<a hidden class="anchor" aria-hidden="true" href="#send-和普通-rdma-write-的区别">#</a></h3>
 <p>上面的 RQ → buffer → CQ 流程描述的是 SEND/RECV. 对于 RC QP, 几种操作的接收端行为不同:</p>
 <table>
 	<thead>
@@ -367,7 +391,7 @@
 	</tbody>
 </table>
 <p>因此, 普通 RDMA WRITE 的目标应用要如何得知新数据已经可用, 需要额外约定通知或同步机制. 发送端看到本地完成, 也不能据此推断远程应用已经处理了数据. <a href="https://man7.org/linux/man-pages/man3/ibv_post_send.3.html">发送操作类型</a>.</p>
-<h2 id="rocev2-的-ecn-和-cnp-反馈">RoCEv2 的 ECN 和 CNP 反馈<a hidden class="anchor" aria-hidden="true" href="#rocev2-的-ecn-和-cnp-反馈">#</a></h2>
+<h3 id="rocev2-的-ecn-和-cnp-反馈">RoCEv2 的 ECN 和 CNP 反馈<a hidden class="anchor" aria-hidden="true" href="#rocev2-的-ecn-和-cnp-反馈">#</a></h3>
 <p>再看一个链路速率不同的例子. A 通过 100 Gbps 链路连到交换机, 交换机再通过 25 Gbps 链路连到 B. 两段链路各自有自己的速率. 如果 A 持续以 100 Gbps 向 B 发数据, 交换机朝向 B 的出口只能以 25 Gbps 排出, 数据就会在该出口队列积累.</p>
 <p><img alt="100 Gbps 输入与 25 Gbps 输出产生排队, ECN 和 CNP 将拥塞反馈给发送端" loading="lazy" src="/images/rdma-basics/ecn-cnp.svg"></p>
 <p>在忽略协议开销和其他流量的简化计算中, 队列增长速率为 <code>100 - 25 = 75 Gbps</code>, 即约 <code>9.375 GB/s</code>. 若这个速率差维持 100 us, 就会额外积累约 <code>0.94 MB</code> 数据. 缓冲只能暂时吸收速率差.</p>
@@ -377,8 +401,10 @@
 <li>B 的网卡收到被标记的数据包, 按通知规则向 A 发送 CNP (Congestion Notification Packet).</li>
 <li>A 的网卡收到 CNP, 由 DCQCN 降低相关流的发送速率, 后续再按算法恢复.</li>
 </ol>
-<p>所以这条路径是 <strong>交换机标记 ECN → 接收端网卡回 CNP → 发送端网卡调速</strong>. 它不需要 B 的应用先 poll CQ 再通知 A. 应用提交到 SQ 的速度和网卡真正在线路上发送数据的速度也可以不同. <a href="https://networking-docs.nvidia.com/doca/archive/3-5-0/dcqcn-cc-algorithm">NVIDIA DCQCN 机制说明</a>.</p>
-<p>交换机出口排队和接收端 RQ 耗尽要分开理解. 前者是网络的输入速率超过出口服务能力, 后者是 SEND 到达时没有可用的接收 WQE, 在 RC 中可能引起 RNR (Receiver Not Ready) 及重试. PFC 则是另一种逐跳, 按优先级的暂停机制, 与 ECN/CNP 的端到端反馈不同. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2023/03/RDMA_Experience_Paper_TR-1.pdf">大规模 RDMA 部署经验, 第 7 节</a>.</p>
+<p>所以这条路径是 <strong>交换机标记 ECN → 接收端网卡回 CNP → 发送端网卡调速</strong>. 它不需要 B 的应用先 poll CQ 再通知 A.</p>
+<p>应用提交到 SQ 的速度和网卡真正在线路上发送数据的速度也可以不同. <a href="https://networking-docs.nvidia.com/doca/archive/3-5-0/dcqcn-cc-algorithm">NVIDIA DCQCN 机制说明</a>.</p>
+<p>交换机出口排队和接收端 RQ 耗尽要分开理解. 前者是网络的输入速率超过出口服务能力, 后者是 SEND 到达时没有可用的接收 WQE, 在 RC 中可能引起 RNR (Receiver Not Ready) 及重试.</p>
+<p>PFC 则是另一种逐跳, 按优先级的暂停机制, 与 ECN/CNP 的端到端反馈不同. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2023/03/RDMA_Experience_Paper_TR-1.pdf">大规模 RDMA 部署经验, 第 7 节</a>.</p>
 
 
   </div>

@@ -25,7 +25,8 @@
 &lt;li&gt;bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域;&lt;/li&gt;
 &lt;li&gt;DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&amp;quot;出口走主机 IP&amp;quot;的核心;&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h2&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;linux-网络设备与隔离基础&#34;&gt;Linux 网络设备与隔离基础&lt;/h2&gt;
+&lt;h3 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h3&gt;
 &lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
     </item>
   </channel>
