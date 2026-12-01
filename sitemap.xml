@@ -2,9 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.whoami-wesleyyou.top/tags/bluefield/</loc>
-    <lastmod>2026-11-05T20:00:00+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/categories/</loc>
     <lastmod>2026-11-05T20:00:00+08:00</lastmod>
   </url><url>
@@ -179,9 +176,6 @@
     <loc>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</loc>
     <lastmod>2026-06-20T14:30:00+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/chubby/</loc>
-    <lastmod>2026-06-10T00:22:06+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</loc>
     <lastmod>2026-06-10T00:22:06+08:00</lastmod>
   </url><url>
@@ -191,10 +185,10 @@
     <loc>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</loc>
     <lastmod>2026-06-09T22:57:07+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/go/</loc>
+    <loc>https://www.whoami-wesleyyou.top/tags/cyber_security/</loc>
     <lastmod>2026-05-31T18:10:00+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/security/</loc>
+    <loc>https://www.whoami-wesleyyou.top/tags/go/</loc>
     <lastmod>2026-05-31T18:10:00+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/vpn/</loc>
@@ -206,16 +200,13 @@
     <loc>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/</loc>
     <lastmod>2026-05-26T05:59:28+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/mcts/</loc>
-    <lastmod>2026-05-26T05:59:28+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/reinforcement_learning/</loc>
     <lastmod>2026-05-26T05:59:28+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/search/</loc>
     <lastmod>2026-05-26T05:59:28+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/os/</loc>
+    <loc>https://www.whoami-wesleyyou.top/tags/operating_system/</loc>
     <lastmod>2026-05-25T00:00:00+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/power-management/</loc>
@@ -299,9 +290,6 @@
     <loc>https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/</loc>
     <lastmod>2025-10-06T13:07:17+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/operating_system/</loc>
-    <lastmod>2025-10-06T13:07:17+08:00</lastmod>
-  </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/</loc>
     <lastmod>2025-10-02T21:43:37+08:00</lastmod>
   </url><url>
@@ -342,9 +330,6 @@
     <lastmod>2025-09-15T17:12:02+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/</loc>
-    <lastmod>2025-09-15T14:27:17+08:00</lastmod>
-  </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/sql/</loc>
     <lastmod>2025-09-15T14:27:17+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/</loc>
@@ -399,9 +384,6 @@
     <lastmod>2025-05-12T22:03:24+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/</loc>
-    <lastmod>2025-04-02T16:45:08+08:00</lastmod>
-  </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/cyber_security/</loc>
     <lastmod>2025-04-02T16:45:08+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/</loc>

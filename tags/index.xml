@@ -9,13 +9,6 @@
     <lastBuildDate>Thu, 05 Nov 2026 20:00:00 +0800</lastBuildDate>
     <atom:link href="https://www.whoami-wesleyyou.top/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Bluefield</title>
-      <link>https://www.whoami-wesleyyou.top/tags/bluefield/</link>
-      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/bluefield/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Dpdk</title>
       <link>https://www.whoami-wesleyyou.top/tags/dpdk/</link>
       <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
@@ -247,17 +240,17 @@
       <description></description>
     </item>
     <item>
-      <title>Chubby</title>
-      <link>https://www.whoami-wesleyyou.top/tags/chubby/</link>
-      <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/chubby/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Etcd</title>
       <link>https://www.whoami-wesleyyou.top/tags/etcd/</link>
       <pubDate>Tue, 09 Jun 2026 22:57:07 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/tags/etcd/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cyber_security</title>
+      <link>https://www.whoami-wesleyyou.top/tags/cyber_security/</link>
+      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/cyber_security/</guid>
       <description></description>
     </item>
     <item>
@@ -268,24 +261,10 @@
       <description></description>
     </item>
     <item>
-      <title>Security</title>
-      <link>https://www.whoami-wesleyyou.top/tags/security/</link>
-      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/security/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Vpn</title>
       <link>https://www.whoami-wesleyyou.top/tags/vpn/</link>
       <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/tags/vpn/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Mcts</title>
-      <link>https://www.whoami-wesleyyou.top/tags/mcts/</link>
-      <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/mcts/</guid>
       <description></description>
     </item>
     <item>
@@ -303,10 +282,10 @@
       <description></description>
     </item>
     <item>
-      <title>Os</title>
-      <link>https://www.whoami-wesleyyou.top/tags/os/</link>
+      <title>Operating_system</title>
+      <link>https://www.whoami-wesleyyou.top/tags/operating_system/</link>
       <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/os/</guid>
+      <guid>https://www.whoami-wesleyyou.top/tags/operating_system/</guid>
       <description></description>
     </item>
     <item>
@@ -359,13 +338,6 @@
       <description></description>
     </item>
     <item>
-      <title>Operating_system</title>
-      <link>https://www.whoami-wesleyyou.top/tags/operating_system/</link>
-      <pubDate>Mon, 06 Oct 2025 13:07:17 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/operating_system/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Schedule</title>
       <link>https://www.whoami-wesleyyou.top/tags/schedule/</link>
       <pubDate>Tue, 30 Sep 2025 21:23:07 +0800</pubDate>
@@ -380,24 +352,10 @@
       <description></description>
     </item>
     <item>
-      <title>Sql</title>
-      <link>https://www.whoami-wesleyyou.top/tags/sql/</link>
-      <pubDate>Mon, 15 Sep 2025 14:27:17 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/sql/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>System_failure</title>
       <link>https://www.whoami-wesleyyou.top/tags/system_failure/</link>
       <pubDate>Sun, 01 Jun 2025 17:16:15 +0800</pubDate>
       <guid>https://www.whoami-wesleyyou.top/tags/system_failure/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Cyber_security</title>
-      <link>https://www.whoami-wesleyyou.top/tags/cyber_security/</link>
-      <pubDate>Wed, 02 Apr 2025 16:45:08 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/tags/cyber_security/</guid>
       <description></description>
     </item>
     <item>
