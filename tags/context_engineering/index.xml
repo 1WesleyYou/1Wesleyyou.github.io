@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Context_engineering on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/context_engineering/</link>
+    <description>Recent content in Context_engineering on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 16 Jun 2026 09:49:17 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/context_engineering/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Effective context engineering for AI agents</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/</link>
+      <pubDate>Tue, 16 Jun 2026 09:49:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语速查 / 黑称&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;context&lt;/strong&gt;: 从 LLM 采样时塞进窗口的那一整坨 token —— system prompt, tools, MCP, 外部数据, message history 全算在内;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;attention budget&lt;/strong&gt;: 模型的 &amp;ldquo;注意力预算&amp;rdquo;, 每多塞一个 token 就从里面扣一点, 不是免费的;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;context rot&lt;/strong&gt;: context 越长, 模型越记不住前面说过啥 —— &amp;ldquo;上下文腐烂&amp;rdquo;, 每个模型都有这毛病;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;just-in-time&lt;/strong&gt;: 不在 inference 前把数据全嚼碎喂进去, 而是让 agent 攥着轻量标识 (文件路径, query, 链接), 运行时按需 &lt;strong&gt;拉回&lt;/strong&gt; 数据;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;progressive disclosure&lt;/strong&gt;: agent 靠探索一点点把相关 context 挖出来 —— 文件大小暗示复杂度, 命名暗示用途, 时间戳暗示新鲜度;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;compaction&lt;/strong&gt;: context 快满时, 把对话 &lt;strong&gt;压&lt;/strong&gt; 成摘要, 拿摘要开一个新窗口接着跑;&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;前置直觉-为什么-context-越长反而越笨&#34;&gt;前置直觉: 为什么 context 越长反而越笨&lt;/h2&gt;
+&lt;p&gt;先讲个最朴素的画面: 人塞太多东西进脑子也会断片; LLM 一模一样;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

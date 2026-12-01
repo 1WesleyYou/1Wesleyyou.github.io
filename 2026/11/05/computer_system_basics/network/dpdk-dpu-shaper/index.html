@@ -1,227 +1,317 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>DPDK 模拟物理网卡实现 | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G &#x2F; 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了. 起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢">
-<meta property="og:type" content="article">
-<meta property="og:title" content="DPDK 模拟物理网卡实现">
-<meta property="og:url" content="http://example.com/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G &#x2F; 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了. 起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2026-11-05T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-05T21:37:23.372Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="network">
-<meta property="article:tag" content="dpdk">
-<meta property="article:tag" content="rdma">
-<meta property="article:tag" content="bluefield">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'DPDK 模拟物理网卡实现',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-11-06 05:37:23'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>DPDK 模拟物理网卡实现 | Yuchen You</title>
+<meta name="keywords" content="network, dpdk, rdma, bluefield">
+<meta name="description" content="这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.
+起因: VF 限速是个假的 25G
+实验要模拟 &ldquo;某个节点网卡变慢了&rdquo; (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="DPDK 模拟物理网卡实现">
+  <meta property="og:description" content="这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.
+起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-05T20:00:00+08:00">
+    <meta property="article:modified_time" content="2026-11-05T20:00:00+08:00">
+    <meta property="article:tag" content="Network">
+    <meta property="article:tag" content="Dpdk">
+    <meta property="article:tag" content="Rdma">
+    <meta property="article:tag" content="Bluefield">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DPDK 模拟物理网卡实现">
+  <meta name="twitter:description" content="这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.
+起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "DPDK 模拟物理网卡实现",
+      "item": "https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DPDK 模拟物理网卡实现",
+  "name": "DPDK 模拟物理网卡实现",
+  "description": "这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.\n起因: VF 限速是个假的 25G 实验要模拟 \u0026ldquo;某个节点网卡变慢了\u0026rdquo; (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.\n",
+  "keywords": [
+    "network", "dpdk", "rdma", "bluefield"
+  ],
+  "articleBody": "这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 dpu_shaper, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: 把限速从网卡里搬出来以后, 发送方就看不见它了.\n起因: VF 限速是个假的 25G 实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 max_tx_rate, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.\nNCCL 每一步之间恰好有几百微秒的空档, 25G 下空 356 µs 就攒出约 1 MB, 正好够下一个 1 MiB 的 step 整块冲出去. 于是 “25G 的慢节点” 每一步都在用 98G 发, 这 straggler 比健康节点还快.\n试过挂一条背景填充流去填空档, 也只能把 burst 压低, 做不到逐包严格. 真实的网线物理上就不可能超速, 要模拟它, 限速只能挪到网卡外面, 逐帧做.\nDPDK 是什么 BF2 不只是网卡, 它是 DPU: 卡上自带 8 个 Cortex-A72, 跑完整的 Linux. 切到 DPU 模式后, 主机上每个 VF 在 Arm 侧都有一个代表端口 (representor), VF 发的帧可以先交给 Arm, 由 Arm 决定什么时候上线. Arm 上做转发可以用内核 tc, 但 A72 的内核转发扛不住几十 G 的 RoCE, 所以选了 DPDK.\n一句话: DPDK 把网卡驱动搬到用户态, 用一个独占的核死循环轮询网卡, 绕开内核协议栈. 内核收一个包要过中断, 分配 sk_buff, 协议栈, 拷贝, 系统调用; DPDK 让网卡 DMA 直接把帧写进用户态内存池, 应用拿到的是指针.\n概念 是什么 EAL (rte_eal_init) 程序第一件事. 解析 -l 0-5 这类参数, 绑核, 映射大页, 探测网卡 lcore 被钉死在某个核上的线程, 约定这个核不干别的 hugepage + mbuf pool 帧放在大页上的预分配内存池里, 收发只借还, 不 malloc, 网卡直接 DMA PMD (mlx5) 用户态驱动. mlx5 和内核驱动共存 (bifurcated), 不用把网卡从内核解绑 rx_burst / tx_burst 一次收发一批帧, 所有 DPDK 主循环都长这样 rte_flow 往网卡硬件写匹配规则 representor DPU 模式下 Arm 侧代表主机 VF 的端口, 用 -a ,representor=vf[0-4] 打开 DPDK 只管把包高效地搬进搬出, 不带协议栈. 官方也没有 Rust 接口, 所以老老实实写 C.\ndpu_shaper 的设计 TX 方向的每一帧先绕进 Arm 内存, 按一根虚拟网线的时钟出队再上线; RX 方向不整形, 用 eSwitch 的 transfer rule 按目的 MAC 直接送到 VF, 不碰 Arm CPU.\n虚拟网线就是每个 VF 一个 next_free_ps (这根线下次空闲的时刻), 每帧占用 (len + 24 B) x 8 / rate 的线时间 (24 B = FCS + 前导码 + 帧间隙), 出发时刻 = max(线空闲时刻, 帧到达时刻). 和 token bucket 的本质区别: 线空着的时候什么也攒不下.\nshaper.c 不依赖 DPDK, 可以单独单测. 主循环每次 poll:\nuint16_t n = rte_eth_rx_burst(p-\u003ecfg.port, 0, pkts, want); // want = 队列剩余空间 uint64_t now = now_ps(); // rx 返回后才读时钟 for (uint16_t i = 0; i \u003c n; i++) shaper_enqueue(\u0026p-\u003esh, pkts[i], rte_pktmbuf_pkt_len(pkts[i]), flow_of(pkts[i]), now); // flow = RoCE dst QP uint32_t k = shaper_peek_due(\u0026p-\u003esh, now, due, BURST); // 只看, 不动时钟 uint16_t sent = send_in_order(due, k, p-\u003ecfg.egress, txq); shaper_commit(\u0026p-\u003esh, now, sent); // 网卡收了几个才提交几个 tx_burst 可能只收下一部分, 所以 peek / commit 分开: 没收的帧留在队头, 时钟只为真正发出去的帧前进. 队列满了就少收, 积压留在网卡 RX ring 里, 整形器自己不主动丢包.\nBug 1: NCCL 直接冻住 切到 DPU 模式, perftest 跑整形一切完美, 换 NCCL 以后 64 KiB 的 AllReduce 要 137.6 ms, 基本等于死了.\n三个根因叠在一起:\nECE. NCCL 建连接时和对端协商 ECE, QP 因此用上固件基于 RTT 的拥塞控制. RTT 探测包也绕 Arm 的软件队列, RTT 虚高, 固件以为网络堵死, 把 QP 压到最低速. perftest 不协商 ECE 所以测不出来. NCCL_IB_ECE_ENABLE=0 后 137.6 ms 变 0.26 ms. 一个 VF 一条 FIFO. VF 把所有 QP 的数据一口气倒进 Arm, 几十字节的 ACK / CTS 排在别的 QP 几 MB 后面, 5.6 µs 变 1187 µs. 真网卡按 QP 仲裁, shaper 也照做: 64 个子队列按目的 QP 分流, 逐帧轮转, 共用一根线的时钟. ACK 回到 7.2 µs. RX ring 太小. 1024 帧, VF 一波 burst 就溢出, 丢包触发重传. 加到网卡上限 32768. 修完后对称 ring 抖动只有 0.2%. 但 Arm 软件转发总共只扛约 40 Gb/s, 一个节点 3 个 rank, 每个 rank 只能降到 10G.\nBug 2: 发送方看不见中间盒 真网卡的发送调度器就在 QP 旁边, 现在它变成了 QP 看不见的软件盒子, 带来两个问题.\n没法反压 先把一个帧从 NCCL 到线上要排的队列摆出来:\nNCCL QP 的 SQ (主机内存): ibv_post_send 贴进来的 WQE, 数据还在 GPU 里. 由 VF 的发送调度器消费. representor 的 RX 环 (Arm 内存, 32768 个描述符): VF 已经 “发出”, eSwitch 送到了 Arm, 但 dpu_shaper 还没 rx_burst 收走的帧. shaper 队列 (Arm 内存, 262144 帧): 收进来了, 在等虚拟线上自己的出发时刻. uplink 的 TX 环: tx_burst 交给网卡, 以物理线速发出. shaper 按 10G 往里放, 所以它几乎是空的. 注意 1 和 2 之间, 2 和 3 之间的两个箭头, 方向一样, 驱动方式却不一样:\n箭头 A 是 “推”. VF 不归 DPDK 管, 它的调度器只看 tx_max 阀门 (20G) 和 eSwitch 的内部带宽 (约 100G), 完全不知道 Arm 那边满没满. 箭头 B 是 “拉”. dpu_shaper 在 Arm 上 rx_burst, 一块 Arm 收包合计只有约 40G, node0 上 3 个 VF 各推 20G 就是 60G. 这里有一个很朴素的上下游模型: 上游速度 \u003e 下游速度时, 多出来的数据只能去两个地方, 要么反压 (让上游停下来等, 数据留在上游), 要么丢. 中间加队列只能推迟这个选择, 不能消灭它.\n拿这个模型对一下:\n3 到 2 之间有反压: shaper 队列满了就少收, 积压退回 RX 环. 2 到 1 之间没有: RX 环的空 mbuf 用光时, eSwitch 不会让 VF 暂停 (PFC / PAUSE 只管物理口和交换机之间那一跳, 管不到网卡内部), 新来的帧没地方放, 网卡直接丢, 记作 imissed. 真网卡为什么没这个问题? 因为它的调度器是按线速去 SQ 拉活的, 线忙就不拉, 积压天然停在 SQ 里, 是 “还没发”. 我们的 VF 把积压搬进了 Arm, 变成了 “发了但没上线”, 于是同样的速度差在真网卡上是反压, 在这里就是丢包. RoCE RC 是 go-back-N, 丢一帧整窗重传, 上万帧就是几百 ms.\n能用的手段只剩在箭头 A 的起点用 tx_max 猜一个够低的速度, 开小了每步进 Arm 太慢, ring 慢 6%; 开大了接着丢, 而且阀门自己也是 token bucket. 最后 40 MiB 以下的 buffer 靠加大 shaper 队列修好 (Arm 总有地方放, 丢包只剩 Arm 收不动这一种原因), 80 MiB 那一档仍会随机丢, 只认 0 丢包的运行.\n假重传 buffer 一大, 慢节点就比模型多发 10-38% 字节, 但 VF 上 RDMA 错误计数全是 0. 原因是 NCCL_IB_TIMEOUT=6 的 ACK 超时只有约 268 µs, 而 MB 级的写在 shaper 里要排毫秒级, ACK 只是来晚了, 网卡却重传整段 (VF 上没有重传计数器, 所以看不出来). 改成 14 (约 67 ms) 后多发的字节消失, 还快了 20%.\nBug 3: 追赶深度给多少都不对 shaper 能用了, 但裸 RDMA 跑 10G 只有 9.18G, ring 只到理想时间的 1.17 倍.\n原设计里空闲后线最多领先现实 depth = 2 帧, 本意是不攒额度. 但 Arm 轮询偶尔晚到, 这段时间帧其实已经到了, 真线早就发出去了, shaper 却只许追回 2 帧, 剩下的线时间永久丢失.\n把 depth 加到 16 帧, 线速跑满了, 但空闲后先冲到 18.9G, 等于在 shaper 里重新发明 token bucket, 否掉. 最终给每帧盖到达时间戳, 出发时刻改成:\nstart = max(next_free, arrive, now - 64 帧) 卡顿期间已到达的帧可以补发 (真线这时本来就在发它们), 累计发出量永远不超过一根真线面对同样到达序列的量; 线空着时没有帧到达, 也就攒不出额度 (空闲后实测 9.55G); now - 64 帧 只防 Arm 卡太久一下子放太多. 结果裸 RDMA 9.80G 满速, ring 1.172 倍降到 1.005 倍. 代价是旧 shaper 上的好几个结论其实来自 ring 被拖慢, 全部作废重做.\nBug 4: 两个 QP 撞进同一个子队列 跑 MSCCL++ 时, 同一配置一会儿快一会儿慢 (双峰), 慢的时候伴随上千个重复包, Arm 丢帧却一直是 0.\n问题出在 bug 1 的子队列: 编号 = (目的 QP + 1) % 64, 两个 QP 号差 64 的倍数就撞进同一个 FIFO, 几十字节的原子回执排在别人几 MB 后面. 流水线等回执就慢了, 回执迟到又让网卡自适应重传误判, 出现重复包. QP 号每次运行都变, 撞不撞看运气, 所以是双峰.\n验证方法是用 loopback perftest QP 先占掉 QP 号, 把 NCCL 的 QP 固定成一组必撞的组合交替 A/B: 旧版 8 次全慢, 新版全快; 故意改成 key % 4 让它多撞, 直接慢到 1.3-1.5 倍. 修法是每个 key 独占一个子队列, 空了才让给别人, 同时积压超过 64 个 key 才退回取模. 真网卡本来就按 QP 仲裁, 这只是让 shaper 更像真网卡.\n回头看 四个 bug 的根是同一个: 限速从网卡调度器搬到了发送方看不见的软件中间盒. 于是 RTT 被拉长 (ECE, ACK 超时), 没有反压 (丢包), QP 仲裁得自己重写 (FIFO, 子队列冲突).\n修的时候一直用同一把尺子: 一块真实的物理网卡会怎么做. 没有突发额度, 发送调度器不丢包, 按 QP 仲裁. 每次改动都是补 shaper 和真网卡的差距, 不是为了让某个算法跑得更快, 反过来为了结果好看去调 shaper 就是作弊. shaper 每改一次, 旧数据整体作废.\n还没收尾的: 80 MiB buffer 的随机丢包没查清; 按目的 IP 限速, 运行时改速率, 在 Arm 上打 ECN 让真正的 DCQCN 降速, 这几个只讨论过没做.\n",
+  "wordCount" : "3157",
+  "inLanguage": "en",
+  "datePublished": "2026-11-05T20:00:00+08:00",
+  "dateModified": "2026-11-05T20:00:00+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">DPDK 模拟物理网卡实现</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-05T21:37:23.372Z" title="Updated 2026-11-06 05:37:23">2026-11-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/notes/">notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="DPDK 模拟物理网卡实现"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 <code>dpu_shaper</code>, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: <strong>把限速从网卡里搬出来以后, 发送方就看不见它了</strong>.</p>
-<h2 id="起因-vf-限速是个假的-25g">起因: VF 限速是个假的 25G</h2>
-<p>实验要模拟 “某个节点网卡变慢了” (straggler). 最省事的做法是给它的 VF 设 <code>max_tx_rate</code>, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.</p>
-<p>NCCL 每一步之间恰好有几百微秒的空档, 25G 下空 356 µs 就攒出约 1 MB, 正好够下一个 1 MiB 的 step 整块冲出去. 于是 “25G 的慢节点” 每一步都在用 98G 发, <s>这 straggler 比健康节点还快</s>.</p>
-<p><img src="/images/dpu-shaper-bucket.png" alt="dpu-shaper-bucket.png"></p>
+    <h1 class="post-title entry-hint-parent">
+      DPDK 模拟物理网卡实现
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-11-05T20:00:00+08:00'>2026-11-05</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#%e8%b5%b7%e5%9b%a0-vf-%e9%99%90%e9%80%9f%e6%98%af%e4%b8%aa%e5%81%87%e7%9a%84-25g" aria-label="起因: VF 限速是个假的 25G">起因: VF 限速是个假的 25G</a></li>
+            <li>
+                <a href="#dpdk-%e6%98%af%e4%bb%80%e4%b9%88" aria-label="DPDK 是什么">DPDK 是什么</a></li>
+            <li>
+                <a href="#dpu_shaper-%e7%9a%84%e8%ae%be%e8%ae%a1" aria-label="dpu_shaper 的设计">dpu_shaper 的设计</a></li>
+            <li>
+                <a href="#bug-1-nccl-%e7%9b%b4%e6%8e%a5%e5%86%bb%e4%bd%8f" aria-label="Bug 1: NCCL 直接冻住">Bug 1: NCCL 直接冻住</a></li>
+            <li>
+                <a href="#bug-2-%e5%8f%91%e9%80%81%e6%96%b9%e7%9c%8b%e4%b8%8d%e8%a7%81%e4%b8%ad%e9%97%b4%e7%9b%92" aria-label="Bug 2: 发送方看不见中间盒">Bug 2: 发送方看不见中间盒</a><ul>
+                    
+            <li>
+                <a href="#%e6%b2%a1%e6%b3%95%e5%8f%8d%e5%8e%8b" aria-label="没法反压">没法反压</a></li>
+            <li>
+                <a href="#%e5%81%87%e9%87%8d%e4%bc%a0" aria-label="假重传">假重传</a></li></ul>
+            </li>
+            <li>
+                <a href="#bug-3-%e8%bf%bd%e8%b5%b6%e6%b7%b1%e5%ba%a6%e7%bb%99%e5%a4%9a%e5%b0%91%e9%83%bd%e4%b8%8d%e5%af%b9" aria-label="Bug 3: 追赶深度给多少都不对">Bug 3: 追赶深度给多少都不对</a></li>
+            <li>
+                <a href="#bug-4-%e4%b8%a4%e4%b8%aa-qp-%e6%92%9e%e8%bf%9b%e5%90%8c%e4%b8%80%e4%b8%aa%e5%ad%90%e9%98%9f%e5%88%97" aria-label="Bug 4: 两个 QP 撞进同一个子队列">Bug 4: 两个 QP 撞进同一个子队列</a></li>
+            <li>
+                <a href="#%e5%9b%9e%e5%a4%b4%e7%9c%8b" aria-label="回头看">回头看</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 <code>dpu_shaper</code>, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: <strong>把限速从网卡里搬出来以后, 发送方就看不见它了</strong>.</p>
+<h2 id="起因-vf-限速是个假的-25g">起因: VF 限速是个假的 25G<a hidden class="anchor" aria-hidden="true" href="#起因-vf-限速是个假的-25g">#</a></h2>
+<p>实验要模拟 &ldquo;某个节点网卡变慢了&rdquo; (straggler). 最省事的做法是给它的 VF 设 <code>max_tx_rate</code>, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.</p>
+<p>NCCL 每一步之间恰好有几百微秒的空档, 25G 下空 356 µs 就攒出约 1 MB, 正好够下一个 1 MiB 的 step 整块冲出去. 于是 &ldquo;25G 的慢节点&rdquo; 每一步都在用 98G 发, <del>这 straggler 比健康节点还快</del>.</p>
+<p><img alt="dpu-shaper-bucket.png" loading="lazy" src="/images/dpu-shaper-bucket.png"></p>
 <p>试过挂一条背景填充流去填空档, 也只能把 burst 压低, 做不到逐包严格. 真实的网线物理上就不可能超速, 要模拟它, 限速只能挪到网卡外面, 逐帧做.</p>
-<h2 id="dpdk-是什么">DPDK 是什么</h2>
+<h2 id="dpdk-是什么">DPDK 是什么<a hidden class="anchor" aria-hidden="true" href="#dpdk-是什么">#</a></h2>
 <p>BF2 不只是网卡, 它是 DPU: 卡上自带 8 个 Cortex-A72, 跑完整的 Linux. 切到 DPU 模式后, 主机上每个 VF 在 Arm 侧都有一个代表端口 (representor), VF 发的帧可以先交给 Arm, 由 Arm 决定什么时候上线. Arm 上做转发可以用内核 <code>tc</code>, 但 A72 的内核转发扛不住几十 G 的 RoCE, 所以选了 DPDK.</p>
 <p>一句话: <strong>DPDK 把网卡驱动搬到用户态, 用一个独占的核死循环轮询网卡, 绕开内核协议栈.</strong> 内核收一个包要过中断, 分配 <code>sk_buff</code>, 协议栈, 拷贝, 系统调用; DPDK 让网卡 DMA 直接把帧写进用户态内存池, 应用拿到的是指针.</p>
-<p><img src="/images/dpu-shaper-dpdk.png" alt="dpu-shaper-dpdk.png"></p>
+<p><img alt="dpu-shaper-dpdk.png" loading="lazy" src="/images/dpu-shaper-dpdk.png"></p>
 <table>
-<thead>
-<tr>
-<th>概念</th>
-<th>是什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>EAL (<code>rte_eal_init</code>)</td>
-<td>程序第一件事. 解析 <code>-l 0-5</code> 这类参数, 绑核, 映射大页, 探测网卡</td>
-</tr>
-<tr>
-<td>lcore</td>
-<td>被钉死在某个核上的线程, 约定这个核不干别的</td>
-</tr>
-<tr>
-<td>hugepage + mbuf pool</td>
-<td>帧放在大页上的预分配内存池里, 收发只借还, 不 malloc, 网卡直接 DMA</td>
-</tr>
-<tr>
-<td>PMD (mlx5)</td>
-<td>用户态驱动. mlx5 和内核驱动共存 (bifurcated), 不用把网卡从内核解绑</td>
-</tr>
-<tr>
-<td><code>rx_burst</code> / <code>tx_burst</code></td>
-<td>一次收发一批帧, 所有 DPDK 主循环都长这样</td>
-</tr>
-<tr>
-<td><code>rte_flow</code></td>
-<td>往网卡硬件写匹配规则</td>
-</tr>
-<tr>
-<td>representor</td>
-<td>DPU 模式下 Arm 侧代表主机 VF 的端口, 用 <code>-a &lt;PCI&gt;,representor=vf[0-4]</code> 打开</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>概念</th>
+					<th>是什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>EAL (<code>rte_eal_init</code>)</td>
+					<td>程序第一件事. 解析 <code>-l 0-5</code> 这类参数, 绑核, 映射大页, 探测网卡</td>
+			</tr>
+			<tr>
+					<td>lcore</td>
+					<td>被钉死在某个核上的线程, 约定这个核不干别的</td>
+			</tr>
+			<tr>
+					<td>hugepage + mbuf pool</td>
+					<td>帧放在大页上的预分配内存池里, 收发只借还, 不 malloc, 网卡直接 DMA</td>
+			</tr>
+			<tr>
+					<td>PMD (mlx5)</td>
+					<td>用户态驱动. mlx5 和内核驱动共存 (bifurcated), 不用把网卡从内核解绑</td>
+			</tr>
+			<tr>
+					<td><code>rx_burst</code> / <code>tx_burst</code></td>
+					<td>一次收发一批帧, 所有 DPDK 主循环都长这样</td>
+			</tr>
+			<tr>
+					<td><code>rte_flow</code></td>
+					<td>往网卡硬件写匹配规则</td>
+			</tr>
+			<tr>
+					<td>representor</td>
+					<td>DPU 模式下 Arm 侧代表主机 VF 的端口, 用 <code>-a &lt;PCI&gt;,representor=vf[0-4]</code> 打开</td>
+			</tr>
+	</tbody>
 </table>
 <p>DPDK 只管把包高效地搬进搬出, 不带协议栈. 官方也没有 Rust 接口, 所以老老实实写 C.</p>
-<h2 id="dpu-shaper-的设计">dpu_shaper 的设计</h2>
+<h2 id="dpu_shaper-的设计">dpu_shaper 的设计<a hidden class="anchor" aria-hidden="true" href="#dpu_shaper-的设计">#</a></h2>
 <p>TX 方向的每一帧先绕进 Arm 内存, 按一根虚拟网线的时钟出队再上线; RX 方向不整形, 用 eSwitch 的 transfer rule 按目的 MAC 直接送到 VF, 不碰 Arm CPU.</p>
-<p><img src="/images/dpu-shaper-arch.png" alt="dpu-shaper-arch.png"></p>
+<p><img alt="dpu-shaper-arch.png" loading="lazy" src="/images/dpu-shaper-arch.png"></p>
 <p>虚拟网线就是每个 VF 一个 <code>next_free_ps</code> (这根线下次空闲的时刻), 每帧占用 <code>(len + 24 B) x 8 / rate</code> 的线时间 (24 B = FCS + 前导码 + 帧间隙), 出发时刻 = max(线空闲时刻, 帧到达时刻). 和 token bucket 的本质区别: 线空着的时候什么也攒不下.</p>
 <p><code>shaper.c</code> 不依赖 DPDK, 可以单独单测. 主循环每次 poll:</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">uint16_t</span> n = rte_eth_rx_burst(p-&gt;cfg.port, <span class="number">0</span>, pkts, want);  <span class="comment">// want = 队列剩余空间</span></span><br><span class="line"><span class="type">uint64_t</span> now = now_ps();                                     <span class="comment">// rx 返回后才读时钟</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">uint16_t</span> i = <span class="number">0</span>; i &lt; n; i++)</span><br><span class="line">  shaper_enqueue(&amp;p-&gt;sh, pkts[i], rte_pktmbuf_pkt_len(pkts[i]),</span><br><span class="line">                 flow_of(pkts[i]), now);                     <span class="comment">// flow = RoCE dst QP</span></span><br><span class="line"><span class="type">uint32_t</span> k = shaper_peek_due(&amp;p-&gt;sh, now, due, BURST);       <span class="comment">// 只看, 不动时钟</span></span><br><span class="line"><span class="type">uint16_t</span> sent = send_in_order(due, k, p-&gt;cfg.egress, txq);</span><br><span class="line">shaper_commit(&amp;p-&gt;sh, now, sent);                            <span class="comment">// 网卡收了几个才提交几个</span></span><br></pre></td></tr></table></figure>
-<p><code>tx_burst</code> 可能只收下一部分, 所以 peek / commit 分开: 没收的帧留在队头, 时钟只为真正发出去的帧前进. 队列满了就少收, 积压留在网卡 RX ring 里, 整形器自己不主动丢包.</p>
-<h2 id="bug-1-nccl-直接冻住">Bug 1: NCCL 直接冻住</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">uint16_t</span> <span class="n">n</span> <span class="o">=</span> <span class="nf">rte_eth_rx_burst</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">cfg</span><span class="p">.</span><span class="n">port</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">pkts</span><span class="p">,</span> <span class="n">want</span><span class="p">);</span>  <span class="c1">// want = 队列剩余空间
+</span></span></span><span class="line"><span class="cl"><span class="kt">uint64_t</span> <span class="n">now</span> <span class="o">=</span> <span class="nf">now_ps</span><span class="p">();</span>                                     <span class="c1">// rx 返回后才读时钟
+</span></span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="kt">uint16_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="nf">shaper_enqueue</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">sh</span><span class="p">,</span> <span class="n">pkts</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="nf">rte_pktmbuf_pkt_len</span><span class="p">(</span><span class="n">pkts</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+</span></span><span class="line"><span class="cl">                 <span class="nf">flow_of</span><span class="p">(</span><span class="n">pkts</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">now</span><span class="p">);</span>                     <span class="c1">// flow = RoCE dst QP
+</span></span></span><span class="line"><span class="cl"><span class="kt">uint32_t</span> <span class="n">k</span> <span class="o">=</span> <span class="nf">shaper_peek_due</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">sh</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">due</span><span class="p">,</span> <span class="n">BURST</span><span class="p">);</span>       <span class="c1">// 只看, 不动时钟
+</span></span></span><span class="line"><span class="cl"><span class="kt">uint16_t</span> <span class="n">sent</span> <span class="o">=</span> <span class="nf">send_in_order</span><span class="p">(</span><span class="n">due</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="o">-&gt;</span><span class="n">cfg</span><span class="p">.</span><span class="n">egress</span><span class="p">,</span> <span class="n">txq</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nf">shaper_commit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">sh</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">sent</span><span class="p">);</span>                            <span class="c1">// 网卡收了几个才提交几个
+</span></span></span></code></pre></div><p><code>tx_burst</code> 可能只收下一部分, 所以 peek / commit 分开: 没收的帧留在队头, 时钟只为真正发出去的帧前进. 队列满了就少收, 积压留在网卡 RX ring 里, 整形器自己不主动丢包.</p>
+<h2 id="bug-1-nccl-直接冻住">Bug 1: NCCL 直接冻住<a hidden class="anchor" aria-hidden="true" href="#bug-1-nccl-直接冻住">#</a></h2>
 <p>切到 DPU 模式, perftest 跑整形一切完美, 换 NCCL 以后 64 KiB 的 AllReduce 要 137.6 ms, 基本等于死了.</p>
-<p><img src="/images/dpu-shaper-bug1.png" alt="dpu-shaper-bug1.png"></p>
+<p><img alt="dpu-shaper-bug1.png" loading="lazy" src="/images/dpu-shaper-bug1.png"></p>
 <p>三个根因叠在一起:</p>
 <ol>
 <li><strong>ECE.</strong> NCCL 建连接时和对端协商 ECE, QP 因此用上固件基于 RTT 的拥塞控制. RTT 探测包也绕 Arm 的软件队列, RTT 虚高, 固件以为网络堵死, 把 QP 压到最低速. perftest 不协商 ECE 所以测不出来. <code>NCCL_IB_ECE_ENABLE=0</code> 后 137.6 ms 变 0.26 ms.</li>
@@ -229,22 +319,22 @@
 <li><strong>RX ring 太小.</strong> 1024 帧, VF 一波 burst 就溢出, 丢包触发重传. 加到网卡上限 32768.</li>
 </ol>
 <p>修完后对称 ring 抖动只有 0.2%. 但 Arm 软件转发总共只扛约 40 Gb/s, 一个节点 3 个 rank, 每个 rank 只能降到 10G.</p>
-<h2 id="bug-2-发送方看不见中间盒">Bug 2: 发送方看不见中间盒</h2>
+<h2 id="bug-2-发送方看不见中间盒">Bug 2: 发送方看不见中间盒<a hidden class="anchor" aria-hidden="true" href="#bug-2-发送方看不见中间盒">#</a></h2>
 <p>真网卡的发送调度器就在 QP 旁边, 现在它变成了 QP 看不见的软件盒子, 带来两个问题.</p>
-<p><img src="/images/dpu-shaper-bug2.png" alt="dpu-shaper-bug2.png"></p>
-<h3 id="没法反压">没法反压</h3>
+<p><img alt="dpu-shaper-bug2.png" loading="lazy" src="/images/dpu-shaper-bug2.png"></p>
+<h3 id="没法反压">没法反压<a hidden class="anchor" aria-hidden="true" href="#没法反压">#</a></h3>
 <p>先把一个帧从 NCCL 到线上要排的队列摆出来:</p>
-<p><img src="/images/dpu-shaper-queues.png" alt="dpu-shaper-queues.png"></p>
+<p><img alt="dpu-shaper-queues.png" loading="lazy" src="/images/dpu-shaper-queues.png"></p>
 <ol>
 <li><strong>NCCL QP 的 SQ</strong> (主机内存): <code>ibv_post_send</code> 贴进来的 WQE, 数据还在 GPU 里. 由 VF 的发送调度器消费.</li>
-<li><strong>representor 的 RX 环</strong> (Arm 内存, 32768 个描述符): VF 已经 “发出”, eSwitch 送到了 Arm, 但 dpu_shaper 还没 <code>rx_burst</code> 收走的帧.</li>
+<li><strong>representor 的 RX 环</strong> (Arm 内存, 32768 个描述符): VF 已经 &ldquo;发出&rdquo;, eSwitch 送到了 Arm, 但 dpu_shaper 还没 <code>rx_burst</code> 收走的帧.</li>
 <li><strong>shaper 队列</strong> (Arm 内存, 262144 帧): 收进来了, 在等虚拟线上自己的出发时刻.</li>
 <li><strong>uplink 的 TX 环</strong>: <code>tx_burst</code> 交给网卡, 以物理线速发出. shaper 按 10G 往里放, 所以它几乎是空的.</li>
 </ol>
 <p>注意 1 和 2 之间, 2 和 3 之间的两个箭头, 方向一样, 驱动方式却不一样:</p>
 <ul>
-<li><strong>箭头 A 是 “推”.</strong> VF 不归 DPDK 管, 它的调度器只看 <code>tx_max</code> 阀门 (20G) 和 eSwitch 的内部带宽 (约 100G), 完全不知道 Arm 那边满没满.</li>
-<li><strong>箭头 B 是 “拉”.</strong> dpu_shaper 在 Arm 上 <code>rx_burst</code>, 一块 Arm 收包合计只有约 40G, node0 上 3 个 VF 各推 20G 就是 60G.</li>
+<li><strong>箭头 A 是 &ldquo;推&rdquo;.</strong> VF 不归 DPDK 管, 它的调度器只看 <code>tx_max</code> 阀门 (20G) 和 eSwitch 的内部带宽 (约 100G), 完全不知道 Arm 那边满没满.</li>
+<li><strong>箭头 B 是 &ldquo;拉&rdquo;.</strong> dpu_shaper 在 Arm 上 <code>rx_burst</code>, 一块 Arm 收包合计只有约 40G, node0 上 3 个 VF 各推 20G 就是 60G.</li>
 </ul>
 <p>这里有一个很朴素的上下游模型: <strong>上游速度 &gt; 下游速度时, 多出来的数据只能去两个地方, 要么反压 (让上游停下来等, 数据留在上游), 要么丢.</strong> 中间加队列只能推迟这个选择, 不能消灭它.</p>
 <p>拿这个模型对一下:</p>
@@ -252,24 +342,191 @@
 <li>3 到 2 之间有反压: shaper 队列满了就少收, 积压退回 RX 环.</li>
 <li>2 到 1 之间没有: RX 环的空 mbuf 用光时, eSwitch 不会让 VF 暂停 (PFC / PAUSE 只管物理口和交换机之间那一跳, 管不到网卡内部), 新来的帧没地方放, 网卡直接丢, 记作 <code>imissed</code>.</li>
 </ul>
-<p>真网卡为什么没这个问题? 因为它的调度器是按线速去 SQ <strong>拉</strong>活的, 线忙就不拉, 积压天然停在 SQ 里, 是 “还没发”. 我们的 VF 把积压搬进了 Arm, 变成了 “发了但没上线”, 于是同样的速度差在真网卡上是反压, 在这里就是丢包. RoCE RC 是 go-back-N, 丢一帧整窗重传, 上万帧就是几百 ms.</p>
-<p>能用的手段只剩在箭头 A 的起点用 <code>tx_max</code> 猜一个够低的速度, 开小了每步进 Arm 太慢, ring 慢 6%; 开大了接着丢, <s>而且阀门自己也是 token bucket</s>. 最后 40 MiB 以下的 buffer 靠加大 shaper 队列修好 (Arm 总有地方放, 丢包只剩 Arm 收不动这一种原因), 80 MiB 那一档仍会随机丢, 只认 0 丢包的运行.</p>
-<h3 id="假重传">假重传</h3>
+<p>真网卡为什么没这个问题? 因为它的调度器是按线速去 SQ <strong>拉</strong>活的, 线忙就不拉, 积压天然停在 SQ 里, 是 &ldquo;还没发&rdquo;. 我们的 VF 把积压搬进了 Arm, 变成了 &ldquo;发了但没上线&rdquo;, 于是同样的速度差在真网卡上是反压, 在这里就是丢包. RoCE RC 是 go-back-N, 丢一帧整窗重传, 上万帧就是几百 ms.</p>
+<p>能用的手段只剩在箭头 A 的起点用 <code>tx_max</code> 猜一个够低的速度, 开小了每步进 Arm 太慢, ring 慢 6%; 开大了接着丢, <del>而且阀门自己也是 token bucket</del>. 最后 40 MiB 以下的 buffer 靠加大 shaper 队列修好 (Arm 总有地方放, 丢包只剩 Arm 收不动这一种原因), 80 MiB 那一档仍会随机丢, 只认 0 丢包的运行.</p>
+<h3 id="假重传">假重传<a hidden class="anchor" aria-hidden="true" href="#假重传">#</a></h3>
 <p>buffer 一大, 慢节点就比模型多发 10-38% 字节, 但 VF 上 RDMA 错误计数全是 0. 原因是 <code>NCCL_IB_TIMEOUT=6</code> 的 ACK 超时只有约 268 µs, 而 MB 级的写在 shaper 里要排毫秒级, ACK 只是来晚了, 网卡却重传整段 (VF 上没有重传计数器, 所以看不出来). 改成 14 (约 67 ms) 后多发的字节消失, 还快了 20%.</p>
-<h2 id="bug-3-追赶深度给多少都不对">Bug 3: 追赶深度给多少都不对</h2>
+<h2 id="bug-3-追赶深度给多少都不对">Bug 3: 追赶深度给多少都不对<a hidden class="anchor" aria-hidden="true" href="#bug-3-追赶深度给多少都不对">#</a></h2>
 <p>shaper 能用了, 但裸 RDMA 跑 10G 只有 9.18G, ring 只到理想时间的 1.17 倍.</p>
 <p>原设计里空闲后线最多领先现实 <code>depth</code> = 2 帧, 本意是不攒额度. 但 Arm 轮询偶尔晚到, 这段时间帧其实已经到了, 真线早就发出去了, shaper 却只许追回 2 帧, 剩下的线时间永久丢失.</p>
-<p><img src="/images/dpu-shaper-bug3.png" alt="dpu-shaper-bug3.png"></p>
+<p><img alt="dpu-shaper-bug3.png" loading="lazy" src="/images/dpu-shaper-bug3.png"></p>
 <p>把 depth 加到 16 帧, 线速跑满了, 但空闲后先冲到 18.9G, 等于在 shaper 里重新发明 token bucket, 否掉. 最终给每帧盖到达时间戳, 出发时刻改成:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">start = max(next_free, arrive, now - 64 帧)</span><br></pre></td></tr></table></figure>
-<p>卡顿期间已到达的帧可以补发 (真线这时本来就在发它们), 累计发出量永远不超过一根真线面对同样到达序列的量; 线空着时没有帧到达, 也就攒不出额度 (空闲后实测 9.55G); <code>now - 64 帧</code> 只防 Arm 卡太久一下子放太多. 结果裸 RDMA 9.80G 满速, ring 1.172 倍降到 1.005 倍. 代价是旧 shaper 上的好几个结论其实来自 ring 被拖慢, 全部作废重做.</p>
-<h2 id="bug-4-两个-qp-撞进同一个子队列">Bug 4: 两个 QP 撞进同一个子队列</h2>
+<pre tabindex="0"><code>start = max(next_free, arrive, now - 64 帧)
+</code></pre><p>卡顿期间已到达的帧可以补发 (真线这时本来就在发它们), 累计发出量永远不超过一根真线面对同样到达序列的量; 线空着时没有帧到达, 也就攒不出额度 (空闲后实测 9.55G); <code>now - 64 帧</code> 只防 Arm 卡太久一下子放太多. 结果裸 RDMA 9.80G 满速, ring 1.172 倍降到 1.005 倍. 代价是旧 shaper 上的好几个结论其实来自 ring 被拖慢, 全部作废重做.</p>
+<h2 id="bug-4-两个-qp-撞进同一个子队列">Bug 4: 两个 QP 撞进同一个子队列<a hidden class="anchor" aria-hidden="true" href="#bug-4-两个-qp-撞进同一个子队列">#</a></h2>
 <p>跑 MSCCL++ 时, 同一配置一会儿快一会儿慢 (双峰), 慢的时候伴随上千个重复包, Arm 丢帧却一直是 0.</p>
-<p><img src="/images/dpu-shaper-bug4.png" alt="dpu-shaper-bug4.png"></p>
+<p><img alt="dpu-shaper-bug4.png" loading="lazy" src="/images/dpu-shaper-bug4.png"></p>
 <p>问题出在 bug 1 的子队列: 编号 = (目的 QP + 1) % 64, 两个 QP 号差 64 的倍数就撞进同一个 FIFO, 几十字节的原子回执排在别人几 MB 后面. 流水线等回执就慢了, 回执迟到又让网卡自适应重传误判, 出现重复包. QP 号每次运行都变, 撞不撞看运气, 所以是双峰.</p>
 <p>验证方法是用 loopback perftest QP 先占掉 QP 号, 把 NCCL 的 QP 固定成一组必撞的组合交替 A/B: 旧版 8 次全慢, 新版全快; 故意改成 key % 4 让它多撞, 直接慢到 1.3-1.5 倍. 修法是每个 key 独占一个子队列, 空了才让给别人, 同时积压超过 64 个 key 才退回取模. 真网卡本来就按 QP 仲裁, 这只是让 shaper 更像真网卡.</p>
-<h2 id="回头看">回头看</h2>
+<h2 id="回头看">回头看<a hidden class="anchor" aria-hidden="true" href="#回头看">#</a></h2>
 <p>四个 bug 的根是同一个: 限速从网卡调度器搬到了发送方看不见的软件中间盒. 于是 RTT 被拉长 (ECE, ACK 超时), 没有反压 (丢包), QP 仲裁得自己重写 (FIFO, 子队列冲突).</p>
 <p>修的时候一直用同一把尺子: <strong>一块真实的物理网卡会怎么做.</strong> 没有突发额度, 发送调度器不丢包, 按 QP 仲裁. 每次改动都是补 shaper 和真网卡的差距, 不是为了让某个算法跑得更快, 反过来为了结果好看去调 shaper 就是作弊. shaper 每改一次, 旧数据整体作废.</p>
 <p>还没收尾的: 80 MiB buffer 的随机丢包没查清; 按目的 IP 限速, 运行时改速率, 在 Arm 上打 ECN 让真正的 DCQCN 降速, 这几个只讨论过没做.</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/">http://example.com/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/network/">network</a><a class="post-meta__tags" href="/tags/dpdk/">dpdk</a><a class="post-meta__tags" href="/tags/rdma/">rdma</a><a class="post-meta__tags" href="/tags/bluefield/">bluefield</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">MILP 与 SMT</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/10/19/computer_system_basics/network/rdma-basics/" title="RDMA 基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-19</div><div class="title">RDMA 基础</div></div></a></div><div><a href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-19</div><div class="title">NCCL 初始化与连接建立</div></div></a></div><div><a href="/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/" title="1. OSI 概述与应用层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-13</div><div class="title">1. OSI 概述与应用层</div></div></a></div><div><a href="/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/" title="2. 传输层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-13</div><div class="title">2. 传输层</div></div></a></div><div><a href="/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/" title="3. 网络层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-11</div><div class="title">3. 网络层</div></div></a></div><div><a href="/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/" title="4. 数据链路层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-04-02</div><div class="title">4. 数据链路层</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B5%B7%E5%9B%A0-vf-%E9%99%90%E9%80%9F%E6%98%AF%E4%B8%AA%E5%81%87%E7%9A%84-25g"><span class="toc-number">1.</span> <span class="toc-text">起因: VF 限速是个假的 25G</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dpdk-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">DPDK 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dpu-shaper-%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-number">3.</span> <span class="toc-text">dpu_shaper 的设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#bug-1-nccl-%E7%9B%B4%E6%8E%A5%E5%86%BB%E4%BD%8F"><span class="toc-number">4.</span> <span class="toc-text">Bug 1: NCCL 直接冻住</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#bug-2-%E5%8F%91%E9%80%81%E6%96%B9%E7%9C%8B%E4%B8%8D%E8%A7%81%E4%B8%AD%E9%97%B4%E7%9B%92"><span class="toc-number">5.</span> <span class="toc-text">Bug 2: 发送方看不见中间盒</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B2%A1%E6%B3%95%E5%8F%8D%E5%8E%8B"><span class="toc-number">5.1.</span> <span class="toc-text">没法反压</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%81%87%E9%87%8D%E4%BC%A0"><span class="toc-number">5.2.</span> <span class="toc-text">假重传</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#bug-3-%E8%BF%BD%E8%B5%B6%E6%B7%B1%E5%BA%A6%E7%BB%99%E5%A4%9A%E5%B0%91%E9%83%BD%E4%B8%8D%E5%AF%B9"><span class="toc-number">6.</span> <span class="toc-text">Bug 3: 追赶深度给多少都不对</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#bug-4-%E4%B8%A4%E4%B8%AA-qp-%E6%92%9E%E8%BF%9B%E5%90%8C%E4%B8%80%E4%B8%AA%E5%AD%90%E9%98%9F%E5%88%97"><span class="toc-number">7.</span> <span class="toc-text">Bug 4: 两个 QP 撞进同一个子队列</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E5%A4%B4%E7%9C%8B"><span class="toc-number">8.</span> <span class="toc-text">回头看</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/network/">Network</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/dpdk/">Dpdk</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/rdma/">Rdma</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/bluefield/">Bluefield</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="https://www.whoami-wesleyyou.top/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/">
+    <span class="title">Next »</span>
+    <span>MILP 与 SMT</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

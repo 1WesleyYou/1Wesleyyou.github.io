@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Distributed_sys | Yuchen You</title>
+<meta name="keywords" content="">
+<meta name="description" content="Notes on ML systems, distributed computing, and research.">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/distributed_sys/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/distributed_sys/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/distributed_sys/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/distributed_sys/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Distributed_sys">
+  <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Distributed_sys">
+  <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Distributed_sys
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ZooKeeper: 不发钥匙, 改立公告板的协调服务
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 术语别名 handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木; Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个; A-linearizability: ZooKeeper 自己定义的一致性, 写线性 &#43; 同一 client 的请求按发送序进入全局顺序 (per-client FIFO); wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline); control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发); 定位: 三家放一起, 真正的分水岭在哪 这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&#34;它们内部共识协议不一样啊, Paxos / Zab / Raft&#34;, 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 &#43; quorum commit 来护住自己那点 metadata;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-06-20T14:30:00+08:00'>2026-06-20</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to ZooKeeper: 不发钥匙, 改立公告板的协调服务" href="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">0. 分布式系统编年史: 2000-2020
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&#34;撑爆&#34;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-06-11T23:18:42+08:00'>2026-06-11</span>&nbsp;·&nbsp;<span>14 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 0. 分布式系统编年史: 2000-2020" href="https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Google Chubby: 解耦控制数据平面的分布式锁系统
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 术语别名 cell: 一个故障隔离单元, 通常 1 master &#43; 5 replica; coarse-grained lock: 粗粒度锁, 持有时间小时/天级 (典型如&#34;我是这个集群的 master&#34;), 跟毫秒级临界区互斥的 fine-grained lock 相对; advisory lock: 建议锁, 系统不强制, 靠&#34;守规矩的应用&#34;自觉遵守; safety / liveness: 安全性(“坏事永不发生”, 比如绝不脑裂) / 活性(“好事最终发生”, 比如最终能达成决定); 论文定位 Mike Burrows, “The Chubby lock service for loosely-coupled distributed systems”, OSDI 2006, Google;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-06-10T00:22:06+08:00'>2026-06-10</span>&nbsp;·&nbsp;<span>17 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Google Chubby: 解耦控制数据平面的分布式锁系统" href="https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">etcd: 把 Raft 包装成 k8s 的事实数据源
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 术语别名 etcd: 一个分布式、强一致、高可用的 KV 存储, 底层用 Raft 做共识, Go 写的, 现属 CNCF, 是 k8s 唯一的事实数据源 (source of truth); revision: etcd 集群级、全局单调递增的版本号, 每次成功的写/事务 &#43;1, 是整个 keyspace 的&#34;全局时钟&#34;; MVCC: Multi-Version Concurrency Control, 多版本并发控制, 写不覆盖旧值而是生成新版本, 让读写互不阻塞; Watch: 订阅某个 key/区间从指定 revision 起的变更, 按序、不丢地推给客户端; Lease: 带 TTL 的 key, 客户端要不断续约 (keepalive), 断了自动删, 拿来做心跳/选主; Txn: etcd 的迷你事务, If/Then/Else, 本质是基于 revision 的 CAS (compare-and-swap); compaction: 压缩, 丢弃某 revision 之前的历史版本来回收空间, 压缩点同时也是 Watch 能回放的最早边界; reconcile: 调谐, 比较&#34;期望状态&#34;和&#34;实际状态&#34;、采取动作把差距抹平的幂等操作; List-Watch: 先全量拉一次基线 (List) 再持续追增量 (Watch) 的模式, k8s informer 的核心范式; 从 Raft 到 etcd: 中间多了什么 上回书我们学完了 Raft, 知道 Raft 解决的是「一组节点如何就一条有序日志达成一致」; 它是个 replicated state machine 的框架, 但它不规定状态机到底是什么, 只保证所有副本以相同顺序看到相同的 log entry;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-06-09T22:57:07+08:00'>2026-06-09</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to etcd: 把 Raft 包装成 k8s 的事实数据源" href="https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">10. Tradeoffs btw
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>平衡的背景 利用冗余(replicas)来降低尾延迟(tail latency), 以及它和 Paxos 共识, load / sharding 之间的关系;
+核心是: 复制本来是为了容错/可用性, 但你也可以把它当成&#34;多条独立路径/多台机器&#34;的并行机会, 用来对抗偶发慢请求;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-14T17:02:26+08:00'>2025-12-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 10. Tradeoffs btw" href="https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8. Sharding, Facebook and Implementation
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分片 (Sharding) 分片是分布式系统设计中的一个关键概念, 它与复制(Replication)一起, 构成了构建大规模系统的基础;
+分片的本质与目标 分片的本质在于解决单一机器的限制和不可靠性问题,;
+复制(Replication): 通过复制数据来使机器可靠(reliable), 提高容错性; 分片(Sharding): 通过分割数据来提高机器的容量限制 (raise the machine’s limits); 分片适用于任何存储系统, 通常是通过将 键空间(key space) 分割到多个复制对(例如主/备份对)来实现; Facebook 架构中的分片应用 复制存储: 数据库在所有数据中心之间进行复制(replicated), 可以想象每个数据中心都包含一份完整的数据拷贝,; 数据库分割: 数据库被分割成多个分片(shards), 每个数据元素都属于一个特定的分片,;
+- 领导者/跟随者: 每个分片都有一个数据中心作为其领导者(leader), 其余的中心是跟随者(followers);
+- 数量: 分片的数量通常远多于(many more)数据中心的数量;
+- 负载均衡: 分片被分配到不同的数据中心以实现负载均衡(load balance); 写入和排序:
+- 对某一元素的更新操作总是发送给该元素所在分片的领导者(shard leader);
+- 分片领导者负责提供写入的排序(write ordering) 和 序列化(serialized);
+- sync: 写入 领导者的操作是同步(synchronous) 的, 当写入返回时, 对象就被持久存储了;
+- async: 领导者会将更新发送给跟随者, 但这是 异步(asynchronously) 进行的; 这种分片和异步复制的结合, 使得 Facebook 能够实现低延迟的写入, 但同时也意味着其他数据中心(跟随者)可能会看到旧值(old values), 这 不具备线性一致性;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T20:25:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>15 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. Sharding, Facebook and Implementation" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">7. Eventual Consistency
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>简单介绍 最终一致性位于一致性谱系的末端, 比线性一致性(Linearizability), 顺序一致性和因果一致性都要弱;
+如果对某一数据项不再有新的更新写入, 那么在经过一段时间后, 所有未来的读取操作都将反映最新的写入结果
+没有时间限制: 系统对收敛到一致状态所需的时间没有界限,;这个时间长短取决于通信模式的可用性(例如, 如果节点长期不通信, 收敛时间就会很长); 保证最终顺序: EC 仍然要求更新最终以相同的顺序应用到所有副本上,;这通常是通过逻辑时钟等机制来实现的, 允许更新先作为临时更新本地应用, 然后在同步时根据逻辑时间戳进行回滚和重放,; Bayou 模型 (SOSP 1995) 没有中心化存储: 所有的节点都被视为客户端,; 始终接受更新: 客户端总是接受用户发出的更新操作, 这保证了高可用性和活性; 日志记录: 所有更新都会被记录在本地日志中; 点对点同步: 客户端之间会定期进行 成对(pair-wise) 的更新交换; 临时更新: 更新通常是暂时的(tentative), 可以解决它们之间的冲突; 举例说明最终一致性 假设有一个房间日程安排应用程序(Room scheduler app running on smartphones)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T17:00:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7. Eventual Consistency" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. 从 FLP 不可能到 CAP 和 PACELC
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分布式系统的不稳定性 综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:
+故障模型 (Failure Model) 在这个模型中, 对节点和网络特性的定义如下:
+节点(Nodes): 它们可以无限期地失败; 它们在恢复时不会丢失持久状态; 对任何特定的计算, 它们都没有时间限制; 网络(Network): 网络可以丢弃 drop 或延迟 latency 消息; 消息可能被无限期地延迟; 网络也可能对消息进行重新排序; 异步模型 (Asynchronous Model) 上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 分布式事务系统与 Spanner
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分布式事务系统 Distributed Transaction 根据分布式数据库系统的类似要求, 我们设计的分布式系统要支持 ACID 准则:
+Atomicity (原子性): 事务要么全部完成, 要么全部不做; Consistency (一致性): 事务执行前后, 数据库必须处于一致状态; Isolation (隔离性): 并发执行的事务彼此隔离, 互不干扰; Durability (持久性): 一旦事务提交, 其结果是永久性的, 即使系统崩溃也不会丢失; 如何区分 Linearizability 和 Serializability? Linearizability (线性一致性): 每个操作看起来像是瞬间发生的, 并且所有的 read 都会反映已经发生的所有 write 的结果 Serializability (可串行化): 并发执行的事务的结果与某个串行执行的顺序相同 Strict Serializability: 结合了线性一致性和可串行化的概念 也就是外界看到的顺序和实际执行的顺序是一致的 Isolation 问题与二相锁 (2PL) 一个常见的 isolation 冲突问题: 两个 client 处理线程同时尝试修改一个 entry, 可能会互相影响, 在传统 OS 思路上, 应该用 mutex 来保护这个 entry; 但是这个和我们的 OS 设计有很大不同:
+回忆 482 p4 的文件系统中锁的使用: 用了读写锁来保护每个 block, 并不需要担心太多, 这是因为我们的文件系统实际上是一个 tree 结构, 而 tree 其天然就是一个 acyclic graph 结构, 也就是有向无环图, 所以其不容易产生死锁; 而如果一个数据库系统中, tuple 本身的存放并不符合一个 tree 结构, 那么就很容易产生死锁问题; 所以在分布式存储系统中, 为了解决这个 “无序上锁导致死锁” 的问题, 工程界引入了 二相锁 (Two-Phase Locking, 2PL) 的概念:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-11-28T20:55:08+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 分布式事务系统与 Spanner" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Transaction and ACID DB
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>ACID 准则 在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: ACID 准则.
+Atomicity (原子性): 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做; Consistency (一致性): 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态; Isolation (隔离性): 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见; 两个事务并发的时候不能互相冲突 Durability (持久性): 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失. 更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 Recovery 章节 并发控制的数据库系统 并发控制与隔离性的基础 事务 (Transaction): 事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能; 事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),…); 事务始于 BEGIN 命令, 止于 COMMIT(保存所有更改)或 ABORT(撤销所有更改, 如同从未执行过); 并发的动机: 允许独立事务并发执行是一种(潜在地)更好的方法; 目标是为了减少用户的响应时间和提高资源利用率/吞吐量; 隔离性 (Isolation): 是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(“as if alone”); DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发; 并发的挑战: 操作的任意交错可能导致永久不一致性(这是不好的);
+II. 调度的形式化与正确性标准 调度 (Schedule) 的正确性标准: 判断调度的正确性在于它是否等价于某种串行执行; 串行调度 (Serial Schedule): 不交错不同事务动作的调度; 等价调度 (Equivalent Schedules): 对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的; 可串行化调度 (Serializable Schedule): 等价于某些串行执行的调度; 如果每个事务都保持一致性, 则每个可串行化调度也保持一致性; 可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性; 并发控制协议: 这是 DBMS 决定来自多个事务的操作的正确交错方式的机制; 协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类; 冲突与冲突可串行化 Conflict Serializable 冲突操作 (Conflicting Operations): 实现高效等价性的形式化概念依赖于&#34;冲突&#34;操作; 两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作; 交错执行异常 (Interleaved Execution Anomalies): 读-写冲突 (R-W Conflicts): 例如, 不可重复读 (Unrepeatable Reads); 写-读冲突 (W-R Conflicts): 例如, 读取未提交数据(“脏读”, Dirty Reads); 写-写冲突 (W-W Conflicts): 例如, 覆盖未提交数据 (Overwriting Uncommitted Data); 冲突等价 (Conflict Equivalent): 两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同; 冲突可串行化 (Conflict Serializability): 调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的; 直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的; 大多数 DBMS 尝试支持冲突可串行化; 依赖图与视图可串行化 Precedence Graph 前驱图 (Precedence Graph): 用于快速判断冲突可串行化的算法; 图中的每个事务是一个节点; 判定规则: 一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题; 视图可串行化 (View Serializability): 可串行化的另一种(较弱的)概念; 视图等价 (View Equivalent): 需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变; 视图可串行化允许比冲突可串行化略多的调度, 包括&#34;盲写 (blind writes)&#34;; 实践限制: 视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化; 二相锁 2 Phase Locking (2PL) Log 日志结构 恢复 Recovery Non-Fuzzy Checkpointing 也就是最基本的 checkpointing 机制, 其步骤如下:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-11-28T16:50:38+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Transaction and ACID DB" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Consensus: Paxos Made Simple (not to me)
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 上回书我们说到, PB 复制存储的设计对比 Replicated State Machine (RSM) 有 Fault Tolerant 方向的极大优点, 也就是 RSM 在某个节点卡住的时候会导致整个系统卡顿, 因为 RSM 利用了 Lamport Clock 逻辑顺序的 握手机制来达到实际上的全局一致顺序, 如果局部卡死我们这里的握手就无法达成, 逻辑链就断掉了
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-10-16T19:22:07+08:00'>2025-10-16</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Consensus: Paxos Made Simple (not to me)" href="https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. Primary-Backup Storage System Design and Implementation (PBSSDI)
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>本文是针对 UMich EECS491 (这课抄了致敬 MIT CS 6.824) 的 project2 的设计思路和实现的总结, 也可以作为一般的 primary-backup 1-fault-tolerant distributed storage system 的设计参考.
+本文不会涉及具体的实现细节, 只会涉及一些 high-level 的设计思路 如果有 JI/GC 同学当了 IA/GSI 希望不要举报我
+Lexical Confinement: 串行逻辑链 在分布式系统的高并发请求中并不会完全像我们在单机操作系统中看到的 performance
+是最重要的, 在分布式系统中 consistency 才是最重要的, 为了避免各种不同步的分布式
+failure 导致的不一致问题以及编码实现的复杂性, 我们可以通过串行化的方式来简化
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-10-13T11:05:15+08:00'>2025-10-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Primary-Backup Storage System Design and Implementation (PBSSDI)" href="https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="https://www.whoami-wesleyyou.top/tags/distributed_sys/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

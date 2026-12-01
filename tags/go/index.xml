@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Go on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/go/</link>
+    <description>Recent content in Go on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 31 May 2026 18:10:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/go/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道</title>
+      <link>https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/</link>
+      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;这篇把两段东西并在一起读：&lt;br&gt;
+&lt;strong&gt;上半场（理论与动机）&lt;/strong&gt; 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；&lt;br&gt;
+&lt;strong&gt;下半场（动手实现）&lt;/strong&gt; 是顺着这套理论真正写起来的个人项目 &lt;code&gt;mini-vpn-go&lt;/code&gt;（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。&lt;br&gt;
+源码：&lt;code&gt;~/Desktop/tun_example/phase2/&lt;/code&gt;（仓库名是 &lt;code&gt;tun_example&lt;/code&gt;，但 Go module 是 &lt;code&gt;github.com/1WesleyYou/mini-vpn-go&lt;/code&gt;）。&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+    </item>
+  </channel>
+</rss>

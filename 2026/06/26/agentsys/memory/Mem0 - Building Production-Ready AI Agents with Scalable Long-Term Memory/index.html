@@ -1,198 +1,287 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="[!Mem0 记忆管线的黑话]  extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD &#x2F; UPDATE &#x2F; DELETE &#x2F; NOOP Ω\OmegaΩ: extraction 吐出的候选记忆集合 SSS: 异步刷新的全局对话摘要, 提供&quot;远景&quot; tool call: LLM">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory">
-<meta property="og:url" content="http://example.com/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="[!Mem0 记忆管线的黑话]  extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD &#x2F; UPDATE &#x2F; DELETE &#x2F; NOOP Ω\OmegaΩ: extraction 吐出的候选记忆集合 SSS: 异步刷新的全局对话摘要, 提供&quot;远景&quot; tool call: LLM">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2026-06-25T19:09:58.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.059Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="agentsys">
-<meta property="article:tag" content="memory_management">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory | Yuchen You</title>
+<meta name="keywords" content="agentsys, memory_management">
+<meta name="description" content="
+    Mem0 记忆管线的黑话
     
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步
+update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP
+$\Omega$: extraction 吐出的候选记忆集合
+$S$: 异步刷新的全局对话摘要, 提供&quot;远景&quot;
+tool call: LLM 自己选操作并执行的 function-calling 接口
+Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体
+
+  Mem0 在 memory 光谱里的位置
+agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory">
+  <meta property="og:description" content="Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-06-26T03:09:58+08:00">
+    <meta property="article:modified_time" content="2026-06-26T03:09:58+08:00">
+    <meta property="article:tag" content="Agentsys">
+    <meta property="article:tag" content="Memory_management">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory">
+  <meta name="twitter:description" content="Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "item": "https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory",
+  "name": "Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory",
+  "description": " Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供\u0026quot;远景\u0026quot; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\\rightarrow$ 检索 $\\rightarrow$ 更新 $\\rightarrow$ 遗忘);\n",
+  "keywords": [
+    "agentsys", "memory_management"
+  ],
+  "articleBody": " Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供\"远景\" tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\\rightarrow$ 检索 $\\rightarrow$ 更新 $\\rightarrow$ 遗忘);\nMem0 base 在表示这一轴上是最朴素的一档: 记忆就是一条条自然语言 fact, 存在一个普通向量库里, 检索走 RAG 式的 ANN; 论文原话是向量库 “employs dense embeddings to facilitate efficient similarity search”, 所以平时说的 “Mem0 dense” 并不是论文给的变体名 (论文只有 Mem0 和 Mem0$^g$ 两个名字), 而是借 IR 里 dense retrieval 的说法指代它——用稠密向量 embedding 做语义检索, 区别于 BM25 那种 sparse retrieval; 它真正下功夫的地方在生命周期这一轴——怎么选择性地写, 怎么在矛盾时更新和删除;\n这里要先把一个很容易混的东西拆开:\n写入路径 (memory formation): 对话来了, 怎么把它变成记忆并维护好——也就是 extraction + update 这两个 phase 读取路径 (retrieval): 用户提问时, 怎么从库里捞出相关记忆塞进 prompt 本篇只讲写入路径, 因为这才是 Mem0 真正做\"管理\"的地方; query 时的检索注入是另一条独立的 RAG 链路, 不在这两个 phase 里;\n论文定位 Mem0 不是一个新模型, 不是新的 attention 变种, 也不是一个新的存储引擎; 它是一个架在普通向量库之上的 memory management pipeline; 核心主张是:\n与其每轮把整段对话历史塞回 context (full-context, 又贵又会超窗), 不如让 LLM 增量地把对话蒸馏成结构化 fact 让 LLM 自主维护这些 fact, 该加的加, 该改的改, 该删的删 整套维护尽量不拖慢主链路 顺手把一个常见误解先纠了: base Mem0 的创新不在\"记忆的内部结构\", 而在\"记忆的数据流和操作策略\" 加上一组很强的 empirical 结果; Mem0$^g$ 只是把同一套流程的表示换成图, 不是\"更高级的正确答案\"; 这点后面专门展开;\n论文解决的核心问题 现有方案的不足:\nfull-context: 每轮把全部历史重喂, 吃 $O(n^2)$ 的 attention 成本, token 账单线性膨胀, 而且对话够长仍然会超窗 朴素 RAG 记忆 (无脑 append): 只增不删, 矛盾的事实共存, 冗余不断堆积, 检索质量随时间退化成垃圾场 固定摘要: 压是压下去了, 但丢细节, 而且不区分\"该记 vs 不该记\" Mem0 试图回答:\n怎么只把值得记的抽出来, 而不是整段塞进去? 新事实和旧记忆矛盾 / 重复时, 谁来裁决加改删? 这套维护怎么做到不拖慢主链路? 两阶段总览 原论文 Figure 2: Mem0 写入路径的总览 — 左半 Extraction Phase 把 Messages 连同 Summary 和 Last $m$ messages 一起喂给 LLM, 吐出 new extracted memories; 右半 Update Phase 对每条候选去 Database 取 Top-$s$ similar memories, 再由 LLM 通过 Tool Call 选 ADD / UPDATE / DELETE / NOOP; 中间那个 Database 和异步的 Summary Generator 是两个 phase 共享的基础设施; 这张图是下面 extraction / update 两节的视觉总索引;\n一句话读图: 写入路径 = Extraction (提炼候选) $\\rightarrow$ Update (对账落库), 中间隔着一个向量库, 旁边挂一个异步摘要器;\nExtraction Phase: 在全局背景下只抽新一轮 直觉先行: 这一步像开会时做会议记录——你只记\"刚才这一轮说了啥\", 但记的时候脑子里得装着整场会的背景, 否则容易记歪, 把代词指错人, 把上下文丢掉;\n所以抽取函数 $\\phi$ 吃的不是一条孤立消息, 而是三路上下文拼成的 prompt:\n$$P = (S,\\ \\{m_{t-m}, \\dots, m_{t-2}\\},\\ m_{t-1},\\ m_t)$$ 当前消息对 $(m_{t-1}, m_t)$ — 真正要抽取的焦点, 也就是最新这轮 user 和 assistant 的交换 对话摘要 $S$ — 浓缩整段对话历史语义的远景 最近消息窗口 $\\{m_{t-m}, \\dots, m_{t-2}\\}$ — 提供近期局部的近景, 超参 $m = 10$ 设计意图很干净: 摘要给远景, 滑窗给近景, 消息对是焦点; 后两路只是给抽取提供背景, 它们本身不会被重新抽取——每轮只处理新增内容, 而不是把整段历史每次重抽一遍, 这是个增量设计;\n$\\phi(P)$ 产出一组候选记忆:\n$$\\Omega = \\{\\omega_1, \\omega_2, \\dots, \\omega_n\\}$$ 论文强调它们 “specifically from the new exchange”, 并且是 candidate facts——注意是候选, 不是直接入库;\n这里有两个容易看走眼的点:\n摘要 $S$ 是异步生成的: 由一个独立于主链路的模块周期性刷新, 抽取时直接读一份\"够新但不保证最新\"的缓存摘要, 而不是同步等一次 summarization; 这是典型的用一点 staleness 换 latency 近期窗口不是\"筛\"出来的: $\\{m_{t-m}, \\dots, m_{t-2}\\}$ 就是按时间卡最近 10 条, 纯机械滑窗, 没有 LLM 参与; 真正的 LLM 自主判断只发生在 $\\phi$ 决定\"哪些 salient\"这一步 extraction 只负责产候选, 不去重不消解, 脏活全部留给 update;\nUpdate Phase: 让 LLM 自己当记忆管理员 候选 $\\Omega$ 不能直接灌库, 得先和库里已有的记忆对账; 这一步是 Mem0 真正\"管理\"记忆的地方;\n机制上, 对 $\\Omega$ 里每一条 $\\omega_i$, 先用 vector embedding 检索 top-$s$ 条语义最相似的旧记忆 ($s = 10$); 注意是逐候选做的, 不是把整个 $\\Omega$ 一把去比;\n拿到\"候选 + 它的 10 个邻居\"之后, LLM 在四个操作里选一个:\n操作 触发条件 (论文原话) 直觉 ADD no semantically equivalent memory exists 没匹配 $\\rightarrow$ 新建 UPDATE augmentation of existing memories with complementary information 匹配且互补 $\\rightarrow$ 把新信息补进去 DELETE removal of memories contradicted by new information 新信息和旧记忆矛盾 $\\rightarrow$ 删掉旧的 NOOP candidate fact requires no modification 不需要动 $\\rightarrow$ 什么都不做 最关键的是 DELETE: 很多人会把它和 UPDATE 揉在一起, 但两者语义不同——UPDATE 是互补 (旧记忆没错只是不全), DELETE 是矛盾 (新信息推翻旧记忆); 这俩是不同的语义关系;\n实现上还有两个要点:\n没有独立分类器: 论文明说 “rather than using a separate classifier, we leverage the LLM’s reasoning capabilities to directly select the appropriate operation”; 也就是 LLM 在 context 里直接推理语义关系来选操作 裁决和执行一气呵成: 选哪个操作是通过 function-calling (tool call) 暴露的, LLM 选完, 系统紧接着执行并改写向量库以 “maintain knowledge base coherence”; 这就是 LLM-as-memory-manager——LLM 既当裁判又当执行者 正是 DELETE 加 NOOP 让 Mem0 区别于\"只增不删的朴素 RAG 记忆\"——它真正在做 consolidate (合并) 和 forget (遗忘), 这才是\"管理\"区别于\"堆积\"的地方;\nMem0$^g$: 同一套骨架, 把表示换成知识图谱 原论文 Figure 3: Mem0$^g$ 的图记忆架构 — Extraction Phase 拆成两段, Entity Extractor 先从消息里识别实体 (nodes), Relations Generator 再生成关系 triplets; Update Phase 用 Conflict Detector 对着已有 graph nodes 查矛盾, 再由 Update Resolver 合并进图; 对比 Figure 2 看, 抽取→对账的骨架没变, 变的只是记忆的表示;\nMem0$^g$ 不是另起炉灶, 而是把同一套\"抽取 $\\rightarrow$ 对账\"骨架整体换成图原生实现; 注意一个常见误解: 它不再用 base 那套 ADD / UPDATE / DELETE / NOOP 的 tool call, 而是两边机制都被换掉了;\n节点 (node) 由四部分构成: 实体名, 实体类型 (Person / Location / Event 之类), 语义 embedding $e_v$, 以及 metadata (创建时间戳 $t_v$); 其中类型是 LLM 分类出来的, 而 embedding 是算出来的, 时间戳是系统盖的——不是都靠 LLM “认”, 所以\"node 的 type/metadata 认识\"这句只有 type 那一半归 LLM;\n抽取变成两段式: Entity Extractor 先识别实体加类型 (产 nodes), Relations Generator 再用 LLM 从实体和上下文里生成关系三元组 $(v_s, r, v_d)$ (产 edges); 两段都是 prompt 驱动的 LLM stage, 是\"先抽实体再抽关系\", 不是对边做什么强化;\n写入侧 (add) 靠相似度阈值解析节点: 对每条新 triplet, 给源实体和目标实体各算 embedding, 在已有节点里搜语义相似度超过阈值 $t$ 的; 按节点是否已存在, 系统或建两个新节点, 或建一个, 或复用已有节点, 然后再连边——这一步替代了 base 的 top-$s$ 检索加四操作;\n更新侧靠冲突检测 + 软失效: 新信息进来时 Conflict Detector 找出可能冲突的旧关系, 再由一个 LLM-based update resolver 判断哪些该作废; 关键在于它只把旧关系标记为 invalid, 不物理删除 (“marking them as invalid rather than physically removing them to enable temporal reasoning”);\nbase 硬删 vs Mem0g 软失效 base Mem0 的 DELETE 是硬删: 矛盾就把旧 fact 抹掉 Mem0$^g$ 是软失效: 旧关系打 invalid 标记后保留, 配合时间戳就能做时序推理 (用户\"以前在 A 公司, 现在在 B 公司\", 两条都留, 旧的标 invalid) 这正是 Mem0$^g$ 开始向 Zep / Graphiti 那种时序知识图谱靠拢的地方; base Mem0 没有这个能力 对应回 memory 的\"表示\"轴, 这是从 vector 挪到 graph 的一步; 而软失效加时间戳, 又在\"生命周期\"轴上多点亮了 temporal reasoning;\n但图不是免费的: 论文自己的数据显示, graph 版在多数任务上性价比并不划算 (检索约慢 3x, token 约贵 2x), 主要在关系 / 多跳 / 时序查询上才显出优势; 所以别把 Mem0$^g$ 当成\"更高级的正确答案\", 它是一个用更高成本换关系推理能力的 trade-off 变体;\nbase vs Mem0$^g$ 维度 Mem0 (base) Mem0$^g$ 记忆表示 自然语言 fact 实体 + 关系三元组 $(v_s, r, v_d)$ 存储后端 向量库 (dense embedding) 图库 (节点带 embedding) extraction 产物 $\\Omega$ (NL facts) nodes (实体+类型) + relation triplets 写入/更新机制 top-$s$ 检索 + 四操作 tool call (ADD/UPDATE/DELETE/NOOP) 阈值 $t$ 节点解析 (建/复用) + Conflict Detector 删除语义 硬删 (物理移除) 软失效 (mark invalid, 留作时序推理) 强项 通用 QA, 低延迟低成本 关系 / 多跳 / 时序推理 代价 关系推理偏弱 更慢更贵 Mem0 vs MemGPT: 管理知识 vs 管理上下文 两篇都顶着\"给 LLM 加记忆\"的帽子, 但解决的根本不是一回事; 一句话区分: MemGPT 管的是\"上下文\" (raw content 放在哪), Mem0 管的是\"知识\" (该记哪些 fact, 怎么对账);\n维度 MemGPT Mem0 记忆是什么 原始内容本身 (messages / 文档 / 自写笔记), 分层放在 main / external context 从对话蒸馏出的结构化 fact (NL 或图) 核心动作 分页 (paging): 在 RAM (窗口) 和 disk (外部库) 之间搬运 raw content 抽取 + 对账: 提炼候选 $\\Omega$ 再 ADD / UPDATE / DELETE / NOOP 谁来管, 何时管 LLM 自己在推理回合里用 function call 主动触发 (interrupt / heartbeat 驱动), 模型即 kernel 一条独立的后台 pipeline, LLM 只是其中的工具 (抽取器 / 裁决器) 目标 把有限窗口撑成看起来无限, 服务单 session / 长文档 跨 session 的持久, 去重, 无冲突长期记忆, 抠成本和延迟 对待冗余 / 矛盾 不主动去重, 旧内容 FIFO 归档后可召回 显式 DELETE / NOOP 做 consolidate 和 forget 你的直觉基本对, 但要拧准两处:\n✅ “MemGPT 提出怎么管理近乎无限的上下文, 靠 compact” —— 对; 它本质是虚拟内存式的 context paging, 外加 LLM 自己做 summarize 和归档 ✅ “内存管理依靠 LLM 主动 summarize” —— 对; MemGPT 的 compaction 是模型自发的 (working context 自编辑, FIFO 满了递归摘要), 这正是它的 agentic 特征 ⚠️ “MemGPT 没有 Mem0 那种全局 S 加近期记忆的择优思路” —— 半对; MemGPT 其实也有\"摘要 + 近期 + 检索\"三件套 (working context = 自维护摘要, FIFO = 近期消息, archival = 按需检索), 但它把这三样组织成模型在其间分页的存储层级, 而不是 Mem0 那种\"在三路上下文背景下, 把新一轮择优蒸馏成 fact“的抽取配方; 一句话: MemGPT 搬运 raw content, Mem0 把 content 提炼成去重的 fact 所以更准的对照是: MemGPT = 给单个 agent 一块\"看起来无限的工作记忆”, 模型自己当内存管理员, 管理动作内联在推理回合里; Mem0 = 给系统一个\"可扩展的长期知识库\", 用一条离线 pipeline 把对话沉淀成干净 fact, 管理动作和推理解耦; 一个偏 OS 的 virtual memory, 一个偏数据工程的 ETL 加去重;\n题外话: 图记忆底下的图数据库 (Neo4j) Mem0$^g$ 这种图记忆落到工程上需要一个图数据库来存节点和关系边, Neo4j 是最主流的选择 (Graphiti / Zep 也支持它, 以及更轻的 FalkorDB);\nNeo4j 是 property graph 模型: 节点带 label 和 properties, 关系有向, 有类型, 还能带属性, 用声明式查询语言 Cypher (MATCH (a:Person)-[:KNOWS]-\u003e(b) 字面就是把要找的模式画出来); 分类上它属于 NoSQL 的图家族 (key-value / document / column-family / graph 四大家族之一), 但和早期 NoSQL 不同, 它是完整 ACID 事务;\n它最关键的优点是 index-free adjacency (免索引邻接): 每个节点直接存着指向邻居的指针, 多跳遍历就是顺着指针一步步走, 而不是关系库 (MySQL / PostgreSQL 这类) 里那种一层套一层的 JOIN;\n关系型 JOIN 图遍历 (Neo4j) 跟一条关系 索引查找 $O(\\log N)$, $N$ = 表大小 跟指针 $O(1)$ k 跳查询 k 次自连接, 中间结果组合爆炸 代价 $\\propto$ 实际走过的节点 / 边数 代价随什么涨 整个数据集大小 $N$ 只随局部邻域大小 变长路径 要写递归 CTE, 笨且慢 原生 -[:KNOWS*1..5]-\u003e 一句话: 关系型 JOIN 的代价随数据总量涨, 图遍历只随你实际访问的那一小片涨; 数据越大, 跳数越深, 图库优势越明显——这正是\"多跳关系推理\"型图记忆 (Mem0$^g$ / Zep) 选它的底层原因; 但要诚实, 浅 JOIN (1~2 跳) 且索引建好时关系库并不慢, 图库真正的胜场是深度 / 递归 / 变长遍历;\n几个值得留意的设计点 异步摘要 = 把 summarization 成本从关键路径摘出去, 一个很 systems 的 latency-staleness 取舍 extraction 和 update 关注点分离: 一个只\"看新内容提炼\", 一个只\"对账旧库裁决\", 边界干净 写入路径 $\\neq$ 读取路径: 这两个 phase 全在写入侧 (记忆形成); query 时还有一条独立的 RAG 检索注入路径, 别混 LLM-as-memory-manager 的隐性成本: 每条候选都要一次\"检索 + LLM tool call\", 写入不再便宜——这反过来解释了为什么异步摘要和选择性抽取这么关键 它本质是 policy 创新而非 mechanism 创新: 向量库, embedding, function calling 全是现成件, Mem0 的价值在于怎么把它们编排成一条写入管线, 并证明这套编排在 LOCOMO 上打赢 full-context 和其他记忆系统 论文主流观点总结 如果按论文主线浓缩, Mem0 的主流观点可以总结为:\nagent 长期记忆的瓶颈不是\"存不下\", 而是\"怎么选择性地记 + 持续地维护\" full-context 不可持续 (成本和窗口), 朴素 RAG append 会越长越脏, 两条都不是答案 把记忆形成拆成 extraction (提炼候选) 和 update (LLM 对账) 两段, 是一条干净且可扩展的写入管线 让 LLM 自己用 tool call 做 ADD / UPDATE / DELETE / NOOP, 一次推理同时完成裁决和执行, 比独立分类器更灵活 DELETE 和 NOOP 是关键: 它们带来 consolidate 和 forget, 这才是\"管理\"区别于\"堆积\"的地方 Mem0$^g$ 不是 base 的升级版, 而是把表示换成图的 trade-off 变体, 用更高成本换关系 / 时序推理能力 整篇的贡献是 systems / design 加 empirical, 而不是新的记忆\"机制\"或\"架构\"——这恰恰是它 production-ready 定位的由来 ",
+  "wordCount" : "5087",
+  "inLanguage": "en",
+  "datePublished": "2026-06-26T03:09:58+08:00",
+  "dateModified": "2026-06-26T03:09:58+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-25T19:09:58.000Z" title="Created 2026-06-26 03:09:58">2026-06-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.059Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/papers/">papers</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
-<p>[!Mem0 记忆管线的黑话]</p>
-<ul>
+    <h1 class="post-title entry-hint-parent">
+      Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#mem0-%e5%9c%a8-memory-%e5%85%89%e8%b0%b1%e9%87%8c%e7%9a%84%e4%bd%8d%e7%bd%ae" aria-label="Mem0 在 memory 光谱里的位置">Mem0 在 memory 光谱里的位置</a></li>
+            <li>
+                <a href="#%e8%ae%ba%e6%96%87%e5%ae%9a%e4%bd%8d" aria-label="论文定位">论文定位</a></li>
+            <li>
+                <a href="#%e8%ae%ba%e6%96%87%e8%a7%a3%e5%86%b3%e7%9a%84%e6%a0%b8%e5%bf%83%e9%97%ae%e9%a2%98" aria-label="论文解决的核心问题">论文解决的核心问题</a></li>
+            <li>
+                <a href="#%e4%b8%a4%e9%98%b6%e6%ae%b5%e6%80%bb%e8%a7%88" aria-label="两阶段总览">两阶段总览</a></li>
+            <li>
+                <a href="#extraction-phase-%e5%9c%a8%e5%85%a8%e5%b1%80%e8%83%8c%e6%99%af%e4%b8%8b%e5%8f%aa%e6%8a%bd%e6%96%b0%e4%b8%80%e8%bd%ae" aria-label="Extraction Phase: 在全局背景下只抽新一轮">Extraction Phase: 在全局背景下只抽新一轮</a></li>
+            <li>
+                <a href="#update-phase-%e8%ae%a9-llm-%e8%87%aa%e5%b7%b1%e5%bd%93%e8%ae%b0%e5%bf%86%e7%ae%a1%e7%90%86%e5%91%98" aria-label="Update Phase: 让 LLM 自己当记忆管理员">Update Phase: 让 LLM 自己当记忆管理员</a></li>
+            <li>
+                <a href="#mem0-%e5%90%8c%e4%b8%80%e5%a5%97%e9%aa%a8%e6%9e%b6-%e6%8a%8a%e8%a1%a8%e7%a4%ba%e6%8d%a2%e6%88%90%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1" aria-label="Mem0$^g$: 同一套骨架, 把表示换成知识图谱">Mem0$^g$: 同一套骨架, 把表示换成知识图谱</a></li>
+            <li>
+                <a href="#base-vs-mem0" aria-label="base vs Mem0$^g$">base vs Mem0$^g$</a></li>
+            <li>
+                <a href="#mem0-vs-memgpt-%e7%ae%a1%e7%90%86%e7%9f%a5%e8%af%86-vs-%e7%ae%a1%e7%90%86%e4%b8%8a%e4%b8%8b%e6%96%87" aria-label="Mem0 vs MemGPT: 管理知识 vs 管理上下文">Mem0 vs MemGPT: 管理知识 vs 管理上下文</a></li>
+            <li>
+                <a href="#%e9%a2%98%e5%a4%96%e8%af%9d-%e5%9b%be%e8%ae%b0%e5%bf%86%e5%ba%95%e4%b8%8b%e7%9a%84%e5%9b%be%e6%95%b0%e6%8d%ae%e5%ba%93-neo4j" aria-label="题外话: 图记忆底下的图数据库 (Neo4j)">题外话: 图记忆底下的图数据库 (Neo4j)</a></li>
+            <li>
+                <a href="#%e5%87%a0%e4%b8%aa%e5%80%bc%e5%be%97%e7%95%99%e6%84%8f%e7%9a%84%e8%ae%be%e8%ae%a1%e7%82%b9" aria-label="几个值得留意的设计点">几个值得留意的设计点</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><aside class="note-callout callout-note">
+    <div class="callout-title">Mem0 记忆管线的黑话</div>
+    <div class="callout-body"><ul>
 <li>extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步</li>
 <li>update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP</li>
-<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span>: extraction 吐出的候选记忆集合</li>
-<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.05764em;">S</span></span></span></span>: 异步刷新的全局对话摘要, 提供&quot;远景&quot;</li>
+<li>$\Omega$: extraction 吐出的候选记忆集合</li>
+<li>$S$: 异步刷新的全局对话摘要, 提供&quot;远景&quot;</li>
 <li>tool call: LLM 自己选操作并执行的 function-calling 接口</li>
-<li>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span>: 把记忆表示从自然语言换成知识图谱的变体</li>
-</ul>
-</blockquote>
-<h2 id="mem0-在-memory-光谱里的位置">Mem0 在 memory 光谱里的位置</h2>
-<p>agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的<strong>表示</strong> (自然语言 / 向量 / 图 / 时序图) 和记忆的<strong>生命周期</strong> (写入 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 检索 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 更新 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 遗忘);</p>
-<p>Mem0 base 在表示这一轴上是最朴素的一档: <strong>记忆就是一条条自然语言 fact, 存在一个普通向量库里, 检索走 RAG 式的 ANN</strong>; 论文原话是向量库 “employs dense embeddings to facilitate efficient similarity search”, 所以平时说的 “Mem0 dense” 并不是论文给的变体名 (论文只有 Mem0 和 Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 两个名字), 而是借 IR 里 <strong>dense retrieval</strong> 的说法指代它——用稠密向量 embedding 做语义检索, 区别于 BM25 那种 sparse retrieval; 它真正下功夫的地方在生命周期这一轴——怎么选择性地写, 怎么在矛盾时更新和删除;</p>
+<li>Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体</li>
+</ul></div>
+  </aside><h2 id="mem0-在-memory-光谱里的位置">Mem0 在 memory 光谱里的位置<a hidden class="anchor" aria-hidden="true" href="#mem0-在-memory-光谱里的位置">#</a></h2>
+<p>agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的<strong>表示</strong> (自然语言 / 向量 / 图 / 时序图) 和记忆的<strong>生命周期</strong> (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);</p>
+<p>Mem0 base 在表示这一轴上是最朴素的一档: <strong>记忆就是一条条自然语言 fact, 存在一个普通向量库里, 检索走 RAG 式的 ANN</strong>; 论文原话是向量库 &ldquo;employs dense embeddings to facilitate efficient similarity search&rdquo;, 所以平时说的 &ldquo;Mem0 dense&rdquo; 并不是论文给的变体名 (论文只有 Mem0 和 Mem0$^g$ 两个名字), 而是借 IR 里 <strong>dense retrieval</strong> 的说法指代它——用稠密向量 embedding 做语义检索, 区别于 BM25 那种 sparse retrieval; 它真正下功夫的地方在生命周期这一轴——怎么选择性地写, 怎么在矛盾时更新和删除;</p>
 <p>这里要先把一个很容易混的东西拆开:</p>
 <ul>
 <li><strong>写入路径 (memory formation)</strong>: 对话来了, 怎么把它<strong>变成</strong>记忆并维护好——也就是 extraction + update 这两个 phase</li>
 <li><strong>读取路径 (retrieval)</strong>: 用户提问时, 怎么从库里<strong>捞出</strong>相关记忆塞进 prompt</li>
 </ul>
 <p>本篇只讲<strong>写入路径</strong>, 因为这才是 Mem0 真正做&quot;管理&quot;的地方; query 时的检索注入是另一条独立的 RAG 链路, 不在这两个 phase 里;</p>
-<h2 id="论文定位">论文定位</h2>
+<h2 id="论文定位">论文定位<a hidden class="anchor" aria-hidden="true" href="#论文定位">#</a></h2>
 <p>Mem0 不是一个新模型, 不是新的 attention 变种, 也不是一个新的存储引擎; 它是一个<strong>架在普通向量库之上的 memory management pipeline</strong>; 核心主张是:</p>
 <ul>
 <li>与其每轮把整段对话历史塞回 context (full-context, 又贵又会超窗), 不如让 LLM <strong>增量地</strong>把对话蒸馏成结构化 fact</li>
 <li>让 LLM <strong>自主</strong>维护这些 fact, 该加的加, 该改的改, 该删的删</li>
 <li>整套维护尽量<strong>不拖慢主链路</strong></li>
 </ul>
-<p>顺手把一个常见误解先纠了: <strong>base Mem0 的创新不在&quot;记忆的内部结构&quot;, 而在&quot;记忆的数据流和操作策略&quot; 加上一组很强的 empirical 结果</strong>; Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 只是把同一套流程的<strong>表示换成图</strong>, 不是&quot;更高级的正确答案&quot;; 这点后面专门展开;</p>
-<h2 id="论文解决的核心问题">论文解决的核心问题</h2>
+<p>顺手把一个常见误解先纠了: <strong>base Mem0 的创新不在&quot;记忆的内部结构&quot;, 而在&quot;记忆的数据流和操作策略&quot; 加上一组很强的 empirical 结果</strong>; Mem0$^g$ 只是把同一套流程的<strong>表示换成图</strong>, 不是&quot;更高级的正确答案&quot;; 这点后面专门展开;</p>
+<h2 id="论文解决的核心问题">论文解决的核心问题<a hidden class="anchor" aria-hidden="true" href="#论文解决的核心问题">#</a></h2>
 <p>现有方案的不足:</p>
 <ul>
-<li><strong>full-context</strong>: 每轮把全部历史重喂, 吃 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.064108em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 的 attention 成本, token 账单线性膨胀, 而且对话够长仍然会超窗</li>
+<li><strong>full-context</strong>: 每轮把全部历史重喂, 吃 $O(n^2)$ 的 attention 成本, token 账单线性膨胀, 而且对话够长仍然会超窗</li>
 <li><strong>朴素 RAG 记忆 (无脑 append)</strong>: 只增不删, 矛盾的事实共存, 冗余不断堆积, 检索质量随时间退化成垃圾场</li>
 <li><strong>固定摘要</strong>: 压是压下去了, 但丢细节, 而且不区分&quot;该记 vs 不该记&quot;</li>
 </ul>
@@ -202,244 +291,401 @@
 <li>新事实和旧记忆<strong>矛盾 / 重复</strong>时, 谁来裁决加改删?</li>
 <li>这套维护怎么做到<strong>不拖慢主链路</strong>?</li>
 </ol>
-<h2 id="两阶段总览">两阶段总览</h2>
-<p><img src="/images/mem0_pipeline.png" alt="mem0_pipeline.png"></p>
-<blockquote>
-<p>原论文 Figure 2: Mem0 写入路径的总览 — 左半 Extraction Phase 把 Messages 连同 Summary 和 Last <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">m</span></span></span></span> messages 一起喂给 LLM, 吐出 new extracted memories; 右半 Update Phase 对每条候选去 Database 取 Top-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span> similar memories, 再由 LLM 通过 Tool Call 选 ADD / UPDATE / DELETE / NOOP; 中间那个 Database 和异步的 Summary Generator 是两个 phase 共享的基础设施; 这张图是下面 extraction / update 两节的视觉总索引;</p>
-</blockquote>
-<p>一句话读图: <strong>写入路径 = Extraction (提炼候选) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> Update (对账落库)</strong>, 中间隔着一个向量库, 旁边挂一个异步摘要器;</p>
-<h2 id="extraction-phase-在全局背景下只抽新一轮">Extraction Phase: 在全局背景下只抽新一轮</h2>
+<h2 id="两阶段总览">两阶段总览<a hidden class="anchor" aria-hidden="true" href="#两阶段总览">#</a></h2>
+<p><img alt="mem0_pipeline.png" loading="lazy" src="/images/mem0_pipeline.png"></p>
+<blockquote><p>原论文 Figure 2: Mem0 写入路径的总览 — 左半 Extraction Phase 把 Messages 连同 Summary 和 Last $m$ messages 一起喂给 LLM, 吐出 new extracted memories; 右半 Update Phase 对每条候选去 Database 取 Top-$s$ similar memories, 再由 LLM 通过 Tool Call 选 ADD / UPDATE / DELETE / NOOP; 中间那个 Database 和异步的 Summary Generator 是两个 phase 共享的基础设施; 这张图是下面 extraction / update 两节的视觉总索引;</p>
+</blockquote><p>一句话读图: <strong>写入路径 = Extraction (提炼候选) $\rightarrow$ Update (对账落库)</strong>, 中间隔着一个向量库, 旁边挂一个异步摘要器;</p>
+<h2 id="extraction-phase-在全局背景下只抽新一轮">Extraction Phase: 在全局背景下只抽新一轮<a hidden class="anchor" aria-hidden="true" href="#extraction-phase-在全局背景下只抽新一轮">#</a></h2>
 <p>直觉先行: 这一步像开会时做会议记录——你只记&quot;刚才这一轮说了啥&quot;, 但记的时候脑子里得装着整场会的背景, 否则容易记歪, 把代词指错人, 把上下文丢掉;</p>
-<p>所以抽取函数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathdefault">ϕ</span></span></span></span> 吃的不是一条孤立消息, 而是三路上下文拼成的 prompt:</p>
-<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">{</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mi>m</mi></mrow></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false">}</mo><mo separator="true">,</mo><mtext> </mtext><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = (S,\ \{m_{t-m}, \dots, m_{t-2}\},\ m_{t-1},\ m_t)
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathdefault" style="margin-right:0.05764em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mopen">{</span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.28055599999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mathdefault mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
-<ul>
-<li><strong>当前消息对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(m_{t-1}, m_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></strong> — 真正要抽取的<strong>焦点</strong>, 也就是最新这轮 user 和 assistant 的交换</li>
-<li><strong>对话摘要 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.05764em;">S</span></span></span></span></strong> — 浓缩整段对话历史语义的<strong>远景</strong></li>
-<li><strong>最近消息窗口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mi>m</mi></mrow></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{m_{t-m}, \dots, m_{t-2}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.28055599999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mathdefault mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></strong> — 提供近期局部的<strong>近景</strong>, 超参 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">m = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">m</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord">0</span></span></span></span></li>
+<p>所以抽取函数 $\phi$ 吃的不是一条孤立消息, 而是三路上下文拼成的 prompt:</p>
+$$P = (S,\ \{m_{t-m}, \dots, m_{t-2}\},\ m_{t-1},\ m_t)$$<ul>
+<li><strong>当前消息对 $(m_{t-1}, m_t)$</strong> — 真正要抽取的<strong>焦点</strong>, 也就是最新这轮 user 和 assistant 的交换</li>
+<li><strong>对话摘要 $S$</strong> — 浓缩整段对话历史语义的<strong>远景</strong></li>
+<li><strong>最近消息窗口 $\{m_{t-m}, \dots, m_{t-2}\}$</strong> — 提供近期局部的<strong>近景</strong>, 超参 $m = 10$</li>
 </ul>
 <p>设计意图很干净: <strong>摘要给远景, 滑窗给近景, 消息对是焦点</strong>; 后两路只是给抽取提供背景, 它们本身<strong>不会被重新抽取</strong>——每轮只处理新增内容, 而不是把整段历史每次重抽一遍, 这是个增量设计;</p>
-<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(P)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault">ϕ</span><span class="mopen">(</span><span class="mord mathdefault" style="margin-right:0.13889em;">P</span><span class="mclose">)</span></span></span></span> 产出一组候选记忆:</p>
-<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>ω</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>ω</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>ω</mi><mi>n</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span></p>
-<p>论文强调它们 “specifically from the new exchange”, 并且是 candidate facts——注意是<strong>候选</strong>, 不是直接入库;</p>
+<p>$\phi(P)$ 产出一组候选记忆:</p>
+$$\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}$$<p>论文强调它们 &ldquo;specifically from the new exchange&rdquo;, 并且是 candidate facts——注意是<strong>候选</strong>, 不是直接入库;</p>
 <p>这里有两个容易看走眼的点:</p>
 <ul>
-<li><strong>摘要 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.05764em;">S</span></span></span></span> 是异步生成的</strong>: 由一个独立于主链路的模块周期性刷新, 抽取时直接读一份&quot;够新但不保证最新&quot;的缓存摘要, 而不是同步等一次 summarization; 这是典型的<strong>用一点 staleness 换 latency</strong></li>
-<li><strong>近期窗口不是&quot;筛&quot;出来的</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mi>m</mi></mrow></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{m_{t-m}, \dots, m_{t-2}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.28055599999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mathdefault mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span> 就是按时间卡最近 10 条, <strong>纯机械滑窗, 没有 LLM 参与</strong>; 真正的 LLM 自主判断只发生在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathdefault">ϕ</span></span></span></span> 决定&quot;哪些 salient&quot;这一步</li>
+<li><strong>摘要 $S$ 是异步生成的</strong>: 由一个独立于主链路的模块周期性刷新, 抽取时直接读一份&quot;够新但不保证最新&quot;的缓存摘要, 而不是同步等一次 summarization; 这是典型的<strong>用一点 staleness 换 latency</strong></li>
+<li><strong>近期窗口不是&quot;筛&quot;出来的</strong>: $\{m_{t-m}, \dots, m_{t-2}\}$ 就是按时间卡最近 10 条, <strong>纯机械滑窗, 没有 LLM 参与</strong>; 真正的 LLM 自主判断只发生在 $\phi$ 决定&quot;哪些 salient&quot;这一步</li>
 </ul>
 <p><strong>extraction 只负责产候选, 不去重不消解, 脏活全部留给 update;</strong></p>
-<h2 id="update-phase-让-llm-自己当记忆管理员">Update Phase: 让 LLM 自己当记忆管理员</h2>
-<p>候选 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span> 不能直接灌库, 得先和库里已有的记忆对账; 这一步是 Mem0 真正&quot;管理&quot;记忆的地方;</p>
-<p>机制上, <strong>对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span> 里每一条 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\omega_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, 先用 vector embedding 检索 top-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span> 条语义最相似的旧记忆</strong> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">s = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord">0</span></span></span></span>); 注意是逐候选做的, 不是把整个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span> 一把去比;</p>
+<h2 id="update-phase-让-llm-自己当记忆管理员">Update Phase: 让 LLM 自己当记忆管理员<a hidden class="anchor" aria-hidden="true" href="#update-phase-让-llm-自己当记忆管理员">#</a></h2>
+<p>候选 $\Omega$ 不能直接灌库, 得先和库里已有的记忆对账; 这一步是 Mem0 真正&quot;管理&quot;记忆的地方;</p>
+<p>机制上, <strong>对 $\Omega$ 里每一条 $\omega_i$, 先用 vector embedding 检索 top-$s$ 条语义最相似的旧记忆</strong> ($s = 10$); 注意是逐候选做的, 不是把整个 $\Omega$ 一把去比;</p>
 <p>拿到&quot;候选 + 它的 10 个邻居&quot;之后, LLM 在四个操作里选一个:</p>
 <table>
-<thead>
-<tr>
-<th>操作</th>
-<th>触发条件 (论文原话)</th>
-<th>直觉</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ADD</strong></td>
-<td>no semantically equivalent memory exists</td>
-<td>没匹配 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 新建</td>
-</tr>
-<tr>
-<td><strong>UPDATE</strong></td>
-<td>augmentation of existing memories with complementary information</td>
-<td>匹配且<strong>互补</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 把新信息补进去</td>
-</tr>
-<tr>
-<td><strong>DELETE</strong></td>
-<td>removal of memories contradicted by new information</td>
-<td>新信息和旧记忆<strong>矛盾</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 删掉旧的</td>
-</tr>
-<tr>
-<td><strong>NOOP</strong></td>
-<td>candidate fact requires no modification</td>
-<td>不需要动 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 什么都不做</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>触发条件 (论文原话)</th>
+					<th>直觉</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>ADD</strong></td>
+					<td>no semantically equivalent memory exists</td>
+					<td>没匹配 $\rightarrow$ 新建</td>
+			</tr>
+			<tr>
+					<td><strong>UPDATE</strong></td>
+					<td>augmentation of existing memories with complementary information</td>
+					<td>匹配且<strong>互补</strong> $\rightarrow$ 把新信息补进去</td>
+			</tr>
+			<tr>
+					<td><strong>DELETE</strong></td>
+					<td>removal of memories contradicted by new information</td>
+					<td>新信息和旧记忆<strong>矛盾</strong> $\rightarrow$ 删掉旧的</td>
+			</tr>
+			<tr>
+					<td><strong>NOOP</strong></td>
+					<td>candidate fact requires no modification</td>
+					<td>不需要动 $\rightarrow$ 什么都不做</td>
+			</tr>
+	</tbody>
 </table>
 <p>最关键的是 <strong>DELETE</strong>: 很多人会把它和 UPDATE 揉在一起, 但两者语义不同——<strong>UPDATE 是互补</strong> (旧记忆没错只是不全), <strong>DELETE 是矛盾</strong> (新信息推翻旧记忆); 这俩是不同的语义关系;</p>
 <p>实现上还有两个要点:</p>
 <ul>
-<li><strong>没有独立分类器</strong>: 论文明说 “rather than using a separate classifier, we leverage the LLM’s reasoning capabilities to directly select the appropriate operation”; 也就是 LLM 在 context 里直接推理语义关系来选操作</li>
-<li><strong>裁决和执行一气呵成</strong>: 选哪个操作是通过 <strong>function-calling (tool call)</strong> 暴露的, LLM 选完, 系统紧接着执行并改写向量库以 “maintain knowledge base coherence”; 这就是 <strong>LLM-as-memory-manager</strong>——LLM 既当裁判又当执行者</li>
+<li><strong>没有独立分类器</strong>: 论文明说 &ldquo;rather than using a separate classifier, we leverage the LLM&rsquo;s reasoning capabilities to directly select the appropriate operation&rdquo;; 也就是 LLM 在 context 里直接推理语义关系来选操作</li>
+<li><strong>裁决和执行一气呵成</strong>: 选哪个操作是通过 <strong>function-calling (tool call)</strong> 暴露的, LLM 选完, 系统紧接着执行并改写向量库以 &ldquo;maintain knowledge base coherence&rdquo;; 这就是 <strong>LLM-as-memory-manager</strong>——LLM 既当裁判又当执行者</li>
 </ul>
 <p><strong>正是 DELETE 加 NOOP 让 Mem0 区别于&quot;只增不删的朴素 RAG 记忆&quot;——它真正在做 consolidate (合并) 和 forget (遗忘), 这才是&quot;管理&quot;区别于&quot;堆积&quot;的地方;</strong></p>
-<h2 id="mem0-g-同一套骨架-把表示换成知识图谱">Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span>: 同一套骨架, 把表示换成知识图谱</h2>
-<p><img src="/images/mem0g_graph_architecture.png" alt="mem0g_graph_architecture.png"></p>
-<blockquote>
-<p>原论文 Figure 3: Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 的图记忆架构 — Extraction Phase 拆成两段, Entity Extractor 先从消息里识别实体 (nodes), Relations Generator 再生成关系 triplets; Update Phase 用 Conflict Detector 对着已有 graph nodes 查矛盾, 再由 Update Resolver 合并进图; 对比 Figure 2 看, 抽取→对账的骨架没变, 变的只是记忆的表示;</p>
-</blockquote>
-<p>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 不是另起炉灶, 而是把同一套&quot;抽取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 对账&quot;骨架<strong>整体换成图原生实现</strong>; 注意一个常见误解: 它<strong>不再用 base 那套 ADD / UPDATE / DELETE / NOOP 的 tool call</strong>, 而是两边机制都被换掉了;</p>
-<p><strong>节点 (node)</strong> 由四部分构成: 实体名, <strong>实体类型</strong> (Person / Location / Event 之类), 语义 embedding <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">e_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, 以及 metadata (创建时间戳 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">t_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76508em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>); 其中类型是 <strong>LLM 分类</strong>出来的, 而 embedding 是算出来的, 时间戳是系统盖的——不是都靠 LLM “认”, 所以&quot;node 的 type/metadata 认识&quot;这句只有 type 那一半归 LLM;</p>
-<p><strong>抽取变成两段式</strong>: Entity Extractor 先识别实体加类型 (产 nodes), Relations Generator 再用 LLM 从实体和上下文里生成关系三元组 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mi>s</mi></msub><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><msub><mi>v</mi><mi>d</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v_s, r, v_d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> (产 edges); 两段都是 prompt 驱动的 LLM stage, 是&quot;先抽实体再抽关系&quot;, 不是对边做什么强化;</p>
-<p><strong>写入侧 (add) 靠相似度阈值解析节点</strong>: 对每条新 triplet, 给源实体和目标实体各算 embedding, 在已有节点里搜语义相似度超过阈值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.61508em;vertical-align:0em;"></span><span class="mord mathdefault">t</span></span></span></span> 的; 按节点是否已存在, 系统<strong>或建两个新节点, 或建一个, 或复用已有节点</strong>, 然后再连边——这一步替代了 base 的 top-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span> 检索加四操作;</p>
-<p><strong>更新侧靠冲突检测 + 软失效</strong>: 新信息进来时 Conflict Detector 找出可能冲突的旧关系, 再由一个 LLM-based update resolver 判断哪些该作废; 关键在于它<strong>只把旧关系标记为 invalid, 不物理删除</strong> (“marking them as invalid rather than physically removing them to enable temporal reasoning”);</p>
-<blockquote>
-<p>[!base 硬删 vs Mem0g 软失效]</p>
-<ul>
+<h2 id="mem0-同一套骨架-把表示换成知识图谱">Mem0$^g$: 同一套骨架, 把表示换成知识图谱<a hidden class="anchor" aria-hidden="true" href="#mem0-同一套骨架-把表示换成知识图谱">#</a></h2>
+<p><img alt="mem0g_graph_architecture.png" loading="lazy" src="/images/mem0g_graph_architecture.png"></p>
+<blockquote><p>原论文 Figure 3: Mem0$^g$ 的图记忆架构 — Extraction Phase 拆成两段, Entity Extractor 先从消息里识别实体 (nodes), Relations Generator 再生成关系 triplets; Update Phase 用 Conflict Detector 对着已有 graph nodes 查矛盾, 再由 Update Resolver 合并进图; 对比 Figure 2 看, 抽取→对账的骨架没变, 变的只是记忆的表示;</p>
+</blockquote><p>Mem0$^g$ 不是另起炉灶, 而是把同一套&quot;抽取 $\rightarrow$ 对账&quot;骨架<strong>整体换成图原生实现</strong>; 注意一个常见误解: 它<strong>不再用 base 那套 ADD / UPDATE / DELETE / NOOP 的 tool call</strong>, 而是两边机制都被换掉了;</p>
+<p><strong>节点 (node)</strong> 由四部分构成: 实体名, <strong>实体类型</strong> (Person / Location / Event 之类), 语义 embedding $e_v$, 以及 metadata (创建时间戳 $t_v$); 其中类型是 <strong>LLM 分类</strong>出来的, 而 embedding 是算出来的, 时间戳是系统盖的——不是都靠 LLM &ldquo;认&rdquo;, 所以&quot;node 的 type/metadata 认识&quot;这句只有 type 那一半归 LLM;</p>
+<p><strong>抽取变成两段式</strong>: Entity Extractor 先识别实体加类型 (产 nodes), Relations Generator 再用 LLM 从实体和上下文里生成关系三元组 $(v_s, r, v_d)$ (产 edges); 两段都是 prompt 驱动的 LLM stage, 是&quot;先抽实体再抽关系&quot;, 不是对边做什么强化;</p>
+<p><strong>写入侧 (add) 靠相似度阈值解析节点</strong>: 对每条新 triplet, 给源实体和目标实体各算 embedding, 在已有节点里搜语义相似度超过阈值 $t$ 的; 按节点是否已存在, 系统<strong>或建两个新节点, 或建一个, 或复用已有节点</strong>, 然后再连边——这一步替代了 base 的 top-$s$ 检索加四操作;</p>
+<p><strong>更新侧靠冲突检测 + 软失效</strong>: 新信息进来时 Conflict Detector 找出可能冲突的旧关系, 再由一个 LLM-based update resolver 判断哪些该作废; 关键在于它<strong>只把旧关系标记为 invalid, 不物理删除</strong> (&ldquo;marking them as invalid rather than physically removing them to enable temporal reasoning&rdquo;);</p>
+<aside class="note-callout callout-note">
+    <div class="callout-title">base 硬删 vs Mem0g 软失效</div>
+    <div class="callout-body"><ul>
 <li>base Mem0 的 DELETE 是<strong>硬删</strong>: 矛盾就把旧 fact 抹掉</li>
-<li>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 是<strong>软失效</strong>: 旧关系打 invalid 标记后保留, 配合时间戳就能做时序推理 (用户&quot;以前在 A 公司, 现在在 B 公司&quot;, 两条都留, 旧的标 invalid)</li>
-<li><strong>这正是 Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 开始向 Zep / Graphiti 那种时序知识图谱靠拢的地方</strong>; base Mem0 没有这个能力</li>
-</ul>
-</blockquote>
-<p>对应回 memory 的&quot;表示&quot;轴, 这是从 vector 挪到 graph 的一步; 而软失效加时间戳, 又在&quot;生命周期&quot;轴上多点亮了 temporal reasoning;</p>
-<p>但<strong>图不是免费的</strong>: 论文自己的数据显示, graph 版在多数任务上性价比并不划算 (检索约慢 3x, token 约贵 2x), 主要在<strong>关系 / 多跳 / 时序</strong>查询上才显出优势; 所以别把 Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 当成&quot;更高级的正确答案&quot;, 它是一个<strong>用更高成本换关系推理能力的 trade-off 变体</strong>;</p>
-<h2 id="base-vs-mem0-g">base vs Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span></h2>
+<li>Mem0$^g$ 是<strong>软失效</strong>: 旧关系打 invalid 标记后保留, 配合时间戳就能做时序推理 (用户&quot;以前在 A 公司, 现在在 B 公司&quot;, 两条都留, 旧的标 invalid)</li>
+<li><strong>这正是 Mem0$^g$ 开始向 Zep / Graphiti 那种时序知识图谱靠拢的地方</strong>; base Mem0 没有这个能力</li>
+</ul></div>
+  </aside><p>对应回 memory 的&quot;表示&quot;轴, 这是从 vector 挪到 graph 的一步; 而软失效加时间戳, 又在&quot;生命周期&quot;轴上多点亮了 temporal reasoning;</p>
+<p>但<strong>图不是免费的</strong>: 论文自己的数据显示, graph 版在多数任务上性价比并不划算 (检索约慢 3x, token 约贵 2x), 主要在<strong>关系 / 多跳 / 时序</strong>查询上才显出优势; 所以别把 Mem0$^g$ 当成&quot;更高级的正确答案&quot;, 它是一个<strong>用更高成本换关系推理能力的 trade-off 变体</strong>;</p>
+<h2 id="base-vs-mem0">base vs Mem0$^g$<a hidden class="anchor" aria-hidden="true" href="#base-vs-mem0">#</a></h2>
 <table>
-<thead>
-<tr>
-<th>维度</th>
-<th>Mem0 (base)</th>
-<th>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>记忆表示</td>
-<td>自然语言 fact</td>
-<td>实体 + 关系三元组 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mi>s</mi></msub><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><msub><mi>v</mi><mi>d</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v_s, r, v_d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
-</tr>
-<tr>
-<td>存储后端</td>
-<td>向量库 (dense embedding)</td>
-<td>图库 (节点带 embedding)</td>
-</tr>
-<tr>
-<td>extraction 产物</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span> (NL facts)</td>
-<td>nodes (实体+类型) + relation triplets</td>
-</tr>
-<tr>
-<td>写入/更新机制</td>
-<td>top-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span> 检索 + 四操作 tool call (ADD/UPDATE/DELETE/NOOP)</td>
-<td>阈值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.61508em;vertical-align:0em;"></span><span class="mord mathdefault">t</span></span></span></span> 节点解析 (建/复用) + Conflict Detector</td>
-</tr>
-<tr>
-<td>删除语义</td>
-<td>硬删 (物理移除)</td>
-<td>软失效 (mark invalid, 留作时序推理)</td>
-</tr>
-<tr>
-<td>强项</td>
-<td>通用 QA, 低延迟低成本</td>
-<td>关系 / 多跳 / 时序推理</td>
-</tr>
-<tr>
-<td>代价</td>
-<td>关系推理偏弱</td>
-<td>更慢更贵</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Mem0 (base)</th>
+					<th>Mem0$^g$</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>记忆表示</td>
+					<td>自然语言 fact</td>
+					<td>实体 + 关系三元组 $(v_s, r, v_d)$</td>
+			</tr>
+			<tr>
+					<td>存储后端</td>
+					<td>向量库 (dense embedding)</td>
+					<td>图库 (节点带 embedding)</td>
+			</tr>
+			<tr>
+					<td>extraction 产物</td>
+					<td>$\Omega$ (NL facts)</td>
+					<td>nodes (实体+类型) + relation triplets</td>
+			</tr>
+			<tr>
+					<td>写入/更新机制</td>
+					<td>top-$s$ 检索 + 四操作 tool call (ADD/UPDATE/DELETE/NOOP)</td>
+					<td>阈值 $t$ 节点解析 (建/复用) + Conflict Detector</td>
+			</tr>
+			<tr>
+					<td>删除语义</td>
+					<td>硬删 (物理移除)</td>
+					<td>软失效 (mark invalid, 留作时序推理)</td>
+			</tr>
+			<tr>
+					<td>强项</td>
+					<td>通用 QA, 低延迟低成本</td>
+					<td>关系 / 多跳 / 时序推理</td>
+			</tr>
+			<tr>
+					<td>代价</td>
+					<td>关系推理偏弱</td>
+					<td>更慢更贵</td>
+			</tr>
+	</tbody>
 </table>
-<h2 id="mem0-vs-memgpt-管理知识-vs-管理上下文">Mem0 vs MemGPT: 管理知识 vs 管理上下文</h2>
+<h2 id="mem0-vs-memgpt-管理知识-vs-管理上下文">Mem0 vs MemGPT: 管理知识 vs 管理上下文<a hidden class="anchor" aria-hidden="true" href="#mem0-vs-memgpt-管理知识-vs-管理上下文">#</a></h2>
 <p>两篇都顶着&quot;给 LLM 加记忆&quot;的帽子, 但解决的根本不是一回事; 一句话区分: <strong>MemGPT 管的是&quot;上下文&quot; (raw content 放在哪), Mem0 管的是&quot;知识&quot; (该记哪些 fact, 怎么对账);</strong></p>
 <table>
-<thead>
-<tr>
-<th>维度</th>
-<th>MemGPT</th>
-<th>Mem0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>记忆是什么</td>
-<td>原始内容本身 (messages / 文档 / 自写笔记), 分层放在 main / external context</td>
-<td>从对话<strong>蒸馏出的结构化 fact</strong> (NL 或图)</td>
-</tr>
-<tr>
-<td>核心动作</td>
-<td><strong>分页 (paging)</strong>: 在 RAM (窗口) 和 disk (外部库) 之间搬运 raw content</td>
-<td><strong>抽取 + 对账</strong>: 提炼候选 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Ω</span></span></span></span> 再 ADD / UPDATE / DELETE / NOOP</td>
-</tr>
-<tr>
-<td>谁来管, 何时管</td>
-<td><strong>LLM 自己</strong>在推理回合里用 function call 主动触发 (interrupt / heartbeat 驱动), 模型即 kernel</td>
-<td>一条<strong>独立的后台 pipeline</strong>, LLM 只是其中的工具 (抽取器 / 裁决器)</td>
-</tr>
-<tr>
-<td>目标</td>
-<td>把有限窗口<strong>撑成看起来无限</strong>, 服务单 session / 长文档</td>
-<td>跨 session 的<strong>持久, 去重, 无冲突</strong>长期记忆, 抠成本和延迟</td>
-</tr>
-<tr>
-<td>对待冗余 / 矛盾</td>
-<td>不主动去重, 旧内容 FIFO 归档后可召回</td>
-<td>显式 DELETE / NOOP 做 consolidate 和 forget</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>MemGPT</th>
+					<th>Mem0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>记忆是什么</td>
+					<td>原始内容本身 (messages / 文档 / 自写笔记), 分层放在 main / external context</td>
+					<td>从对话<strong>蒸馏出的结构化 fact</strong> (NL 或图)</td>
+			</tr>
+			<tr>
+					<td>核心动作</td>
+					<td><strong>分页 (paging)</strong>: 在 RAM (窗口) 和 disk (外部库) 之间搬运 raw content</td>
+					<td><strong>抽取 + 对账</strong>: 提炼候选 $\Omega$ 再 ADD / UPDATE / DELETE / NOOP</td>
+			</tr>
+			<tr>
+					<td>谁来管, 何时管</td>
+					<td><strong>LLM 自己</strong>在推理回合里用 function call 主动触发 (interrupt / heartbeat 驱动), 模型即 kernel</td>
+					<td>一条<strong>独立的后台 pipeline</strong>, LLM 只是其中的工具 (抽取器 / 裁决器)</td>
+			</tr>
+			<tr>
+					<td>目标</td>
+					<td>把有限窗口<strong>撑成看起来无限</strong>, 服务单 session / 长文档</td>
+					<td>跨 session 的<strong>持久, 去重, 无冲突</strong>长期记忆, 抠成本和延迟</td>
+			</tr>
+			<tr>
+					<td>对待冗余 / 矛盾</td>
+					<td>不主动去重, 旧内容 FIFO 归档后可召回</td>
+					<td>显式 DELETE / NOOP 做 consolidate 和 forget</td>
+			</tr>
+	</tbody>
 </table>
 <p>你的直觉基本对, 但要拧准两处:</p>
 <ul>
-<li>✅ “MemGPT 提出怎么管理近乎无限的上下文, 靠 compact” —— 对; 它本质是<strong>虚拟内存式的 context paging</strong>, 外加 LLM 自己做 summarize 和归档</li>
-<li>✅ “内存管理依靠 LLM 主动 summarize” —— 对; MemGPT 的 compaction 是<strong>模型自发</strong>的 (working context 自编辑, FIFO 满了递归摘要), 这正是它的 agentic 特征</li>
-<li>⚠️ “MemGPT 没有 Mem0 那种全局 S 加近期记忆的择优思路” —— <strong>半对</strong>; MemGPT 其实也有&quot;摘要 + 近期 + 检索&quot;三件套 (working context = 自维护摘要, FIFO = 近期消息, archival = 按需检索), 但它把这三样组织成<strong>模型在其间分页的存储层级</strong>, 而不是 Mem0 那种&quot;在三路上下文背景下, 把新一轮<strong>择优蒸馏成 fact</strong>&quot;的抽取配方; 一句话: MemGPT 搬运 raw content, Mem0 把 content 提炼成去重的 fact</li>
+<li>✅ &ldquo;MemGPT 提出怎么管理近乎无限的上下文, 靠 compact&rdquo; —— 对; 它本质是<strong>虚拟内存式的 context paging</strong>, 外加 LLM 自己做 summarize 和归档</li>
+<li>✅ &ldquo;内存管理依靠 LLM 主动 summarize&rdquo; —— 对; MemGPT 的 compaction 是<strong>模型自发</strong>的 (working context 自编辑, FIFO 满了递归摘要), 这正是它的 agentic 特征</li>
+<li>⚠️ &ldquo;MemGPT 没有 Mem0 那种全局 S 加近期记忆的择优思路&rdquo; —— <strong>半对</strong>; MemGPT 其实也有&quot;摘要 + 近期 + 检索&quot;三件套 (working context = 自维护摘要, FIFO = 近期消息, archival = 按需检索), 但它把这三样组织成<strong>模型在其间分页的存储层级</strong>, 而不是 Mem0 那种&quot;在三路上下文背景下, 把新一轮<strong>择优蒸馏成 fact</strong>&ldquo;的抽取配方; 一句话: MemGPT 搬运 raw content, Mem0 把 content 提炼成去重的 fact</li>
 </ul>
-<p><strong>所以更准的对照是: MemGPT = 给单个 agent 一块&quot;看起来无限的工作记忆&quot;, 模型自己当内存管理员, 管理动作内联在推理回合里; Mem0 = 给系统一个&quot;可扩展的长期知识库&quot;, 用一条离线 pipeline 把对话沉淀成干净 fact, 管理动作和推理解耦; 一个偏 OS 的 virtual memory, 一个偏数据工程的 ETL 加去重;</strong></p>
-<h2 id="题外话-图记忆底下的图数据库-neo4j">题外话: 图记忆底下的图数据库 (Neo4j)</h2>
-<p>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 这种图记忆落到工程上需要一个<strong>图数据库</strong>来存节点和关系边, Neo4j 是最主流的选择 (Graphiti / Zep 也支持它, 以及更轻的 FalkorDB);</p>
+<p><strong>所以更准的对照是: MemGPT = 给单个 agent 一块&quot;看起来无限的工作记忆&rdquo;, 模型自己当内存管理员, 管理动作内联在推理回合里; Mem0 = 给系统一个&quot;可扩展的长期知识库&quot;, 用一条离线 pipeline 把对话沉淀成干净 fact, 管理动作和推理解耦; 一个偏 OS 的 virtual memory, 一个偏数据工程的 ETL 加去重;</strong></p>
+<h2 id="题外话-图记忆底下的图数据库-neo4j">题外话: 图记忆底下的图数据库 (Neo4j)<a hidden class="anchor" aria-hidden="true" href="#题外话-图记忆底下的图数据库-neo4j">#</a></h2>
+<p>Mem0$^g$ 这种图记忆落到工程上需要一个<strong>图数据库</strong>来存节点和关系边, Neo4j 是最主流的选择 (Graphiti / Zep 也支持它, 以及更轻的 FalkorDB);</p>
 <p>Neo4j 是 <strong>property graph</strong> 模型: 节点带 label 和 properties, 关系<strong>有向, 有类型, 还能带属性</strong>, 用声明式查询语言 <strong>Cypher</strong> (<code>MATCH (a:Person)-[:KNOWS]-&gt;(b)</code> 字面就是把要找的模式画出来); 分类上它属于 <strong>NoSQL 的图家族</strong> (key-value / document / column-family / graph 四大家族之一), 但和早期 NoSQL 不同, 它是完整 <strong>ACID</strong> 事务;</p>
 <p>它最关键的优点是 <strong>index-free adjacency (免索引邻接)</strong>: 每个节点直接存着指向邻居的指针, 多跳遍历就是顺着指针一步步走, 而不是关系库 (MySQL / PostgreSQL 这类) 里那种一层套一层的 JOIN;</p>
 <table>
-<thead>
-<tr>
-<th></th>
-<th>关系型 JOIN</th>
-<th>图遍历 (Neo4j)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>跟一条关系</td>
-<td>索引查找 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span></span></span></span> = 表大小</td>
-<td>跟指针 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
-</tr>
-<tr>
-<td>k 跳查询</td>
-<td>k 次自连接, 中间结果组合爆炸</td>
-<td>代价 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∝</mo></mrow><annotation encoding="application/x-tex">\propto</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mrel">∝</span></span></span></span> 实际走过的节点 / 边数</td>
-</tr>
-<tr>
-<td>代价随什么涨</td>
-<td><strong>整个数据集大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span></span></span></span></strong></td>
-<td><strong>只随局部邻域大小</strong></td>
-</tr>
-<tr>
-<td>变长路径</td>
-<td>要写递归 CTE, 笨且慢</td>
-<td>原生 <code>-[:KNOWS*1..5]-&gt;</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th></th>
+					<th>关系型 JOIN</th>
+					<th>图遍历 (Neo4j)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>跟一条关系</td>
+					<td>索引查找 $O(\log N)$, $N$ = 表大小</td>
+					<td>跟指针 $O(1)$</td>
+			</tr>
+			<tr>
+					<td>k 跳查询</td>
+					<td>k 次自连接, 中间结果组合爆炸</td>
+					<td>代价 $\propto$ 实际走过的节点 / 边数</td>
+			</tr>
+			<tr>
+					<td>代价随什么涨</td>
+					<td><strong>整个数据集大小 $N$</strong></td>
+					<td><strong>只随局部邻域大小</strong></td>
+			</tr>
+			<tr>
+					<td>变长路径</td>
+					<td>要写递归 CTE, 笨且慢</td>
+					<td>原生 <code>-[:KNOWS*1..5]-&gt;</code></td>
+			</tr>
+	</tbody>
 </table>
-<p><strong>一句话: 关系型 JOIN 的代价随数据总量涨, 图遍历只随你实际访问的那一小片涨; 数据越大, 跳数越深, 图库优势越明显——这正是&quot;多跳关系推理&quot;型图记忆 (Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> / Zep) 选它的底层原因;</strong> 但要诚实, 浅 JOIN (1~2 跳) 且索引建好时关系库并不慢, 图库真正的胜场是<strong>深度 / 递归 / 变长</strong>遍历;</p>
-<h2 id="几个值得留意的设计点">几个值得留意的设计点</h2>
+<p><strong>一句话: 关系型 JOIN 的代价随数据总量涨, 图遍历只随你实际访问的那一小片涨; 数据越大, 跳数越深, 图库优势越明显——这正是&quot;多跳关系推理&quot;型图记忆 (Mem0$^g$ / Zep) 选它的底层原因;</strong> 但要诚实, 浅 JOIN (1~2 跳) 且索引建好时关系库并不慢, 图库真正的胜场是<strong>深度 / 递归 / 变长</strong>遍历;</p>
+<h2 id="几个值得留意的设计点">几个值得留意的设计点<a hidden class="anchor" aria-hidden="true" href="#几个值得留意的设计点">#</a></h2>
 <ol>
 <li><strong>异步摘要 = 把 summarization 成本从关键路径摘出去</strong>, 一个很 systems 的 latency-staleness 取舍</li>
 <li><strong>extraction 和 update 关注点分离</strong>: 一个只&quot;看新内容提炼&quot;, 一个只&quot;对账旧库裁决&quot;, 边界干净</li>
-<li><strong>写入路径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo mathvariant="normal">≠</mo></mrow><annotation encoding="application/x-tex">\neq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mrel"><span class="mrel"><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.69444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="rlap"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="inner"><span class="mrel"></span></span><span class="fix"></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.19444em;"><span></span></span></span></span></span></span><span class="mrel">=</span></span></span></span></span> 读取路径</strong>: 这两个 phase 全在写入侧 (记忆形成); query 时还有一条独立的 RAG 检索注入路径, 别混</li>
+<li><strong>写入路径 $\neq$ 读取路径</strong>: 这两个 phase 全在写入侧 (记忆形成); query 时还有一条独立的 RAG 检索注入路径, 别混</li>
 <li><strong>LLM-as-memory-manager 的隐性成本</strong>: 每条候选都要一次&quot;检索 + LLM tool call&quot;, 写入不再便宜——这反过来解释了为什么异步摘要和选择性抽取这么关键</li>
 <li><strong>它本质是 policy 创新而非 mechanism 创新</strong>: 向量库, embedding, function calling 全是现成件, Mem0 的价值在于<strong>怎么把它们编排成一条写入管线, 并证明这套编排在 LOCOMO 上打赢 full-context 和其他记忆系统</strong></li>
 </ol>
-<div class="obsidian-callout callout-论文主流观点总结" style="border-left: 4px solid #448aff; background: #448aff11; border-radius: 4px; padding: 0; margin: 1em 0;">
-  <div style="padding: 8px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-    <span>📝</span> <span>论文主流观点总结</span>
-  </div>
-  <div style="padding: 4px 16px 12px 16px;"><p>如果按论文主线浓缩, Mem0 的主流观点可以总结为:</p>
+<aside class="note-callout callout-note">
+    <div class="callout-title">论文主流观点总结</div>
+    <div class="callout-body"><p>如果按论文主线浓缩, Mem0 的主流观点可以总结为:</p>
 <ol>
 <li>agent 长期记忆的瓶颈不是&quot;存不下&quot;, 而是&quot;怎么选择性地记 + 持续地维护&quot;</li>
 <li>full-context 不可持续 (成本和窗口), 朴素 RAG append 会越长越脏, 两条都不是答案</li>
 <li>把记忆形成拆成 extraction (提炼候选) 和 update (LLM 对账) 两段, 是一条干净且可扩展的写入管线</li>
 <li>让 LLM 自己用 tool call 做 ADD / UPDATE / DELETE / NOOP, 一次推理同时完成裁决和执行, 比独立分类器更灵活</li>
 <li>DELETE 和 NOOP 是关键: 它们带来 consolidate 和 forget, 这才是&quot;管理&quot;区别于&quot;堆积&quot;的地方</li>
-<li>Mem0<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">^g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.664392em;vertical-align:0em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span></span></span> 不是 base 的升级版, 而是把表示换成图的 trade-off 变体, 用更高成本换关系 / 时序推理能力</li>
+<li>Mem0$^g$ 不是 base 的升级版, 而是把表示换成图的 trade-off 变体, 用更高成本换关系 / 时序推理能力</li>
 <li>整篇的贡献是 systems / design 加 empirical, 而不是新的记忆&quot;机制&quot;或&quot;架构&quot;——这恰恰是它 production-ready 定位的由来</li>
 </ol></div>
-</div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/">http://example.com/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/agentsys/">agentsys</a><a class="post-meta__tags" href="/tags/memory-management/">memory_management</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/07/mlsys/InferenceEngine/2.orca/" title="2. Orca: Iteration Level Scheduling and Selective Batching"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">2. Orca: Iteration Level Scheduling and Selective Batching</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/20/computer_system_basics/ds/13.zookeeper/" title="ZooKeeper: 不发钥匙, 改立公告板的协调服务"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">ZooKeeper: 不发钥匙, 改立公告板的协调服务</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/" title="Effective context engineering for AI agents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-16</div><div class="title">Effective context engineering for AI agents</div></div></a></div><div><a href="/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/" title="MemGPT - Towards LLMs as Operating Systems"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-20</div><div class="title">MemGPT - Towards LLMs as Operating Systems</div></div></a></div><div><a href="/2026/05/26/agentsys/orchestration/0.mcts/" title="0. 从 Minimax 到 MCTS - 经典博弈树搜索基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-26</div><div class="title">0. 从 Minimax 到 MCTS - 经典博弈树搜索基础</div></div></a></div><div><a href="/2026/05/26/agentsys/planning/0.tree-of-thought/" title="Tree of Thought: 不再是 left-to-right 单向思维架构"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-26</div><div class="title">Tree of Thought: 不再是 left-to-right 单向思维架构</div></div></a></div><div><a href="/2026/05/20/agentsys/rca/onion/" title="Onion - Identifying Incident-indicating Logs for Cloud Systems"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-20</div><div class="title">Onion - Identifying Incident-indicating Logs for Cloud Systems</div></div></a></div><div><a href="/2026/05/20/agentsys/rca/rcacopilot/" title="RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-20</div><div class="title">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#mem0-%E5%9C%A8-memory-%E5%85%89%E8%B0%B1%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.</span> <span class="toc-text">Mem0 在 memory 光谱里的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BA%E6%96%87%E5%AE%9A%E4%BD%8D"><span class="toc-number">2.</span> <span class="toc-text">论文定位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BA%E6%96%87%E8%A7%A3%E5%86%B3%E7%9A%84%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98"><span class="toc-number">3.</span> <span class="toc-text">论文解决的核心问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%80%BB%E8%A7%88"><span class="toc-number">4.</span> <span class="toc-text">两阶段总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#extraction-phase-%E5%9C%A8%E5%85%A8%E5%B1%80%E8%83%8C%E6%99%AF%E4%B8%8B%E5%8F%AA%E6%8A%BD%E6%96%B0%E4%B8%80%E8%BD%AE"><span class="toc-number">5.</span> <span class="toc-text">Extraction Phase: 在全局背景下只抽新一轮</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#update-phase-%E8%AE%A9-llm-%E8%87%AA%E5%B7%B1%E5%BD%93%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E5%91%98"><span class="toc-number">6.</span> <span class="toc-text">Update Phase: 让 LLM 自己当记忆管理员</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#mem0-g-%E5%90%8C%E4%B8%80%E5%A5%97%E9%AA%A8%E6%9E%B6-%E6%8A%8A%E8%A1%A8%E7%A4%BA%E6%8D%A2%E6%88%90%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1"><span class="toc-number">7.</span> <span class="toc-text">Mem0g^gg: 同一套骨架, 把表示换成知识图谱</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#base-vs-mem0-g"><span class="toc-number">8.</span> <span class="toc-text">base vs Mem0g^gg</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#mem0-vs-memgpt-%E7%AE%A1%E7%90%86%E7%9F%A5%E8%AF%86-vs-%E7%AE%A1%E7%90%86%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-number">9.</span> <span class="toc-text">Mem0 vs MemGPT: 管理知识 vs 管理上下文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E5%A4%96%E8%AF%9D-%E5%9B%BE%E8%AE%B0%E5%BF%86%E5%BA%95%E4%B8%8B%E7%9A%84%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%BA%93-neo4j"><span class="toc-number">10.</span> <span class="toc-text">题外话: 图记忆底下的图数据库 (Neo4j)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E5%80%BC%E5%BE%97%E7%95%99%E6%84%8F%E7%9A%84%E8%AE%BE%E8%AE%A1%E7%82%B9"><span class="toc-number">11.</span> <span class="toc-text">几个值得留意的设计点</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+  </aside>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/agentsys/">Agentsys</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/memory_management/">Memory_management</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/2.orca/">
+    <span class="title">« Prev</span>
+    <span>2. Orca: Iteration Level Scheduling and Selective Batching</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/">
+    <span class="title">Next »</span>
+    <span>ZooKeeper: 不发钥匙, 改立公告板的协调服务</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Distributed_sys on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/distributed_sys/</link>
+    <description>Recent content in Distributed_sys on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 20 Jun 2026 14:30:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/distributed_sys/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ZooKeeper: 不发钥匙, 改立公告板的协调服务</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;handle: Chubby 里 client &lt;code&gt;open&lt;/code&gt; 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄;&lt;/li&gt;
+&lt;li&gt;znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version;&lt;/li&gt;
+&lt;li&gt;ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木;&lt;/li&gt;
+&lt;li&gt;Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个;&lt;/li&gt;
+&lt;li&gt;A-linearizability: ZooKeeper 自己定义的一致性, 写线性 + 同一 client 的请求按发送序进入全局顺序 (per-client FIFO);&lt;/li&gt;
+&lt;li&gt;wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline);&lt;/li&gt;
+&lt;li&gt;control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发);&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;定位-三家放一起-真正的分水岭在哪&#34;&gt;定位: 三家放一起, 真正的分水岭在哪&lt;/h2&gt;
+&lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>0. 分布式系统编年史: 2000-2020</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</link>
+      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</guid>
+      <description>&lt;p&gt;这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&amp;quot;撑爆&amp;quot;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Google Chubby: 解耦控制数据平面的分布式锁系统</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</link>
+      <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;cell: 一个故障隔离单元, 通常 1 master + 5 replica;&lt;/li&gt;
+&lt;li&gt;coarse-grained lock: 粗粒度锁, 持有时间小时/天级 (典型如&amp;quot;我是这个集群的 master&amp;quot;), 跟毫秒级临界区互斥的 fine-grained lock 相对;&lt;/li&gt;
+&lt;li&gt;advisory lock: 建议锁, 系统不强制, 靠&amp;quot;守规矩的应用&amp;quot;自觉遵守;&lt;/li&gt;
+&lt;li&gt;safety / liveness: 安全性(&amp;ldquo;坏事永不发生&amp;rdquo;, 比如绝不脑裂) / 活性(&amp;ldquo;好事最终发生&amp;rdquo;, 比如最终能达成决定);&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;论文定位&#34;&gt;论文定位&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;Mike Burrows, &amp;ldquo;The Chubby lock service for loosely-coupled distributed systems&amp;rdquo;, OSDI 2006, Google;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>etcd: 把 Raft 包装成 k8s 的事实数据源</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</link>
+      <pubDate>Tue, 09 Jun 2026 22:57:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;etcd: 一个分布式、强一致、高可用的 KV 存储, 底层用 Raft 做共识, Go 写的, 现属 CNCF, 是 k8s 唯一的事实数据源 (source of truth);&lt;/li&gt;
+&lt;li&gt;revision: etcd 集群级、全局单调递增的版本号, 每次成功的写/事务 +1, 是整个 keyspace 的&amp;quot;全局时钟&amp;quot;;&lt;/li&gt;
+&lt;li&gt;MVCC: Multi-Version Concurrency Control, 多版本并发控制, 写不覆盖旧值而是生成新版本, 让读写互不阻塞;&lt;/li&gt;
+&lt;li&gt;Watch: 订阅某个 key/区间从指定 revision 起的变更, 按序、不丢地推给客户端;&lt;/li&gt;
+&lt;li&gt;Lease: 带 TTL 的 key, 客户端要不断续约 (keepalive), 断了自动删, 拿来做心跳/选主;&lt;/li&gt;
+&lt;li&gt;Txn: etcd 的迷你事务, If/Then/Else, 本质是基于 revision 的 CAS (compare-and-swap);&lt;/li&gt;
+&lt;li&gt;compaction: 压缩, 丢弃某 revision 之前的历史版本来回收空间, 压缩点同时也是 Watch 能回放的最早边界;&lt;/li&gt;
+&lt;li&gt;reconcile: 调谐, 比较&amp;quot;期望状态&amp;quot;和&amp;quot;实际状态&amp;quot;、采取动作把差距抹平的幂等操作;&lt;/li&gt;
+&lt;li&gt;List-Watch: 先全量拉一次基线 (List) 再持续追增量 (Watch) 的模式, k8s informer 的核心范式;&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;从-raft-到-etcd-中间多了什么&#34;&gt;从 Raft 到 etcd: 中间多了什么&lt;/h2&gt;
+&lt;p&gt;上回书我们学完了 Raft, 知道 Raft 解决的是「一组节点如何就一条有序日志达成一致」; 它是个 replicated state machine 的框架, 但它不规定状态机到底是什么, 只保证所有副本以相同顺序看到相同的 log entry;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>10. Tradeoffs btw</title>
+      <link>https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/</link>
+      <pubDate>Sun, 14 Dec 2025 17:02:26 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/</guid>
+      <description>&lt;h2 id=&#34;平衡的背景&#34;&gt;平衡的背景&lt;/h2&gt;
+&lt;p&gt;利用冗余(replicas)来降低尾延迟(tail latency), 以及它和 Paxos 共识, load / sharding 之间的关系;&lt;br&gt;
+核心是: 复制本来是为了容错/可用性, 但你也可以把它当成&amp;quot;多条独立路径/多台机器&amp;quot;的并行机会, 用来对抗偶发慢请求;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>8. Sharding, Facebook and Implementation</title>
+      <link>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/</link>
+      <pubDate>Sat, 13 Dec 2025 20:25:03 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/</guid>
+      <description>&lt;h2 id=&#34;分片-sharding&#34;&gt;分片 (Sharding)&lt;/h2&gt;
+&lt;p&gt;分片是分布式系统设计中的一个关键概念, 它与复制(Replication)一起, 构成了构建大规模系统的基础;&lt;/p&gt;
+&lt;h3 id=&#34;分片的本质与目标&#34;&gt;分片的本质与目标&lt;/h3&gt;
+&lt;p&gt;分片的本质在于解决单一机器的&lt;strong&gt;限制&lt;/strong&gt;和&lt;strong&gt;不可靠性&lt;/strong&gt;问题,;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;复制(Replication)&lt;/strong&gt;: 通过复制数据来使机器&lt;strong&gt;可靠(reliable)&lt;/strong&gt;, 提高容错性;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;分片(Sharding)&lt;/strong&gt;: 通过分割数据来提高机器的容量限制 (raise the machine&amp;rsquo;s limits);
+&lt;ul&gt;
+&lt;li&gt;分片适用于任何存储系统, 通常是通过将 &lt;strong&gt;键空间(key space)&lt;/strong&gt; 分割到多个复制对(例如主/备份对)来实现;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;facebook-架构中的分片应用&#34;&gt;Facebook 架构中的分片应用&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;复制存储&lt;/strong&gt;: 数据库在所有数据中心之间进行&lt;strong&gt;复制(replicated)&lt;/strong&gt;, 可以想象每个数据中心都包含一份完整的数据拷贝,;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数据库分割&lt;/strong&gt;: 数据库被分割成多个&lt;strong&gt;分片(shards)&lt;/strong&gt;, 每个数据元素都属于一个特定的分片,;&lt;br&gt;
+    - &lt;strong&gt;领导者/跟随者&lt;/strong&gt;: 每个分片都有一个数据中心作为其&lt;strong&gt;领导者(leader)&lt;/strong&gt;, 其余的中心是&lt;strong&gt;跟随者(followers)&lt;/strong&gt;;&lt;br&gt;
+    - &lt;strong&gt;数量&lt;/strong&gt;: 分片的数量通常&lt;strong&gt;远多于(many more)&lt;strong&gt;数据中心的数量;&lt;br&gt;
+    - &lt;strong&gt;负载均衡&lt;/strong&gt;: 分片被分配到不同的数据中心以实现&lt;/strong&gt;负载均衡(load balance)&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;写入和排序&lt;/strong&gt;:&lt;br&gt;
+    - 对某一元素的更新操作总是发送给该元素所在分片的&lt;strong&gt;领导者(shard leader)&lt;/strong&gt;;&lt;br&gt;
+    - 分片领导者负责提供&lt;strong&gt;写入的排序(write ordering) 和 序列化(serialized)&lt;/strong&gt;;&lt;br&gt;
+    - &lt;strong&gt;sync&lt;/strong&gt;: &lt;strong&gt;写入&lt;/strong&gt; 领导者的操作是&lt;strong&gt;同步(synchronous)&lt;/strong&gt; 的, 当写入返回时, 对象就被持久存储了;&lt;br&gt;
+    - &lt;strong&gt;async&lt;/strong&gt;: 领导者会将更新发送给跟随者, 但这是 &lt;strong&gt;异步(asynchronously)&lt;/strong&gt; 进行的;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这种分片和异步复制的结合, 使得 Facebook 能够实现低延迟的写入, 但同时也意味着其他数据中心(跟随者)可能会看到&lt;strong&gt;旧值(old values)&lt;/strong&gt;, 这 &lt;strong&gt;不具备线性一致性&lt;/strong&gt;;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>7. Eventual Consistency</title>
+      <link>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/</link>
+      <pubDate>Sat, 13 Dec 2025 17:00:03 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/</guid>
+      <description>&lt;h2 id=&#34;简单介绍&#34;&gt;简单介绍&lt;/h2&gt;
+&lt;p&gt;最终一致性位于一致性谱系的末端, 比线性一致性(Linearizability), 顺序一致性和因果一致性都要弱;&lt;br&gt;
+如果对某一数据项不再有新的更新写入, 那么在经过一段时间后, 所有未来的读取操作都将反映最新的写入结果&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;没有时间限制&lt;/strong&gt;: 系统对收敛到一致状态所需的时间没有界限,;这个时间长短取决于通信模式的可用性(例如, 如果节点长期不通信, 收敛时间就会很长);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;保证最终顺序&lt;/strong&gt;: EC 仍然要求更新最终以相同的顺序应用到所有副本上,;这通常是通过逻辑时钟等机制来实现的, 允许更新先作为临时更新本地应用, 然后在同步时根据逻辑时间戳进行回滚和重放,;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;bayou-模型-sosp-1995&#34;&gt;Bayou 模型 (SOSP 1995)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;没有中心化存储: 所有的节点都被视为客户端,;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;始终接受更新&lt;/strong&gt;: 客户端总是接受用户发出的更新操作, 这保证了高可用性和活性;&lt;/li&gt;
+&lt;li&gt;日志记录: 所有更新都会被记录在本地日志中;&lt;/li&gt;
+&lt;li&gt;点对点同步: 客户端之间会定期进行 &lt;strong&gt;成对(pair-wise)&lt;/strong&gt; 的更新交换;&lt;/li&gt;
+&lt;li&gt;临时更新: 更新通常是暂时的(tentative), 可以解决它们之间的冲突;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;举例说明最终一致性&#34;&gt;举例说明最终一致性&lt;/h3&gt;
+&lt;p&gt;假设有一个房间日程安排应用程序(Room scheduler app running on smartphones)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. 从 FLP 不可能到 CAP 和 PACELC</title>
+      <link>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/</link>
+      <pubDate>Sat, 13 Dec 2025 16:12:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/</guid>
+      <description>&lt;h2 id=&#34;分布式系统的不稳定性&#34;&gt;分布式系统的不稳定性&lt;/h2&gt;
+&lt;p&gt;综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:&lt;/p&gt;
+&lt;h3 id=&#34;故障模型-failure-model&#34;&gt;故障模型 (Failure Model)&lt;/h3&gt;
+&lt;p&gt;在这个模型中, 对节点和网络特性的定义如下:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;节点(Nodes):
+&lt;ul&gt;
+&lt;li&gt;它们可以无限期地失败;&lt;/li&gt;
+&lt;li&gt;它们在恢复时不会丢失持久状态;&lt;/li&gt;
+&lt;li&gt;对任何特定的计算, 它们都没有时间限制;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;网络(Network):
+&lt;ul&gt;
+&lt;li&gt;网络可以丢弃 &lt;strong&gt;drop&lt;/strong&gt; 或延迟 &lt;strong&gt;latency&lt;/strong&gt; 消息;&lt;/li&gt;
+&lt;li&gt;消息可能被无限期地延迟;&lt;/li&gt;
+&lt;li&gt;网络也可能对消息进行重新排序;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;异步模型-asynchronous-model&#34;&gt;异步模型 (Asynchronous Model)&lt;/h3&gt;
+&lt;p&gt;上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>9. 分布式事务系统与 Spanner</title>
+      <link>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/</link>
+      <pubDate>Fri, 28 Nov 2025 20:55:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/</guid>
+      <description>&lt;h2 id=&#34;分布式事务系统-distributed-transaction&#34;&gt;分布式事务系统 Distributed Transaction&lt;/h2&gt;
+&lt;p&gt;根据分布式数据库系统的类似要求, 我们设计的分布式系统要支持 &lt;strong&gt;ACID&lt;/strong&gt; 准则:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Atomicity (原子性)&lt;/strong&gt;: 事务要么全部完成, 要么全部不做;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consistency (一致性)&lt;/strong&gt;: 事务执行前后, 数据库必须处于一致状态;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isolation (隔离性)&lt;/strong&gt;: 并发执行的事务彼此隔离, 互不干扰;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Durability (持久性)&lt;/strong&gt;: 一旦事务提交, 其结果是永久性的, 即使系统崩溃也不会丢失;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;如何区分-linearizability-和-serializability&#34;&gt;如何区分 Linearizability 和 Serializability?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Linearizability (线性一致性)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;每个操作看起来像是瞬间发生的, 并且所有的 read 都会反映已经发生的所有 write 的结果&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serializability (可串行化)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;并发执行的事务的结果与某个串行执行的顺序相同&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Strict Serializability&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;结合了线性一致性和可串行化的概念&lt;/li&gt;
+&lt;li&gt;也就是外界看到的顺序和实际执行的顺序是一致的&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;isolation-问题与二相锁-2pl&#34;&gt;Isolation 问题与二相锁 (2PL)&lt;/h3&gt;
+&lt;p&gt;一个常见的 isolation 冲突问题: 两个 client 处理线程同时尝试修改一个 entry, 可能会互相影响, 在传统 OS 思路上, 应该用 &lt;code&gt;mutex&lt;/code&gt; 来保护这个 entry; 但是这个和我们的 OS 设计有很大不同:&lt;br&gt;
+回忆 482 p4 的文件系统中锁的使用: 用了读写锁来保护每个 block, 并不需要担心太多, 这是因为我们的文件系统实际上是一个 tree 结构, 而 tree 其天然就是一个 acyclic graph 结构, 也就是有向无环图, 所以其不容易产生死锁; 而如果一个数据库系统中, tuple 本身的存放并不符合一个 tree 结构, 那么就很容易产生死锁问题; 所以在分布式存储系统中, 为了解决这个 &amp;ldquo;&lt;strong&gt;无序上锁导致死锁&lt;/strong&gt;&amp;rdquo; 的问题, 工程界引入了 &lt;strong&gt;二相锁 (Two-Phase Locking, 2PL)&lt;/strong&gt; 的概念:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. Transaction and ACID DB</title>
+      <link>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/</link>
+      <pubDate>Fri, 28 Nov 2025 16:50:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/</guid>
+      <description>&lt;h2 id=&#34;acid-准则&#34;&gt;ACID 准则&lt;/h2&gt;
+&lt;p&gt;在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: &lt;strong&gt;ACID 准则&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Atomicity (原子性)&lt;/strong&gt;: 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consistency (一致性)&lt;/strong&gt;: 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isolation (隔离性)&lt;/strong&gt;: 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见;
+&lt;ul&gt;
+&lt;li&gt;两个事务并发的时候不能互相冲突&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Durability (持久性)&lt;/strong&gt;: 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失.
+&lt;ul&gt;
+&lt;li&gt;更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 &lt;a href=&#34;&#34;&gt;Recovery&lt;/a&gt; 章节&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;并发控制的数据库系统&#34;&gt;并发控制的数据库系统&lt;/h2&gt;
+&lt;h3 id=&#34;并发控制与隔离性的基础&#34;&gt;并发控制与隔离性的基础&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;事务 (Transaction)&lt;/strong&gt;:  事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能;
+&lt;ul&gt;
+&lt;li&gt;事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),&amp;hellip;);&lt;/li&gt;
+&lt;li&gt;事务始于 &lt;code&gt;BEGIN&lt;/code&gt; 命令, 止于 &lt;code&gt;COMMIT&lt;/code&gt;(保存所有更改)或 &lt;code&gt;ABORT&lt;/code&gt;(撤销所有更改, 如同从未执行过);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发的动机:  允许独立事务并发执行是一种(潜在地)更好的方法;
+&lt;ul&gt;
+&lt;li&gt;目标是为了减少用户的响应时间和提高资源利用率/吞吐量;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;隔离性 (Isolation):  是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(&amp;ldquo;as if alone&amp;rdquo;);
+&lt;ul&gt;
+&lt;li&gt;DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发的挑战:  操作的任意交错可能导致永久不一致性(这是不好的);&lt;br&gt;
+II. 调度的形式化与正确性标准&lt;/li&gt;
+&lt;li&gt;调度 (Schedule) 的正确性标准:  判断调度的正确性在于它是否等价于某种串行执行;&lt;/li&gt;
+&lt;li&gt;串行调度 (Serial Schedule):  不交错不同事务动作的调度;&lt;/li&gt;
+&lt;li&gt;等价调度 (Equivalent Schedules):  对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的;&lt;/li&gt;
+&lt;li&gt;可串行化调度 (Serializable Schedule):  等价于某些串行执行的调度;
+&lt;ul&gt;
+&lt;li&gt;如果每个事务都保持一致性, 则每个可串行化调度也保持一致性;&lt;/li&gt;
+&lt;li&gt;可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发控制协议:  这是 DBMS 决定来自多个事务的操作的正确交错方式的机制;
+&lt;ul&gt;
+&lt;li&gt;协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;冲突与冲突可串行化-conflict-serializable&#34;&gt;冲突与冲突可串行化 Conflict Serializable&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;冲突操作 (Conflicting Operations):  实现高效等价性的形式化概念依赖于&amp;quot;冲突&amp;quot;操作;
+&lt;ul&gt;
+&lt;li&gt;两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;交错执行异常 (Interleaved Execution Anomalies):
+&lt;ul&gt;
+&lt;li&gt;读-写冲突 (R-W Conflicts):  例如, 不可重复读 (Unrepeatable Reads);&lt;/li&gt;
+&lt;li&gt;写-读冲突 (W-R Conflicts):  例如, 读取未提交数据(&amp;ldquo;脏读&amp;rdquo;, Dirty Reads);&lt;/li&gt;
+&lt;li&gt;写-写冲突 (W-W Conflicts):  例如, 覆盖未提交数据 (Overwriting Uncommitted Data);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;冲突等价 (Conflict Equivalent):  两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同;&lt;/li&gt;
+&lt;li&gt;冲突可串行化 (Conflict Serializability):  调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的;
+&lt;ul&gt;
+&lt;li&gt;直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的;&lt;/li&gt;
+&lt;li&gt;大多数 DBMS 尝试支持冲突可串行化;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;依赖图与视图可串行化-precedence-graph&#34;&gt;依赖图与视图可串行化 Precedence Graph&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;前驱图 (Precedence Graph):  用于快速判断冲突可串行化的算法;
+&lt;ul&gt;
+&lt;li&gt;图中的每个事务是一个节点;&lt;/li&gt;
+&lt;li&gt;判定规则:  一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;视图可串行化 (View Serializability):  可串行化的另一种(较弱的)概念;
+&lt;ul&gt;
+&lt;li&gt;视图等价 (View Equivalent):  需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变;&lt;/li&gt;
+&lt;li&gt;视图可串行化允许比冲突可串行化略多的调度, 包括&amp;quot;盲写 (blind writes)&amp;quot;;&lt;/li&gt;
+&lt;li&gt;实践限制:  视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;二相锁-2-phase-locking-2pl&#34;&gt;二相锁 2 Phase Locking (2PL)&lt;/h2&gt;
+&lt;h2 id=&#34;log-日志结构&#34;&gt;Log 日志结构&lt;/h2&gt;
+&lt;h2 id=&#34;恢复-recovery&#34;&gt;恢复 Recovery&lt;/h2&gt;
+&lt;h3 id=&#34;non-fuzzy-checkpointing&#34;&gt;Non-Fuzzy Checkpointing&lt;/h3&gt;
+&lt;p&gt;也就是最基本的 checkpointing 机制, 其步骤如下:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. Consensus: Paxos Made Simple (not to me)</title>
+      <link>https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/</link>
+      <pubDate>Thu, 16 Oct 2025 19:22:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;上回书我们说到, PB 复制存储的设计对比 Replicated State Machine (RSM) 有 Fault Tolerant 方向的极大优点, 也就是 RSM 在某个节点卡住的时候会导致整个系统卡顿, 因为 RSM 利用了 Lamport Clock 逻辑顺序的 握手机制来达到实际上的全局一致顺序, 如果局部卡死我们这里的握手就无法达成, 逻辑链就断掉了&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Primary-Backup Storage System Design and Implementation (PBSSDI)</title>
+      <link>https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/</link>
+      <pubDate>Mon, 13 Oct 2025 11:05:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/</guid>
+      <description>&lt;p&gt;本文是针对 UMich EECS491 (这课&lt;del&gt;抄了&lt;/del&gt;致敬 MIT CS 6.824) 的 project2 的设计思路和实现的总结, 也可以作为一般的 primary-backup 1-fault-tolerant distributed storage system 的设计参考.&lt;/p&gt;
+&lt;p&gt;本文不会涉及具体的实现细节, 只会涉及一些 high-level 的设计思路 &lt;del&gt;如果有 JI/GC 同学当了 IA/GSI 希望不要举报我&lt;/del&gt;&lt;/p&gt;
+&lt;h2 id=&#34;lexical-confinement-串行逻辑链&#34;&gt;Lexical Confinement: 串行逻辑链&lt;/h2&gt;
+&lt;p&gt;在分布式系统的高并发请求中并不会完全像我们在单机操作系统中看到的 performance&lt;br&gt;
+是最重要的, 在分布式系统中 consistency 才是最重要的, 为了避免各种不同步的分布式&lt;br&gt;
+failure 导致的不一致问题以及编码实现的复杂性, 我们可以通过串行化的方式来简化&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3.PB-Replication &amp; Linearizability</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/</link>
+      <pubDate>Thu, 25 Sep 2025 21:20:55 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/</guid>
+      <description>&lt;h2 id=&#34;visibility-可见性&#34;&gt;Visibility 可见性&lt;/h2&gt;
+&lt;p&gt;这是分布式设计的一个核心概念, 也就是只有让用户看到的结果才是重要的, 无所谓系统内部在某一个时刻某一个进程/node 的状态是什么样的&lt;/p&gt;
+&lt;p&gt;这篇笔记在讨论主备复制的情况的时候, 我们的目标是在拥有 2 台主机(不一定都可用)的单位分布式系统中维持 one fault-tolerant, 也就是说允许一个节点失败, 但是系统整体不宕机&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. Lamport Clock, RSM</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/ds/2.lamport_clock/</link>
+      <pubDate>Mon, 15 Sep 2025 17:12:02 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/ds/2.lamport_clock/</guid>
+      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
+&lt;p&gt;本简报回顾了分布式系统中逻辑时钟的核心概念, 其在处理事件排序方面的必要性, 以及它如何解决传统时间戳的局限性;重点介绍了&amp;quot;先行发生&amp;quot; (&lt;strong&gt;Happens-Before&lt;/strong&gt;) 关系, Lamport 逻辑时钟的构造与规则, 以及如何通过扩展逻辑时钟实现分布式系统中的全序 (Total Ordering);&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>0. Golang Tutorial</title>
+      <link>https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/</link>
+      <pubDate>Sun, 31 Aug 2025 14:37:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/</guid>
+      <description>&lt;h2 id=&#34;goroutine&#34;&gt;Goroutine&lt;/h2&gt;
+&lt;p&gt;在 java/c++ 中我们要实现并发编程的时候, 我们通常需要自己维护一个线程池, 并且需要自己去包装一个又一个的任务, 同时需要自己去调度线程执行任务并维护上下文切换, 这一切通常会耗费程序员大量的心智;那么能不能有一种机制, 程序员只需要定义很多个任务, 让系统去帮助我们把这些任务分配到 CPU 上实现并发执行呢?&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1.design_purpose</title>
+      <link>https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/</link>
+      <pubDate>Sat, 30 Aug 2025 18:13:48 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/</guid>
+      <description>&lt;h2 id=&#34;什么是分布式系统&#34;&gt;什么是分布式系统?&lt;/h2&gt;
+&lt;p&gt;一个分布式系统, 从物理上说是 用户 -network- 多台服务器主机 形成的一个特殊的系统&lt;/p&gt;
+&lt;p&gt;如果对这个模型进行抽象, 其实就是 单个terminal 和 多个 process 之间的通信,&lt;br&gt;
+其中, 这些 process 空间上分离, 通过网络进行通信, 不应该存在明显延迟, 并且命运不同(一台主机挂了不应该影响其他主机)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</link>
+      <pubDate>Sun, 01 Jun 2025 17:16:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章系统性地提出并定义了云计算系统中的&amp;quot;灰色故障&amp;quot;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;gray failure&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;component failures whose manifestations are fairly subtle&lt;br&gt;
+and thus defy quick and definitive detection&lt;/p&gt;
+&lt;p&gt;系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&amp;quot;失败即停&amp;quot; (fail-stop) 故障, 后者更易被监测和处理&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. Fail Stutter Fault Tolerance</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</link>
+      <pubDate>Sat, 31 May 2025 18:32:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;h3 id=&#34;背景问题缺陷&#34;&gt;背景问题缺陷&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Byzantine 模型假设组件可能出现任意错误甚至恶意行为, &lt;strong&gt;过于复杂难以实施&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但&lt;strong&gt;忽视了现代硬件中常见的&amp;quot;性能故障&amp;quot;&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;本文特点&#34;&gt;本文特点&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Fail-Stutter 模型&lt;/strong&gt;&lt;/em&gt;: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. Fail-Slow at Scale</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</link>
+      <pubDate>Tue, 27 May 2025 15:11:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇论文 &lt;em&gt;Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems&lt;/em&gt; 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上&lt;/p&gt;
+&lt;p&gt;系统性地揭示了在大规模生产系统中&amp;quot;fail-slow&amp;quot;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. Metastable Failures in Distributed Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</link>
+      <pubDate>Thu, 22 May 2025 21:38:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;metastable failures 亚稳态故障&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;a failure pattern in distributed systems&lt;/p&gt;
+&lt;p&gt;Currently, metastable failures manifest themselves as &lt;em&gt;black swan events(黑天鹅事故)&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;they are &lt;strong&gt;outliers&lt;/strong&gt;(异常事故) because nothing in the past points to their possibility&lt;/li&gt;
+&lt;li&gt;have a &lt;strong&gt;severe impact&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;much easier to explain in hindsight(事后) than to predict.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Although instances of metastable failures can &lt;strong&gt;look different at the surface&lt;/strong&gt;, deeper analysis shows that they can be understood within the &lt;strong&gt;same framework&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;By reviewing experiences from a decade of operating &lt;strong&gt;hyperscale distributed systems&lt;/strong&gt;, we identify a class of failures that can &lt;strong&gt;disrupt&lt;/strong&gt; them, even when there are &lt;strong&gt;no hardware failures, configuration errors, or software bugs&lt;/strong&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Metastable Failures in the Wild</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</link>
+      <pubDate>Thu, 22 May 2025 21:33:26 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界&lt;/p&gt;
+&lt;p&gt;In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies&lt;/p&gt;
+&lt;p&gt;In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2).&lt;/li&gt;
+&lt;li&gt;An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3).&lt;/li&gt;
+&lt;li&gt;An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4).&lt;/li&gt;
+&lt;li&gt;Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;metastability-in-the-wild&#34;&gt;Metastability in the Wild&lt;/h2&gt;
+&lt;p&gt;这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/</link>
+      <pubDate>Tue, 13 May 2025 16:01:27 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/</guid>
+      <description>&lt;p&gt;When a failure occurs in production systems, the highest priority is to quickly mitigate(缓解) it.&lt;/p&gt;
+&lt;p&gt;Failure Mitigation (FM) is done in a reactive and &lt;strong&gt;ad-hoc way&lt;/strong&gt;, namely taking some &lt;strong&gt;fixed actions&lt;/strong&gt; only after a severe symptom is observed.&lt;/p&gt;
+&lt;p&gt;Propose a &lt;strong&gt;preventive&lt;/strong&gt; and &lt;strong&gt;adaptive&lt;/strong&gt; failure mitigation service, &lt;em&gt;&lt;strong&gt;NARYA&lt;/strong&gt;&lt;/em&gt;, that is integraed in a production cloud, Microsoft Azure’s compute platform&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Narya predicts imminent(迫在眉睫的) host failures based on multi-layer system signals&lt;/li&gt;
+&lt;li&gt;then decides smart mitigation actions&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;goal&lt;/em&gt;: avert(避免) VM failures&lt;/li&gt;
+&lt;li&gt;Narya&amp;rsquo;s decision engine takes a novel online experimentation approach to continually explore the best mitigation action.
+&lt;ul&gt;
+&lt;li&gt;enhances the adaptive decision capability through reinforcement learning.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;key question&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/</link>
+      <pubDate>Mon, 12 May 2025 22:03:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/</guid>
+      <description>&lt;p&gt;AI for IT Operations (AIOps) aims to automate complex operational tasks, such as fault localization and root cause analysis&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;traditional: ddressing isolated operational tasks&lt;/li&gt;
+&lt;li&gt;LLM and AI agents: enabling end-to-end and multitask automation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Target&lt;/strong&gt;&lt;/em&gt;: self-healing cloud systems, a paradigm we term &lt;strong&gt;AgentOps&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;aiopslab&#34;&gt;AIOpsLab&lt;/h2&gt;
+&lt;p&gt;a framework that not only deploys micro-service cloud environments, injects faults, generates workloads, and exports telemetry(遥测得的) data but also orchestrates these components and provides interfaces for interacting with and evaluating agents.&lt;/p&gt;
+&lt;p&gt;The ultimate goal of &lt;strong&gt;AIOps&lt;/strong&gt;(different from AgentOps) is to create autonomous self-healing clouds, where AI-driven approaches can detect, localize, and mitigate faults with minimal human intervention.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,166 +1,367 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>2. lc-2k 指令集架构 | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="硬件结构  32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位   32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚">
-<meta property="og:type" content="article">
-<meta property="og:title" content="2. lc-2k 指令集架构">
-<meta property="og:url" content="http://example.com/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="硬件结构  32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位   32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2024-09-12T06:46:07.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.104Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="computer_composition">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '2. lc-2k 指令集架构',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>2. lc-2k 指令集架构 | Yuchen You</title>
+<meta name="keywords" content="computer_composition">
+<meta name="description" content="硬件结构
+
+32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位
+
+
+32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。
+在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据
+其指令长度也是 32 位（这里的32 没有特指王楚钦）
+
+
+8 个寄存器，其中 reg 0 一般只会被赋值 0
+内存寻址范围 4GB 即 65536 words
+
+指令形式
+寄存器型指令结构
+
+	
+			
+					31 - 25
+					24 - 22
+					21 - 19
+					18 - 16
+					15 - 3
+					2 - 0
+			
+	
+	
+			
+					unused
+					opcode
+					regA
+					regB
+					unused
+					destR
+			
+	
+
+立即数型指令结构
+
+	
+			
+					31 - 25
+					24 - 22
+					21 - 19
+					18 - 16
+					15 - 0
+			
+	
+	
+			
+					unused
+					opcode
+					regA
+					regB
+					offset
+			
+	
+
+J 类型指令 (jalr)
+
+	
+			
+					31 - 25
+					24 - 22
+					21 - 19
+					18 - 16
+					15 - 0
+			
+	
+	
+			
+					unused
+					opcode
+					regA
+					regB
+					unused
+			
+	
+
+O 类型指令 halt, noop
+
+	
+			
+					31 - 25
+					24 - 22
+					21 - 0
+			
+	
+	
+			
+					unused
+					opcode
+					unused
+			
+	
+
+指令分析
+算术类
+add: add 1 2 3 表示将 1 &#43; 2 的结果存入 3
+nor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="2. lc-2k 指令集架构">
+  <meta property="og:description" content="硬件结构 32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位 32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚钦） 8 个寄存器，其中 reg 0 一般只会被赋值 0 内存寻址范围 4GB 即 65536 words 指令形式 寄存器型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 3 2 - 0 unused opcode regA regB unused destR 立即数型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB offset J 类型指令 (jalr) 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB unused O 类型指令 halt, noop 31 - 25 24 - 22 21 - 0 unused opcode unused 指令分析 算术类 add: add 1 2 3 表示将 1 &#43; 2 的结果存入 3
+nor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2024-09-12T14:46:07+08:00">
+    <meta property="article:modified_time" content="2024-09-12T14:46:07+08:00">
+    <meta property="article:tag" content="Computer_composition">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2. lc-2k 指令集架构">
+  <meta name="twitter:description" content="硬件结构 32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位 32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚钦） 8 个寄存器，其中 reg 0 一般只会被赋值 0 内存寻址范围 4GB 即 65536 words 指令形式 寄存器型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 3 2 - 0 unused opcode regA regB unused destR 立即数型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB offset J 类型指令 (jalr) 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB unused O 类型指令 halt, noop 31 - 25 24 - 22 21 - 0 unused opcode unused 指令分析 算术类 add: add 1 2 3 表示将 1 &#43; 2 的结果存入 3
+nor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "2. lc-2k 指令集架构",
+      "item": "https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2. lc-2k 指令集架构",
+  "name": "2. lc-2k 指令集架构",
+  "description": "硬件结构 32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位 32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚钦） 8 个寄存器，其中 reg 0 一般只会被赋值 0 内存寻址范围 4GB 即 65536 words 指令形式 寄存器型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 3 2 - 0 unused opcode regA regB unused destR 立即数型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB offset J 类型指令 (jalr) 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB unused O 类型指令 halt, noop 31 - 25 24 - 22 21 - 0 unused opcode unused 指令分析 算术类 add: add 1 2 3 表示将 1 + 2 的结果存入 3\nnor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3\n",
+  "keywords": [
+    "computer_composition"
+  ],
+  "articleBody": "硬件结构 32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位 32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚钦） 8 个寄存器，其中 reg 0 一般只会被赋值 0 内存寻址范围 4GB 即 65536 words 指令形式 寄存器型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 3 2 - 0 unused opcode regA regB unused destR 立即数型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB offset J 类型指令 (jalr) 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB unused O 类型指令 halt, noop 31 - 25 24 - 22 21 - 0 unused opcode unused 指令分析 算术类 add: add 1 2 3 表示将 1 + 2 的结果存入 3\nnor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3\n访存类 lw: lw 1 2 3 表示将 mem[r1 + 3] 的值存入 r2\nsw: sw 1 2 3 表示将 r2 的值存入 mem[r1 + 3]\n我们称 r1 为 base register, 3 为 offset 或者 displacement\n如果第一个参数选择 0 说明我们这里用的是 0 寄存器，存储地址是 mem[0], 因此后面任何的 displacement 就等于mem[displacement]\n如果第一个参数不是 0, 那么就要找到该寄存器存储的值（这里一般就是地址）然后加上 displacement 进行偏移计算\n注 这里的两条指令指的是将数据在 内存 和 寄存器之间进行加载存储，如果要想将某个寄存器的值移动到其他寄存器，可以考虑 用 add r0 实现\n控制类 beq: beq 1 2 3 表示如果 r1 == r2, 则跳转到 3, 这里 PC = PC + 1 + 3\n如果上面的3是一个label, 那么在解析的时候，我们事实上会跳转到那一行，但是这个地址被解析成的offset 遵循 offset = label_address - 1 - PC\n而且注意：这里的跳转到达的位置不是 label 地址的val 值，只是 label 的地址\njalr: jalr reg1 reg2 表示 将 pc + 1 存储到 reg2的值中，然后将当前的计数器地址指向寄存器 1 存储的值\n填充 .fill: .fill 5 表示将 5 填充到当前位置 注意这里的覆盖是 val 而不是地址，这里的做法是将 5 填充到当前PC 坐标指向的内存里面\n如何访问这个fill 的值呢？可以通过 lw 0 0 3 来访问这个值，这里的 3 是 fill 的地址 (行数)，因为 reg0 一般为 0\n注 这里的 .fill 并不是一个指令，并没有对应的 opcode, 在汇编的时候一般会用于初始化变量\n提问 请问 .fill 7 和 add 0 0 7 有什么共同点?\n写成2进制代码，可以发现二者完全相同，因此我们很多时候不能对 r0 进行赋值操作，否则难以辨别\n内存空间 memory space 我们很容易混淆寄存器空间和内存空间的概念，在我们运行程序的时候，代码存储的地方是 内存空间, 我们的每一行都是对应的内存空间的一个相邻地址(相差1)\n我们如果要用到立即数作为 地址偏移量 的时候，就是在内存的地址部分进行加减偏移。如果还会用到 base, 一般就是某个寄存器存储的地址数值，而不是寄存器本身的地址\n寄存器本身地址不在内存空间内，二者不可混淆\n例 例如在代码的第12行, 我们有 index .fill 14 的指令，那么我们首先在 内存空间 mem[13] 处填充 14，并且当前在 R1 的地方保存了 11，那么我们如果要调用 lw 1 2 index, 那么根据定义，我们有自然语言指令 R2 = mem[R1 + index], 这里的 [] 表示内存空间地址，所以这里面的数字都表示地址，$R1$ 使用其存的值表示地址, $index$ 使用其地址 （而不是 val）进行地址的偏移计算（可以 想象一下 $R0 + index$ 会得到其一般的地址而不是其值，只有解 [] 的时候会用到其值）\n",
+  "wordCount" : "1280",
+  "inLanguage": "en",
+  "datePublished": "2024-09-12T14:46:07+08:00",
+  "dateModified": "2024-09-12T14:46:07+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">2. lc-2k 指令集架构</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2024-09-12T06:46:07.000Z" title="Created 2024-09-12 14:46:07">2024-09-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.104Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/notes/">notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="2. lc-2k 指令集架构"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="硬件结构">硬件结构</h2>
+    <h1 class="post-title entry-hint-parent">
+      2. lc-2k 指令集架构
+    </h1>
+    <div class="post-meta">
+
+<span title='2024-09-12T14:46:07+08:00'>2024-09-12</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#%e7%a1%ac%e4%bb%b6%e7%bb%93%e6%9e%84" aria-label="硬件结构">硬件结构</a></li>
+            <li>
+                <a href="#%e6%8c%87%e4%bb%a4%e5%bd%a2%e5%bc%8f" aria-label="指令形式">指令形式</a><ul>
+                    
+            <li>
+                <a href="#%e5%af%84%e5%ad%98%e5%99%a8%e5%9e%8b%e6%8c%87%e4%bb%a4%e7%bb%93%e6%9e%84" aria-label="寄存器型指令结构">寄存器型指令结构</a></li>
+            <li>
+                <a href="#%e7%ab%8b%e5%8d%b3%e6%95%b0%e5%9e%8b%e6%8c%87%e4%bb%a4%e7%bb%93%e6%9e%84" aria-label="立即数型指令结构">立即数型指令结构</a></li>
+            <li>
+                <a href="#j-%e7%b1%bb%e5%9e%8b%e6%8c%87%e4%bb%a4-jalr" aria-label="J 类型指令 (jalr)">J 类型指令 (jalr)</a></li>
+            <li>
+                <a href="#o-%e7%b1%bb%e5%9e%8b%e6%8c%87%e4%bb%a4-halt-noop" aria-label="O 类型指令 halt, noop">O 类型指令 halt, noop</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%8c%87%e4%bb%a4%e5%88%86%e6%9e%90" aria-label="指令分析">指令分析</a><ul>
+                    
+            <li>
+                <a href="#%e7%ae%97%e6%9c%af%e7%b1%bb" aria-label="算术类">算术类</a></li>
+            <li>
+                <a href="#%e8%ae%bf%e5%ad%98%e7%b1%bb" aria-label="访存类">访存类</a><ul>
+                    
+            <li>
+                <a href="#%e6%b3%a8" aria-label="注">注</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%8e%a7%e5%88%b6%e7%b1%bb" aria-label="控制类">控制类</a></li>
+            <li>
+                <a href="#%e5%a1%ab%e5%85%85" aria-label="填充">填充</a><ul>
+                    
+            <li>
+                <a href="#%e6%b3%a8-1" aria-label="注">注</a></li>
+            <li>
+                <a href="#%e6%8f%90%e9%97%ae" aria-label="提问">提问</a></li></ul>
+            </li></ul>
+            </li>
+            <li>
+                <a href="#%e5%86%85%e5%ad%98%e7%a9%ba%e9%97%b4-memory-space" aria-label="内存空间 memory space">内存空间 memory space</a><ul>
+                    
+            <li>
+                <a href="#%e4%be%8b" aria-label="例">例</a>
+            </li>
+        </ul>
+        </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><h2 id="硬件结构">硬件结构<a hidden class="anchor" aria-hidden="true" href="#硬件结构">#</a></h2>
 <ol>
 <li>32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位</li>
 </ol>
@@ -173,118 +374,286 @@
 <li>8 个寄存器，其中 reg 0 一般只会被赋值 0</li>
 <li>内存寻址范围 4GB 即 65536 words</li>
 </ol>
-<h2 id="指令形式">指令形式</h2>
-<h3 id="寄存器型指令结构">寄存器型指令结构</h3>
+<h2 id="指令形式">指令形式<a hidden class="anchor" aria-hidden="true" href="#指令形式">#</a></h2>
+<h3 id="寄存器型指令结构">寄存器型指令结构<a hidden class="anchor" aria-hidden="true" href="#寄存器型指令结构">#</a></h3>
 <table>
-<thead>
-<tr>
-<th>31 - 25</th>
-<th>24 - 22</th>
-<th>21 - 19</th>
-<th>18 - 16</th>
-<th>15 - 3</th>
-<th>2 - 0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>unused</td>
-<td>opcode</td>
-<td>regA</td>
-<td>regB</td>
-<td>unused</td>
-<td>destR</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>31 - 25</th>
+					<th>24 - 22</th>
+					<th>21 - 19</th>
+					<th>18 - 16</th>
+					<th>15 - 3</th>
+					<th>2 - 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>unused</td>
+					<td>opcode</td>
+					<td>regA</td>
+					<td>regB</td>
+					<td>unused</td>
+					<td>destR</td>
+			</tr>
+	</tbody>
 </table>
-<h3 id="立即数型指令结构">立即数型指令结构</h3>
+<h3 id="立即数型指令结构">立即数型指令结构<a hidden class="anchor" aria-hidden="true" href="#立即数型指令结构">#</a></h3>
 <table>
-<thead>
-<tr>
-<th>31 - 25</th>
-<th>24 - 22</th>
-<th>21 - 19</th>
-<th>18 - 16</th>
-<th>15 - 0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>unused</td>
-<td>opcode</td>
-<td>regA</td>
-<td>regB</td>
-<td>offset</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>31 - 25</th>
+					<th>24 - 22</th>
+					<th>21 - 19</th>
+					<th>18 - 16</th>
+					<th>15 - 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>unused</td>
+					<td>opcode</td>
+					<td>regA</td>
+					<td>regB</td>
+					<td>offset</td>
+			</tr>
+	</tbody>
 </table>
-<h3 id="j-类型指令-jalr">J 类型指令 (jalr)</h3>
+<h3 id="j-类型指令-jalr">J 类型指令 (jalr)<a hidden class="anchor" aria-hidden="true" href="#j-类型指令-jalr">#</a></h3>
 <table>
-<thead>
-<tr>
-<th>31 - 25</th>
-<th>24 - 22</th>
-<th>21 - 19</th>
-<th>18 - 16</th>
-<th>15 - 0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>unused</td>
-<td>opcode</td>
-<td>regA</td>
-<td>regB</td>
-<td>unused</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>31 - 25</th>
+					<th>24 - 22</th>
+					<th>21 - 19</th>
+					<th>18 - 16</th>
+					<th>15 - 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>unused</td>
+					<td>opcode</td>
+					<td>regA</td>
+					<td>regB</td>
+					<td>unused</td>
+			</tr>
+	</tbody>
 </table>
-<h3 id="o-类型指令-halt-noop">O 类型指令 halt, noop</h3>
+<h3 id="o-类型指令-halt-noop">O 类型指令 halt, noop<a hidden class="anchor" aria-hidden="true" href="#o-类型指令-halt-noop">#</a></h3>
 <table>
-<thead>
-<tr>
-<th>31 - 25</th>
-<th>24 - 22</th>
-<th>21 - 0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>unused</td>
-<td>opcode</td>
-<td>unused</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>31 - 25</th>
+					<th>24 - 22</th>
+					<th>21 - 0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>unused</td>
+					<td>opcode</td>
+					<td>unused</td>
+			</tr>
+	</tbody>
 </table>
-<h2 id="指令分析">指令分析</h2>
-<h3 id="算术类">算术类</h3>
+<h2 id="指令分析">指令分析<a hidden class="anchor" aria-hidden="true" href="#指令分析">#</a></h2>
+<h3 id="算术类">算术类<a hidden class="anchor" aria-hidden="true" href="#算术类">#</a></h3>
 <p><code>add</code>: <code>add 1 2 3</code> 表示将 1 + 2 的结果存入 3<br>
 <code>nor</code>: <code>nor 1 2 3</code> 表示将 ~(r1|r2) 的结果存入 3</p>
-<h3 id="访存类">访存类</h3>
+<h3 id="访存类">访存类<a hidden class="anchor" aria-hidden="true" href="#访存类">#</a></h3>
 <p><code>lw</code>: <code>lw 1 2 3</code> 表示将 mem[r1 + 3] 的值存入 r2<br>
 <code>sw</code>: <code>sw 1 2 3</code> 表示将 r2 的值存入 mem[r1 + 3]<br>
 我们称 r1 为 base register, 3 为 offset 或者 displacement<br>
 如果第一个参数选择 0 说明我们这里用的是 0 寄存器，存储地址是 mem[0], 因此后面任何的 displacement 就等于mem[displacement]<br>
 如果第一个参数不是 0, 那么就要找到该寄存器存储的值（这里一般就是地址）然后加上 displacement 进行偏移计算</p>
-<h4 id="注">注</h4>
+<h4 id="注">注<a hidden class="anchor" aria-hidden="true" href="#注">#</a></h4>
 <p>这里的两条指令指的是将数据在 内存 和 寄存器之间进行加载存储，如果要想将某个寄存器的值移动到其他寄存器，可以考虑 用 add r0 实现</p>
-<h3 id="控制类">控制类</h3>
+<h3 id="控制类">控制类<a hidden class="anchor" aria-hidden="true" href="#控制类">#</a></h3>
 <p><code>beq</code>: <code>beq 1 2 3</code> 表示如果 r1 == r2, 则跳转到 3, 这里 <code>PC = PC + 1 + 3</code><br>
 如果上面的3是一个label, 那么在解析的时候，我们事实上会跳转到那一行，但是这个地址被解析成的offset 遵循 offset = label_address - 1 - PC<br>
 而且注意：这里的跳转到达的位置不是 label 地址的val 值，只是 label 的地址<br>
 <code>jalr</code>: <code>jalr reg1 reg2</code> 表示 将 pc + 1 存储到 reg2的值中，然后将当前的计数器地址指向寄存器 1 存储的值</p>
-<h3 id="填充">填充</h3>
+<h3 id="填充">填充<a hidden class="anchor" aria-hidden="true" href="#填充">#</a></h3>
 <p><code>.fill</code>: <code>.fill 5</code> 表示将 5 填充到当前位置 注意这里的覆盖是 val 而不是地址，这里的做法是将 5 填充到当前PC 坐标指向的内存里面<br>
 如何访问这个fill 的值呢？可以通过 <code>lw 0 0 3</code> 来访问这个值，这里的 3 是 fill 的地址 (行数)，因为 reg0 一般为 0</p>
-<h4 id="注">注</h4>
+<h4 id="注-1">注<a hidden class="anchor" aria-hidden="true" href="#注-1">#</a></h4>
 <p>这里的 .fill 并不是一个指令，并没有对应的 opcode, 在汇编的时候一般会用于初始化变量</p>
-<h4 id="提问">提问</h4>
+<h4 id="提问">提问<a hidden class="anchor" aria-hidden="true" href="#提问">#</a></h4>
 <p>请问 <code>.fill 7</code> 和 <code>add 0 0 7</code> 有什么共同点?<br>
 写成2进制代码，可以发现二者完全相同，因此我们很多时候不能对 r0 进行赋值操作，否则难以辨别</p>
-<h2 id="内存空间-memory-space">内存空间 memory space</h2>
+<h2 id="内存空间-memory-space">内存空间 memory space<a hidden class="anchor" aria-hidden="true" href="#内存空间-memory-space">#</a></h2>
 <p>我们很容易混淆寄存器空间和内存空间的概念，在我们运行程序的时候，代码存储的地方是 <strong>内存空间</strong>, 我们的每一行都是对应的内存空间的一个相邻地址(相差1)<br>
 我们如果要用到立即数作为 <strong>地址偏移量</strong> 的时候，就是在内存的地址部分进行加减偏移。如果还会用到 base, 一般就是某个寄存器存储的地址数值，而不是寄存器本身的地址<br>
 寄存器本身地址不在内存空间内，二者不可混淆</p>
-<h3 id="例">例</h3>
-<p>例如在代码的第12行, 我们有 <code>index .fill 14</code> 的指令，那么我们首先在 内存空间 mem[13] 处填充 14，并且当前在 R1 的地方保存了 11，那么我们如果要调用 <code>lw 1 2 index</code>, 那么根据定义，我们有自然语言指令 <code>R2 = mem[R1 + index]</code>, 这里的 <code>[]</code> 表示内存空间地址，所以这里面的数字都表示地址，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">R1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.00773em;">R</span><span class="mord">1</span></span></span></span> 使用其存的值表示地址, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">index</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathdefault">i</span><span class="mord mathdefault">n</span><span class="mord mathdefault">d</span><span class="mord mathdefault">e</span><span class="mord mathdefault">x</span></span></span></span> 使用其地址 （而不是 val）进行地址的偏移计算（可以 想象一下 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mn>0</mn><mo>+</mo><mi>i</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">R0 + index</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathdefault" style="margin-right:0.00773em;">R</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathdefault">i</span><span class="mord mathdefault">n</span><span class="mord mathdefault">d</span><span class="mord mathdefault">e</span><span class="mord mathdefault">x</span></span></span></span> 会得到其一般的地址而不是其值，只有解 <code>[]</code> 的时候会用到其值）</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/">http://example.com/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/computer-composition/">computer_composition</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2024/09/14/computer_system_basics/computer_composition/4.%20%E4%BB%8E%20C%20%E8%AF%AD%E8%A8%80%E5%88%B0%20%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/" title="4. 从 C 语言到 汇编指令"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">4. 从 C 语言到 汇编指令</div></div></a></div><div class="next-post pull-right"><a href="/2024/09/12/computer_system_basics/computer_composition/3.%20ARM%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/" title="3. ARM 指令集架构"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">3. ARM 指令集架构</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/" title="1. Bit Manipulation"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-01</div><div class="title">1. Bit Manipulation</div></div></a></div><div><a href="/2024/09/01/computer_system_basics/computer_composition/0.%20%E5%9F%BA%E6%9C%AC%E9%97%A8%E7%94%B5%E8%B7%AF%E5%9B%BE%E6%A0%87%E8%AF%86/" title="基本门电路图标识"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-01</div><div class="title">基本门电路图标识</div></div></a></div><div><a href="/2024/08/31/computer_system_basics/computer_composition/1.%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84%20Instruction%20Set%20Architecture,%20ISA/" title="1. 指令集架构 Instruction Set Architecture, ISA"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-31</div><div class="title">1. 指令集架构 Instruction Set Architecture, ISA</div></div></a></div><div><a href="/2024/09/15/computer_system_basics/computer_composition/lab_coding/2.%20Multiplier/" title="2. Multiplier"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-15</div><div class="title">2. Multiplier</div></div></a></div><div><a href="/2024/08/05/computer_system_basics/computer_composition/basic_circuits/1.%20%E7%BB%A7%E7%94%B5%E5%99%A8%EF%BC%8C%E7%94%B5%E5%AD%90%E7%AE%A1%E5%92%8C%E6%99%B6%E4%BD%93%E7%AE%A1/" title="1. 继电器，电子管和晶体管"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-05</div><div class="title">1. 继电器，电子管和晶体管</div></div></a></div><div><a href="/2024/09/12/computer_system_basics/computer_composition/3.%20ARM%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/" title="3. ARM 指令集架构"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-12</div><div class="title">3. ARM 指令集架构</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">硬件结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%87%E4%BB%A4%E5%BD%A2%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">指令形式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%84%E5%AD%98%E5%99%A8%E5%9E%8B%E6%8C%87%E4%BB%A4%E7%BB%93%E6%9E%84"><span class="toc-number">2.1.</span> <span class="toc-text">寄存器型指令结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AB%8B%E5%8D%B3%E6%95%B0%E5%9E%8B%E6%8C%87%E4%BB%A4%E7%BB%93%E6%9E%84"><span class="toc-number">2.2.</span> <span class="toc-text">立即数型指令结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#j-%E7%B1%BB%E5%9E%8B%E6%8C%87%E4%BB%A4-jalr"><span class="toc-number">2.3.</span> <span class="toc-text">J 类型指令 (jalr)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#o-%E7%B1%BB%E5%9E%8B%E6%8C%87%E4%BB%A4-halt-noop"><span class="toc-number">2.4.</span> <span class="toc-text">O 类型指令 halt, noop</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%87%E4%BB%A4%E5%88%86%E6%9E%90"><span class="toc-number">3.</span> <span class="toc-text">指令分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%97%E6%9C%AF%E7%B1%BB"><span class="toc-number">3.1.</span> <span class="toc-text">算术类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BF%E5%AD%98%E7%B1%BB"><span class="toc-number">3.2.</span> <span class="toc-text">访存类</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%A8"><span class="toc-number">3.2.1.</span> <span class="toc-text">注</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A7%E5%88%B6%E7%B1%BB"><span class="toc-number">3.3.</span> <span class="toc-text">控制类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A1%AB%E5%85%85"><span class="toc-number">3.4.</span> <span class="toc-text">填充</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%A8"><span class="toc-number">3.4.1.</span> <span class="toc-text">注</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8F%90%E9%97%AE"><span class="toc-number">3.4.2.</span> <span class="toc-text">提问</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4-memory-space"><span class="toc-number">4.</span> <span class="toc-text">内存空间 memory space</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B"><span class="toc-number">4.1.</span> <span class="toc-text">例</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+<h3 id="例">例<a hidden class="anchor" aria-hidden="true" href="#例">#</a></h3>
+<p>例如在代码的第12行, 我们有 <code>index .fill 14</code> 的指令，那么我们首先在 内存空间 mem[13] 处填充 14，并且当前在 R1 的地方保存了 11，那么我们如果要调用 <code>lw 1 2 index</code>, 那么根据定义，我们有自然语言指令 <code>R2 = mem[R1 + index]</code>, 这里的 <code>[]</code> 表示内存空间地址，所以这里面的数字都表示地址，$R1$ 使用其存的值表示地址, $index$ 使用其地址 （而不是 val）进行地址的偏移计算（可以 想象一下 $R0 + index$ 会得到其一般的地址而不是其值，只有解 <code>[]</code> 的时候会用到其值）</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/computer_composition/">Computer_composition</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2024/09/14/computer_system_basics/computer_composition/4.%20%E4%BB%8E%20C%20%E8%AF%AD%E8%A8%80%E5%88%B0%20%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/">
+    <span class="title">« Prev</span>
+    <span>4. 从 C 语言到 汇编指令</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/3.%20ARM%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/">
+    <span class="title">Next »</span>
+    <span>3. ARM 指令集架构</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

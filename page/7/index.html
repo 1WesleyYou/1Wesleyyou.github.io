@@ -1,383 +1,481 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Yuchen You - Soused eyes incognizant of heaven merging with the water below; A boatload of airy dreams weighs on the Silver Flow</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="Yuchen You">
-<meta property="og:url" content="http://example.com/page/7/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="Coder, UMich, SJTU, CS">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/page/7/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Yuchen You',
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2026-11-06 05:37:25'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Yuchen You</title>
+
+<meta name="description" content="Notes on ML systems, distributed computing, and research.">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/index.xml" title="rss">
+<link rel="alternate" type="application/json" href="https://www.whoami-wesleyyou.top/index.json" title="json">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
-    
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
         }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="site-info"><h1 id="site-title">Yuchen You</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/" title="3.PB-Replication &amp; Linearizability">3.PB-Replication &amp; Linearizability</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.082Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/distributed-sys/">distributed_sys</a></span></div><div class="content">Visibility 可见性
-这是分布式设计的一个核心概念, 也就是只有让用户看到的结果才是重要的, 无所谓系统内部在某一个时刻某一个进程/node 的状态是什么样的
-这篇笔记在讨论主备复制的情况的时候, 我们的目标是在拥有 2 台主机(不一定都可用)的单位分布式系统中维持 one fault-tolerant, 也就是说允许一个节点失败, 但是系统整体不宕机
-主备复制 (Primary/Backup Replication)
 
-基本机制 (Mechanism)
-
-客户端请求先到主节点 (primary)
-
-client 只需要知道, 也只能知道主节点
-visibility/external consistency: 外部用户能看到的集群整体的状态, 集群内部的信息同步和交互以及 failure 不需要暴露给用户
-
-这里还有一层意思就是允许 primary-backup inconsistency.
-
-
-
-
-主节点更新后, 同步给备份 (backup)
-
-如果要确保高度的一致性, 那么就要在 client 提交请求之后完全完成 client -&gt; primary -&gt; ba ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/" title="15.vm_lighter_than_container">15.vm_lighter_than_container</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.071Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/container/">container</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/virtual-machine/">virtual_machine</a></span></div><div class="content">Introduction
-
-
-背景
-
-容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器;
-容器优势:
-
-快速实例化(毫秒~百毫秒)
-高密度运行(单机可数千~上万实例)
-内存占用小, 镜像体积小
-问题
-
-安全性不足:
-
-容器暴露 400+ syscalls, 内核攻击面巨大;
-隔离性不如 VM, 常需要&quot;容器运行在 VM 内&quot;来补强;
-资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS;
-
-
-
-
-
-
-
-
-
-目标
-
-结合容器的轻量性与 VM 的强隔离;
-需求:
-
-毫秒级实例化
-高密度运行
-小镜像/低内存占用
-快速挂起/恢复
-保持 VM 的硬件隔离安全性
-
-
-
-
-
-贡献
-
-分析 Xen 性能瓶颈, 重构控制面:
-
-移除 XenStore (noxs), 消除中心化瓶颈;
-新工具链 chaos/libchaos + split toolstack;
-
-
-提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel;
-实现 LightVM
-
-
-
-Tinyx 与 OverlayFS
- ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/" title="14.turtle_IBM.md">14.turtle_IBM.md</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.070Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/virtual-machine/">virtual_machine</a></span></div><div class="content">Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
-
-1. 背景与动机
-
-传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS;
-嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2);
-需求来源:
-
-现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM);
-IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2);
-研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor;
-安全性: 可以研究/防御 hypervisor-level rootkit;
-
-
-
-IaaS (Infrastructure as a Service)
-
-云计算三层服务之一: IaaS / PaaS /  ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/" title="13.x86virt_comp">13.x86virt_comp</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.070Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/virtual-machine/">virtual_machine</a></span></div><div class="content">The main technical contributions of this paper are:
-
-a review of VMware Workstation’s software VMM, focusing on performance properties of the virtual instruction execution engine;
-a review of the emerging hardware support, identifying performance trade-offs;
-a quantitative performance comparison of a software and a hardware VMM.
-
-Establishes three essential characteristics for system software to be considered a VMM
-
-Fidelity(保真性) Software on the VMM executes identically to its execution on hardw ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/15/computer_system_basics/os/historical/12.xen/" title="12.xen">12.xen</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.069Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/virtual-machine/">virtual_machine</a></span></div><div class="content">背景
-应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别
-同时为了能够承载各种不同来源的软件 (有些软件跑在 linux 上, 有些在 BSD/Windows XP 上), 所以这个虚拟机的设计应当让多种 guest OS 都能以 minimal effort porting 来运行, 也就是不应该强迫所有运行的系统都要提供一致的 app interface
-传统的 VM 设计都会带来显著的 Performance Overhead, 但是随着硬件平台的发展, 我们应该尽量设计出一个低 overhead 的 VM 方案
-关键词:
-
-isolation
-performance (limited overhead)
-portability
-tradeoff btw Heavyweight and Isolation
-
-Intro +  ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/15/computer_system_basics/ds/2.lamport_clock/" title="2. Lamport Clock, RSM">2. Lamport Clock, RSM</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.081Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/distributed-sys/">distributed_sys</a></span></div><div class="content">Overview
-本简报回顾了分布式系统中逻辑时钟的核心概念, 其在处理事件排序方面的必要性, 以及它如何解决传统时间戳的局限性;重点介绍了&quot;先行发生&quot; (Happens-Before) 关系, Lamport 逻辑时钟的构造与规则, 以及如何通过扩展逻辑时钟实现分布式系统中的全序 (Total Ordering);
-分布式系统的时序共识背景
-分布式系统被定义为&quot;a set of distinct process, 通过 exchange message 进行通信, 具有 non-neglegible communication latency, 并 not sharing fate&quot;;
-这意味着系统中的不同部分:
-
-在空间上是分离的
-它们之间的通信存在延迟
-并且一个部分的故障不会自动导致其他部分的故障
-
-关键问题
-
-状态依赖性:  如果对消息的响应取决于该消息以及(某些)过去的消息, 那么计算就是有状态的 (stateful);这通常建模为有限状态机;
-容错性与复制 (Fault-Tolerance and Replication): 为了容忍 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/15/computer_system_basics/db/2.sql/" title="2. Relational Algebra to SQL Grammar">2. Relational Algebra to SQL Grammar</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.107Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/database/">database</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/sql/">sql</a></span></div><div class="content">Relational Algebra
-选择 (Selection), FROM
-
-符号: S/σ\sigmaσ (sigma), Scondition(relation)S_{\text{condition}}(\text{relation})Scondition​(relation)
-用法: 从关系中选择满足特定逻辑条件的行(元组)的子集;
-条件构成: 条件是 bool combitation (∧\wedge∧ 表示 AND,∨\vee∨ 表示 OR)的项;每个项的形式为 Attr1 &lt;oper&gt; Attr2 或 Attr &lt;oper&gt; value, 其中 &lt;oper&gt; 包括 {&gt;, ≥\ge≥, =, ≤\le≤, &lt;};
-示例:
-
-$\sigma_{country=‘USA’ ∧\wedge∧ sport=‘gymnastics’}(Athlete): 从 Athlete 关系中选择国家为 ‘USA’ 且运动为 ‘gymnastics’ 的运动员;
-对应的SQL语句示例: SELECT * FROM Athlete WHERE s ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/15/computer_system_basics/os/historical/11.disco/" title="11.disco">11.disco</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.069Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a></span></div><div class="content">这篇论文是 VMware 的基石论文
-历史背景和硬件
-在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:
-在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离
-这里的硬件背景:
-
-Stanford FLASH shared memory multiprocessor
-experimental cache coherent non-uniform memory architecture (ccNUMA)
-
-传统的不足
-
-硬件的革新需要 significant OS changes
-OS 本体代码量过大并不适合修改来适配硬件
-buggy/incompatible system software can significantly impact the success of such machines
-commodity OS system software 具有 constraints + inflexibility 的缺点
-
-关键词
-
-scalable: 设计的系统可以适配不同的( ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/13/computer_system_basics/os/historical/6.Mach/" title="6.Mach">6.Mach</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.075Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a></span></div><div class="content">Mach System
-硬件平台 (Hardware)
-Mach 最初运行在 DEC VAX 系列机器上, 后来被移植到 IBM RT PC, Sun-3 (68k), Encore Multimax, Sequent Symmetry 等多处理器系统;
-这些平台通常配备 数 MB 到数十 MB 的内存 (RAM), 数百 MB 到数 GB 的磁盘存储, 以当时标准算是中高端配置;
-通过这些硬件, Mach 展示了良好的可移植性和对对称多处理器 (SMP) 的支持, 并能在有限资源下探索虚拟内存与分布式操作系统的先进机制;
-抽象: 任务与线程 (Task and Thread Abstraction)
-Mach 将传统 UNIX 中&quot;进程=资源+执行&quot;的模型拆分为两个正交概念:
-
-Task: 资源容器, 包含虚拟地址空间和端口集合, 不直接执行代码;
-Thread: 执行单元, 在 Task 的地址空间内运行, 是调度的基本单位;
-这种设计降低了开销, 并更好地支持多核并行和灵活的资源共享;
-
-虚拟内存设计与实现 (Virtual Memory Design and ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/" title="7.micro-Kernel">7.micro-Kernel</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.075Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/papers/">papers</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/kernel/">kernel</a></span></div><div class="content">On μ\muμ-Kernel Construction
-传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
-以及为什么当前已有的 measurement 很难说明这一点
-设计目标
-
-微内核支持 modular
-外部系统可以使用 micro kernel 提供的 mechanism
-微内核系统更加 flexible 和 tailorable
-
-明确 target
-
-决定整个 μ\muμ-kernel 的能力的不应该是 performance, 而应该是 functionality
-
-
-也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务
-
-
-系统应该能支持 protection
-independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption
-
-
-这里的子系统指的是进程, 也就是用户态的资源分割单位
-
-
-integrity principle: 不同子系统之间应 ...</div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/page/6/#content-inner"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/#content-inner">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/#content-inner">8</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/#content-inner">14</a><a class="extend next" rel="next" href="/page/8/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>Categories</span>
-            
-            </div>
-            <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/notes/"><span class="card-category-list-name">notes</span><span class="card-category-list-count">93</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/papers/"><span class="card-category-list-name">papers</span><span class="card-category-list-count">46</span></a></li>
-            </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/computability/" style="font-size: 1.26em; color: #999fa8">computability</a> <a href="/tags/runtime/" style="font-size: 1.1em; color: #999">runtime</a> <a href="/tags/rdma/" style="font-size: 1.18em; color: #999ca1">rdma</a> <a href="/tags/memory/" style="font-size: 1.18em; color: #999ca1">memory</a> <a href="/tags/ZooKeeper/" style="font-size: 1.1em; color: #999">ZooKeeper</a> <a href="/tags/probability/" style="font-size: 1.1em; color: #999">probability</a> <a href="/tags/dpdk/" style="font-size: 1.1em; color: #999">dpdk</a> <a href="/tags/vpn/" style="font-size: 1.1em; color: #999">vpn</a> <a href="/tags/vllm/" style="font-size: 1.1em; color: #999">vllm</a> <a href="/tags/acpi/" style="font-size: 1.1em; color: #999">acpi</a> <a href="/tags/cyber-security/" style="font-size: 1.38em; color: #99a4b4">cyber_security</a> <a href="/tags/linear-attention/" style="font-size: 1.1em; color: #999">linear_attention</a> <a href="/tags/llm/" style="font-size: 1.34em; color: #99a3b0">llm</a> <a href="/tags/reasoning/" style="font-size: 1.14em; color: #999b9d">reasoning</a> <a href="/tags/operating-system/" style="font-size: 1.5em; color: #99a9bf">operating_system</a> <a href="/tags/algorithm/" style="font-size: 1.42em; color: #99a6b7">algorithm</a> <a href="/tags/cloud-incidents/" style="font-size: 1.14em; color: #999b9d">cloud_incidents</a> <a href="/tags/reflection/" style="font-size: 1.1em; color: #999">reflection</a> <a href="/tags/gpu/" style="font-size: 1.14em; color: #999b9d">gpu</a> <a href="/tags/etcd/" style="font-size: 1.1em; color: #999">etcd</a> <a href="/tags/virtual-machine/" style="font-size: 1.22em; color: #999ea4">virtual_machine</a> <a href="/tags/computer-composition/" style="font-size: 1.46em; color: #99a7bb">computer_composition</a> <a href="/tags/transformer/" style="font-size: 1.18em; color: #999ca1">transformer</a> <a href="/tags/decoding/" style="font-size: 1.1em; color: #999">decoding</a> <a href="/tags/self-improvement/" style="font-size: 1.1em; color: #999">self_improvement</a> <a href="/tags/kvcache/" style="font-size: 1.14em; color: #999b9d">kvcache</a> <a href="/tags/p-np/" style="font-size: 1.14em; color: #999b9d">p_np</a> <a href="/tags/agentsys/" style="font-size: 1.3em; color: #99a1ac">agentsys</a> <a href="/tags/rca/" style="font-size: 1.14em; color: #999b9d">rca</a> <a href="/tags/optimization/" style="font-size: 1.1em; color: #999">optimization</a> <a href="/tags/Chubby/" style="font-size: 1.1em; color: #999">Chubby</a> <a href="/tags/lora/" style="font-size: 1.1em; color: #999">lora</a> <a href="/tags/prompt-engineering/" style="font-size: 1.1em; color: #999">prompt_engineering</a> <a href="/tags/rollback/" style="font-size: 1.1em; color: #999">rollback</a> <a href="/tags/ml-training/" style="font-size: 1.14em; color: #999b9d">ml_training</a> <a href="/tags/chaos-system/" style="font-size: 1.14em; color: #999b9d">chaos_system</a> <a href="/tags/jvm/" style="font-size: 1.1em; color: #999">jvm</a> <a href="/tags/icmp/" style="font-size: 1.1em; color: #999">icmp</a> <a href="/tags/mlsys/" style="font-size: 1.42em; color: #99a6b7">mlsys</a> <a href="/tags/cloud-native/" style="font-size: 1.1em; color: #999">cloud_native</a></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span><a class="card-more-btn" href="/archives/" title="View More">
-    <i class="fas fa-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/10/"><span class="card-archive-list-date">October 2026</span><span class="card-archive-list-count">2</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">September 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">July 2026</span><span class="card-archive-list-count">11</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">June 2026</span><span class="card-archive-list-count">6</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><span class="card-archive-list-count">12</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">April 2026</span><span class="card-archive-list-count">3</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">March 2026</span><span class="card-archive-list-count">2</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article :</div><div class="item-count">140</div></div><div class="webinfo-item"><div class="item-name">UV :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">PV :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-11-05T21:37:25.567Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
-  init: (str) => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: (subtitleType) => {
-    if (true) {
-      if (typeof Typed === 'function') {
-        subtitleType()
-      } else {
-        getScript('https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.min.js').then(subtitleType)
-      }
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
     } else {
-      subtitleType()
+        document.querySelector("html").dataset.theme = 'light';
     }
-  }
+
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Yuchen You">
+  <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yuchen You">
+  <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Yuchen You",
+  "url": "https://www.whoami-wesleyyou.top/",
+  "description": "Notes on ML systems, distributed computing, and research.",
+  "logo": "https://www.whoami-wesleyyou.top/favicon.svg",
+  "sameAs": [
+      
+  ]
 }
-</script><script>function subtitleType () {
-  if (true) {
-    typedJSFn.init(["Soused eyes incognizant of heaven merging with the water below","A boatload of airy dreams weighs on the Silver Flow","醉后不知天在水, 满船清梦压星河"])
-  } else {
-    document.getElementById("subtitle").textContent = "Soused eyes incognizant of heaven merging with the water below"
-  }
-}
-typedJSFn.run(subtitleType)</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+</script>
+	<meta name="generator" content="Hugo 0.171.0">
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span class="active">Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8.L4
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Motivation 和论文目标 守旧派往往认为, 第一代 $\mu$-kernel 微内核具有非常低的 performance/flexibility, 但是本文希望能测试第二代微内核的性能和灵活性, 实验手段是测试一些老的系统性能测试以及加上一些新的有针对的测试
+微内核的优点之一是, 内核小巧, 部件坏的概率小
+微内核只提供 mechanism 但是不提供 policy, 但是也需要上面一层安全控制的 pager, FS 等资源, 这些往往依赖于 UNIX Server 实现
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-08T16:30:05+08:00'>2025-09-08</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8.L4" href="https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">0. Golang Tutorial
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Goroutine 在 java/c&#43;&#43; 中我们要实现并发编程的时候, 我们通常需要自己维护一个线程池, 并且需要自己去包装一个又一个的任务, 同时需要自己去调度线程执行任务并维护上下文切换, 这一切通常会耗费程序员大量的心智;那么能不能有一种机制, 程序员只需要定义很多个任务, 让系统去帮助我们把这些任务分配到 CPU 上实现并发执行呢?
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-31T14:37:15+08:00'>2025-08-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 0. Golang Tutorial" href="https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1.design_purpose
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>什么是分布式系统? 一个分布式系统, 从物理上说是 用户 -network- 多台服务器主机 形成的一个特殊的系统
+如果对这个模型进行抽象, 其实就是 单个terminal 和 多个 process 之间的通信,
+其中, 这些 process 空间上分离, 通过网络进行通信, 不应该存在明显延迟, 并且命运不同(一台主机挂了不应该影响其他主机)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-30T18:13:48+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1.design_purpose" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Database Management System
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DBMS (Database Management System) A software package designed to store and manage databases. Often loosely called
+a database.
+传统的数据管理, 往往是结合 csv
+格式文件来将数据存储起来, 并且允许通过各种约束条件查找,
+但是假设存在一个学生数据库系统, 包括 姓名, 年龄, id,
+成绩等字段, 如果原始数据的存储方式是分成两个 文件, 一个存储 姓名到 id
+的映射, 另一个存储 id 到成绩的映射, 那么采用传统的 c&#43;&#43; 等语言来查找数据,
+会存在很多问题, 例如, atomic 的操作, 很难在确保 performance 的前提下能保证
+consistency
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-30T16:39:30+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Database Management System" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇文章系统性地提出并定义了云计算系统中的&#34;灰色故障&#34;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍
+gray failure
+component failures whose manifestations are fairly subtle
+and thus defy quick and definitive detection
+系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&#34;失败即停&#34; (fail-stop) 故障, 后者更易被监测和处理
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-06-01T17:16:15+08:00'>2025-06-01</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems" href="https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. Fail Stutter Fault Tolerance
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 背景问题缺陷 Byzantine 模型假设组件可能出现任意错误甚至恶意行为, 过于复杂难以实施; Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但忽视了现代硬件中常见的&#34;性能故障&#34;; 本文特点 Fail-Stutter 模型: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-31T18:32:49+08:00'>2025-05-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. Fail Stutter Fault Tolerance" href="https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Fail-Slow at Scale
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇论文 Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上
+系统性地揭示了在大规模生产系统中&#34;fail-slow&#34;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-27T15:11:00+08:00'>2025-05-27</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Fail-Slow at Scale" href="https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3. Metastable Failures in Distributed Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction metastable failures 亚稳态故障
+a failure pattern in distributed systems
+Currently, metastable failures manifest themselves as black swan events(黑天鹅事故)
+they are outliers(异常事故) because nothing in the past points to their possibility have a severe impact much easier to explain in hindsight(事后) than to predict. Although instances of metastable failures can look different at the surface, deeper analysis shows that they can be understood within the same framework.
+By reviewing experiences from a decade of operating hyperscale distributed systems, we identify a class of failures that can disrupt them, even when there are no hardware failures, configuration errors, or software bugs.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-22T21:38:11+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. Metastable Failures in Distributed Systems" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. Metastable Failures in the Wild
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界
+In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies
+In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:
+A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2). An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3). An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4). Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5). Metastability in the Wild 这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-22T21:33:26+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Metastable Failures in the Wild" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>When a failure occurs in production systems, the highest priority is to quickly mitigate(缓解) it.
+Failure Mitigation (FM) is done in a reactive and ad-hoc way, namely taking some fixed actions only after a severe symptom is observed.
+Propose a preventive and adaptive failure mitigation service, NARYA, that is integraed in a production cloud, Microsoft Azure’s compute platform
+Narya predicts imminent(迫在眉睫的) host failures based on multi-layer system signals then decides smart mitigation actions goal: avert(避免) VM failures Narya’s decision engine takes a novel online experimentation approach to continually explore the best mitigation action. enhances the adaptive decision capability through reinforcement learning. Introduction key question
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-13T16:01:27+08:00'>2025-05-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions" href="https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>AI for IT Operations (AIOps) aims to automate complex operational tasks, such as fault localization and root cause analysis
+traditional: ddressing isolated operational tasks LLM and AI agents: enabling end-to-end and multitask automation Target: self-healing cloud systems, a paradigm we term AgentOps
+AIOpsLab a framework that not only deploys micro-service cloud environments, injects faults, generates workloads, and exports telemetry(遥测得的) data but also orchestrates these components and provides interfaces for interacting with and evaluating agents.
+The ultimate goal of AIOps(different from AgentOps) is to create autonomous self-healing clouds, where AI-driven approaches can detect, localize, and mitigate faults with minimal human intervention.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-12T22:03:24+08:00'>2025-05-12</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds" href="https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 数字取证 Digital-Forensics
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>数字取证流程(Digital Forensics Process) 四个核心阶段 识别(Identification) 确定存储关键数据的物理/数字对象(如计算机, 硬盘, 移动设备, 外接媒体等); 收集(Collection) 保护证据完整性, 建立链式监管(Chain of Custody), 记录证据哈希(Hash of Image)以验证来源; 分析(Analysis) 检查文件系统, 日志, 内存等, 恢复删除文件(Deleted Files)或残留数据(Slack Space); 报告(Reporting) 形成专家报告, 提供法律证据(Legal Evidence); 数据收集与保存(Data Collection &amp; Preservation) 数据来源 computer other harddrive monitor keyboard and mouse media (dvd, cd, usb) printer digital forensics did not replace traditional (physical) forensic analysis 需要确保数据的原始性, 任何经过操作的数据都不能完全展示当时的情况, 因此需要创建
+forensic image (carefully created copy) 来进行保存 Principle for collecting evidence Maintain a chain of custody physically secure items of evidence track possession step by step keep documentation (hash image) to trace evidence to the src Priotize collection by volatility 脆弱的数据首先保存 RAM &gt; disk &gt; external media 2.1 法医镜像(Forensic Image) 定义: 全盘位对位拷贝(Bit-for-Bit Copy), 保留所有数据(包括删除文件, slack/internal fragmentation 空间); 工具: dd if=/path/to/forensic/src of=/path/to/store 需使用 写阻止器(Write-Blocker) 防止修改原始数据; (只允许 read) 从而防止分析的 pc 篡改数据 一般会额外计算一个 hash 来确保数据的完整性 2.2 内存取证(Live-Memory Forensics) 只将 ram 里面的数据进行复制 利用了 thunderbolt
+(由英特尔(Intel)和苹果(Apple)共同开发的一种高速数据传输接口技术, 它集数据传输, 视频输出和供电于一体) 冷启动攻击(Cold-Boot Attack): 通过物理重启并快速镜像未擦除的RAM数据; 一般情况下电脑重启会擦除 RAM 中的数据 虚拟化快照(VM Snapshot): 同时捕获内存与磁盘状态; 对于不可以重启的OS, 可以考虑 freeze disk&#43;ram (mem chip) 并且移存至其他硬件设备 2.3 移动设备取证(Mobile Device Forensics) 挑战: 可能会被 无线电波 radio 连接进行数据篡改 远程擦除防御: 使用 法拉第袋(Faraday Bag) 屏蔽无线信号; 硬件级加密(Hardware-Backed Security)与取证工具对抗; 3. 存储结构与取证线索(Storage Structure &amp; Clues) 低级别存储(Low-Level Storage) 块(Blocks): 存储设备基本单元(通常4KB); 文件系统(Filesystem): 通过 索引节点(I-Node) 管理文件元数据(Metadata)与块指针; 删除与残留数据 删除文件: 仅移除I-Node, 实际数据保留至被覆盖; 碎片(Fragmentation): 文件扩展导致的数据块分散, 可能暴露历史操作痕迹; 通过读取这些残留数据, 可以获得以前的数据, 这也是为什么可以删除恢复的原因 取证工具与技术(Forensic Tools &amp; Techniques) 取证的起始步 如果当前设备开机了: 不能关机, 直接 image 当前状态 关机会导致部分有用的数据丢失 如果当前设备关机了: 不能开机, 直接用 write-blocker
+等设备和额外的存储设备将当前数据转存复制 常用工具 Encase: 商业级取证软件, 支持快速搜索与分析; Autopsy: 开源工具, 提供案例管理与数据恢复功能; 数据隐藏技术(Data Hiding Techniques) 加密(Encryption): 需密钥解密数据(如全盘加密); 混淆(Obfuscation): 修改代码结构以隐藏功能(常见于恶意软件), 使其难以被人类或自动化工具理解或分析; 通过改变代码结构, 插入无关逻辑, 打乱变量名等手段来干扰逆向工程 隐写术(Steganography): 在图像/音频的LSB(Least Significant Bits)中嵌入隐藏信息; 文件的&#34;冗余&#34;或&#34;最低有效位&#34;里嵌入信息;表面上文件看似正常, 但实际包含了隐藏内容 水印(Watermarking): 在文件中添加抗移除标记(用于追踪或反盗版); 在文件中嵌入可追溯的标记或&#34;签名&#34;, 即使文件被复制或部分修改, 也能识别其来源或所有者 反取证技术(Anti-Forensic Techniques) 安全删除(Secure Deletion) 挑战: 闪存(Flash)因磨损均衡(Wear-Leveling)难以完全覆盖历史数据; 即使使用&#34;安全擦除&#34;或&#34;覆盖写&#34;等方法, 也可能在某些缓存, 日志, 交换分区, 备份或未覆盖到的磁盘扇区里留下残留 磨损均衡: flash 可用范围会大于 os (一些 os 认为无法写入的内存可以被 flash
+访问) 策略: 加密数据后丢弃密钥; 这样没有 erase key 的困难 与其事后再尝试彻底删除数据, 不如在一开始就尽量避免数据被写入存储设备; 例如使用只在内存中运行, 不落盘的应用; 或采用端到端加密并减少日志记录; 或使用一次性匿名账号等方式, 尽量减少数据在系统上留下痕迹 物理销毁介质(如研磨芯片); 全盘加密(Full Disk Encryption, FDE) 实现: protects data at rest by encrypting every sector of a storage partition
+using a secret key 风险: 冷启动攻击可窃取内存中的解密密钥; 攻击模型: 当物理设备被控制, 攻击者拥有物理权限但是没有key Windows Bitlocker MacOS FileVault similar iOS and Android Features 如何存储密钥? 密钥存储: 通过密码派生函数(KDF)或可信平台模块(TPM)保护密钥; KDF: $key = E_{kdf(p)}(k)$, 其中 p 为用户指定的 PIN, 而 k 表示给硬盘
+sector 加密的密钥 缺点: 如果 boot 分区被加密了 OS 无法打开直到用户输入了 pin, OS
+不开启则用户用不了 gui; server 没有 interface, os
+没有开启则用户无法远程访问之 TPM: 给密钥加密通过一个可以信赖的中间平台 (trusted platform module),
+这个平台防篡改, 并且测量 boot-time code, 这个平台只有在 kernel
+没有被更改的情况下会发送key 缺点: 启动的时候会将密钥复制到 ram 中, 会被 cold-boot attack 预防数据记录 Tails Linux: 默认只读模式, 避免写入敏感数据; 浏览器无痕模式(Incognito Mode): 不保存历史与缓存; </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-04-02T16:45:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 数字取证 Digital-Forensics" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://www.whoami-wesleyyou.top/page/6/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://www.whoami-wesleyyou.top/page/8/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

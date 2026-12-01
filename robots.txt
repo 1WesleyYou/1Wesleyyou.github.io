@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://www.whoami-wesleyyou.top/sitemap.xml

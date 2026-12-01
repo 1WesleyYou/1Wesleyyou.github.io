@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Tags on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/</link>
+    <description>Recent content in Tags on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 05 Nov 2026 20:00:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bluefield</title>
+      <link>https://www.whoami-wesleyyou.top/tags/bluefield/</link>
+      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/bluefield/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Dpdk</title>
+      <link>https://www.whoami-wesleyyou.top/tags/dpdk/</link>
+      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/dpdk/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Network</title>
+      <link>https://www.whoami-wesleyyou.top/tags/network/</link>
+      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/network/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rdma</title>
+      <link>https://www.whoami-wesleyyou.top/tags/rdma/</link>
+      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/rdma/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Collective_communication</title>
+      <link>https://www.whoami-wesleyyou.top/tags/collective_communication/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/collective_communication/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Computability</title>
+      <link>https://www.whoami-wesleyyou.top/tags/computability/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/computability/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mlsys</title>
+      <link>https://www.whoami-wesleyyou.top/tags/mlsys/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/mlsys/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Optimization</title>
+      <link>https://www.whoami-wesleyyou.top/tags/optimization/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/optimization/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Runtime</title>
+      <link>https://www.whoami-wesleyyou.top/tags/runtime/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/runtime/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Llm</title>
+      <link>https://www.whoami-wesleyyou.top/tags/llm/</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/llm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Lora</title>
+      <link>https://www.whoami-wesleyyou.top/tags/lora/</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/lora/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Peft</title>
+      <link>https://www.whoami-wesleyyou.top/tags/peft/</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/peft/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Quantization</title>
+      <link>https://www.whoami-wesleyyou.top/tags/quantization/</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/quantization/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Nccl</title>
+      <link>https://www.whoami-wesleyyou.top/tags/nccl/</link>
+      <pubDate>Mon, 19 Oct 2026 20:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/nccl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linear_attention</title>
+      <link>https://www.whoami-wesleyyou.top/tags/linear_attention/</link>
+      <pubDate>Wed, 02 Sep 2026 23:43:10 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/linear_attention/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Moe</title>
+      <link>https://www.whoami-wesleyyou.top/tags/moe/</link>
+      <pubDate>Wed, 02 Sep 2026 23:43:10 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/moe/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Edge_inference</title>
+      <link>https://www.whoami-wesleyyou.top/tags/edge_inference/</link>
+      <pubDate>Wed, 02 Sep 2026 21:27:27 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/edge_inference/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Llm_inference</title>
+      <link>https://www.whoami-wesleyyou.top/tags/llm_inference/</link>
+      <pubDate>Wed, 02 Sep 2026 21:27:27 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/llm_inference/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hallucination</title>
+      <link>https://www.whoami-wesleyyou.top/tags/hallucination/</link>
+      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/hallucination/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rollback</title>
+      <link>https://www.whoami-wesleyyou.top/tags/rollback/</link>
+      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/rollback/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Safety</title>
+      <link>https://www.whoami-wesleyyou.top/tags/safety/</link>
+      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/safety/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Steering</title>
+      <link>https://www.whoami-wesleyyou.top/tags/steering/</link>
+      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/steering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Math</title>
+      <link>https://www.whoami-wesleyyou.top/tags/math/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/math/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Probability</title>
+      <link>https://www.whoami-wesleyyou.top/tags/probability/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/probability/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Queueing</title>
+      <link>https://www.whoami-wesleyyou.top/tags/queueing/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/queueing/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reliability</title>
+      <link>https://www.whoami-wesleyyou.top/tags/reliability/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/reliability/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Stochastic_process</title>
+      <link>https://www.whoami-wesleyyou.top/tags/stochastic_process/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/stochastic_process/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Decoding</title>
+      <link>https://www.whoami-wesleyyou.top/tags/decoding/</link>
+      <pubDate>Thu, 23 Jul 2026 14:17:34 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/decoding/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Transformer</title>
+      <link>https://www.whoami-wesleyyou.top/tags/transformer/</link>
+      <pubDate>Thu, 23 Jul 2026 14:17:34 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/transformer/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kvcache</title>
+      <link>https://www.whoami-wesleyyou.top/tags/kvcache/</link>
+      <pubDate>Thu, 16 Jul 2026 13:46:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/kvcache/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cuda</title>
+      <link>https://www.whoami-wesleyyou.top/tags/cuda/</link>
+      <pubDate>Wed, 15 Jul 2026 21:30:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/cuda/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kernel</title>
+      <link>https://www.whoami-wesleyyou.top/tags/kernel/</link>
+      <pubDate>Wed, 15 Jul 2026 21:30:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/kernel/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ml_training</title>
+      <link>https://www.whoami-wesleyyou.top/tags/ml_training/</link>
+      <pubDate>Wed, 15 Jul 2026 21:30:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/ml_training/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Memory</title>
+      <link>https://www.whoami-wesleyyou.top/tags/memory/</link>
+      <pubDate>Tue, 07 Jul 2026 23:27:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/memory/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Vllm</title>
+      <link>https://www.whoami-wesleyyou.top/tags/vllm/</link>
+      <pubDate>Tue, 07 Jul 2026 23:27:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/vllm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agentsys</title>
+      <link>https://www.whoami-wesleyyou.top/tags/agentsys/</link>
+      <pubDate>Fri, 26 Jun 2026 03:09:58 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/agentsys/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Memory_management</title>
+      <link>https://www.whoami-wesleyyou.top/tags/memory_management/</link>
+      <pubDate>Fri, 26 Jun 2026 03:09:58 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/memory_management/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Consensus</title>
+      <link>https://www.whoami-wesleyyou.top/tags/consensus/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/consensus/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Distributed_sys</title>
+      <link>https://www.whoami-wesleyyou.top/tags/distributed_sys/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/distributed_sys/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kubernetes</title>
+      <link>https://www.whoami-wesleyyou.top/tags/kubernetes/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/kubernetes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>ZooKeeper</title>
+      <link>https://www.whoami-wesleyyou.top/tags/zookeeper/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/zookeeper/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agentic_search</title>
+      <link>https://www.whoami-wesleyyou.top/tags/agentic_search/</link>
+      <pubDate>Tue, 16 Jun 2026 09:49:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/agentic_search/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Context_engineering</title>
+      <link>https://www.whoami-wesleyyou.top/tags/context_engineering/</link>
+      <pubDate>Tue, 16 Jun 2026 09:49:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/context_engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Prompt_engineering</title>
+      <link>https://www.whoami-wesleyyou.top/tags/prompt_engineering/</link>
+      <pubDate>Tue, 16 Jun 2026 09:49:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/prompt_engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cloud_native</title>
+      <link>https://www.whoami-wesleyyou.top/tags/cloud_native/</link>
+      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/cloud_native/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>History</title>
+      <link>https://www.whoami-wesleyyou.top/tags/history/</link>
+      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/history/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Chubby</title>
+      <link>https://www.whoami-wesleyyou.top/tags/chubby/</link>
+      <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/chubby/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Etcd</title>
+      <link>https://www.whoami-wesleyyou.top/tags/etcd/</link>
+      <pubDate>Tue, 09 Jun 2026 22:57:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/etcd/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Go</title>
+      <link>https://www.whoami-wesleyyou.top/tags/go/</link>
+      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/go/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Security</title>
+      <link>https://www.whoami-wesleyyou.top/tags/security/</link>
+      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/security/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Vpn</title>
+      <link>https://www.whoami-wesleyyou.top/tags/vpn/</link>
+      <pubDate>Sun, 31 May 2026 18:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/vpn/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Planning</title>
+      <link>https://www.whoami-wesleyyou.top/tags/planning/</link>
+      <pubDate>Tue, 26 May 2026 09:06:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/planning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reasoning</title>
+      <link>https://www.whoami-wesleyyou.top/tags/reasoning/</link>
+      <pubDate>Tue, 26 May 2026 09:06:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/reasoning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mcts</title>
+      <link>https://www.whoami-wesleyyou.top/tags/mcts/</link>
+      <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/mcts/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reinforcement_learning</title>
+      <link>https://www.whoami-wesleyyou.top/tags/reinforcement_learning/</link>
+      <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/reinforcement_learning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Search</title>
+      <link>https://www.whoami-wesleyyou.top/tags/search/</link>
+      <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/search/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Acpi</title>
+      <link>https://www.whoami-wesleyyou.top/tags/acpi/</link>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/acpi/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Os</title>
+      <link>https://www.whoami-wesleyyou.top/tags/os/</link>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/os/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Power-Management</title>
+      <link>https://www.whoami-wesleyyou.top/tags/power-management/</link>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/power-management/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Unix</title>
+      <link>https://www.whoami-wesleyyou.top/tags/unix/</link>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/unix/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Llm_agent</title>
+      <link>https://www.whoami-wesleyyou.top/tags/llm_agent/</link>
+      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/llm_agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reflection</title>
+      <link>https://www.whoami-wesleyyou.top/tags/reflection/</link>
+      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/reflection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Self_improvement</title>
+      <link>https://www.whoami-wesleyyou.top/tags/self_improvement/</link>
+      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/self_improvement/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tool_use</title>
+      <link>https://www.whoami-wesleyyou.top/tags/tool_use/</link>
+      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/tool_use/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cloud_incidents</title>
+      <link>https://www.whoami-wesleyyou.top/tags/cloud_incidents/</link>
+      <pubDate>Wed, 20 May 2026 06:09:58 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/cloud_incidents/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Log_analysis</title>
+      <link>https://www.whoami-wesleyyou.top/tags/log_analysis/</link>
+      <pubDate>Wed, 20 May 2026 06:09:58 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/log_analysis/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rca</title>
+      <link>https://www.whoami-wesleyyou.top/tags/rca/</link>
+      <pubDate>Wed, 20 May 2026 06:09:58 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/rca/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gc</title>
+      <link>https://www.whoami-wesleyyou.top/tags/gc/</link>
+      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/gc/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Java</title>
+      <link>https://www.whoami-wesleyyou.top/tags/java/</link>
+      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/java/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Jvm</title>
+      <link>https://www.whoami-wesleyyou.top/tags/jvm/</link>
+      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/jvm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Pl</title>
+      <link>https://www.whoami-wesleyyou.top/tags/pl/</link>
+      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/pl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Icmp</title>
+      <link>https://www.whoami-wesleyyou.top/tags/icmp/</link>
+      <pubDate>Sat, 25 Apr 2026 13:50:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/icmp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Container</title>
+      <link>https://www.whoami-wesleyyou.top/tags/container/</link>
+      <pubDate>Fri, 24 Apr 2026 16:44:13 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/container/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Docker</title>
+      <link>https://www.whoami-wesleyyou.top/tags/docker/</link>
+      <pubDate>Fri, 24 Apr 2026 16:44:13 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/docker/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gpu</title>
+      <link>https://www.whoami-wesleyyou.top/tags/gpu/</link>
+      <pubDate>Thu, 19 Mar 2026 12:45:37 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/gpu/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Database</title>
+      <link>https://www.whoami-wesleyyou.top/tags/database/</link>
+      <pubDate>Fri, 28 Nov 2025 16:50:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/database/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Operating_system</title>
+      <link>https://www.whoami-wesleyyou.top/tags/operating_system/</link>
+      <pubDate>Mon, 06 Oct 2025 13:07:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/operating_system/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Schedule</title>
+      <link>https://www.whoami-wesleyyou.top/tags/schedule/</link>
+      <pubDate>Tue, 30 Sep 2025 21:23:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/schedule/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Virtual_machine</title>
+      <link>https://www.whoami-wesleyyou.top/tags/virtual_machine/</link>
+      <pubDate>Tue, 23 Sep 2025 19:03:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/virtual_machine/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sql</title>
+      <link>https://www.whoami-wesleyyou.top/tags/sql/</link>
+      <pubDate>Mon, 15 Sep 2025 14:27:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/sql/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>System_failure</title>
+      <link>https://www.whoami-wesleyyou.top/tags/system_failure/</link>
+      <pubDate>Sun, 01 Jun 2025 17:16:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/system_failure/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Chaos_system</title>
+      <link>https://www.whoami-wesleyyou.top/tags/chaos_system/</link>
+      <pubDate>Thu, 22 May 2025 21:38:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/chaos_system/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cyber_security</title>
+      <link>https://www.whoami-wesleyyou.top/tags/cyber_security/</link>
+      <pubDate>Wed, 02 Apr 2025 16:45:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/cyber_security/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Algorithm</title>
+      <link>https://www.whoami-wesleyyou.top/tags/algorithm/</link>
+      <pubDate>Thu, 07 Nov 2024 12:18:55 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/algorithm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Computer_composition</title>
+      <link>https://www.whoami-wesleyyou.top/tags/computer_composition/</link>
+      <pubDate>Tue, 29 Oct 2024 21:45:09 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/computer_composition/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>P_np</title>
+      <link>https://www.whoami-wesleyyou.top/tags/p_np/</link>
+      <pubDate>Tue, 29 Oct 2024 21:23:34 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/p_np/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Structure</title>
+      <link>https://www.whoami-wesleyyou.top/tags/structure/</link>
+      <pubDate>Sat, 31 Aug 2024 13:03:55 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/tags/structure/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

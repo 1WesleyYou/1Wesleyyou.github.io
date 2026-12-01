@@ -1,442 +1,463 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Yuchen You - Soused eyes incognizant of heaven merging with the water below; A boatload of airy dreams weighs on the Silver Flow</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="Yuchen You">
-<meta property="og:url" content="http://example.com/page/11/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="Coder, UMich, SJTU, CS">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/page/11/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Yuchen You',
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2026-11-06 05:37:25'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Yuchen You</title>
+
+<meta name="description" content="Notes on ML systems, distributed computing, and research.">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/index.xml" title="rss">
+<link rel="alternate" type="application/json" href="https://www.whoami-wesleyyou.top/index.json" title="json">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
-    
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
         }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="site-info"><h1 id="site-title">Yuchen You</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/02/01/computer_system_basics/os/1.%20%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="1. 多线程同步机制">1. 多线程同步机制</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.108Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/operating-system/">operating_system</a></span></div><div class="content">OS 抽象机制
-OS 是一种对硬件功能映射到软件层的抽象机制
 
-cpu -&gt; process/thread
-ram -&gt; address space
-disk -&gt; files
-
-
-进程属性
-进程 process 是一个在执行中的程序, program 是一个静态 static 的实体，有能执行的潜能
-每个线程拥有所有程序运行所需要的状态和属性
-
-address space (memory)
-
-code (text)
-data (global -&gt; heap)
-stack (运行状态)
-
-
-PC 表示程序运行进度
-通用reg
-通用 OS 资源如网络连接等
-进程之间互相 isolate 即不可访问其他线程
-
-线程属性
-线程表示的是一系列执行流 execution stream
-定义了 PC, SP, register, 没有定义单独的 address space, general process attributes (PID, open files…)
-每个线程只能归属于一个 process, 一个进程可以有多个线程
-同进程线程共享
-进程内表示状态的资源： re ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/" title="网络 Socket 编程">网络 Socket 编程</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.094Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/network/">network</a></span></div><div class="content">Socket 定义
-socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
-
-socket是对网络通信的一种抽象
-提供了数据交换的 api
-去处了一些网卡交互的细节
-
-服务器工作流 server flow
-
-用户工作流 client flow
-
-工作流解读
-SC 交互
-
-socket() 构造
-参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
-
-domain 表示交流的范围，对于 IPv4 使用宏 AF_NET
-type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM
-protocol 定义了协议，使用宏 IPPROTO_tCP 即可
-整个函数定义在 &lt;sys/socket.h&gt;
-
-bind() 绑定
-参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);
-
-sockfd: 上文构造的 socket 对象
-addr 定义了一些参数包括 port ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/" title="1. 密码学基础">1. 密码学基础</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.086Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/cyber-security/">cyber_security</a></span></div><div class="content">Message Integrity 信息完整性
-定义
-ensures that attackers cannot modify a message w/o being detected.
-MITM 模型
-传输部分
-
-并不完全相信网络的信息的真实性
-希望 Bob 接收到的完全就是 Alice 发出的信息
-
-
-威胁模型 threat model
-
-Mallory 可以 see/modify/forge(伪造) message
-Mallory 的目的是让 Bob 相信一个不是由 Alice 发出的信息
-
-防御威胁的方法论
-verifier 验证器
-如图所示，在发送的时候额外传送一个验证码，即要求验证码 v=f(m)v = f(m)v=f(m)
-
-random function 完全随机函数
-
-被 A/B 容易计算，但是不容易被 M 计算 (即不被知道)
-如果被找到 x≠mx\neq mx​=m 且 f(m)=f(x)f(m) = f(x)f(m)=f(x) 的 collision 就失败了
-表示方法：用一个很大的表格记录映射关系，需要内存非常大
-优点: 完全安全，即 M 除了瞎猜没有更好的 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/" title="1. OSI 概述与应用层">1. OSI 概述与应用层</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.085Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/network/">network</a></span></div><div class="content">概述
-网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息+路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
-
-低层级 (后面的不需要知道前面发生了什么)
-每一层只负责该层任务以及与相邻层的 api 交互
-同层之间遵循同样的协议，可以互相交流
-
-
-分层的优缺点
-优点
-
-reduce complexity
-improve flexibility
-better manageability
-increase redundancy (冗余多): 每一层都有自己的恢复措施，因此可靠性更强
-
-缺点
-
-high overhead
-cross layer information is often useful
-speed decreased
-
-封装形式
-
-Header: 每一层协议，除了物理层都会给数据包在前面 append 一个表头表示 instructions on how to process payload.
-Payload: 表示有效 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/11/07/computer_system_basics/structure_algorithm/18.%20%E5%9F%BA%E7%A1%80%E5%9B%BE%E8%AE%BA/" title="18. 基础图论">18. 基础图论</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.097Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/algorithm/">algorithm</a></span></div><div class="content">定义
-一个图 G=(V,E)G = (V,E)G=(V,E) 由点的集合 VVV 和边的集合 EEE 组成
-平行边 两个节点之间存在多条边界
-self-loop 自循环
-没有自循环的图称为 simple graph，两端不同的边称为 simple path
-connect path: 一个 simple path 存在于任意一对 vertices 之间 (节点间均间接/直接相连)
-cycle: 简单路径除了首尾 vertex 相同
-稠密度
-
-complete graph 任意两个 vertex 直接相连
-dense graph 稠密图表示图内的 edge 数量很多 E∼V2E\sim V^2E∼V2
-sparse graph 稀疏图 E∼VE\sim VE∼V
-
-相邻关系表示
-邻接矩阵 adjacency matrix
-一个 0-1 矩阵，坐标 i,j 表示边 (i,j) 是否存在于图中
-常用于无权图
-距离矩阵 distance matrix
-在这个距离矩阵中，对应坐标的值表示对应 edge 的距离
-一般用 ∞\infty∞ 表示不存在通路
-邻接表 adjacency list
-点均边 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/11/04/computer_system_basics/structure_algorithm/P=NP/4.%20Cook-Levin%20Theorem/" title="4. Cook-Levin Theorem">4. Cook-Levin Theorem</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.099Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/computability/">computability</a></span></div><div class="content">定理内容
-SAT 问题是 NP-complete 问题
-由于 SAT 问题在给定 certificate 的情况下只需要逐个检验是否符合, 复杂度是 polynomial -&gt; NP, 因此这里只需要证明其是 NP-hard 即可
-证明 NP-Hard
-利用 NP-hard 的定义, 这里需要证明对所有的 language L∈NPL\in NPL∈NP 都有 L≤pSATL\le_p SATL≤p​SAT (因为 SAT 问题往往会作为 NP-hard origin 来归纳其他的问题是否 NP-hard, 这里不能用其他 NP-hard 来归纳之)
-因此假设我们有一个任意 np 问题的 instance x 和一个输入语言 L ∈\in∈ NP, 即存在 Verify−LVerify-LVerify−L 可以在多项式时间内决定 L;
-证明目的是是否存在一个 SAT instance ϕ\phiϕ satisfiable iff 存在 c 使得 Verify-L(x,c) accept
-定义 VL 算法为一个 TM, 并将其编码为一个 ∣x∣k×∣x∣k|x|^k\times | ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/11/04/computer_system_basics/structure_algorithm/P=NP/3.%20NP-Complete/" title="3. NP-Complete">3. NP-Complete</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.098Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/computability/">computability</a></span></div><div class="content">定义
-A language LLL is NP-complete if
-
-L∈L\inL∈ NP
-LLL is NP-hard
-
-证明方法: polynomial-time mapping reduction
-定义归纳关系 A≤pBA\le_p BA≤p​B 表示 ∃f s.t. x∈A⇔f(x)∈B\exists f \text{ s.t. } x \in A\Leftrightarrow f(x) \in B∃f s.t. x∈A⇔f(x)∈B
-引理 lemma
-
-B∈P⇒A∈PB\in P \Rightarrow A \in PB∈P⇒A∈P
-AAA NP-hard ⇒\Rightarrow⇒ B NP-hard
-
-用法
-
-选取一个已知的 NP-hard 问题 A 来归纳关系 A≤pBA\le_p BA≤p​B
-定义问题转变映射: 如何将问题集合 A 的某个确定 instance 转变为 B 的对应的 instance
-证明这个转变 f 的时间复杂度是 polynomial
-证明 correctness:
-
-证明一个能解决 A 的 answer 同样在转变的问题中可以以同样的答案 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/" title="17. 二叉树和自平衡二叉搜索树">17. 二叉树和自平衡二叉搜索树</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.097Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/algorithm/">algorithm</a></span></div><div class="content">树的定义
-
-没有 cycle 的无向图
-rooted tree
-
-存在某个 node 作为根节点
-每个节点事实上都可以作为 root
-
-
-
-二叉树的操作复杂度
-二叉树的方法时间复杂度看的主要是二叉树自身的结构形状，如果是 complete 树是最好情况; 如果是 每个节点都只有一个子枝，其复杂度最大，是 worst case
-数组法
-
-insert
-
-最好 O(1)
-最差 O(n)
-和树的排布方式有关，如果树的根节点的某个字节点为空那么直接插入，复杂度 O(1); 如果全部排满我们需要遍历找到空节点位置那么时间复杂度 O(n)
-
-
-remove
-
-最差 O(n)
-
-
-parent O(1)
-child O(1)
-space
-
-最好 O(n)
-最差 O(2^n)
-这里取决于数据的排布方式, 如果是完全二叉树，那只需要 O(n) 空间; 如果是完全一叉树 (每个node最多只有一个节点) 就需要 O(2^n) 空间
-
-
-
-指针法
-
-insert 好 O(1) 坏 O(n)
-remove 坏 O(n)
-parent O(n) 因为没有爹指针
-child O(1)
-space 好 O(n) 坏 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/10/29/computer_system_basics/computer_composition/8.%20%E7%BC%93%E5%AD%98%20cache/" title="8. 缓存 cache">8. 缓存 cache</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.106Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/computer-composition/">computer_composition</a></span></div><div class="content">SRAM, DRAM, SSD
-SRAM 静态随机访问内存
-
-由六个三极管组成
-脆弱volatile：需要常量的电压来保存数据
-快速: 1ns 左右的数据访问时间
-空间占用率低: 只能在芯片上存储 MB 大小的数据
-
-
-DRAM 动态随机访问内存
-
-每一个 bit 用一个 三极管和一个电容组成
-需要常量的电压来保存数据
-缓慢: 大约 50 ns 的访问时间
-便宜，可以提供 GB 单位的内存空间
-
-现代硬件结构中这个往往被用作是主要内存硬盘
-
-Disk 光盘
-硬件将数据存储在 磁电,通过光盘的旋转来进行数据获取
-数据获取非常缓慢，约 3ms 的访问时间
-不脆弱：即使没有电压也可以保存数据
-固态硬盘 solid-state disk, SSD
-相比光盘，访问时间快很多，大约 0.1 ms 的时间
-十分便宜
-总结
-reg, cache, memory 的速度和内存大小的关系如下图:
-
-缓存 Caches
-功能
-缓存存储了我们认为最有可能会被使用的数据, 从时间和空间维度，共有两种可能：
-
-空间(spatial locality)：最近被调用的数据的附近更有可能会被调用
-
-
-
-
-时间(temp ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/" title="2. NP-Hardness">2. NP-Hardness</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="fas fa-history"></i><span class="article-meta-label">Updated</span><time datetime="2026-09-03T00:47:39.097Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/notes/">notes</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/p-np/">p_np</a></span></div><div class="content">NP-hard 定义
-一个语言 LLL 是 NP-hard 若对任意 NP 中的语言 X 存在关系 X≤pLX\le_p LX≤p​L
-定义这个关系为：at least as hard as
-并不要求 NP-hard 问题属于 NP
-NP-complete
-定义语言 LLL 是 NP-complete 的如果 1. L∈L\inL∈ NP 且 2. L∈L\inL∈ NP-hard
-从简单上来认识这个 class，可以理解为这是最难解决的 NP 问题
-NP-hard 的复杂度性质
-如果对于任何一个 NP-hard 的问题，存在一个 多项式复杂度的解 那么任何 NP 问题都可以在 P 时间内解决
-因此有两种可能性:
-
-NP-complete 问题全部都属于 P
-NP-complete 问题全部需要超过 多项式时间复杂度的求解难度
-
-NP-hard reduction
-定义符号 ≤p\le_p≤p​ 使得 A≤pB⇔A\le_p B \LeftrightarrowA≤p​B⇔ ∃f\exists f∃f 多项式函数 s.t. x∈A⇔f(x)∈Bx\in A \Leftrightarrow ...</div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/page/10/#content-inner"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/10/#content-inner">10</a><span class="page-number current">11</span><a class="page-number" href="/page/12/#content-inner">12</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/#content-inner">14</a><a class="extend next" rel="next" href="/page/12/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>Categories</span>
-            
-            </div>
-            <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/notes/"><span class="card-category-list-name">notes</span><span class="card-category-list-count">93</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/papers/"><span class="card-category-list-name">papers</span><span class="card-category-list-count">46</span></a></li>
-            </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/computability/" style="font-size: 1.26em; color: #999fa8">computability</a> <a href="/tags/runtime/" style="font-size: 1.1em; color: #999">runtime</a> <a href="/tags/rdma/" style="font-size: 1.18em; color: #999ca1">rdma</a> <a href="/tags/memory/" style="font-size: 1.18em; color: #999ca1">memory</a> <a href="/tags/ZooKeeper/" style="font-size: 1.1em; color: #999">ZooKeeper</a> <a href="/tags/probability/" style="font-size: 1.1em; color: #999">probability</a> <a href="/tags/dpdk/" style="font-size: 1.1em; color: #999">dpdk</a> <a href="/tags/vpn/" style="font-size: 1.1em; color: #999">vpn</a> <a href="/tags/vllm/" style="font-size: 1.1em; color: #999">vllm</a> <a href="/tags/acpi/" style="font-size: 1.1em; color: #999">acpi</a> <a href="/tags/cyber-security/" style="font-size: 1.38em; color: #99a4b4">cyber_security</a> <a href="/tags/linear-attention/" style="font-size: 1.1em; color: #999">linear_attention</a> <a href="/tags/llm/" style="font-size: 1.34em; color: #99a3b0">llm</a> <a href="/tags/reasoning/" style="font-size: 1.14em; color: #999b9d">reasoning</a> <a href="/tags/operating-system/" style="font-size: 1.5em; color: #99a9bf">operating_system</a> <a href="/tags/algorithm/" style="font-size: 1.42em; color: #99a6b7">algorithm</a> <a href="/tags/cloud-incidents/" style="font-size: 1.14em; color: #999b9d">cloud_incidents</a> <a href="/tags/reflection/" style="font-size: 1.1em; color: #999">reflection</a> <a href="/tags/gpu/" style="font-size: 1.14em; color: #999b9d">gpu</a> <a href="/tags/etcd/" style="font-size: 1.1em; color: #999">etcd</a> <a href="/tags/virtual-machine/" style="font-size: 1.22em; color: #999ea4">virtual_machine</a> <a href="/tags/computer-composition/" style="font-size: 1.46em; color: #99a7bb">computer_composition</a> <a href="/tags/transformer/" style="font-size: 1.18em; color: #999ca1">transformer</a> <a href="/tags/decoding/" style="font-size: 1.1em; color: #999">decoding</a> <a href="/tags/self-improvement/" style="font-size: 1.1em; color: #999">self_improvement</a> <a href="/tags/kvcache/" style="font-size: 1.14em; color: #999b9d">kvcache</a> <a href="/tags/p-np/" style="font-size: 1.14em; color: #999b9d">p_np</a> <a href="/tags/agentsys/" style="font-size: 1.3em; color: #99a1ac">agentsys</a> <a href="/tags/rca/" style="font-size: 1.14em; color: #999b9d">rca</a> <a href="/tags/optimization/" style="font-size: 1.1em; color: #999">optimization</a> <a href="/tags/Chubby/" style="font-size: 1.1em; color: #999">Chubby</a> <a href="/tags/lora/" style="font-size: 1.1em; color: #999">lora</a> <a href="/tags/prompt-engineering/" style="font-size: 1.1em; color: #999">prompt_engineering</a> <a href="/tags/rollback/" style="font-size: 1.1em; color: #999">rollback</a> <a href="/tags/ml-training/" style="font-size: 1.14em; color: #999b9d">ml_training</a> <a href="/tags/chaos-system/" style="font-size: 1.14em; color: #999b9d">chaos_system</a> <a href="/tags/jvm/" style="font-size: 1.1em; color: #999">jvm</a> <a href="/tags/icmp/" style="font-size: 1.1em; color: #999">icmp</a> <a href="/tags/mlsys/" style="font-size: 1.42em; color: #99a6b7">mlsys</a> <a href="/tags/cloud-native/" style="font-size: 1.1em; color: #999">cloud_native</a></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span><a class="card-more-btn" href="/archives/" title="View More">
-    <i class="fas fa-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/10/"><span class="card-archive-list-date">October 2026</span><span class="card-archive-list-count">2</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">September 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">July 2026</span><span class="card-archive-list-count">11</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">June 2026</span><span class="card-archive-list-count">6</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><span class="card-archive-list-count">12</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">April 2026</span><span class="card-archive-list-count">3</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">March 2026</span><span class="card-archive-list-count">2</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article :</div><div class="item-count">140</div></div><div class="webinfo-item"><div class="item-name">UV :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">PV :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-11-05T21:37:25.567Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
-  init: (str) => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: (subtitleType) => {
-    if (true) {
-      if (typeof Typed === 'function') {
-        subtitleType()
-      } else {
-        getScript('https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.min.js').then(subtitleType)
-      }
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
     } else {
-      subtitleType()
+        document.querySelector("html").dataset.theme = 'light';
     }
-  }
+
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Yuchen You">
+  <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yuchen You">
+  <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Yuchen You",
+  "url": "https://www.whoami-wesleyyou.top/",
+  "description": "Notes on ML systems, distributed computing, and research.",
+  "logo": "https://www.whoami-wesleyyou.top/favicon.svg",
+  "sameAs": [
+      
+  ]
 }
-</script><script>function subtitleType () {
-  if (true) {
-    typedJSFn.init(["Soused eyes incognizant of heaven merging with the water below","A boatload of airy dreams weighs on the Silver Flow","醉后不知天在水, 满船清梦压星河"])
-  } else {
-    document.getElementById("subtitle").textContent = "Soused eyes incognizant of heaven merging with the water below"
-  }
-}
-typedJSFn.run(subtitleType)</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+</script>
+	<meta name="generator" content="Hugo 0.171.0">
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span class="active">Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">10. 堆，优先队列与堆排序
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>堆 我们将一棵树变得更加特别，即限制其必须为完整的，即每一个树的层级都是满的，除了最后一层。
+然后，我们联想生活中的常见的堆型结构：稻草堆，其特征是上小下大，那么，我们就可以定义数据结构中堆的特性：具有一定的偏序关系(优先级)，且根节点的值总是该偏序关系的一端。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-24T13:42:44+08:00'>2024-09-24</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 10. 堆，优先队列与堆排序" href="https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8. STL 的使用
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>std::move() 将参数转换为右值引用，在调用移动构造函数或移动赋值操作符时可以进行资源的转移而非拷贝，从而提高效率
+std::swap() 实现 template&lt;typename T&gt; void swap(T&amp; a, T&amp; b) { T temp = std::move(a); a = std::move(b); b = std::move(temp); } 功能 可以交换两个动态数组，但是实际上是交换两个数组的指针，操作量非常小，效率非常高
+也常常用于所谓需要 “copy” 的地方，特别是需要硬拷贝的类的赋值
+一般类的赋值涉及指针的时候，需要额外 new 一个新的指针进行等于，且在判断是否 new 的时候需要判断输入对象和执行对象不相同（相同的话在析构的时候会将当前的数组指针释放且会重复申请同一个数值的多个指针）
+使用这个 swap 函数进行 就不需要担心这个问题
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 图的最短路径
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>问题背景阐述以及分类 在一个有权有向图(weighted directed graph)中，我们想知道从一个节点到其他某一个节点的路径的权和，注意权重可能是负数，我们这里假设图本身没有形成环
+那么问题会被分成两类
+Single-Source Shortest Paths (SSSP): 单个源出发到达某一节点的最短路径 All-pairs Shortest Paths (ASAP): 任意一对节点之间的最短路径 两则引理 引理1 如果从 $s$ 到 $t$ 的最短路径经过 $v$ 节点，那么 $s$ 到 $v$ 和 $v$ 到 $t$ 均为最短路径
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-19T22:56:49+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 图的最短路径" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Multiplier
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>如果使用 lc-2k 指令集完成一个乘法操作，要求复杂度是 $O(\log n)$ 要怎么做？
+问题分析 lc-2k 指令集中涉及计算的部分只有 add 和 nor 两个指令
+对于一个十进制的乘法操作，我们一般的做法是 列竖式，即将两个数的每一位相乘，然后将结果相加
+但是在二进制中，我们应该想到的是将被乘数（较小的）写成二进制，看每一位是否为1,如果是1,那么即乘数的 cand*2^i ，然后将所有的结果相加
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-15T01:28:54+08:00'>2024-09-15</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Multiplier" href="https://www.whoami-wesleyyou.top/2024/09/15/computer_system_basics/computer_composition/lab_coding/2.%20Multiplier/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. 从 C 语言到 汇编指令
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>位数扩展 有符号数的符号位(most significant number)为 1 时，扩展时高位补 1 有符号数的符号位(most significant number) 为 0 时，扩展时高位补 0 无符号数的扩展时高位补 0 寄存器知道存储数值是有符号还是无符号的吗 答案是不知道，寄存器只会存储数值，不会存储数值的符号，符号是由汇编码的不同操作指令来决定的，比如 LDURSW 就是有符号数，LDUR 就是无符号数
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-14T14:34:55+08:00'>2024-09-14</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. 从 C 语言到 汇编指令" href="https://www.whoami-wesleyyou.top/2024/09/14/computer_system_basics/computer_composition/4.%20%E4%BB%8E%20C%20%E8%AF%AD%E8%A8%80%E5%88%B0%20%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. lc-2k 指令集架构
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>硬件结构 32 位 处理器: 指令长度是 32 位 , 寄存器大小是 32 位 32 位处理器的关键特征是其寄存器、数据总线和地址总线的宽度为 32 位。这意味着它可以处理 32 位的整数，并且通常可以寻址的最大内存空间为 4 GB。 在 32 位处理器中，寄存器和数据路径通常也是 32 位的，所以处理器可以在一次操作中处理 32 位的数据 其指令长度也是 32 位（这里的32 没有特指王楚钦） 8 个寄存器，其中 reg 0 一般只会被赋值 0 内存寻址范围 4GB 即 65536 words 指令形式 寄存器型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 3 2 - 0 unused opcode regA regB unused destR 立即数型指令结构 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB offset J 类型指令 (jalr) 31 - 25 24 - 22 21 - 19 18 - 16 15 - 0 unused opcode regA regB unused O 类型指令 halt, noop 31 - 25 24 - 22 21 - 0 unused opcode unused 指令分析 算术类 add: add 1 2 3 表示将 1 &#43; 2 的结果存入 3
+nor: nor 1 2 3 表示将 ~(r1|r2) 的结果存入 3
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-12T14:46:07+08:00'>2024-09-12</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. lc-2k 指令集架构" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3. ARM 指令集架构
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>相比于前一节课讲的 lc2k isa, arm 架构的效果会好很多
+ISA 的分类 RISC 架构，Reduced Instruction Set Computing 指令数量更少，编码的指令长度是一致的，硬件设备相对更加简单，程序更大，手写会更加困难，但是当前非常常用
+应用: lc2k, risc-v, arm (包括其子集 LEG)
+CISC 架构，Complex Instruction Set Computing 用更多、更复杂的指令集，编码的指令的长度是不一定的，所以硬件更复杂，程序的长度更短，手写更方便，现在比较少用了
+应用: x86
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-12T14:45:57+08:00'>2024-09-12</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. ARM 指令集架构" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/3.%20ARM%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. 递归算法
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>尾递归 Tail Recursion 我们称递归调用在函数最后一步的递归方式为 尾递归
+例如我们在计算阶乘的时候，如果我们这样写：
+def factorial(n, acc=1): if n == 0: return acc return factorial(n-1, acc*n) 那么调用自身的步骤在最后，就是尾递归，这种递归形式由于和 正向递推没有很大的区别，有一些编译器会将其变成 iteration 的形式进行执行，从而避免 stack-overflow 的问题，其占用的时间和空间都会比一般的递归小很多
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-11T21:18:41+08:00'>2024-09-11</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. 递归算法" href="https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/5.%20%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. 程序性能的分析
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>时间的测量 #include &lt;chrono&gt; int main(){ Timer t; t.start(); t.stop(); cout &lt;&lt; t.seconds() &lt;&lt; endl; t.reset(); t.start(); t.stop(); } 但是多次查看系统时间会导致程序明显变慢
+常用的工具 profiling tools perf 指令会显示某些节点花费的时间、cpu占用等性能
+或者在linux 下，可以考虑使用 time prog 指令，该指令会在命令行输出一行 后面的prog 内容加上 各个部分占用的时间以及cpu占用量
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-11T20:49:38+08:00'>2024-09-11</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. 程序性能的分析" href="https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/4.%20%E7%A8%8B%E5%BA%8F%E6%80%A7%E8%83%BD%E7%9A%84%E5%88%86%E6%9E%90/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. 动态规划 Dynamic Programming
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>在分治算法中，我们已经知道要将一个问题分裂成不同的子问题来解决，但是，如果有些时候子问题之间存在覆盖问题，那么再利用 分治算法得到的时间复杂度就会非常大，所以，我们往往使用制表法来解决这个问题，中文名“动态规划”。
+动态规划的解 （ OP, optimal）往往有很多个, 但是我们会用 value 进行标注这个 解，即我们可以通过比较 value 来找到最优解 (OTV, optimal value)。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-09T22:50:32+08:00'>2024-09-09</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. 动态规划 Dynamic Programming" href="https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/7.%20%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%20Dynamic%20Programming/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. 分治算法 Divide and Conquer
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分治思想 将一个输入变成多个 sub-inputs 将一个 subinput 通过递归找到子解决方法 结合 (combine, or conquer) 子解决方法得到最终解决方法 归并排序 将一个线性数组分割成两个等长的数组，长度 n/2 对左右子数组分别执行归并排序（递归）复杂度 将左右数组进行合并， 复杂度 $O(n)$ 递归部分复杂度分析 首先我们明确这是一个类似二叉树的结构，所以，从层数上来讲，一共有 $\log_2 n$ 层，每一层的复杂度是 $O(n)$ (每一层都有合并)，所以递归部分的复杂度是 $O(n \log n)$
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-09T22:42:54+08:00'>2024-09-09</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. 分治算法 Divide and Conquer" href="https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/6.%20%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%20Divide%20and%20Conquer/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">基本门电路图标识
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>
+gate_circuit.png
+</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-01T11:01:07+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 基本门电路图标识" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/0.%20%E5%9F%BA%E6%9C%AC%E9%97%A8%E7%94%B5%E8%B7%AF%E5%9B%BE%E6%A0%87%E8%AF%86/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://www.whoami-wesleyyou.top/page/10/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://www.whoami-wesleyyou.top/page/12/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

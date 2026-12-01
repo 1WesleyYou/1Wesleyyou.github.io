@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Nccl on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/nccl/</link>
+    <description>Recent content in Nccl on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 19 Oct 2026 20:10:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/nccl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>NCCL 初始化与连接建立</title>
+      <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</link>
+      <pubDate>Mon, 19 Oct 2026 20:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</guid>
+      <description>&lt;h2 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h2&gt;
+&lt;p&gt;NCCL 建立连接的主线可以记成 &lt;strong&gt;发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接&lt;/strong&gt;. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.&lt;/p&gt;
+&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;. 此时 rank 1 知道自己的 &lt;code&gt;prev = 0&lt;/code&gt;, &lt;code&gt;next = 2&lt;/code&gt;. 随后再分别为这两条边准备本地 GPU 通路或跨机网络通路.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>prims_simple.h</title>
+      <link>https://www.whoami-wesleyyou.top/2026/09/21/notes/network/nccl/prims_simple.h/</link>
+      <pubDate>Mon, 21 Sep 2026 21:12:56 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/09/21/notes/network/nccl/prims_simple.h/</guid>
+      <description>&lt;h2 id=&#34;recvreducesend-reduce-scatter-本地实现&#34;&gt;&lt;code&gt;recvReduceSend()&lt;/code&gt; reduce-scatter 本地实现&lt;/h2&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;__device__&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;__forceinline__&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;recvReduceSend&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;intptr_t&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;inpIx&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;int&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eltN&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;bool&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;postOp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;nb&#34;&gt;false&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;genericOp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Input&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;inpIx&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eltN&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;postOp&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;c1&#34;&gt;// DirectRecv1, DirectSend1, Recv, Send, SrcBuf, DstBuf
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;direct 这里指的是可以直接访问到 peer 的 gpu 显存，但是这里并不一定是远程 gpu 可能是同一个 server 内部的不同 gpu 设备&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

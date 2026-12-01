@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Transformer on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/transformer/</link>
+    <description>Recent content in Transformer on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 23 Jul 2026 14:17:34 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/transformer/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>3. Speculative Decoding</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/23/mlsys/LanguageModel/3.speculativedecoding/</link>
+      <pubDate>Thu, 23 Jul 2026 14:17:34 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/23/mlsys/LanguageModel/3.speculativedecoding/</guid>
+      <description>&lt;h2 id=&#34;speculative-decoding-的朴素思想&#34;&gt;Speculative Decoding 的朴素思想&lt;/h2&gt;
+&lt;p&gt;想要加速一个 auto-regressive 模型的推理, 可以先猜测合理的上下文, 再让大模型一次验证多个位置; 比如已经有 prefix, 小模型先猜出 &lt;code&gt;I love cats&lt;/code&gt;, 大模型验证后保留 &lt;code&gt;I love&lt;/code&gt;, 在 &lt;code&gt;cats&lt;/code&gt; 这里拒绝并补出 &lt;code&gt;dogs&lt;/code&gt;, 后面基于 &lt;code&gt;cats&lt;/code&gt; 生成的内容就不能继续保留;&lt;/p&gt;
+&lt;p&gt;这里有两个角色: &lt;strong&gt;Draft Model&lt;/strong&gt; 负责快速生成候选, &lt;strong&gt;Target Model&lt;/strong&gt; 负责验证和确定最终输出; 上面的例子是在说明接受前缀和截断的位置, 随机 sampling 下的接受规则还需要下面的概率推导;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. MoE 架构</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/</link>
+      <pubDate>Tue, 14 Jul 2026 11:05:09 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/</guid>
+      <description>&lt;h2 id=&#34;challenge&#34;&gt;Challenge&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GPU 并不像 CPU 那么适合做 branching 操作，如果我们在 kernel 中写一个 if-else 指令，那么两个 branch 的函数执行都会被放到解释器这里来，导致执行速度慢于完全并行同等操作;&lt;/li&gt;
+&lt;li&gt;如果让 batch inference 请求同时通过这个 moe-FFN 层, 这个 batch 内必须统一 expert 而不能分开;&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt=&#34;moe_fundamental_structure.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/moe_fundamental_structure.png&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;主要框架&#34;&gt;主要框架&lt;/h2&gt;
+&lt;p&gt;标准公式&lt;/p&gt;
+&lt;div class=&#34;math-display&#34;&gt;$$&amp;#10;y = \Sigma_{i=1}^{n} G_i(x) E_i(x)&amp;#10;$$&lt;/div&gt;
+&lt;p&gt;这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 experts 对应的输出用于表示权重; 这里 G 就是一个可训练的神经网络, 可以写作&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>0. transformer 架构</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</link>
+      <pubDate>Sun, 12 Jul 2026 16:34:25 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

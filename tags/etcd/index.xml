@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Etcd on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/etcd/</link>
+    <description>Recent content in Etcd on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 09 Jun 2026 22:57:07 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/etcd/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>etcd: 把 Raft 包装成 k8s 的事实数据源</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</link>
+      <pubDate>Tue, 09 Jun 2026 22:57:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;etcd: 一个分布式、强一致、高可用的 KV 存储, 底层用 Raft 做共识, Go 写的, 现属 CNCF, 是 k8s 唯一的事实数据源 (source of truth);&lt;/li&gt;
+&lt;li&gt;revision: etcd 集群级、全局单调递增的版本号, 每次成功的写/事务 +1, 是整个 keyspace 的&amp;quot;全局时钟&amp;quot;;&lt;/li&gt;
+&lt;li&gt;MVCC: Multi-Version Concurrency Control, 多版本并发控制, 写不覆盖旧值而是生成新版本, 让读写互不阻塞;&lt;/li&gt;
+&lt;li&gt;Watch: 订阅某个 key/区间从指定 revision 起的变更, 按序、不丢地推给客户端;&lt;/li&gt;
+&lt;li&gt;Lease: 带 TTL 的 key, 客户端要不断续约 (keepalive), 断了自动删, 拿来做心跳/选主;&lt;/li&gt;
+&lt;li&gt;Txn: etcd 的迷你事务, If/Then/Else, 本质是基于 revision 的 CAS (compare-and-swap);&lt;/li&gt;
+&lt;li&gt;compaction: 压缩, 丢弃某 revision 之前的历史版本来回收空间, 压缩点同时也是 Watch 能回放的最早边界;&lt;/li&gt;
+&lt;li&gt;reconcile: 调谐, 比较&amp;quot;期望状态&amp;quot;和&amp;quot;实际状态&amp;quot;、采取动作把差距抹平的幂等操作;&lt;/li&gt;
+&lt;li&gt;List-Watch: 先全量拉一次基线 (List) 再持续追增量 (Watch) 的模式, k8s informer 的核心范式;&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;从-raft-到-etcd-中间多了什么&#34;&gt;从 Raft 到 etcd: 中间多了什么&lt;/h2&gt;
+&lt;p&gt;上回书我们学完了 Raft, 知道 Raft 解决的是「一组节点如何就一条有序日志达成一致」; 它是个 replicated state machine 的框架, 但它不规定状态机到底是什么, 只保证所有副本以相同顺序看到相同的 log entry;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

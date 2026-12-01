@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Sql on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/sql/</link>
+    <description>Recent content in Sql on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 15 Sep 2025 14:27:17 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/sql/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2. Relational Algebra to SQL Grammar</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/</link>
+      <pubDate>Mon, 15 Sep 2025 14:27:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/</guid>
+      <description>&lt;h2 id=&#34;relational-algebra&#34;&gt;Relational Algebra&lt;/h2&gt;
+&lt;h3 id=&#34;选择-selection-from&#34;&gt;选择 (Selection), FROM&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: S/$\sigma$ (sigma), $S_{\text{condition}}(\text{relation})$&lt;/li&gt;
+&lt;li&gt;用法: 从关系中选择满足特定逻辑条件的行(元组)的子集;&lt;/li&gt;
+&lt;li&gt;条件构成: 条件是 bool combitation ($\wedge$ 表示 AND,$\vee$ 表示 OR)的项;每个项的形式为 &lt;code&gt;Attr1 &amp;lt;oper&amp;gt; Attr2&lt;/code&gt; 或 &lt;code&gt;Attr &amp;lt;oper&amp;gt; value&lt;/code&gt;, 其中 &lt;code&gt;&amp;lt;oper&amp;gt;&lt;/code&gt; 包括 {&amp;gt;, $\ge$, =, $\le$, &amp;lt;};&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\sigma_{country=&#39;USA&#39; $\wedge$ sport=&amp;lsquo;gymnastics&amp;rsquo;}(Athlete): 从 Athlete 关系中选择国家为 &amp;lsquo;USA&amp;rsquo; 且运动为 &amp;lsquo;gymnastics&amp;rsquo; 的运动员;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT * FROM Athlete WHERE sport = &#39;gymnastics&#39; AND country = &#39;USA&#39;&lt;/code&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;投影-projection-select&#34;&gt;投影 (Projection), SELECT&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\pi$ (pi)&lt;/li&gt;
+&lt;li&gt;用法: 从关系中 &lt;strong&gt;选择特定的列&lt;/strong&gt; (attributes), 并舍弃不需要的列;此操作还会移除重复的元组, 因为经典关系模型是一个 Set, set 属性确保没有重复的;&lt;/li&gt;
+&lt;li&gt;语法: $\pi$ Attr_list(relation)&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi_{sport, country}(Athlete)$: 从 Athlete 关系中选择 &amp;lsquo;sport&amp;rsquo; 和 &amp;lsquo;country&amp;rsquo; 列;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT sport, country FROM Athlete&lt;/code&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;集合差-set-difference&#34;&gt;集合差 (Set-Difference)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: - (Minus)&lt;/li&gt;
+&lt;li&gt;用法: 返回属于第一个关系但不属于第二个关系的元组;&lt;/li&gt;
+&lt;li&gt;输入条件: 两个关系必须是 &lt;strong&gt;Union-Compatible&lt;/strong&gt; 的, 即具有相同 number 和 type 的 attritbutes, 并且 same order;&lt;/li&gt;
+&lt;li&gt;结果字段名: 使用第一个输入关系的字段名;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 - Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;name - AthleteName: 返回 name 关系中的 record, 但不在 AthleteName 关系中, 即找出不是运动员的名字;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT * FROM name MINUS SELECT * FROM AthleteName&lt;/code&gt;; (在某些系统中也称为 EXCEPT);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;并集-union&#34;&gt;并集 (Union)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\cup$&lt;/li&gt;
+&lt;li&gt;用法: 返回属于第一个关系或属于第二个关系的元组;&lt;/li&gt;
+&lt;li&gt;输入条件: 同 Minus 的要求, 两个关系必须是 &lt;strong&gt;Union-Compatible&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\cup$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;$\sigma$color=&#39;red&#39; Boats $\cup$ $\sigma$color=&#39;green&#39; Boats&lt;/code&gt;: 返回颜色为红色或绿色的船只;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;重命名-rename&#34;&gt;重命名 (Rename)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: r/$\rho$ (rho)&lt;/li&gt;
+&lt;li&gt;用法: 用于重命名关系或关系中的属性;&lt;/li&gt;
+&lt;li&gt;用例:
+&lt;ul&gt;
+&lt;li&gt;作为简写;&lt;/li&gt;
+&lt;li&gt;执行自连接(Self-joins), 也就是利用同一个表两次需要重命名;&lt;/li&gt;
+&lt;li&gt;当两个关系具有相同字段名时进行区分, 比如 Student.name 和 Employee.name 就需要重命名;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;语法: $\rho_{AFTER}(BEFORE)$ 或 $\rho$(AFTER, BEFORE) (重命名关系); 也可以重命名列, 如 A1.aid name1;&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\rho$(A1, Athlete) $\times$ $\rho$(A2, Athlete): 将 Athlete 关系重命名为 A1 和 A2, 用于自连接;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;笛卡尔积-cross-product--cartesian-product&#34;&gt;笛卡尔积 (Cross-Product / Cartesian Product)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\times$&lt;/li&gt;
+&lt;li&gt;用法: 允许我们将两个关系组合起来;结果是第一个关系的每一行与第二个关系的每一行组合;&lt;/li&gt;
+&lt;li&gt;结果模式: 包含来自两个关系的所有字段, 名称默认继承(如果需要, 可以使用表名进行消歧);&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\times$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;Athlete $\times$ Olympics: 将 Athlete 关系中的每一行与 Olympics 关系中的每一行组合;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;连接-join&#34;&gt;连接 (Join)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\bowtie$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conditional Join or $\Theta$-Join&lt;/strong&gt;: R $\bowtie_{condition}$ S, 其中 c 是连接条件, 先做cross product, 然后在结果上应用一个选择条件 condition;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Equijoin&lt;/strong&gt;: R $\bowtie$ S, 其中连接条件是 R 和 S 之间所有 &lt;strong&gt;同名属性的相等&lt;/strong&gt;;等价于 natural join;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Natural Join&lt;/strong&gt;: R $\bowtie$ S, 自动基于所有 &lt;strong&gt;同名属性&lt;/strong&gt; 进行连接;如果没有同名属性, 则结果等价于笛卡尔积;&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi$sname($\sigma$bid=103(Reserves) $\bowtie$ Sailors): 查找预订了船只 #103 的水手的名字;这里隐式地使用了连接, 将 Reserves 和 Sailors 根据共享属性 sid 进行连接;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;交集-intersection&#34;&gt;交集 (Intersection)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\cap$&lt;/li&gt;
+&lt;li&gt;用法: 从基本操作构建的附加操作, 非常有用;返回同时属于两个关系的元组;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\cap$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi$sname(Tempred $\cap$ Tempgreen $\bowtie$ Sailors): 查找预订了红色和绿色船只的水手的名字;Tempred 包含预订红色船只的水手 sid, Tempgreen 包含预订绿色船只的水手 sid;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;除法-division&#34;&gt;除法 (Division)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: /&lt;/li&gt;
+&lt;li&gt;用法: 通常用于处理&amp;quot;找到所有满足某个条件 (&lt;strong&gt;for all&lt;/strong&gt;) 的实体&amp;quot;这类查询;例如, &amp;ldquo;找到预订了所有船只的水手&amp;rdquo;;&lt;/li&gt;
+&lt;li&gt;定义: 如果关系 A 有两个字段 x 和 y, 关系 B 只有一个字段 y, 那么 A/B = {&lt;x&gt; | $\forall$&lt;y&gt;$\in$ B, &amp;lt;x, y&amp;gt;$\in$A}; 对于 B 中的每一个 y 元组(例如船只), A 中都存在一个 &amp;lt;x,y&amp;gt; 元组, 所有这样的 x 元组的集合;&lt;/li&gt;
+&lt;li&gt;语法: RelationA / RelationB&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;假设 sailor 表是一个 (sid, bid) 表示水手-船只租赁关系;&lt;/li&gt;
+&lt;li&gt;$\rho_{sids}$($\pi_{sid}$, bid(Reserves) / $\pi$bid(Boats)) $\bowtie$ Sailors: 查找预订了所有船只的水手的名字;&lt;br&gt;
+理解这些算符对于理解SQL查询处理至关重要;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;sql-grammar&#34;&gt;SQL Grammar&lt;/h2&gt;
+&lt;h3 id=&#34;constraints&#34;&gt;Constraints&lt;/h3&gt;
+&lt;p&gt;对于一个变量如果有数值要求, 可以使用 CHECK 约束;例如:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

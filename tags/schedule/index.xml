@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Schedule on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/schedule/</link>
+    <description>Recent content in Schedule on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 30 Sep 2025 21:23:07 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/schedule/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/</link>
+      <pubDate>Tue, 30 Sep 2025 21:23:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/</guid>
+      <description>&lt;h2 id=&#34;背景&#34;&gt;背景&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;并行计算的效果, 取决于创建和管理并行的开销; 开销大的话即使 coarse grained parallelism 也不划算; 开销小的话, 即使 fine grained parallelism 也划算;&lt;/li&gt;
+&lt;li&gt;传统 UNIX 进程 = 单地址空间 + 单执行流;&lt;/li&gt;
+&lt;li&gt;设计目标是单核多道程序环境(multiprogramming), 适合粗粒度并行, 不适合细粒度并行;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;线程支持的两种方式&#34;&gt;线程支持的两种方式&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;用户级线程 (User-level threads)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;通过 runtime library 库实现(不改内核);&lt;/li&gt;
+&lt;li&gt;优点:
+&lt;ul&gt;
+&lt;li&gt;性能好: 上下文切换, 创建销毁的代价接近过程调用;&lt;/li&gt;
+&lt;li&gt;灵活: 可以按语言/应用需求定制;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;缺点:
+&lt;ul&gt;
+&lt;li&gt;内核对线程不可见, 仍然只认识&amp;quot;进程&amp;quot;;&lt;/li&gt;
+&lt;li&gt;进程就像虚拟 CPU, 被内核调度到物理 CPU 上;&lt;/li&gt;
+&lt;li&gt;遇到 I/O 阻塞, 页面缺页, 多道并发 时, 线程库感知不到真实 CPU 情况, 导致性能下降甚至错误;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;内核级线程 (Kernel threads)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;内核直接提供多线程支持, 每个线程对内核可见, 内核负责调度;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;优点:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;与系统资源和调度机制直接集成, 没有&amp;quot;virtual/real processor 错位&amp;quot;的问题;&lt;/li&gt;
+&lt;li&gt;不会出现用户级线程那种 &amp;ldquo;一挂全挂&amp;rdquo;(比如一个线程阻塞整个进程);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;缺点:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;内核操作比用户空间 heavyweight 得多;&lt;/li&gt;
+&lt;li&gt;性能明显比用户级线程差 (通常差一个数量级);&lt;/li&gt;
+&lt;li&gt;对于很多并行程序仍然&amp;quot;太重&amp;quot;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;ULT 库会在程序启动时调用内核 API(比如现代系统里 pthread_create())来创建一批内核线程;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数量一般与物理 CPU 数接近, 用来&amp;quot;占位&amp;quot;, 相当于&amp;quot;虚拟 CPU 池&amp;quot;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;ULT 线程 &lt;strong&gt;绑定&lt;/strong&gt; 在这些 KLT 上运行&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每个内核线程里跑的是用户线程库的调度循环;&lt;/li&gt;
+&lt;li&gt;库自己决定哪个用户线程在这个内核线程里执行;&lt;/li&gt;
+&lt;li&gt;所以用户线程确实是基于内核线程执行的;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

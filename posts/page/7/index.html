@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Posts | Yuchen You</title>
+<meta name="keywords" content="">
+<meta name="description" content="Posts - Yuchen You">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/posts/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/posts/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/posts/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/posts/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Posts">
+  <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Posts">
+  <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }
+  ]
+}
+</script>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Posts
+  </h1>
+</header>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8.L4
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Motivation 和论文目标 守旧派往往认为, 第一代 $\mu$-kernel 微内核具有非常低的 performance/flexibility, 但是本文希望能测试第二代微内核的性能和灵活性, 实验手段是测试一些老的系统性能测试以及加上一些新的有针对的测试
+微内核的优点之一是, 内核小巧, 部件坏的概率小
+微内核只提供 mechanism 但是不提供 policy, 但是也需要上面一层安全控制的 pager, FS 等资源, 这些往往依赖于 UNIX Server 实现
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-08T16:30:05+08:00'>2025-09-08</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8.L4" href="https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">0. Golang Tutorial
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Goroutine 在 java/c&#43;&#43; 中我们要实现并发编程的时候, 我们通常需要自己维护一个线程池, 并且需要自己去包装一个又一个的任务, 同时需要自己去调度线程执行任务并维护上下文切换, 这一切通常会耗费程序员大量的心智;那么能不能有一种机制, 程序员只需要定义很多个任务, 让系统去帮助我们把这些任务分配到 CPU 上实现并发执行呢?
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-31T14:37:15+08:00'>2025-08-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 0. Golang Tutorial" href="https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1.design_purpose
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>什么是分布式系统? 一个分布式系统, 从物理上说是 用户 -network- 多台服务器主机 形成的一个特殊的系统
+如果对这个模型进行抽象, 其实就是 单个terminal 和 多个 process 之间的通信,
+其中, 这些 process 空间上分离, 通过网络进行通信, 不应该存在明显延迟, 并且命运不同(一台主机挂了不应该影响其他主机)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-30T18:13:48+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1.design_purpose" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Database Management System
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DBMS (Database Management System) A software package designed to store and manage databases. Often loosely called
+a database.
+传统的数据管理, 往往是结合 csv
+格式文件来将数据存储起来, 并且允许通过各种约束条件查找,
+但是假设存在一个学生数据库系统, 包括 姓名, 年龄, id,
+成绩等字段, 如果原始数据的存储方式是分成两个 文件, 一个存储 姓名到 id
+的映射, 另一个存储 id 到成绩的映射, 那么采用传统的 c&#43;&#43; 等语言来查找数据,
+会存在很多问题, 例如, atomic 的操作, 很难在确保 performance 的前提下能保证
+consistency
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-08-30T16:39:30+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Database Management System" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇文章系统性地提出并定义了云计算系统中的&#34;灰色故障&#34;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍
+gray failure
+component failures whose manifestations are fairly subtle
+and thus defy quick and definitive detection
+系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&#34;失败即停&#34; (fail-stop) 故障, 后者更易被监测和处理
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-06-01T17:16:15+08:00'>2025-06-01</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems" href="https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. Fail Stutter Fault Tolerance
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 背景问题缺陷 Byzantine 模型假设组件可能出现任意错误甚至恶意行为, 过于复杂难以实施; Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但忽视了现代硬件中常见的&#34;性能故障&#34;; 本文特点 Fail-Stutter 模型: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-31T18:32:49+08:00'>2025-05-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. Fail Stutter Fault Tolerance" href="https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Fail-Slow at Scale
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇论文 Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上
+系统性地揭示了在大规模生产系统中&#34;fail-slow&#34;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-27T15:11:00+08:00'>2025-05-27</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Fail-Slow at Scale" href="https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3. Metastable Failures in Distributed Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction metastable failures 亚稳态故障
+a failure pattern in distributed systems
+Currently, metastable failures manifest themselves as black swan events(黑天鹅事故)
+they are outliers(异常事故) because nothing in the past points to their possibility have a severe impact much easier to explain in hindsight(事后) than to predict. Although instances of metastable failures can look different at the surface, deeper analysis shows that they can be understood within the same framework.
+By reviewing experiences from a decade of operating hyperscale distributed systems, we identify a class of failures that can disrupt them, even when there are no hardware failures, configuration errors, or software bugs.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-22T21:38:11+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. Metastable Failures in Distributed Systems" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. Metastable Failures in the Wild
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界
+In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies
+In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:
+A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2). An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3). An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4). Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5). Metastability in the Wild 这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-22T21:33:26+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Metastable Failures in the Wild" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>When a failure occurs in production systems, the highest priority is to quickly mitigate(缓解) it.
+Failure Mitigation (FM) is done in a reactive and ad-hoc way, namely taking some fixed actions only after a severe symptom is observed.
+Propose a preventive and adaptive failure mitigation service, NARYA, that is integraed in a production cloud, Microsoft Azure’s compute platform
+Narya predicts imminent(迫在眉睫的) host failures based on multi-layer system signals then decides smart mitigation actions goal: avert(避免) VM failures Narya’s decision engine takes a novel online experimentation approach to continually explore the best mitigation action. enhances the adaptive decision capability through reinforcement learning. Introduction key question
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-13T16:01:27+08:00'>2025-05-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions" href="https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>AI for IT Operations (AIOps) aims to automate complex operational tasks, such as fault localization and root cause analysis
+traditional: ddressing isolated operational tasks LLM and AI agents: enabling end-to-end and multitask automation Target: self-healing cloud systems, a paradigm we term AgentOps
+AIOpsLab a framework that not only deploys micro-service cloud environments, injects faults, generates workloads, and exports telemetry(遥测得的) data but also orchestrates these components and provides interfaces for interacting with and evaluating agents.
+The ultimate goal of AIOps(different from AgentOps) is to create autonomous self-healing clouds, where AI-driven approaches can detect, localize, and mitigate faults with minimal human intervention.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-12T22:03:24+08:00'>2025-05-12</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds" href="https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 数字取证 Digital-Forensics
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>数字取证流程(Digital Forensics Process) 四个核心阶段 识别(Identification) 确定存储关键数据的物理/数字对象(如计算机, 硬盘, 移动设备, 外接媒体等); 收集(Collection) 保护证据完整性, 建立链式监管(Chain of Custody), 记录证据哈希(Hash of Image)以验证来源; 分析(Analysis) 检查文件系统, 日志, 内存等, 恢复删除文件(Deleted Files)或残留数据(Slack Space); 报告(Reporting) 形成专家报告, 提供法律证据(Legal Evidence); 数据收集与保存(Data Collection &amp; Preservation) 数据来源 computer other harddrive monitor keyboard and mouse media (dvd, cd, usb) printer digital forensics did not replace traditional (physical) forensic analysis 需要确保数据的原始性, 任何经过操作的数据都不能完全展示当时的情况, 因此需要创建
+forensic image (carefully created copy) 来进行保存 Principle for collecting evidence Maintain a chain of custody physically secure items of evidence track possession step by step keep documentation (hash image) to trace evidence to the src Priotize collection by volatility 脆弱的数据首先保存 RAM &gt; disk &gt; external media 2.1 法医镜像(Forensic Image) 定义: 全盘位对位拷贝(Bit-for-Bit Copy), 保留所有数据(包括删除文件, slack/internal fragmentation 空间); 工具: dd if=/path/to/forensic/src of=/path/to/store 需使用 写阻止器(Write-Blocker) 防止修改原始数据; (只允许 read) 从而防止分析的 pc 篡改数据 一般会额外计算一个 hash 来确保数据的完整性 2.2 内存取证(Live-Memory Forensics) 只将 ram 里面的数据进行复制 利用了 thunderbolt
+(由英特尔(Intel)和苹果(Apple)共同开发的一种高速数据传输接口技术, 它集数据传输, 视频输出和供电于一体) 冷启动攻击(Cold-Boot Attack): 通过物理重启并快速镜像未擦除的RAM数据; 一般情况下电脑重启会擦除 RAM 中的数据 虚拟化快照(VM Snapshot): 同时捕获内存与磁盘状态; 对于不可以重启的OS, 可以考虑 freeze disk&#43;ram (mem chip) 并且移存至其他硬件设备 2.3 移动设备取证(Mobile Device Forensics) 挑战: 可能会被 无线电波 radio 连接进行数据篡改 远程擦除防御: 使用 法拉第袋(Faraday Bag) 屏蔽无线信号; 硬件级加密(Hardware-Backed Security)与取证工具对抗; 3. 存储结构与取证线索(Storage Structure &amp; Clues) 低级别存储(Low-Level Storage) 块(Blocks): 存储设备基本单元(通常4KB); 文件系统(Filesystem): 通过 索引节点(I-Node) 管理文件元数据(Metadata)与块指针; 删除与残留数据 删除文件: 仅移除I-Node, 实际数据保留至被覆盖; 碎片(Fragmentation): 文件扩展导致的数据块分散, 可能暴露历史操作痕迹; 通过读取这些残留数据, 可以获得以前的数据, 这也是为什么可以删除恢复的原因 取证工具与技术(Forensic Tools &amp; Techniques) 取证的起始步 如果当前设备开机了: 不能关机, 直接 image 当前状态 关机会导致部分有用的数据丢失 如果当前设备关机了: 不能开机, 直接用 write-blocker
+等设备和额外的存储设备将当前数据转存复制 常用工具 Encase: 商业级取证软件, 支持快速搜索与分析; Autopsy: 开源工具, 提供案例管理与数据恢复功能; 数据隐藏技术(Data Hiding Techniques) 加密(Encryption): 需密钥解密数据(如全盘加密); 混淆(Obfuscation): 修改代码结构以隐藏功能(常见于恶意软件), 使其难以被人类或自动化工具理解或分析; 通过改变代码结构, 插入无关逻辑, 打乱变量名等手段来干扰逆向工程 隐写术(Steganography): 在图像/音频的LSB(Least Significant Bits)中嵌入隐藏信息; 文件的&#34;冗余&#34;或&#34;最低有效位&#34;里嵌入信息;表面上文件看似正常, 但实际包含了隐藏内容 水印(Watermarking): 在文件中添加抗移除标记(用于追踪或反盗版); 在文件中嵌入可追溯的标记或&#34;签名&#34;, 即使文件被复制或部分修改, 也能识别其来源或所有者 反取证技术(Anti-Forensic Techniques) 安全删除(Secure Deletion) 挑战: 闪存(Flash)因磨损均衡(Wear-Leveling)难以完全覆盖历史数据; 即使使用&#34;安全擦除&#34;或&#34;覆盖写&#34;等方法, 也可能在某些缓存, 日志, 交换分区, 备份或未覆盖到的磁盘扇区里留下残留 磨损均衡: flash 可用范围会大于 os (一些 os 认为无法写入的内存可以被 flash
+访问) 策略: 加密数据后丢弃密钥; 这样没有 erase key 的困难 与其事后再尝试彻底删除数据, 不如在一开始就尽量避免数据被写入存储设备; 例如使用只在内存中运行, 不落盘的应用; 或采用端到端加密并减少日志记录; 或使用一次性匿名账号等方式, 尽量减少数据在系统上留下痕迹 物理销毁介质(如研磨芯片); 全盘加密(Full Disk Encryption, FDE) 实现: protects data at rest by encrypting every sector of a storage partition
+using a secret key 风险: 冷启动攻击可窃取内存中的解密密钥; 攻击模型: 当物理设备被控制, 攻击者拥有物理权限但是没有key Windows Bitlocker MacOS FileVault similar iOS and Android Features 如何存储密钥? 密钥存储: 通过密码派生函数(KDF)或可信平台模块(TPM)保护密钥; KDF: $key = E_{kdf(p)}(k)$, 其中 p 为用户指定的 PIN, 而 k 表示给硬盘
+sector 加密的密钥 缺点: 如果 boot 分区被加密了 OS 无法打开直到用户输入了 pin, OS
+不开启则用户用不了 gui; server 没有 interface, os
+没有开启则用户无法远程访问之 TPM: 给密钥加密通过一个可以信赖的中间平台 (trusted platform module),
+这个平台防篡改, 并且测量 boot-time code, 这个平台只有在 kernel
+没有被更改的情况下会发送key 缺点: 启动的时候会将密钥复制到 ram 中, 会被 cold-boot attack 预防数据记录 Tails Linux: 默认只读模式, 避免写入敏感数据; 浏览器无痕模式(Incognito Mode): 不保存历史与缓存; </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-04-02T16:45:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 数字取证 Digital-Forensics" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://www.whoami-wesleyyou.top/posts/page/6/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://www.whoami-wesleyyou.top/posts/page/8/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

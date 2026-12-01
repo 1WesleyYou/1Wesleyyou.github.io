@@ -1,169 +1,358 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>2. Web 攻击与防御 | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Web平台安全知识点大纲  1. Web安全目标与攻击模型 1.1 核心目标  用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离;  完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据;    1.2 攻击模型  恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本&#x2F;广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量;">
-<meta property="og:type" content="article">
-<meta property="og:title" content="2. Web 攻击与防御">
-<meta property="og:url" content="http://example.com/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="Web平台安全知识点大纲  1. Web安全目标与攻击模型 1.1 核心目标  用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离;  完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据;    1.2 攻击模型  恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本&#x2F;广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量;">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2025-02-13T08:47:23.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.087Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="cyber_security">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '2. Web 攻击与防御',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>2. Web 攻击与防御 | Yuchen You</title>
+<meta name="keywords" content="cyber_security">
+<meta name="description" content="Web平台安全知识点大纲
+
+1. Web安全目标与攻击模型
+1.1 核心目标
+
+用户保护: 防范恶意网站和网络攻击;
+站点隔离: 确保不同站点间数据隔离;
+
+完整性: 站点A无法篡改站点B的用户会话;
+机密性: 站点A无法窃取站点B的用户数据;
+
+
+
+1.2 攻击模型
+
+恶意网站: 通过钓鱼或注入攻击危害用户;
+恶意外部资源: 第三方脚本/广告携带攻击载荷;
+网络攻击者: 窃听或篡改HTTP流量;
+恶意软件攻击者: 控制用户设备或浏览器;
+
+
+2. Web基础技术
+2.1 HTML与安全转义
+
+HTML结构: 通过标签定义文档结构与内容;
+
+转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）;
+
+
+示例漏洞: 未转义的用户输入可能导致XSS攻击;
+
+2.2 JavaScript与DOM
+
+
+动态交互: JavaScript可修改DOM内容;
+
+
+示例代码:
+&lt;script&gt;
+  function addTodo(text) {
+    var newitem = document.createElement(&#34;li&#34;);
+    newitem.textContent = text;
+    document.getElementById(&#34;todo&#34;).appendChild(newitem);
+  }
+&lt;/script&gt;
+
+
+
+
+安全风险: 恶意脚本可劫持用户操作或窃取数据;
+
+">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="2. Web 攻击与防御">
+  <meta property="og:description" content="Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;
+示例代码:
+&lt;script&gt; function addTodo(text) { var newitem = document.createElement(&#34;li&#34;); newitem.textContent = text; document.getElementById(&#34;todo&#34;).appendChild(newitem); } &lt;/script&gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-02-13T16:47:23+08:00">
+    <meta property="article:modified_time" content="2025-02-13T16:47:23+08:00">
+    <meta property="article:tag" content="Cyber_security">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2. Web 攻击与防御">
+  <meta name="twitter:description" content="Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;
+示例代码:
+&lt;script&gt; function addTodo(text) { var newitem = document.createElement(&#34;li&#34;); newitem.textContent = text; document.getElementById(&#34;todo&#34;).appendChild(newitem); } &lt;/script&gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "2. Web 攻击与防御",
+      "item": "https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2. Web 攻击与防御",
+  "name": "2. Web 攻击与防御",
+  "description": "Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如\u0026lt;→\u0026amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;\n示例代码:\n\u0026lt;script\u0026gt; function addTodo(text) { var newitem = document.createElement(\u0026#34;li\u0026#34;); newitem.textContent = text; document.getElementById(\u0026#34;todo\u0026#34;).appendChild(newitem); } \u0026lt;/script\u0026gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;\n",
+  "keywords": [
+    "cyber_security"
+  ],
+  "articleBody": "Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如\u003c→\u0026lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;\n示例代码:\n\u003cscript\u003e function addTodo(text) { var newitem = document.createElement(\"li\"); newitem.textContent = text; document.getElementById(\"todo\").appendChild(newitem); } script\u003e 安全风险: 恶意脚本可劫持用户操作或窃取数据;\n2.3 URL结构与编码 URL组成: scheme://host:port/path?query#fragment; 编码规则: 非ASCII字符需UTF-8编码（如空格→%20）; 安全隐患: 未编码的URL可能被解析错误或用于注入攻击; 2.4 HTTP协议 请求-响应模型: 无状态协议，依赖Cookie维护会话; 常见方法: GET（获取数据）、POST（提交数据）; 状态码: 200（成功）、404（未找到）、302（重定向）; 3. Cookie机制与安全 3.1 Cookie基础 作用: 维护会话状态(如登录态、购物车); 设置与读取: 设置范围: 当前域或其父域(非公共后缀); 示例: login.site.com可为site.com设置Cookie; 读取范围: 当前域及其父域; 3.2 安全属性 Secure属性: 仅通过HTTPS传输Cookie; HttpOnly属性: 禁止JavaScript访问Cookie; SameSite属性: Strict: 禁止跨站请求携带Cookie; Lax: 允许导航类跨站请求(如链接点击); 3.3 安全隐患 默认风险: HTTPS Cookie可能通过HTTP泄露; 未设置HttpOnly的Cookie可被第三方脚本读取; 4. 浏览器执行模型与同源策略(SOP) 4.1 浏览器加载流程 加载URL内容; 解析HTML并执行内联JavaScript; 递归加载子资源(脚本、图片、CSS); 4.2 同源策略(SOP) 定义: 限制不同源之间的数据访问; 源的组成: scheme://domain:port; 隔离资源: Cookies、DOM存储、JavaScript命名空间; 跨域资源限制: 脚本访问: facebook.com的JS无法读取gmail.com的API响应; 图像加载: 允许显示跨域图片，但禁止通过Canvas读取像素; 4.3 跨域资源共享（CORS） 机制: 通过预检请求（OPTIONS）授权跨域访问;\n示例: OPTIONS /data HTTP/1.1 Origin: https://siteA.com HTTP/1.1 200 OK Access-Control-Allow-Origin: * 5. 现代网站的安全挑战 5.1 第三方资源依赖 示例: 新闻网站加载Google Analytics脚本、广告框架; 风险: 第三方资源可能携带恶意代码或泄露用户数据; 5.2 复杂攻击面 多源混合: 单个页面可能涉及数十个域和数百个资源; 防御难点: 难以确保所有第三方资源的安全性; 6. 安全防御总结 攻击类型 防御措施 XSS HTML转义、CSP策略、避免内联脚本 CSRF SameSite Cookie、CSRF令牌、Referer验证 Cookie泄露 Secure + HttpOnly属性、限制Cookie作用域 跨域数据泄露 严格SOP、CORS白名单控制 3. 经典Web攻击与防御 3.1 跨站请求伪造（CSRF） 攻击原理: 诱导用户浏览器向目标站点发送已认证的请求;\n示例:\n\u003cimg src=\"https://bank.com/transfer?to=attacker\u0026amount=10000\" /\u003e 防御措施:\nReferer验证: 检查请求来源域（隐私限制导致不可靠）; CSRF令牌: 在表单中嵌入动态令牌（需绑定会话）; SameSite Cookie: 设置为Lax或Strict; 3.2 SQL注入（SQLi） 攻击原理: 通过未过滤输入篡改SQL语义;\n示例:\nSELECT * FROM users WHERE username = 'aroyc' AND password='' OR 1=1 --'; 防御措施:\n参数化查询: 分离SQL语句与数据（如cursor.execute(sql, [user])）; 输入验证: 限制特殊字符（如单引号）; 3.3 跨站脚本攻击（XSS） 类型: 反射型XSS: 恶意输入通过URL反射到页面（如https://site.com/hello?name=）; 存储型XSS: 恶意内容持久化存储后展示给其他用户（如用户资料注入脚本）; 防御措施: 输入过滤与转义: 转义HTML特殊字符（如\u003c→\u0026lt;）; 内容安全策略（CSP）: 限制脚本来源（如Content-Security-Policy: default-src 'self'）; 4. 攻击案例与影响 4.1 CSRF攻击实例 银行转账: 攻击者构造自动转账请求，利用用户已登录状态完成操作; 登录CSRF: 诱骗用户登录攻击者账户，劫持其数据; 4.2 XSS蠕虫案例（Samy Worm） 传播机制: 通过MySpace用户资料注入自传播脚本; 影响: 20小时内感染超过100万用户; 4.3 SQL注入后果 数据泄露: 窃取用户表数据; 数据破坏: 执行DROP TABLE users删除关键表; 5. 防御技术总结 攻击类型 防御措施 CSRF SameSite Cookie、CSRF令牌、Referer验证 SQL注入 参数化查询、输入过滤 XSS 输入转义、CSP策略、避免内联脚本 Cookie安全 Secure + HttpOnly + SameSite属性、限制作用域 ",
+  "wordCount" : "2075",
+  "inLanguage": "en",
+  "datePublished": "2025-02-13T16:47:23+08:00",
+  "dateModified": "2025-02-13T16:47:23+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">2. Web 攻击与防御</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2025-02-13T08:47:23.000Z" title="Created 2025-02-13 16:47:23">2025-02-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.087Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/notes/">notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="2. Web 攻击与防御"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="web平台安全知识点大纲">Web平台安全知识点大纲</h1>
+    <h1 class="post-title entry-hint-parent">
+      2. Web 攻击与防御
+    </h1>
+    <div class="post-meta">
+
+<span title='2025-02-13T16:47:23+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#web%e5%b9%b3%e5%8f%b0%e5%ae%89%e5%85%a8%e7%9f%a5%e8%af%86%e7%82%b9%e5%a4%a7%e7%ba%b2" aria-label="Web平台安全知识点大纲">Web平台安全知识点大纲</a><ul>
+                    
+            <li>
+                <a href="#1-web%e5%ae%89%e5%85%a8%e7%9b%ae%e6%a0%87%e4%b8%8e%e6%94%bb%e5%87%bb%e6%a8%a1%e5%9e%8b" aria-label="1. Web安全目标与攻击模型">1. Web安全目标与攻击模型</a><ul>
+                    
+            <li>
+                <a href="#11-%e6%a0%b8%e5%bf%83%e7%9b%ae%e6%a0%87" aria-label="1.1 核心目标">1.1 核心目标</a></li>
+            <li>
+                <a href="#12-%e6%94%bb%e5%87%bb%e6%a8%a1%e5%9e%8b" aria-label="1.2 攻击模型">1.2 攻击模型</a></li></ul>
+            </li>
+            <li>
+                <a href="#2-web%e5%9f%ba%e7%a1%80%e6%8a%80%e6%9c%af" aria-label="2. Web基础技术">2. Web基础技术</a><ul>
+                    
+            <li>
+                <a href="#21-html%e4%b8%8e%e5%ae%89%e5%85%a8%e8%bd%ac%e4%b9%89" aria-label="2.1 HTML与安全转义">2.1 HTML与安全转义</a></li>
+            <li>
+                <a href="#22-javascript%e4%b8%8edom" aria-label="2.2 JavaScript与DOM">2.2 JavaScript与DOM</a></li>
+            <li>
+                <a href="#23-url%e7%bb%93%e6%9e%84%e4%b8%8e%e7%bc%96%e7%a0%81" aria-label="2.3 URL结构与编码">2.3 URL结构与编码</a></li>
+            <li>
+                <a href="#24-http%e5%8d%8f%e8%ae%ae" aria-label="2.4 HTTP协议">2.4 HTTP协议</a></li></ul>
+            </li>
+            <li>
+                <a href="#3-cookie%e6%9c%ba%e5%88%b6%e4%b8%8e%e5%ae%89%e5%85%a8" aria-label="3. Cookie机制与安全">3. Cookie机制与安全</a><ul>
+                    
+            <li>
+                <a href="#31-cookie%e5%9f%ba%e7%a1%80" aria-label="3.1 Cookie基础">3.1 Cookie基础</a></li>
+            <li>
+                <a href="#32-%e5%ae%89%e5%85%a8%e5%b1%9e%e6%80%a7" aria-label="3.2 安全属性">3.2 安全属性</a></li>
+            <li>
+                <a href="#33-%e5%ae%89%e5%85%a8%e9%9a%90%e6%82%a3" aria-label="3.3 安全隐患">3.3 安全隐患</a></li></ul>
+            </li>
+            <li>
+                <a href="#4-%e6%b5%8f%e8%a7%88%e5%99%a8%e6%89%a7%e8%a1%8c%e6%a8%a1%e5%9e%8b%e4%b8%8e%e5%90%8c%e6%ba%90%e7%ad%96%e7%95%a5sop" aria-label="4. 浏览器执行模型与同源策略(SOP)">4. 浏览器执行模型与同源策略(SOP)</a><ul>
+                    
+            <li>
+                <a href="#41-%e6%b5%8f%e8%a7%88%e5%99%a8%e5%8a%a0%e8%bd%bd%e6%b5%81%e7%a8%8b" aria-label="4.1 浏览器加载流程">4.1 浏览器加载流程</a></li>
+            <li>
+                <a href="#42-%e5%90%8c%e6%ba%90%e7%ad%96%e7%95%a5sop" aria-label="4.2 同源策略(SOP)">4.2 同源策略(SOP)</a></li>
+            <li>
+                <a href="#43-%e8%b7%a8%e5%9f%9f%e8%b5%84%e6%ba%90%e5%85%b1%e4%ba%abcors" aria-label="4.3 跨域资源共享（CORS）">4.3 跨域资源共享（CORS）</a></li></ul>
+            </li>
+            <li>
+                <a href="#5-%e7%8e%b0%e4%bb%a3%e7%bd%91%e7%ab%99%e7%9a%84%e5%ae%89%e5%85%a8%e6%8c%91%e6%88%98" aria-label="5. 现代网站的安全挑战">5. 现代网站的安全挑战</a><ul>
+                    
+            <li>
+                <a href="#51-%e7%ac%ac%e4%b8%89%e6%96%b9%e8%b5%84%e6%ba%90%e4%be%9d%e8%b5%96" aria-label="5.1 第三方资源依赖">5.1 第三方资源依赖</a></li>
+            <li>
+                <a href="#52-%e5%a4%8d%e6%9d%82%e6%94%bb%e5%87%bb%e9%9d%a2" aria-label="5.2 复杂攻击面">5.2 复杂攻击面</a></li></ul>
+            </li>
+            <li>
+                <a href="#6-%e5%ae%89%e5%85%a8%e9%98%b2%e5%be%a1%e6%80%bb%e7%bb%93" aria-label="6. 安全防御总结">6. 安全防御总结</a></li>
+            <li>
+                <a href="#3-%e7%bb%8f%e5%85%b8web%e6%94%bb%e5%87%bb%e4%b8%8e%e9%98%b2%e5%be%a1" aria-label="3. 经典Web攻击与防御">3. 经典Web攻击与防御</a><ul>
+                    
+            <li>
+                <a href="#31-%e8%b7%a8%e7%ab%99%e8%af%b7%e6%b1%82%e4%bc%aa%e9%80%a0csrf" aria-label="3.1 跨站请求伪造（CSRF）">3.1 跨站请求伪造（CSRF）</a></li>
+            <li>
+                <a href="#32-sql%e6%b3%a8%e5%85%a5sqli" aria-label="3.2 SQL注入（SQLi）">3.2 SQL注入（SQLi）</a></li>
+            <li>
+                <a href="#33-%e8%b7%a8%e7%ab%99%e8%84%9a%e6%9c%ac%e6%94%bb%e5%87%bbxss" aria-label="3.3 跨站脚本攻击（XSS）">3.3 跨站脚本攻击（XSS）</a></li></ul>
+            </li>
+            <li>
+                <a href="#4-%e6%94%bb%e5%87%bb%e6%a1%88%e4%be%8b%e4%b8%8e%e5%bd%b1%e5%93%8d" aria-label="4. 攻击案例与影响">4. 攻击案例与影响</a><ul>
+                    
+            <li>
+                <a href="#41-csrf%e6%94%bb%e5%87%bb%e5%ae%9e%e4%be%8b" aria-label="4.1 CSRF攻击实例">4.1 CSRF攻击实例</a></li>
+            <li>
+                <a href="#42-xss%e8%a0%95%e8%99%ab%e6%a1%88%e4%be%8bsamy-worm" aria-label="4.2 XSS蠕虫案例（Samy Worm）">4.2 XSS蠕虫案例（Samy Worm）</a></li>
+            <li>
+                <a href="#43-sql%e6%b3%a8%e5%85%a5%e5%90%8e%e6%9e%9c" aria-label="4.3 SQL注入后果">4.3 SQL注入后果</a></li></ul>
+            </li>
+            <li>
+                <a href="#5-%e9%98%b2%e5%be%a1%e6%8a%80%e6%9c%af%e6%80%bb%e7%bb%93" aria-label="5. 防御技术总结">5. 防御技术总结</a>
+            </li>
+        </ul>
+        </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><h1 id="web平台安全知识点大纲">Web平台安全知识点大纲<a hidden class="anchor" aria-hidden="true" href="#web平台安全知识点大纲">#</a></h1>
 <hr>
-<h2 id="1-web安全目标与攻击模型">1. Web安全目标与攻击模型</h2>
-<h3 id="1-1-核心目标">1.1 核心目标</h3>
+<h2 id="1-web安全目标与攻击模型">1. Web安全目标与攻击模型<a hidden class="anchor" aria-hidden="true" href="#1-web安全目标与攻击模型">#</a></h2>
+<h3 id="11-核心目标">1.1 核心目标<a hidden class="anchor" aria-hidden="true" href="#11-核心目标">#</a></h3>
 <ul>
 <li><strong>用户保护</strong>: 防范恶意网站和网络攻击;</li>
 <li><strong>站点隔离</strong>: 确保不同站点间数据隔离;
@@ -173,7 +362,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="1-2-攻击模型">1.2 攻击模型</h3>
+<h3 id="12-攻击模型">1.2 攻击模型<a hidden class="anchor" aria-hidden="true" href="#12-攻击模型">#</a></h3>
 <ul>
 <li><strong>恶意网站</strong>: 通过钓鱼或注入攻击危害用户;</li>
 <li><strong>恶意外部资源</strong>: 第三方脚本/广告携带攻击载荷;</li>
@@ -181,8 +370,8 @@
 <li><strong>恶意软件攻击者</strong>: 控制用户设备或浏览器;</li>
 </ul>
 <hr>
-<h2 id="2-web基础技术">2. Web基础技术</h2>
-<h3 id="2-1-html与安全转义">2.1 HTML与安全转义</h3>
+<h2 id="2-web基础技术">2. Web基础技术<a hidden class="anchor" aria-hidden="true" href="#2-web基础技术">#</a></h2>
+<h3 id="21-html与安全转义">2.1 HTML与安全转义<a hidden class="anchor" aria-hidden="true" href="#21-html与安全转义">#</a></h3>
 <ul>
 <li><strong>HTML结构</strong>: 通过标签定义文档结构与内容;
 <ul>
@@ -191,22 +380,28 @@
 </li>
 <li><strong>示例漏洞</strong>: 未转义的用户输入可能导致XSS攻击;</li>
 </ul>
-<h3 id="2-2-javascript与dom">2.2 JavaScript与DOM</h3>
+<h3 id="22-javascript与dom">2.2 JavaScript与DOM<a hidden class="anchor" aria-hidden="true" href="#22-javascript与dom">#</a></h3>
 <ul>
 <li>
 <p><strong>动态交互</strong>: JavaScript可修改DOM内容;</p>
 <ul>
 <li>
 <p><strong>示例代码</strong>:</p>
-<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">function</span> <span class="title function_">addTodo</span>(<span class="params">text</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">    <span class="keyword">var</span> newitem = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;li&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">    newitem.<span class="property">textContent</span> = text;</span></span><br><span class="line"><span class="language-javascript">    <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;todo&quot;</span>).<span class="title function_">appendChild</span>(newitem);</span></span><br><span class="line"><span class="language-javascript">  &#125;</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-</li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">function</span> <span class="nx">addTodo</span><span class="p">(</span><span class="nx">text</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">var</span> <span class="nx">newitem</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&#34;li&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">newitem</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">text</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">&#34;todo&#34;</span><span class="p">).</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">newitem</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span></code></pre></div></li>
 </ul>
 </li>
 <li>
 <p><strong>安全风险</strong>: 恶意脚本可劫持用户操作或窃取数据;</p>
 </li>
 </ul>
-<h3 id="2-3-url结构与编码">2.3 URL结构与编码</h3>
+<h3 id="23-url结构与编码">2.3 URL结构与编码<a hidden class="anchor" aria-hidden="true" href="#23-url结构与编码">#</a></h3>
 <ul>
 <li><strong>URL组成</strong>: <code>scheme://host:port/path?query#fragment</code>;
 <ul>
@@ -215,7 +410,7 @@
 </li>
 <li><strong>安全隐患</strong>: 未编码的URL可能被解析错误或用于注入攻击;</li>
 </ul>
-<h3 id="2-4-http协议">2.4 HTTP协议</h3>
+<h3 id="24-http协议">2.4 HTTP协议<a hidden class="anchor" aria-hidden="true" href="#24-http协议">#</a></h3>
 <ul>
 <li><strong>请求-响应模型</strong>: 无状态协议，依赖Cookie维护会话;
 <ul>
@@ -225,8 +420,8 @@
 </li>
 </ul>
 <hr>
-<h2 id="3-cookie机制与安全">3. Cookie机制与安全</h2>
-<h3 id="3-1-cookie基础">3.1 Cookie基础</h3>
+<h2 id="3-cookie机制与安全">3. Cookie机制与安全<a hidden class="anchor" aria-hidden="true" href="#3-cookie机制与安全">#</a></h2>
+<h3 id="31-cookie基础">3.1 Cookie基础<a hidden class="anchor" aria-hidden="true" href="#31-cookie基础">#</a></h3>
 <ul>
 <li><strong>作用</strong>: 维护会话状态(如登录态、购物车);</li>
 <li><strong>设置与读取</strong>:
@@ -240,7 +435,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="3-2-安全属性">3.2 安全属性</h3>
+<h3 id="32-安全属性">3.2 安全属性<a hidden class="anchor" aria-hidden="true" href="#32-安全属性">#</a></h3>
 <ul>
 <li><strong>Secure属性</strong>: 仅通过HTTPS传输Cookie;</li>
 <li><strong>HttpOnly属性</strong>: 禁止JavaScript访问Cookie;</li>
@@ -251,7 +446,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="3-3-安全隐患">3.3 安全隐患</h3>
+<h3 id="33-安全隐患">3.3 安全隐患<a hidden class="anchor" aria-hidden="true" href="#33-安全隐患">#</a></h3>
 <ul>
 <li><strong>默认风险</strong>:
 <ul>
@@ -261,14 +456,14 @@
 </li>
 </ul>
 <hr>
-<h2 id="4-浏览器执行模型与同源策略-sop">4. 浏览器执行模型与同源策略(SOP)</h2>
-<h3 id="4-1-浏览器加载流程">4.1 浏览器加载流程</h3>
+<h2 id="4-浏览器执行模型与同源策略sop">4. 浏览器执行模型与同源策略(SOP)<a hidden class="anchor" aria-hidden="true" href="#4-浏览器执行模型与同源策略sop">#</a></h2>
+<h3 id="41-浏览器加载流程">4.1 浏览器加载流程<a hidden class="anchor" aria-hidden="true" href="#41-浏览器加载流程">#</a></h3>
 <ol>
 <li>加载URL内容;</li>
 <li>解析HTML并执行内联JavaScript;</li>
 <li>递归加载子资源(脚本、图片、CSS);</li>
 </ol>
-<h3 id="4-2-同源策略-sop">4.2 同源策略(SOP)</h3>
+<h3 id="42-同源策略sop">4.2 同源策略(SOP)<a hidden class="anchor" aria-hidden="true" href="#42-同源策略sop">#</a></h3>
 <ul>
 <li><strong>定义</strong>: 限制不同源之间的数据访问;
 <ul>
@@ -283,7 +478,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="4-3-跨域资源共享-cors">4.3 跨域资源共享（CORS）</h3>
+<h3 id="43-跨域资源共享cors">4.3 跨域资源共享（CORS）<a hidden class="anchor" aria-hidden="true" href="#43-跨域资源共享cors">#</a></h3>
 <ul>
 <li>
 <p><strong>机制</strong>: 通过预检请求（OPTIONS）授权跨域访问;</p>
@@ -292,59 +487,61 @@
 </ul>
 </li>
 </ul>
-<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">OPTIONS</span> <span class="string">/data</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Origin</span><span class="punctuation">: </span>https://siteA.com</span><br></pre></td></tr></table></figure>
-<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">HTTP/1.1</span> <span class="number">200</span> OK</span><br><span class="line"><span class="attribute">Access-Control-Allow-Origin</span><span class="punctuation">: </span>*</span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="5-现代网站的安全挑战">5. 现代网站的安全挑战</h2>
-<h3 id="5-1-第三方资源依赖">5.1 第三方资源依赖</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="err">    </span><span class="nf">OPTIONS</span> <span class="nn">/data</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span></span><span class="line"><span class="cl">    <span class="l">Origin: https://siteA.com</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="err">    </span><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+</span></span><span class="line"><span class="cl">    <span class="l">Access-Control-Allow-Origin: *</span>
+</span></span></code></pre></div><hr>
+<h2 id="5-现代网站的安全挑战">5. 现代网站的安全挑战<a hidden class="anchor" aria-hidden="true" href="#5-现代网站的安全挑战">#</a></h2>
+<h3 id="51-第三方资源依赖">5.1 第三方资源依赖<a hidden class="anchor" aria-hidden="true" href="#51-第三方资源依赖">#</a></h3>
 <ul>
 <li><strong>示例</strong>: 新闻网站加载Google Analytics脚本、广告框架;</li>
 <li><strong>风险</strong>: 第三方资源可能携带恶意代码或泄露用户数据;</li>
 </ul>
-<h3 id="5-2-复杂攻击面">5.2 复杂攻击面</h3>
+<h3 id="52-复杂攻击面">5.2 复杂攻击面<a hidden class="anchor" aria-hidden="true" href="#52-复杂攻击面">#</a></h3>
 <ul>
 <li><strong>多源混合</strong>: 单个页面可能涉及数十个域和数百个资源;</li>
 <li><strong>防御难点</strong>: 难以确保所有第三方资源的安全性;</li>
 </ul>
 <hr>
-<h2 id="6-安全防御总结">6. 安全防御总结</h2>
+<h2 id="6-安全防御总结">6. 安全防御总结<a hidden class="anchor" aria-hidden="true" href="#6-安全防御总结">#</a></h2>
 <table>
-<thead>
-<tr>
-<th>攻击类型</th>
-<th>防御措施</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>XSS</strong></td>
-<td>HTML转义、CSP策略、避免内联脚本</td>
-</tr>
-<tr>
-<td><strong>CSRF</strong></td>
-<td>SameSite Cookie、CSRF令牌、Referer验证</td>
-</tr>
-<tr>
-<td><strong>Cookie泄露</strong></td>
-<td>Secure + HttpOnly属性、限制Cookie作用域</td>
-</tr>
-<tr>
-<td><strong>跨域数据泄露</strong></td>
-<td>严格SOP、CORS白名单控制</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>攻击类型</th>
+					<th>防御措施</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>XSS</strong></td>
+					<td>HTML转义、CSP策略、避免内联脚本</td>
+			</tr>
+			<tr>
+					<td><strong>CSRF</strong></td>
+					<td>SameSite Cookie、CSRF令牌、Referer验证</td>
+			</tr>
+			<tr>
+					<td><strong>Cookie泄露</strong></td>
+					<td>Secure + HttpOnly属性、限制Cookie作用域</td>
+			</tr>
+			<tr>
+					<td><strong>跨域数据泄露</strong></td>
+					<td>严格SOP、CORS白名单控制</td>
+			</tr>
+	</tbody>
 </table>
 <hr>
-<h2 id="3-经典web攻击与防御">3. 经典Web攻击与防御</h2>
-<h3 id="3-1-跨站请求伪造-csrf">3.1 跨站请求伪造（CSRF）</h3>
+<h2 id="3-经典web攻击与防御">3. 经典Web攻击与防御<a hidden class="anchor" aria-hidden="true" href="#3-经典web攻击与防御">#</a></h2>
+<h3 id="31-跨站请求伪造csrf">3.1 跨站请求伪造（CSRF）<a hidden class="anchor" aria-hidden="true" href="#31-跨站请求伪造csrf">#</a></h3>
 <ul>
 <li>
 <p><strong>攻击原理</strong>: 诱导用户浏览器向目标站点发送已认证的请求;</p>
 <ul>
 <li>
 <p><strong>示例</strong>:</p>
-<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">&quot;https://bank.com/transfer?to=attacker&amp;amount=10000&quot;</span> /&gt;</span></span><br></pre></td></tr></table></figure>
-</li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&#34;https://bank.com/transfer?to=attacker&amp;amount=10000&#34;</span> <span class="p">/&gt;</span>
+</span></span></code></pre></div></li>
 <li>
 <p><strong>防御措施</strong>:</p>
 <ul>
@@ -356,15 +553,15 @@
 </ul>
 </li>
 </ul>
-<h3 id="3-2-sql注入-sqli">3.2 SQL注入（SQLi）</h3>
+<h3 id="32-sql注入sqli">3.2 SQL注入（SQLi）<a hidden class="anchor" aria-hidden="true" href="#32-sql注入sqli">#</a></h3>
 <ul>
 <li>
 <p><strong>攻击原理</strong>: 通过未过滤输入篡改SQL语义;</p>
 <ul>
 <li>
 <p><strong>示例</strong>:</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> users <span class="keyword">WHERE</span> username <span class="operator">=</span> <span class="string">&#x27;aroyc&#x27;</span> <span class="keyword">AND</span> password<span class="operator">=</span><span class="string">&#x27;&#x27;</span> <span class="keyword">OR</span> <span class="number">1</span><span class="operator">=</span><span class="number">1</span> <span class="comment">--&#x27;;</span></span><br></pre></td></tr></table></figure>
-</li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;aroyc&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">password</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="mi">1</span><span class="o">=</span><span class="mi">1</span><span class="w"> </span><span class="c1">--&#39;;
+</span></span></span></code></pre></div></li>
 <li>
 <p><strong>防御措施</strong>:</p>
 <ul>
@@ -375,7 +572,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="3-3-跨站脚本攻击-xss">3.3 跨站脚本攻击（XSS）</h3>
+<h3 id="33-跨站脚本攻击xss">3.3 跨站脚本攻击（XSS）<a hidden class="anchor" aria-hidden="true" href="#33-跨站脚本攻击xss">#</a></h3>
 <ul>
 <li><strong>类型</strong>:
 <ul>
@@ -391,48 +588,216 @@
 </li>
 </ul>
 <hr>
-<h2 id="4-攻击案例与影响">4. 攻击案例与影响</h2>
-<h3 id="4-1-csrf攻击实例">4.1 CSRF攻击实例</h3>
+<h2 id="4-攻击案例与影响">4. 攻击案例与影响<a hidden class="anchor" aria-hidden="true" href="#4-攻击案例与影响">#</a></h2>
+<h3 id="41-csrf攻击实例">4.1 CSRF攻击实例<a hidden class="anchor" aria-hidden="true" href="#41-csrf攻击实例">#</a></h3>
 <ul>
 <li><strong>银行转账</strong>: 攻击者构造自动转账请求，利用用户已登录状态完成操作;</li>
 <li><strong>登录CSRF</strong>: 诱骗用户登录攻击者账户，劫持其数据;</li>
 </ul>
-<h3 id="4-2-xss蠕虫案例-samy-worm">4.2 XSS蠕虫案例（Samy Worm）</h3>
+<h3 id="42-xss蠕虫案例samy-worm">4.2 XSS蠕虫案例（Samy Worm）<a hidden class="anchor" aria-hidden="true" href="#42-xss蠕虫案例samy-worm">#</a></h3>
 <ul>
 <li><strong>传播机制</strong>: 通过MySpace用户资料注入自传播脚本;</li>
 <li><strong>影响</strong>: 20小时内感染超过100万用户;</li>
 </ul>
-<h3 id="4-3-sql注入后果">4.3 SQL注入后果</h3>
+<h3 id="43-sql注入后果">4.3 SQL注入后果<a hidden class="anchor" aria-hidden="true" href="#43-sql注入后果">#</a></h3>
 <ul>
 <li><strong>数据泄露</strong>: 窃取用户表数据;</li>
 <li><strong>数据破坏</strong>: 执行<code>DROP TABLE users</code>删除关键表;</li>
 </ul>
 <hr>
-<h2 id="5-防御技术总结">5. 防御技术总结</h2>
+<h2 id="5-防御技术总结">5. 防御技术总结<a hidden class="anchor" aria-hidden="true" href="#5-防御技术总结">#</a></h2>
 <table>
-<thead>
-<tr>
-<th>攻击类型</th>
-<th>防御措施</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>CSRF</strong></td>
-<td>SameSite Cookie、CSRF令牌、Referer验证</td>
-</tr>
-<tr>
-<td><strong>SQL注入</strong></td>
-<td>参数化查询、输入过滤</td>
-</tr>
-<tr>
-<td><strong>XSS</strong></td>
-<td>输入转义、CSP策略、避免内联脚本</td>
-</tr>
-<tr>
-<td><strong>Cookie安全</strong></td>
-<td>Secure + HttpOnly + SameSite属性、限制作用域</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>攻击类型</th>
+					<th>防御措施</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>CSRF</strong></td>
+					<td>SameSite Cookie、CSRF令牌、Referer验证</td>
+			</tr>
+			<tr>
+					<td><strong>SQL注入</strong></td>
+					<td>参数化查询、输入过滤</td>
+			</tr>
+			<tr>
+					<td><strong>XSS</strong></td>
+					<td>输入转义、CSP策略、避免内联脚本</td>
+			</tr>
+			<tr>
+					<td><strong>Cookie安全</strong></td>
+					<td>Secure + HttpOnly + SameSite属性、限制作用域</td>
+			</tr>
+	</tbody>
 </table>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/">http://example.com/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/cyber-security/">cyber_security</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/" title="3. HTTP 攻击防御"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">3. HTTP 攻击防御</div></div></a></div><div class="next-post pull-right"><a href="/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/" title="2. 传输层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">2. 传输层</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/" title="1. 密码学基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-13</div><div class="title">1. 密码学基础</div></div></a></div><div><a href="/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/" title="3. HTTP 攻击防御"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-13</div><div class="title">3. HTTP 攻击防御</div></div></a></div><div><a href="/2025/02/19/computer_system_basics/network/security/4.%20Network%20%E5%9F%BA%E7%A1%80%20(%E8%AF%A6%E8%A7%81489)/" title="4. Network 基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-19</div><div class="title">4. Network 基础</div></div></a></div><div><a href="/2025/03/11/computer_system_basics/network/security/5.%20%E5%AF%86%E7%A0%81%E6%94%BB%E5%87%BB%20Password%20Attack/" title="5. 密码攻击 Password Attack"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-11</div><div class="title">5. 密码攻击 Password Attack</div></div></a></div><div><a href="/2025/03/12/computer_system_basics/network/security/6.%20binary%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E5%87%BB/" title="6. binary 二进制攻击"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-12</div><div class="title">6. binary 二进制攻击</div></div></a></div><div><a href="/2025/03/20/computer_system_basics/network/security/7.%20%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%94%BB%E5%87%BB%20Access%20Control/" title="7. 访问权限控制攻击 Access Control"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-20</div><div class="title">7. 访问权限控制攻击 Access Control</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#web%E5%B9%B3%E5%8F%B0%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E7%82%B9%E5%A4%A7%E7%BA%B2"><span class="toc-number">1.</span> <span class="toc-text">Web平台安全知识点大纲</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-web%E5%AE%89%E5%85%A8%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%94%BB%E5%87%BB%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.1.</span> <span class="toc-text">1. Web安全目标与攻击模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E6%A0%B8%E5%BF%83%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.1.</span> <span class="toc-text">1.1 核心目标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E6%94%BB%E5%87%BB%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.1.2.</span> <span class="toc-text">1.2 攻击模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-web%E5%9F%BA%E7%A1%80%E6%8A%80%E6%9C%AF"><span class="toc-number">1.2.</span> <span class="toc-text">2. Web基础技术</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-html%E4%B8%8E%E5%AE%89%E5%85%A8%E8%BD%AC%E4%B9%89"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 HTML与安全转义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-javascript%E4%B8%8Edom"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 JavaScript与DOM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-url%E7%BB%93%E6%9E%84%E4%B8%8E%E7%BC%96%E7%A0%81"><span class="toc-number">1.2.3.</span> <span class="toc-text">2.3 URL结构与编码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-http%E5%8D%8F%E8%AE%AE"><span class="toc-number">1.2.4.</span> <span class="toc-text">2.4 HTTP协议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-cookie%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%AE%89%E5%85%A8"><span class="toc-number">1.3.</span> <span class="toc-text">3. Cookie机制与安全</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-cookie%E5%9F%BA%E7%A1%80"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 Cookie基础</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%AE%89%E5%85%A8%E5%B1%9E%E6%80%A7"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 安全属性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E5%AE%89%E5%85%A8%E9%9A%90%E6%82%A3"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 安全隐患</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A7%E8%A1%8C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%90%8C%E6%BA%90%E7%AD%96%E7%95%A5-sop"><span class="toc-number">1.4.</span> <span class="toc-text">4. 浏览器执行模型与同源策略(SOP)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E8%BD%BD%E6%B5%81%E7%A8%8B"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 浏览器加载流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%90%8C%E6%BA%90%E7%AD%96%E7%95%A5-sop"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 同源策略(SOP)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E8%B7%A8%E5%9F%9F%E8%B5%84%E6%BA%90%E5%85%B1%E4%BA%AB-cors"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3 跨域资源共享（CORS）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E7%8E%B0%E4%BB%A3%E7%BD%91%E7%AB%99%E7%9A%84%E5%AE%89%E5%85%A8%E6%8C%91%E6%88%98"><span class="toc-number">1.5.</span> <span class="toc-text">5. 现代网站的安全挑战</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E7%AC%AC%E4%B8%89%E6%96%B9%E8%B5%84%E6%BA%90%E4%BE%9D%E8%B5%96"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.1 第三方资源依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%A4%8D%E6%9D%82%E6%94%BB%E5%87%BB%E9%9D%A2"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.2 复杂攻击面</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%AE%89%E5%85%A8%E9%98%B2%E5%BE%A1%E6%80%BB%E7%BB%93"><span class="toc-number">1.6.</span> <span class="toc-text">6. 安全防御总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E7%BB%8F%E5%85%B8web%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1"><span class="toc-number">1.7.</span> <span class="toc-text">3. 经典Web攻击与防御</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%B7%A8%E7%AB%99%E8%AF%B7%E6%B1%82%E4%BC%AA%E9%80%A0-csrf"><span class="toc-number">1.7.1.</span> <span class="toc-text">3.1 跨站请求伪造（CSRF）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-sql%E6%B3%A8%E5%85%A5-sqli"><span class="toc-number">1.7.2.</span> <span class="toc-text">3.2 SQL注入（SQLi）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%B7%A8%E7%AB%99%E8%84%9A%E6%9C%AC%E6%94%BB%E5%87%BB-xss"><span class="toc-number">1.7.3.</span> <span class="toc-text">3.3 跨站脚本攻击（XSS）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%94%BB%E5%87%BB%E6%A1%88%E4%BE%8B%E4%B8%8E%E5%BD%B1%E5%93%8D"><span class="toc-number">1.8.</span> <span class="toc-text">4. 攻击案例与影响</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-csrf%E6%94%BB%E5%87%BB%E5%AE%9E%E4%BE%8B"><span class="toc-number">1.8.1.</span> <span class="toc-text">4.1 CSRF攻击实例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-xss%E8%A0%95%E8%99%AB%E6%A1%88%E4%BE%8B-samy-worm"><span class="toc-number">1.8.2.</span> <span class="toc-text">4.2 XSS蠕虫案例（Samy Worm）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-sql%E6%B3%A8%E5%85%A5%E5%90%8E%E6%9E%9C"><span class="toc-number">1.8.3.</span> <span class="toc-text">4.3 SQL注入后果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E9%98%B2%E5%BE%A1%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93"><span class="toc-number">1.9.</span> <span class="toc-text">5. 防御技术总结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/cyber_security/">Cyber_security</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/">
+    <span class="title">« Prev</span>
+    <span>3. HTTP 攻击防御</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/">
+    <span class="title">Next »</span>
+    <span>2. 传输层</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Computability on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/computability/</link>
+    <description>Recent content in Computability on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 04 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/computability/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MILP 与 SMT</title>
+      <link>https://www.whoami-wesleyyou.top/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/</guid>
+      <description>MILP 的上下界, LP Relaxation, 逻辑约束与 Big-M, 以及 AllGather 建模, SAT/SMT 和程序合成的手写笔记整理.</description>
+    </item>
+    <item>
+      <title>4. Cook-Levin Theorem</title>
+      <link>https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/4.%20Cook-Levin%20Theorem/</link>
+      <pubDate>Mon, 04 Nov 2024 13:16:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/4.%20Cook-Levin%20Theorem/</guid>
+      <description>&lt;h2 id=&#34;定理内容&#34;&gt;定理内容&lt;/h2&gt;
+&lt;p&gt;SAT 问题是 NP-complete 问题&lt;br&gt;
+由于 SAT 问题在给定 certificate 的情况下只需要逐个检验是否符合, 复杂度是 polynomial -&amp;gt; NP, 因此这里只需要证明其是 NP-hard 即可&lt;/p&gt;
+&lt;h2 id=&#34;证明-np-hard&#34;&gt;证明 NP-Hard&lt;/h2&gt;
+&lt;p&gt;利用 NP-hard 的定义, 这里需要证明对所有的 language $L\in NP$ 都有 $L\le_p SAT$ (因为 SAT 问题往往会作为 NP-hard origin 来归纳其他的问题是否 NP-hard, 这里不能用其他 NP-hard 来归纳之)&lt;br&gt;
+因此假设我们有一个任意 np 问题的 instance x 和一个输入语言 L $\in$ NP, 即存在 $Verify-L$ 可以在多项式时间内决定 L;&lt;br&gt;
+&lt;strong&gt;证明目的&lt;/strong&gt;是是否存在一个 SAT instance $\phi$ satisfiable &lt;strong&gt;iff&lt;/strong&gt; 存在 c 使得 Verify-L(x,c) accept&lt;br&gt;
+定义 VL 算法为一个 TM, 并将其编码为一个 $|x|^k\times |x|^k$ 的一个表格 tableau of Verify-L(x,c)&lt;br&gt;
+表格的每一行表示图灵机执行了一步, 其中每个元素是 x 的值 alphabet 或者 c 的 alphabet 或者 TM 的状态 $q_i$ 以及 $\bot$&lt;br&gt;
+&lt;img alt=&#34;cook_levin_table.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/cook_levin_table.png&#34;&gt;&lt;br&gt;
+定义存在性函数 $t_{i,j,s} = \{T,F\}$ 表示在表格 i 行 j 列位置上是否数值为 s&lt;br&gt;
+定义 clause $\phi$ 为部分 t 的表达式子的 and / or 逻辑结果, 那么可以将这个 TM 是否有解转变为满足几个条件&lt;br&gt;
+那么利用这个定义可以将证明目的变成 construct instance $\phi$ satisfiable iff 存在 c 使得 tableau of VL contains $q_{accept}$&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. NP-Complete</title>
+      <link>https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/3.%20NP-Complete/</link>
+      <pubDate>Mon, 04 Nov 2024 13:15:44 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/3.%20NP-Complete/</guid>
+      <description>&lt;h2 id=&#34;定义&#34;&gt;定义&lt;/h2&gt;
+&lt;p&gt;A language $L$ is NP-complete if&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$L\in$ NP&lt;/li&gt;
+&lt;li&gt;$L$ is NP-hard&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;证明方法-polynomial-time-mapping-reduction&#34;&gt;证明方法: polynomial-time mapping reduction&lt;/h2&gt;
+&lt;p&gt;定义归纳关系 $A\le_p B$ 表示 $\exists f \text{ s.t. } x \in A\Leftrightarrow f(x) \in B$&lt;/p&gt;
+&lt;h3 id=&#34;引理-lemma&#34;&gt;引理 lemma&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;$B\in P \Rightarrow A \in P$&lt;/li&gt;
+&lt;li&gt;$A$ NP-hard $\Rightarrow$ B NP-hard&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;用法&#34;&gt;用法&lt;/h3&gt;
+&lt;ol start=&#34;0&#34;&gt;
+&lt;li&gt;选取一个已知的 NP-hard 问题 A 来归纳关系 $A\le_p B$&lt;/li&gt;
+&lt;li&gt;定义问题转变映射: 如何将问题集合 A 的某个确定 instance 转变为 B 的对应的 instance&lt;/li&gt;
+&lt;li&gt;证明这个转变 f 的时间复杂度是 polynomial&lt;/li&gt;
+&lt;li&gt;证明 correctness:
+&lt;ol&gt;
+&lt;li&gt;证明一个能解决 A 的 answer 同样在转变的问题中可以以同样的答案解决 B (&lt;strong&gt;suppose when given the solution&lt;/strong&gt; of $x\in A$, then this solution to $f(x)\in B$ is also correct)&lt;/li&gt;
+&lt;li&gt;证明能解决 B 的 answer 能以同样答案解决 A&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;set-cover-问题&#34;&gt;Set Cover 问题&lt;/h2&gt;
+&lt;p&gt;有 n 个工人，每人有各自的技术集合, 目标是在定义的全技术集合中雇佣的工人能覆盖所有的技术 (假设每个技术不会被三个人及以上的拥有)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. 从不可定到不可认知 From Undecidable to Unrecognizable Problem</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/3.%20%E4%BB%8E%E4%B8%8D%E5%8F%AF%E5%AE%9A%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%AE%A4%E7%9F%A5%20From%20Undecidable%20to%20Unrecognizable%20Problem/</link>
+      <pubDate>Tue, 15 Oct 2024 18:38:14 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/3.%20%E4%BB%8E%E4%B8%8D%E5%8F%AF%E5%AE%9A%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%AE%A4%E7%9F%A5%20From%20Undecidable%20to%20Unrecognizable%20Problem/</guid>
+      <description>&lt;h2 id=&#34;常用的不可定中间语言&#34;&gt;常用的不可定中间语言&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;BARBER $L_{BARBER} = \{ \langle M \rangle : M \text{does not accept } \langle M \rangle \}$&lt;/li&gt;
+&lt;li&gt;HALT $L_{HALT} = \{ (\langle M\rangle, x) : M \text{ halts on } w \}$&lt;/li&gt;
+&lt;li&gt;ACC $L_{ACC} = \{ \langle M \rangle : M \text{ accepts } L(M) \}$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;单string停机问题&#34;&gt;单string停机问题&lt;/h2&gt;
+&lt;p&gt;虽然不能解决通用停机问题，但是我们是否可以解决单string停机问题？即对于给定的一个string，判断一个特定的图灵机是否能停机。从简单的角度考虑，我们来看语言 $L_{\epsilon-HALT}$ 是否可决定&lt;br&gt;
+如果我们要用到图灵归纳的方法，用不可定推导不可定的推导方向应该是 $L_{HALT}\le_T L_{\epsilon-HALT}$&lt;br&gt;
+那么我们就需要假设一个预言机(oracle) $D_{\epsilon-HALT}$ 能解决 $L_{\epsilon-HALT}$ ，那么我们就可以构造一个图灵机 $D_{HALT}$ 来解决 $L_{HALT}$&lt;br&gt;
+并且我们的老演员 $L_{HALT}$ 是 $D_{HALT}$ 的预言机&lt;br&gt;
+我们需要利用oracle 来构建 $L_{HALT}$ 即判断 $M(x)$ 是否停机&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. 从罗素悖论到不可解决的问题 Undecidable Problem</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/2.%20%E4%BB%8E%E7%BD%97%E7%B4%A0%E6%82%96%E8%AE%BA%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98%20Undecidable%20Problem/</link>
+      <pubDate>Tue, 15 Oct 2024 18:38:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/2.%20%E4%BB%8E%E7%BD%97%E7%B4%A0%E6%82%96%E8%AE%BA%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98%20Undecidable%20Problem/</guid>
+      <description>&lt;h2 id=&#34;罗素悖论---理发师悖论-barber-paradox&#34;&gt;罗素悖论 - 理发师悖论 Barber Paradox&lt;/h2&gt;
+&lt;p&gt;一个小镇上的理发师，只给那些不给自己理头发的人理发&lt;br&gt;
+那么就会出现一个问题，如果这个理发师给自己理发（假设物理上做得到）那么他就违反了他的 slogan，因为他自己是理头发的人，他不能给理头发的人理头发&lt;br&gt;
+如果这个理发师不给自己理头发，那么他也违反了自己的slogan，他不给自己理头发但是他理应给自己理头发&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

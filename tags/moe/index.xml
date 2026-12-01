@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Moe on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/moe/</link>
+    <description>Recent content in Moe on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 02 Sep 2026 23:43:10 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/moe/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kimi Linear: An Expressive, Efficient Attention Architecture</title>
+      <link>https://www.whoami-wesleyyou.top/2026/09/02/mlsys/LanguageModel/10.kimi-linear/</link>
+      <pubDate>Wed, 02 Sep 2026 23:43:10 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/09/02/mlsys/LanguageModel/10.kimi-linear/</guid>
+      <description>&lt;h2 id=&#34;整体架构&#34;&gt;整体架构&lt;/h2&gt;
+&lt;p&gt;Kimi Linear 将 KDA 和 MLA 放在 Transformer 的 token-mixing 位置, 并采用 &lt;code&gt;3 个 KDA layers + 1 个 MLA layer&lt;/code&gt; 的排列; KDA 用固定大小的 recurrent state 处理历史信息, MLA 则保留 full attention 与 latent KV cache; 每个 token-mixing layer 后仍然连接一个 MoE layer, 整体数据流保持 &lt;code&gt;Norm -&amp;gt; KDA 或 MLA -&amp;gt; residual -&amp;gt; Norm -&amp;gt; MoE -&amp;gt; residual&lt;/code&gt;;&lt;/p&gt;
+&lt;h2 id=&#34;kda-layer-的输入-状态更新与输出&#34;&gt;KDA layer 的输入, 状态更新与输出&lt;/h2&gt;
+&lt;p&gt;生成第 $t+1$ 个 token 时, KDA layer $l$ 接收两个输入: 当前 token 从上一层传来的 hidden vector $h_t^{(l)}$, 以及本层处理完上一个 token 后留下的 recurrent state $S_{t-1}^{(l)}$; 前者沿模型深度方向在 layers 之间传递, 后者沿 token 时间方向保留在同一个 KDA layer 内;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution</title>
+      <link>https://www.whoami-wesleyyou.top/2026/09/02/mlsys/Paper/FreeToken%20-%20Efficient%20Edge-Native%20MoE%20Serving%20with%20Bandwidth-Adaptive%20Execution/</link>
+      <pubDate>Wed, 02 Sep 2026 21:27:27 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/09/02/mlsys/Paper/FreeToken%20-%20Efficient%20Edge-Native%20MoE%20Serving%20with%20Bandwidth-Adaptive%20Execution/</guid>
+      <description>&lt;h2 id=&#34;背景&#34;&gt;背景&lt;/h2&gt;
+&lt;p&gt;MoE 模型的总参数量虽然很大, 但每个 token 实际只会激活其中少量 experts, 因此 active parameters 远小于总参数量, 这个现象称为 sparse activation; 它让消费级 GPU 具备了计算大规模 MoE 模型的可能性, 因为 GPU 只需要执行当前激活的部分, 不需要同时计算完整的 expert pool;&lt;/p&gt;
+&lt;p&gt;但是, 完整 expert pool 仍然可能远大于 GPU 显存, 因此需要主要保存在 host memory 中; FreeToken 希望把个人电脑的 GPU, CPU, memory 和 interconnect 组合成一个完整的 serving system; 当需要的 expert 没有命中 GPU cache 时, 系统可以将 expert weights 搬到 GPU 上计算, 也可以将较小的 activation tensor 传到 CPU 侧直接计算;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. MoE 架构</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/</link>
+      <pubDate>Tue, 14 Jul 2026 11:05:09 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/</guid>
+      <description>&lt;h2 id=&#34;challenge&#34;&gt;Challenge&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GPU 并不像 CPU 那么适合做 branching 操作，如果我们在 kernel 中写一个 if-else 指令，那么两个 branch 的函数执行都会被放到解释器这里来，导致执行速度慢于完全并行同等操作;&lt;/li&gt;
+&lt;li&gt;如果让 batch inference 请求同时通过这个 moe-FFN 层, 这个 batch 内必须统一 expert 而不能分开;&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt=&#34;moe_fundamental_structure.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/moe_fundamental_structure.png&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;主要框架&#34;&gt;主要框架&lt;/h2&gt;
+&lt;p&gt;标准公式&lt;/p&gt;
+&lt;div class=&#34;math-display&#34;&gt;$$&amp;#10;y = \Sigma_{i=1}^{n} G_i(x) E_i(x)&amp;#10;$$&lt;/div&gt;
+&lt;p&gt;这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 experts 对应的输出用于表示权重; 这里 G 就是一个可训练的神经网络, 可以写作&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

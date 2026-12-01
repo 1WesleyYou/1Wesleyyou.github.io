@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Collective_communication on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/collective_communication/</link>
+    <description>Recent content in Collective_communication on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 04 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/collective_communication/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Theseus</title>
+      <link>https://www.whoami-wesleyyou.top/2026/11/04/mlsys/theseus/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/11/04/mlsys/theseus/</guid>
+      <description>Theseus 的 Dynamic Selection, Hot Swapping 与资源树维护手写阅读笔记.</description>
+    </item>
+  </channel>
+</rss>

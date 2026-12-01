@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Operating_system on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/operating_system/</link>
+    <description>Recent content in Operating_system on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 06 Oct 2025 13:07:17 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/operating_system/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>21. The Design and Implementation of a Log-Structured File System</title>
+      <link>https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/</link>
+      <pubDate>Mon, 06 Oct 2025 13:07:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/</guid>
+      <description>&lt;h2 id=&#34;design-for-file-systems-of-the-1990s&#34;&gt;Design for File Systems of the 1990&amp;rsquo;s&lt;/h2&gt;
+&lt;p&gt;文件系统的设计受到两种力量驱动:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;技术 (Technology)&lt;/strong&gt;: 提供基本的硬件能力与性能边界;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工作负载 (Workload)&lt;/strong&gt;: 决定系统需要高效完成的操作类型;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;本节总结了 1990 年代的技术变迁及其对文件系统设计的影响, 并说明为何当时的传统文件系统难以适应这些变化, 从而引出了 &lt;strong&gt;Sprite LFS(Log-Structured File System)&lt;/strong&gt; 的设计动机;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/</link>
+      <pubDate>Tue, 30 Sep 2025 21:23:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/</guid>
+      <description>&lt;h2 id=&#34;背景&#34;&gt;背景&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;并行计算的效果, 取决于创建和管理并行的开销; 开销大的话即使 coarse grained parallelism 也不划算; 开销小的话, 即使 fine grained parallelism 也划算;&lt;/li&gt;
+&lt;li&gt;传统 UNIX 进程 = 单地址空间 + 单执行流;&lt;/li&gt;
+&lt;li&gt;设计目标是单核多道程序环境(multiprogramming), 适合粗粒度并行, 不适合细粒度并行;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;线程支持的两种方式&#34;&gt;线程支持的两种方式&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;用户级线程 (User-level threads)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;通过 runtime library 库实现(不改内核);&lt;/li&gt;
+&lt;li&gt;优点:
+&lt;ul&gt;
+&lt;li&gt;性能好: 上下文切换, 创建销毁的代价接近过程调用;&lt;/li&gt;
+&lt;li&gt;灵活: 可以按语言/应用需求定制;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;缺点:
+&lt;ul&gt;
+&lt;li&gt;内核对线程不可见, 仍然只认识&amp;quot;进程&amp;quot;;&lt;/li&gt;
+&lt;li&gt;进程就像虚拟 CPU, 被内核调度到物理 CPU 上;&lt;/li&gt;
+&lt;li&gt;遇到 I/O 阻塞, 页面缺页, 多道并发 时, 线程库感知不到真实 CPU 情况, 导致性能下降甚至错误;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;内核级线程 (Kernel threads)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;内核直接提供多线程支持, 每个线程对内核可见, 内核负责调度;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;优点:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;与系统资源和调度机制直接集成, 没有&amp;quot;virtual/real processor 错位&amp;quot;的问题;&lt;/li&gt;
+&lt;li&gt;不会出现用户级线程那种 &amp;ldquo;一挂全挂&amp;rdquo;(比如一个线程阻塞整个进程);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;缺点:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;内核操作比用户空间 heavyweight 得多;&lt;/li&gt;
+&lt;li&gt;性能明显比用户级线程差 (通常差一个数量级);&lt;/li&gt;
+&lt;li&gt;对于很多并行程序仍然&amp;quot;太重&amp;quot;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;ULT 库会在程序启动时调用内核 API(比如现代系统里 pthread_create())来创建一批内核线程;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数量一般与物理 CPU 数接近, 用来&amp;quot;占位&amp;quot;, 相当于&amp;quot;虚拟 CPU 池&amp;quot;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;ULT 线程 &lt;strong&gt;绑定&lt;/strong&gt; 在这些 KLT 上运行&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每个内核线程里跑的是用户线程库的调度循环;&lt;/li&gt;
+&lt;li&gt;库自己决定哪个用户线程在这个内核线程里执行;&lt;/li&gt;
+&lt;li&gt;所以用户线程确实是基于内核线程执行的;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>18.vmware_esx_mem</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/</link>
+      <pubDate>Mon, 29 Sep 2025 13:19:27 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture&lt;/p&gt;
+&lt;p&gt;In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;machine addr: real hardware address&lt;/li&gt;
+&lt;li&gt;physical addr: guest OS&amp;rsquo;s address&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pmap&lt;/code&gt;: data structure for each VM that maps physical addr to machine addr (ppn -&amp;gt; mpn)
+&lt;ul&gt;
+&lt;li&gt;注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;reclamation-mechanisms&#34;&gt;Reclamation Mechanisms&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;overcommit-过量使用后收回页替换机制&#34;&gt;Overcommit: 过量使用后收回页替换机制&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 &lt;strong&gt;Meta-level Page Replacement&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Double Paging Problem&lt;/strong&gt;: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;balloon-机制&#34;&gt;Balloon 机制&lt;/h3&gt;
+&lt;p&gt;&lt;img alt=&#34;esx_balloon.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/esx_balloon.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>17.superpage</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/</link>
+      <pubDate>Sun, 28 Sep 2025 16:35:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/</guid>
+      <description>&lt;h2 id=&#34;概念&#34;&gt;概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;TLB coverage&lt;/strong&gt; is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB&lt;/li&gt;
+&lt;li&gt;A &lt;strong&gt;superpage&lt;/strong&gt; is a memory page of larger size than an ordinary page (henceforth called a base page).&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>15.vm_lighter_than_container</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</link>
+      <pubDate>Tue, 23 Sep 2025 19:03:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;背景&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器;&lt;/li&gt;
+&lt;li&gt;容器优势:
+&lt;ul&gt;
+&lt;li&gt;快速实例化(毫秒~百毫秒)&lt;/li&gt;
+&lt;li&gt;高密度运行(单机可数千~上万实例)&lt;/li&gt;
+&lt;li&gt;内存占用小, 镜像体积小&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;问题&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;安全性不足:
+&lt;ul&gt;
+&lt;li&gt;容器暴露 &lt;strong&gt;400+ syscalls&lt;/strong&gt;, 内核攻击面巨大;&lt;/li&gt;
+&lt;li&gt;隔离性不如 VM, 常需要&amp;quot;容器运行在 VM 内&amp;quot;来补强;&lt;/li&gt;
+&lt;li&gt;资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;目标&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;结合容器的轻量性与 VM 的强隔离;&lt;/li&gt;
+&lt;li&gt;需求:
+&lt;ul&gt;
+&lt;li&gt;毫秒级实例化&lt;/li&gt;
+&lt;li&gt;高密度运行&lt;/li&gt;
+&lt;li&gt;小镜像/低内存占用&lt;/li&gt;
+&lt;li&gt;快速挂起/恢复&lt;/li&gt;
+&lt;li&gt;保持 VM 的硬件隔离安全性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;贡献&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;分析 Xen 性能瓶颈, 重构控制面:
+&lt;ul&gt;
+&lt;li&gt;移除 XenStore (&lt;strong&gt;noxs&lt;/strong&gt;), 消除中心化瓶颈;&lt;/li&gt;
+&lt;li&gt;新工具链 &lt;strong&gt;chaos/libchaos&lt;/strong&gt; + &lt;strong&gt;split toolstack&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;提出 &lt;strong&gt;Tinyx&lt;/strong&gt; 工具, 生成极小 Linux VM; 支持 unikernel;&lt;/li&gt;
+&lt;li&gt;实现 &lt;strong&gt;LightVM&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>14.turtle_IBM.md</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/</link>
+      <pubDate>Mon, 22 Sep 2025 12:50:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/</guid>
+      <description>&lt;p&gt;Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;1-背景与动机&#34;&gt;1. 背景与动机&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;传统虚拟化 (single-level)&lt;/strong&gt;: 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;嵌套虚拟化 (nested virtualization)&lt;/strong&gt;: 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;需求来源&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;现代操作系统自带虚拟化功能&lt;/strong&gt;(Windows XP mode in Win7, Linux 内置 KVM);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IaaS 场景&lt;/strong&gt;: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;研究和测试&lt;/strong&gt;: 嵌套虚拟化方便调试/benchmark hypervisor;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安全性&lt;/strong&gt;: 可以研究/防御 hypervisor-level rootkit;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;iaas-infrastructure-as-a-service&#34;&gt;IaaS (Infrastructure as a Service)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;云计算三层服务之一: IaaS / PaaS / SaaS;&lt;/li&gt;
+&lt;li&gt;IaaS = 提供虚拟化的计算资源(VM, 存储, 网络);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;例子&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;AWS EC2: 创业公司快速租用 VM, 按需扩展;&lt;/li&gt;
+&lt;li&gt;Google Cloud GPU: 科研人员租用 A100 GPU VM;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;2-虚拟化理论基础&#34;&gt;2. 虚拟化理论基础&lt;/h2&gt;
+&lt;h3 id=&#34;popekgoldberg-1974&#34;&gt;Popek–Goldberg (1974)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;三大条件&lt;/strong&gt;: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;定理&lt;/strong&gt;: 如果架构中所有 &lt;strong&gt;sensitive 指令&lt;/strong&gt; 都是 &lt;strong&gt;privileged 指令&lt;/strong&gt;, 则该架构是可虚拟化的;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;影响&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;解释了早期 x86 &lt;strong&gt;不可完全虚拟化&lt;/strong&gt; $\rightarrow$ VMware 使用二进制翻译绕过;&lt;/li&gt;
+&lt;li&gt;推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;3-两种嵌套虚拟化模型&#34;&gt;3. 两种嵌套虚拟化模型&lt;/h2&gt;
+&lt;h3 id=&#34;1-multi-level-support&#34;&gt;1) Multi-level support&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;硬件直接支持多层 hypervisor;&lt;/li&gt;
+&lt;li&gt;Trap 从 L2 直接交给 L1;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;例子&lt;/strong&gt;: IBM System z;&lt;/li&gt;
+&lt;li&gt;高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: &lt;strong&gt;compress&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-single-level-support&#34;&gt;2) Single-level support&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;硬件只有一层 root mode (L0);&lt;/li&gt;
+&lt;li&gt;所有 trap(无论来自 L1, L2, L3)&lt;strong&gt;都掉到 L0&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;L0 决定是否转发给 L1;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;例子&lt;/strong&gt;: x86 的 Intel VT-x (VMX), AMD SVM;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multiplexing single-level&lt;/strong&gt;: L0 将唯一的一层虚拟化能力&amp;quot;复用&amp;quot;, 对上层 L1/L2 进行模拟;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;4-cpu-虚拟化-vmx&#34;&gt;4. CPU 虚拟化 (VMX)&lt;/h2&gt;
+&lt;h3 id=&#34;vmx--l0&#34;&gt;VMX &amp;amp; L0&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;VMX&lt;/strong&gt; = Intel VT-x 的指令扩展集;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;L0&lt;/strong&gt; = 唯一运行在 VMX root mode 的 hypervisor;&lt;/li&gt;
+&lt;li&gt;所有 VMExit/VMEntry 都必须经过 L0;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Trap 流程&lt;/strong&gt;: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>13.x86virt_comp</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/</link>
+      <pubDate>Sun, 21 Sep 2025 20:22:43 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/</guid>
+      <description>&lt;p&gt;The main technical contributions of this paper are:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;a review of VMware Workstation&amp;rsquo;s software VMM, focusing on performance properties of the virtual instruction execution engine;&lt;/li&gt;
+&lt;li&gt;a review of the emerging hardware support, identifying performance trade-offs;&lt;/li&gt;
+&lt;li&gt;a quantitative performance comparison of a software and a hardware VMM.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Establishes &lt;strong&gt;three essential characteristics&lt;/strong&gt; for system software to be considered a VMM&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Fidelity(保真性)&lt;/strong&gt; Software on the VMM executes identically to its execution on hardware, barring timing effects.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Performance(高性能)&lt;/strong&gt; An overwhelming majority of guest instructions are executed by the hardware without the intervention of the VMM.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safety(安全性)&lt;/strong&gt; The VMM manages all hardware resources.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-基础概念&#34;&gt;1. 基础概念&lt;/h2&gt;
+&lt;h3 id=&#34;vmm-vs-hypervisor&#34;&gt;VMM vs Hypervisor&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;VMM (Virtual Machine Monitor)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;来自 Popek &amp;amp; Goldberg (1974), 强调核心虚拟化功能(trap &amp;amp; emulate, BT, shadow structures);&lt;/li&gt;
+&lt;li&gt;负责虚拟机执行控制;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Hypervisor&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;工程上更常用的术语, 指整个虚拟化层;&lt;/li&gt;
+&lt;li&gt;包含 VMM, 同时提供调度, 资源分配, 设备模型, 管理接口;&lt;/li&gt;
+&lt;li&gt;Type 1(bare-metal, 如 Xen, ESXi), Type 2(hosted, 如 VMware Workstation);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>12.xen</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/</link>
+      <pubDate>Mon, 15 Sep 2025 20:16:57 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/</guid>
+      <description>&lt;h2 id=&#34;背景&#34;&gt;背景&lt;/h2&gt;
+&lt;p&gt;应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>11.disco</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/</link>
+      <pubDate>Mon, 15 Sep 2025 13:17:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/</guid>
+      <description>&lt;p&gt;这篇论文是 VMware 的基石论文&lt;/p&gt;
+&lt;h2 id=&#34;历史背景和硬件&#34;&gt;历史背景和硬件&lt;/h2&gt;
+&lt;p&gt;在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:&lt;br&gt;
+在 hardware 和 os 之间添加一个中间层, &lt;strong&gt;类似&lt;/strong&gt; 于一个 vmm 来进行隔离&lt;/p&gt;
+&lt;p&gt;这里的硬件背景:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Stanford FLASH shared memory multiprocessor&lt;/li&gt;
+&lt;li&gt;experimental cache coherent non-uniform memory architecture (ccNUMA)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;传统的不足&#34;&gt;传统的不足&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;硬件的革新需要 significant OS changes&lt;/li&gt;
+&lt;li&gt;OS 本体代码量过大并不适合修改来适配硬件&lt;/li&gt;
+&lt;li&gt;buggy/incompatible system software can significantly impact the success of such machines&lt;/li&gt;
+&lt;li&gt;commodity OS system software 具有 constraints + inflexibility 的缺点&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;关键词&#34;&gt;关键词&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;scalable&lt;/strong&gt;: 设计的系统可以适配不同的(未来的)硬件
+&lt;ul&gt;
+&lt;li&gt;意味着系统设计能随着处理器数量的增加(几十到几百个 CPU)依然保持良好性能&lt;/li&gt;
+&lt;li&gt;传统系统只有少量 cpu 并且用一条总线通信, 但是随着 cpu 数量增加, 总线会成为瓶颈&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UMA&lt;/strong&gt;: 统一内存访问, 所有 cpu 访问内存的速度相同, 也就是用上文的总线通信, 随着 cpu 数量增加, 总线压力增大, 性能下降&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NUMA&lt;/strong&gt;: 非统一内存访问, 每个 cpu 有自己的本地内存, 访问本地内存速度快, 访问其他 cpu 的内存速度慢, 这样随着 cpu 数量增加, 性能下降不明显&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ccNUMA 的 cc&lt;/strong&gt;: cache-coherent, 每个 cpu 有自己的缓存, 但是缓存之间需要保持一致性, 这样可以提高性能,但是也增加了复杂度
+&lt;ul&gt;
+&lt;li&gt;常见方式是 &lt;strong&gt;目录协议 (directory-based coherence)&lt;/strong&gt;, 每个内存块有一个目录记录谁缓存了它, 当有更新时通知或失效这些缓存&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;flexible&lt;/strong&gt;: 可以适配不同的 OS (注意 scalable 强调的是硬件的多样性, flexible 强调的是软件的多样性)
+&lt;ul&gt;
+&lt;li&gt;系统能支持多样化的使用场景, 工作负载和配置, 而不是只能针对单一情况优化&lt;/li&gt;
+&lt;li&gt;这里着重强调对 variety of workloads 的支持, 例如 cpu 密集型, io 密集型, 内存密集型等&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;commodity OS&lt;/strong&gt;: 现成的, 广泛使用的操作系统, 例如 Linux, Windows, 能应对各种应用场景, 但缺乏针对特定硬件的优化&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;specialized OS&lt;/strong&gt;: 针对特定硬件或应用场景优化的操作系统, 例如实时操作系统, 嵌入式系统, 但缺乏通用性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;shared memory multiprocessor&lt;/strong&gt;: 多个处理器可以访问同一块内存
+&lt;ul&gt;
+&lt;li&gt;所有处理器访问 同一个全局内存地址空间(不像分布式系统那样各有独立内存);
+&lt;ul&gt;
+&lt;li&gt;好处: 编程模型更简单(多个 CPU 看起来就像在同一个大内存上操作);&lt;/li&gt;
+&lt;li&gt;问题: 容易出现 内存访问冲突 和 一致性问题;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FLASH 硬件&lt;/strong&gt;: 多个节点, 每个节点有 CPU, 内存和 I/O, 通过高速互连组成; 采用目录协议保持缓存一致性, 因此对软件呈现的是一个 共享内存多处理器, 带有 NUMA 特性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;vm-方案的缺点&#34;&gt;VM 方案的缺点&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Overheads(性能开销)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;需要软件模拟特权指令, 虚拟化 I/O, 带来额外异常处理和执行开销;&lt;/li&gt;
+&lt;li&gt;每个 VM 都要复制 OS 和应用的代码/数据, 还会重复维护大内存结构(如文件系统 buffer cache), 导致内存浪费;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;Resource Management (资源管理问题)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;VMM 缺乏操作系统的高层语义, 只能&amp;quot;盲目&amp;quot;调度;&lt;/li&gt;
+&lt;li&gt;例如无法区分 idle loop (busy waiting 对 vmm 层透明) 与有效计算, 可能浪费 CPU 时间; 也无法知道某页内存是否已不再使用, 导致内存分配效率低;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;3&#34;&gt;
+&lt;li&gt;Communication and Sharing(通信与共享困难)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;不同 VM 之间的文件, 磁盘, 应用难以共享;&lt;/li&gt;
+&lt;li&gt;例如在 VM/370 上, 一个用户的虚拟磁盘若被一个 VM 占用, 另一个 VM 无法访问;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;作者观点: 虽然这些缺点依然存在, 但通过结合现代操作系统对分布式环境的支持, 以及 VMM 的新设计技巧, 它们的影响可以大大减轻;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6.Mach</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/</link>
+      <pubDate>Sat, 13 Sep 2025 16:04:59 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/</guid>
+      <description>&lt;h2 id=&#34;mach-system&#34;&gt;Mach System&lt;/h2&gt;
+&lt;h3 id=&#34;硬件平台-hardware&#34;&gt;硬件平台 (Hardware)&lt;/h3&gt;
+&lt;p&gt;Mach 最初运行在 DEC VAX 系列机器上, 后来被移植到 IBM RT PC, Sun-3 (68k), Encore Multimax, Sequent Symmetry 等多处理器系统;&lt;br&gt;
+这些平台通常配备 &lt;strong&gt;数 MB 到数十 MB 的内存 (RAM)&lt;/strong&gt;, &lt;strong&gt;数百 MB 到数 GB 的磁盘存储&lt;/strong&gt;, 以当时标准算是中高端配置;&lt;br&gt;
+通过这些硬件, Mach 展示了良好的可移植性和对对称多处理器 (SMP) 的支持, 并能在有限资源下探索虚拟内存与分布式操作系统的先进机制;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>7.micro-Kernel</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/</link>
+      <pubDate>Sat, 13 Sep 2025 16:04:51 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/</guid>
+      <description>&lt;h2 id=&#34;on--kernel-construction&#34;&gt;On $\mu$-Kernel Construction&lt;/h2&gt;
+&lt;p&gt;传统观点是, 微内核是 &lt;em&gt;inefficient&lt;/em&gt; 和 &lt;em&gt;not sufficiently flexible&lt;/em&gt; 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency&lt;br&gt;
+以及为什么当前已有的 measurement 很难说明这一点&lt;/p&gt;
+&lt;h3 id=&#34;设计目标&#34;&gt;设计目标&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;微内核支持 modular&lt;/li&gt;
+&lt;li&gt;外部系统可以使用 micro kernel 提供的 mechanism&lt;/li&gt;
+&lt;li&gt;微内核系统更加 flexible 和 tailorable&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;明确-target&#34;&gt;明确 target&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;决定整个 $\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;系统应该能支持 protection&lt;/li&gt;
+&lt;li&gt;independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;这里的子系统指的是进程, 也就是用户态的资源分割单位&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start=&#34;4&#34;&gt;
+&lt;li&gt;integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;address-space&#34;&gt;Address Space&lt;/h3&gt;
+&lt;p&gt;从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>9.exokernel</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/</link>
+      <pubDate>Sat, 13 Sep 2025 16:04:42 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/</guid>
+      <description>&lt;h1 id=&#34;exokernel-an-operating-system-architecture-for-application-level-resource-management&#34;&gt;Exokernel: An Operating System Architecture for Application-Level Resource Management&lt;/h1&gt;
+&lt;p&gt;“Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (&lt;a href=&#34;#ZgotmplZ&#34;&gt;Engler 等, p. 251&lt;/a&gt;) (&lt;a href=&#34;#ZgotmplZ&#34;&gt;pdf&lt;/a&gt;)&lt;/p&gt;
+&lt;h2 id=&#34;motivation&#34;&gt;Motivation&lt;/h2&gt;
+&lt;p&gt;传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5.Plan9_9P</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/</link>
+      <pubDate>Sat, 13 Sep 2025 16:04:35 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/</guid>
+      <description>&lt;h2 id=&#34;plan-9-system-bell-lab&#34;&gt;Plan 9 System (Bell Lab)&lt;/h2&gt;
+&lt;h3 id=&#34;硬件设备&#34;&gt;硬件设备&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;目标环境: 便宜的小型机(办公室个人使用)+ 集中管理的大型服务器(file server, cpu server)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;分布式环境设计, 强调网络互联和资源共享&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;UTF-8&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;/proc&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;rfork&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;&lt;p&gt;硬件存储抽象&lt;br&gt;
+软件文件系统抽象&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;包括网络的分布式一致性&lt;br&gt;
+创新点&lt;/p&gt;
+&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;h3 id=&#34;设计目标&#34;&gt;设计目标&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;maintainence: 分布式的个人 pc 进行 administer 一个系统的开销太大太困难了&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;也就是通过 centralized administration 来实现集中管理&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;统一接口: 一切皆文件, 通过 9P 协议访问&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;每个进程拥有独立的命名空间, 可通过 &lt;code&gt;bind&lt;/code&gt; 和 &lt;code&gt;mount&lt;/code&gt; 重新组合&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;支持透明分布式: 远程资源与本地资源无差别&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;简洁内核, 核心任务是 9P 消息的 &lt;strong&gt;multiplex/demultiplex&lt;/strong&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>8.L4</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/</link>
+      <pubDate>Mon, 08 Sep 2025 16:30:05 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/</guid>
+      <description>&lt;h2 id=&#34;motivation-和论文目标&#34;&gt;Motivation 和论文目标&lt;/h2&gt;
+&lt;p&gt;守旧派往往认为, 第一代 $\mu$-kernel  微内核具有非常低的 performance/flexibility, 但是本文希望能测试第二代微内核的性能和灵活性, 实验手段是测试一些老的系统性能测试以及加上一些新的有针对的测试&lt;/p&gt;
+&lt;p&gt;微内核的优点之一是, 内核小巧, 部件坏的概率小&lt;/p&gt;
+&lt;p&gt;微内核只提供 mechanism 但是不提供 policy, 但是也需要上面一层安全控制的 pager, FS 等资源, 这些往往依赖于 UNIX Server 实现&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</link>
+      <pubDate>Sun, 01 Jun 2025 17:16:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章系统性地提出并定义了云计算系统中的&amp;quot;灰色故障&amp;quot;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;gray failure&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;component failures whose manifestations are fairly subtle&lt;br&gt;
+and thus defy quick and definitive detection&lt;/p&gt;
+&lt;p&gt;系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&amp;quot;失败即停&amp;quot; (fail-stop) 故障, 后者更易被监测和处理&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. Fail Stutter Fault Tolerance</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</link>
+      <pubDate>Sat, 31 May 2025 18:32:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;h3 id=&#34;背景问题缺陷&#34;&gt;背景问题缺陷&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Byzantine 模型假设组件可能出现任意错误甚至恶意行为, &lt;strong&gt;过于复杂难以实施&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但&lt;strong&gt;忽视了现代硬件中常见的&amp;quot;性能故障&amp;quot;&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;本文特点&#34;&gt;本文特点&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Fail-Stutter 模型&lt;/strong&gt;&lt;/em&gt;: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. Fail-Slow at Scale</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</link>
+      <pubDate>Tue, 27 May 2025 15:11:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇论文 &lt;em&gt;Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems&lt;/em&gt; 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上&lt;/p&gt;
+&lt;p&gt;系统性地揭示了在大规模生产系统中&amp;quot;fail-slow&amp;quot;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. Metastable Failures in Distributed Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</link>
+      <pubDate>Thu, 22 May 2025 21:38:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;metastable failures 亚稳态故障&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;a failure pattern in distributed systems&lt;/p&gt;
+&lt;p&gt;Currently, metastable failures manifest themselves as &lt;em&gt;black swan events(黑天鹅事故)&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;they are &lt;strong&gt;outliers&lt;/strong&gt;(异常事故) because nothing in the past points to their possibility&lt;/li&gt;
+&lt;li&gt;have a &lt;strong&gt;severe impact&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;much easier to explain in hindsight(事后) than to predict.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Although instances of metastable failures can &lt;strong&gt;look different at the surface&lt;/strong&gt;, deeper analysis shows that they can be understood within the &lt;strong&gt;same framework&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;By reviewing experiences from a decade of operating &lt;strong&gt;hyperscale distributed systems&lt;/strong&gt;, we identify a class of failures that can &lt;strong&gt;disrupt&lt;/strong&gt; them, even when there are &lt;strong&gt;no hardware failures, configuration errors, or software bugs&lt;/strong&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Metastable Failures in the Wild</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</link>
+      <pubDate>Thu, 22 May 2025 21:33:26 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界&lt;/p&gt;
+&lt;p&gt;In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies&lt;/p&gt;
+&lt;p&gt;In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2).&lt;/li&gt;
+&lt;li&gt;An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3).&lt;/li&gt;
+&lt;li&gt;An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4).&lt;/li&gt;
+&lt;li&gt;Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;metastability-in-the-wild&#34;&gt;Metastability in the Wild&lt;/h2&gt;
+&lt;p&gt;这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. File System</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/26/computer_system_basics/os/6.%20File%20System/</link>
+      <pubDate>Wed, 26 Mar 2025 14:56:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/26/computer_system_basics/os/6.%20File%20System/</guid>
+      <description>&lt;h2 id=&#34;文件系统抽象-file-system-abstraction&#34;&gt;文件系统抽象 File System Abstraction&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;attribute&lt;/th&gt;
+					&lt;th&gt;Hardware Reality&lt;/th&gt;
+					&lt;th&gt;OS abstraction&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;interface&lt;/td&gt;
+					&lt;td&gt;heterogeneous&lt;/td&gt;
+					&lt;td&gt;uniform&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;storage objects&lt;/td&gt;
+					&lt;td&gt;a few (disks)&lt;/td&gt;
+					&lt;td&gt;many (files)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;name structure&lt;/td&gt;
+					&lt;td&gt;simple numeric name (id)&lt;/td&gt;
+					&lt;td&gt;rich name (symbolic, hierarchical, unified)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;access speed&lt;/td&gt;
+					&lt;td&gt;slow&lt;/td&gt;
+					&lt;td&gt;fast&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;crash resilience&lt;/td&gt;
+					&lt;td&gt;unreliable&lt;/td&gt;
+					&lt;td&gt;reliable&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;硬件层到-os-的转变方式&#34;&gt;硬件层到 os 的转变方式&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Heterogeneity
+&lt;ul&gt;
+&lt;li&gt;原因: many i/o devices, each with its own idiosyncrasy&lt;/li&gt;
+&lt;li&gt;Solution: abstraction
+&lt;ul&gt;
+&lt;li&gt;build a common interface (Application 层和 File System 层之间设置统一接口 POSIX)&lt;/li&gt;
+&lt;li&gt;write device driver for each device
+&lt;ul&gt;
+&lt;li&gt;Linux src code 70% is drivers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Disk interface
+&lt;ul&gt;
+&lt;li&gt;硬件接口表现为 linear array of &lt;strong&gt;sectors (扇区)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;扇区为最小的物理存储单位, 每个扇区为512字节 (typically)&lt;/li&gt;
+&lt;li&gt;write atomically, 要么全部写入要么全部没有写入&lt;/li&gt;
+&lt;li&gt;4KB in advanced format disk&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;disk 会将逻辑 sector 映射到物理 sector
+&lt;ul&gt;
+&lt;li&gt;逻辑 sector: 由 OS 决定&lt;/li&gt;
+&lt;li&gt;物理 sector: 由 disk 决定&lt;/li&gt;
+&lt;li&gt;os 不知道 mapping&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;机械硬盘结构-disk-geometrystructure&#34;&gt;机械硬盘结构 Disk Geometry/Structure&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Platter: 磁盘盘片
+&lt;ul&gt;
+&lt;li&gt;Data is stored by inducing &lt;strong&gt;magnetic changes&lt;/strong&gt; to it&lt;/li&gt;
+&lt;li&gt;Each platter has 2 sides, each called a &lt;strong&gt;surface&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Spindle: 磁盘主轴
+&lt;ul&gt;
+&lt;li&gt;围绕 spindle 旋转&lt;/li&gt;
+&lt;li&gt;Spindle rotates the platters at a constant speed (unit RPM)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Track: 磁道
+&lt;ul&gt;
+&lt;li&gt;A circular path on a platter (&lt;strong&gt;Concentric circles of sectors&lt;/strong&gt;)&lt;/li&gt;
+&lt;li&gt;All tracks at the same distance from the spindle form a &lt;strong&gt;cylinder&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;每个 surface 包含上千个 track&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Cylinder: 柱面
+&lt;ul&gt;
+&lt;li&gt;A stack of tracks of fixed radius&lt;/li&gt;
+&lt;li&gt;Heads record and sense data along cylinders&lt;br&gt;
+(不同层的head指向同一个 xy 坐标位置)&lt;/li&gt;
+&lt;li&gt;Generally only one head active at a time&lt;/li&gt;
+&lt;li&gt;分区的最小单位&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ext2&lt;/code&gt; 文件系统分区结构体:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;struct&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;partition&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;{&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;drive&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;// 0x80 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;head&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sector&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;cylinder&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sys_type&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;//分区类型 5为扩展分区 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;end_head&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;end_sector&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u8&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;end_cylinder&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u32&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;start_sector&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;//起始扇区开始计数的第n个扇区 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;u32&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;nr_sectors&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;//分区中的扇区个数 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;磁盘分区是告诉操作系统&amp;quot;我这块磁盘在此分区可以访问的区域是A柱面到B柱面之间的块&amp;quot;,&lt;br&gt;
+这样操作系统就知道它可以在所指定的块内进行文件数据的读, 写, 查找等操作;磁盘分区即指定分区的起始与结束柱面&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;机械硬盘访问-disk-的方式&#34;&gt;机械硬盘访问 disk 的方式&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;流程&lt;/strong&gt;: Seek, Rotate, Transfer&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Seek&lt;/strong&gt;: 移动磁头到指定 track
+&lt;ul&gt;
+&lt;li&gt;花费时间: 1-10ms&lt;/li&gt;
+&lt;li&gt;是一个物理运动过程, 很难减少时间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rotate&lt;/strong&gt;: 等待 disk 旋转到读写头的位置上
+&lt;ul&gt;
+&lt;li&gt;花费时间: 取决于 rpm 转速, 一般 $(rpm/2)^{-1}$ 用来表示平均等待时间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transfer&lt;/strong&gt;: 读写数据
+&lt;ul&gt;
+&lt;li&gt;最终的 io 操作&lt;/li&gt;
+&lt;li&gt;非常快, 依赖于 rpm 和 sector density&lt;/li&gt;
+&lt;li&gt;能达到 100 MB/s 的最大传输速度&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;优化-io-性能&#34;&gt;优化 i/o 性能&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;General Strategy&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Avoid doing I/O (disk is slow)
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;方法&lt;/strong&gt;: 使用 write-back cache&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Reduce overhead (particularly seek time)
+&lt;ul&gt;
+&lt;li&gt;放置数据的位置很重要&lt;/li&gt;
+&lt;li&gt;disk 角度要用更好的 scheduler 来改变内存访问顺序&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Amortize overhead over larger requests&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Disk Scheduling&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;FIFO: 容易出现左右不断摇摆的情况, 读写头路程过大&lt;/li&gt;
+&lt;li&gt;SSTF (Shortest seek time first):
+&lt;ul&gt;
+&lt;li&gt;选取距离目前读写头最近的 track 访问&lt;/li&gt;
+&lt;li&gt;优点: 减少 seek time&lt;/li&gt;
+&lt;li&gt;缺点: 会导致 starvation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;SCAN: 电梯调度算法
+&lt;ul&gt;
+&lt;li&gt;Sweep across disk, servicing all requests passed&lt;/li&gt;
+&lt;li&gt;Like SSTF, but next seek must be in same direction&lt;/li&gt;
+&lt;li&gt;Switch directions only if no further requests&lt;/li&gt;
+&lt;li&gt;优点: 避免 starvation&lt;/li&gt;
+&lt;li&gt;缺点: 会导致某些 track 无法访问&lt;/li&gt;
+&lt;li&gt;CSCAN: only sweep in one direction&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Amortizing Overhead&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Efficiency = transfer time / (overhead + transfer time)&lt;/li&gt;
+&lt;li&gt;为了达到 50%  efficiency,&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;&lt;p&gt;固态硬盘的结构 Solid State Disk (SSD, flash memory)&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Increasing popular storage medium&lt;/li&gt;
+&lt;li&gt;remembering data by storing charge
+&lt;ul&gt;
+&lt;li&gt;Low power consumption&lt;/li&gt;
+&lt;li&gt;No mechanical seek time (better random read performance)&lt;/li&gt;
+&lt;li&gt;Better shock resistance (抗冲击性)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;limited times of overwrite possible&lt;/li&gt;
+&lt;li&gt;limited durability&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>5. 内存空间抽象 Address Space</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/os/5.%20%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E6%8A%BD%E8%B1%A1%20Address%20Space/</link>
+      <pubDate>Tue, 11 Mar 2025 14:56:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/os/5.%20%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E6%8A%BD%E8%B1%A1%20Address%20Space/</guid>
+      <description>&lt;h2 id=&#34;地址空间与抽象-address-space-and-abstract&#34;&gt;地址空间与抽象 Address Space and Abstract&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;os视角&lt;/strong&gt;: 地址空间是在 process&lt;br&gt;
+内部的用于不同进程之间对物理内存高效, 安全访问的一种抽象方式;
+&lt;ul&gt;
+&lt;li&gt;Process = one or more threads running in an address space;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;组成&lt;/strong&gt;: 包括 code, data, heap, stack&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Phisical Machine Interface&lt;/strong&gt;: 多个任务共享同一个物理内存, 比如一个 config 文件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Virtual Machine Interface&lt;/strong&gt;: 每个任务有独立的虚拟内存空间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;地址空间抽象的三条准则&#34;&gt;地址空间抽象的三条准则&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Address Space Independence:&lt;/li&gt;
+&lt;li&gt;Protection (controlled isolation):&lt;/li&gt;
+&lt;li&gt;Large Address Space:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;单进程执行缺陷&#34;&gt;单进程执行缺陷&lt;/h3&gt;
+&lt;h3 id=&#34;多个进程执行&#34;&gt;多个进程执行&lt;/h3&gt;
+&lt;h3 id=&#34;动态地址翻译-dynamic-address-translation&#34;&gt;动态地址翻译 Dynamic Address Translation&lt;/h3&gt;
+&lt;h4 id=&#34;method-1-base--bound&#34;&gt;Method 1: Base + Bound&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;机制&lt;/li&gt;
+&lt;li&gt;优点&lt;/li&gt;
+&lt;li&gt;缺点&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;method-2-segmentation&#34;&gt;Method 2: Segmentation&lt;/h4&gt;
+&lt;h4 id=&#34;method-3-paging&#34;&gt;Method 3: Paging&lt;/h4&gt;
+&lt;h2 id=&#34;页地址转换方式&#34;&gt;页地址转换方式&lt;/h2&gt;
+&lt;h2 id=&#34;页替换基础page-replacement-basics&#34;&gt;页替换基础(Page Replacement Basics)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;触发条件&lt;/strong&gt;: 当发生页错误(Page Fault)且物理页框(Page Frame)已满时, 需选择牺牲页(Victim Page)替换;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;目标&lt;/strong&gt;: 最小化页错误率(Page Fault Rate), 提升虚拟内存(Virtual Memory)性能;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;关键概念&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;局部性原理(Locality)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;时间局部性(Temporal Locality): 近期访问的页可能再次被访问;&lt;/li&gt;
+&lt;li&gt;空间局部性(Spatial Locality): 邻近地址的页可能被连续访问;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;页替换算法page-replacement-algorithms&#34;&gt;页替换算法(Page Replacement Algorithms)&lt;/h3&gt;
+&lt;h4 id=&#34;1-先进先出first-in-first-out-fifo&#34;&gt;1. 先进先出(First-In First-Out, FIFO)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;机制&lt;/strong&gt;: 淘汰最早进入内存的页;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;缺陷&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Belady异常(Belady&amp;rsquo;s Anomaly)&lt;/strong&gt;: (主要是fifo情况会导致)增加num of page in memory 可能增加 page fault;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;2-最优替换optimal-replacement-opt&#34;&gt;2. 最优替换(Optimal Replacement, OPT)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;机制&lt;/strong&gt;: 淘汰 &lt;strong&gt;未来&lt;/strong&gt; 最长时间不被访问的页(需预知未来访问序列);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;困难&lt;/strong&gt;: 很难预知未来访问模式, 仅作为理论基准;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;意义&lt;/strong&gt;: 作为理论 opt 基准(Yardstick)评估其他算法;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;3-最近最少使用least-recently-used-lru&#34;&gt;3. 最近最少使用(Least Recently Used, LRU)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;机制&lt;/strong&gt;: 淘汰最久未被访问的页, 基于最优 temporal locality, 对比 opt&lt;br&gt;
+更加展现&lt;strong&gt;过去&lt;/strong&gt;的访问模式;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;最不利于 lru 算法的访问顺序&lt;/strong&gt;: 正序访问一个大于物理内存大小的page array,&lt;br&gt;
+使得每次访问都需要替换一个页;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Implement Problem&lt;/strong&gt;:
+&lt;ol&gt;
+&lt;li&gt;记录每次调用的时候的 cpu 时间, evict 的时候找到时间最老的 page: 占用内存更大, 且 Scanning 所有优先级的时间开销很大;&lt;/li&gt;
+&lt;li&gt;使用一个 doubly-linked list, 每次访问将当前 node 放到尾部: 内存开销很大&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;4-时钟队列算法clock-queue-algorithm&#34;&gt;4. 时钟队列算法(Clock Queue Algorithm)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;MMU 存储每个 page 的访问位(Accessed/&lt;strong&gt;Referenced&lt;/strong&gt; Bit);&lt;/li&gt;
+&lt;li&gt;evict 未被访问的页(ref=0), 访问过的页 ref = 0 并跳过(防止死循环);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;二次机会(Second-Chance)&lt;/strong&gt;: 别称&lt;/li&gt;
+&lt;li&gt;evict 页处理
+&lt;ul&gt;
+&lt;li&gt;data 写回? 可能有 write-back 和 write-through 策略;
+&lt;ul&gt;
+&lt;li&gt;write-back: 仅dirty页且非swap数据页需写回, 需要额外记录 dirty-bit&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;页替换优化optimizations&#34;&gt;页替换优化(Optimizations)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;脏位管理(Dirty Bit Management)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;脏位(Dirty Bit)&lt;/strong&gt;: 标记页是否被修改, 或者说内存中的数据和磁盘中的数据是否一致;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;写回策略(Write-Back)&lt;/strong&gt;: 仅脏页需写回;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;硬件支持&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;访问位(Accessed Bit)&lt;/strong&gt;: 由内存管理单元(MMU)自动更新, 用于近似LRU;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;页表项(Page Table Entry, PTE)&lt;/strong&gt;: 包含物理页号, 有效位(Valid), 驻留位(Resident), 保护位(Protection), 脏位(Dirty), 访问位(Accessed);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;pte-优化策略&#34;&gt;pte 优化策略&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;valid&lt;/strong&gt;: mmu 可以不用保存 valid bit, 而由 os (Pager) 根据 r/w 权限来判断是否&lt;br&gt;
+valid, 即将 invalid page 标记为 non-resident, 只需要判断是否 resident 就行;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;resident&lt;/strong&gt;: mmu 可以不用保存 resident bit, 而由 os (Pager) 根据 r/w 来判断是否 resident,&lt;br&gt;
+即将 non-resident 标记为 r=0, w=0, 只需要判断是否 resident 就行;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;dirty&lt;/strong&gt;: mmu 可以不用保存 dirty bit, 而由 os (Pager) 自行记录是否 dirty&lt;br&gt;
+就可以, 即将每次写入的 page 标记为 dirty&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ref&lt;/strong&gt;: mmu 可以不用保存 ref bit, 而由 os (Pager) 自行记录是否 accessed&lt;br&gt;
+就可以, 即将每次访问的 page 标记为 accessed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;算法对比与选择&#34;&gt;算法对比与选择&lt;/h3&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;算法&lt;/th&gt;
+					&lt;th&gt;优点&lt;/th&gt;
+					&lt;th&gt;缺点&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;FIFO&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;实现简单&lt;/td&gt;
+					&lt;td&gt;Belady异常, 忽略访问模式&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;OPT&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;理论最优&lt;/td&gt;
+					&lt;td&gt;不可实现(需预知未来)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;LRU&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;近似OPT, 利用时间局部性&lt;/td&gt;
+					&lt;td&gt;实现开销大, 需硬件支持&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;时钟算法(Clock)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;低开销, 近似LRU&lt;/td&gt;
+					&lt;td&gt;可能淘汰频繁访问页(循环扫描)&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;</description>
+    </item>
+    <item>
+      <title>4. 死锁 Deadlock</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/4.%20%E6%AD%BB%E9%94%81%20Deadlock/</link>
+      <pubDate>Tue, 18 Feb 2025 23:04:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/4.%20%E6%AD%BB%E9%94%81%20Deadlock/</guid>
+      <description>&lt;h2 id=&#34;死锁简介-introduction-to-deadlock&#34;&gt;&lt;strong&gt;死锁简介 (Introduction to Deadlock)&lt;/strong&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义 (Definition)&lt;/strong&gt;: 线程因循环等待资源 (Cyclical Resource Waiting) 而无限期阻塞的状态.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;为了确保程序合理运行的必要条件&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;安全性 (Safety)&lt;/strong&gt;: 所有操作必须正确 (避免非法交错).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;活性 (Liveness)&lt;/strong&gt;: 操作必须持续进行; 死锁违反活性.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;Fix Attempts&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ol&gt;
+&lt;li&gt;Ignore: 1. 0S会自己完成的; 2. 这个方法占用cpu时间为0;&lt;/li&gt;
+&lt;li&gt;Detect and Fix:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;&lt;ol&gt;
+&lt;li&gt;Kill the deadlock threads:会导致一定!的 invariant条件破裂&lt;/li&gt;
+&lt;li&gt;Rollback actions and then try again:某些指令如 output 并不能 roll back&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;&lt;ol start=&#34;3&#34;&gt;
+&lt;li&gt;Prevent: 得知道有哪些造成 deadlock 的必要条件&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;aside class=&#34;note-callout callout-concept&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;&lt;strong&gt;等待图 (Wait-for Graph)&lt;/strong&gt;:&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;顶点 (Vertices)&lt;/strong&gt;: 线程和资源.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;边 (Edges)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;线程 → 资源 (线程等待资源).&lt;/li&gt;
+&lt;li&gt;资源 → 线程 (资源被线程持有).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;循环检测 (Cycle Detection)&lt;/strong&gt;: 图中存在循环即表明死锁.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;hr&gt;
+&lt;h2 id=&#34;死锁的构成要素-components-of-deadlock&#34;&gt;&lt;strong&gt;死锁的构成要素 (Components of Deadlock)&lt;/strong&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;有限资源 (Limited Resources)&lt;/strong&gt;: 线程所需的实体 (如锁 Locks, CPU, Memory).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不可剥夺 (No Preemption)&lt;/strong&gt;: 不能强制线程放弃资源. &lt;strong&gt;Preemption&lt;/strong&gt;: no&lt;br&gt;
+indefinite waiting, 系统不能强制从资源占有者处释放资源&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;获取且等待 (Hold and Wait)&lt;/strong&gt;: 线程持有资源同时等待其他资源.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;循环等待 (Circular Wait)&lt;/strong&gt;: 线程A等待线程B, 线程B等待线程C, 线程C等待线程A.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;Fix Attempts&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ol&gt;
+&lt;li&gt;Limited Resources: increase the number of resources&lt;/li&gt;
+&lt;li&gt;No Preemption: Enable preemption,&lt;/li&gt;
+&lt;li&gt;Hold and Wait: 1. Move the resources acquisition to the first step; 2.&lt;br&gt;
+Acquire all the resources atomically, if not, release all its resources and retry&lt;/li&gt;
+&lt;/ol&gt;
+&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;仍然会导致问题:&lt;br&gt;&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;p&gt;如果对于中间用户左右资源被左右用户轮流占用,则中间用户本身也无法获取资源.&lt;br&gt;
+解决方案: 定义一个 &lt;strong&gt;Global Ordering&lt;/strong&gt; 来规定资源的获取顺序.&lt;/p&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;/div&gt;
+  &lt;/aside&gt;</description>
+    </item>
+    <item>
+      <title>3. 信号量 Semaphore</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/3.%20%E4%BF%A1%E5%8F%B7%E9%87%8F%20Semaphore/</link>
+      <pubDate>Tue, 18 Feb 2025 23:04:25 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/3.%20%E4%BF%A1%E5%8F%B7%E9%87%8F%20Semaphore/</guid>
+      <description>&lt;h2 id=&#34;信号量基础-semaphore-basics&#34;&gt;&lt;strong&gt;信号量基础 (Semaphore Basics)&lt;/strong&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义 (Definition)&lt;/strong&gt;: 一种抽象的整数计数器 (Integer Counter), 用于控制多线程对共享资源的访问.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;核心操作 (Core Operations)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;down()&lt;/code&gt; &lt;strong&gt;(或 P()/wait())&lt;/strong&gt;: 原子性地减少计数器值; 若值为0则阻塞线程.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;up()&lt;/code&gt; &lt;strong&gt;(或 V()/signal())&lt;/strong&gt;: 原子性地增加计数器值; 唤醒等待的线程.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;类型 (Types)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;二进制信号量 (Binary Semaphore)&lt;/strong&gt;: 值仅0或1, 初始化为 1 的情况下等效于锁 (Lock).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;计数信号量 (Counting Semaphore)&lt;/strong&gt;: 值可为任意非负整数, 表示资源的可用数量.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;信号量的应用场景-applications-of-semaphores&#34;&gt;&lt;strong&gt;信号量的应用场景 (Applications of Semaphores)&lt;/strong&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;互斥 (Mutual Exclusion)&lt;/strong&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;semaphore&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;down&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;// 临界区 (Critical Section)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;up&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;顺序约束 (Ordering Constraints)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;例如确保线程A先执行任务再启动线程B, 功能类似cv:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;semaphore&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;// 线程A
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;taskA&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;up&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;// 线程B
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;down&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;taskB&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>2. 线程调度的实现</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/09/computer_system_basics/os/2.%20%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9A%84%E5%AE%9E%E7%8E%B0/</link>
+      <pubDate>Sun, 09 Feb 2025 16:18:53 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/09/computer_system_basics/os/2.%20%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9A%84%E5%AE%9E%E7%8E%B0/</guid>
+      <description>&lt;h2 id=&#34;resource-acquisition-is-initialization-raii&#34;&gt;Resource Acquisition Is Initialization (RAII)&lt;/h2&gt;
+&lt;h3 id=&#34;resource-资源&#34;&gt;Resource 资源&lt;/h3&gt;
+&lt;p&gt;定义: 持有价值昂贵的，可以被获取和释放的对象为资源，常见的有 Memory, Mutex, File&lt;/p&gt;
+&lt;h4 id=&#34;lifetime-生命周期&#34;&gt;Lifetime 生命周期&lt;/h4&gt;
+&lt;p&gt;一个变量通过调用构造函数来实现 introduction 和 initialization&lt;br&gt;
+在退出 {} 的时候，系统会按照与定义相反的方向进行析构函数&lt;/p&gt;
+&lt;h3 id=&#34;raii&#34;&gt;RAII&lt;/h3&gt;
+&lt;p&gt;定义: 利用变量的生命周期来实现资源的构造和析构管理&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. 多线程同步机制</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/01/computer_system_basics/os/1.%20%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6/</link>
+      <pubDate>Sat, 01 Feb 2025 15:29:56 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/01/computer_system_basics/os/1.%20%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6/</guid>
+      <description>&lt;h2 id=&#34;os-抽象机制&#34;&gt;OS 抽象机制&lt;/h2&gt;
+&lt;p&gt;OS 是一种对硬件功能映射到软件层的抽象机制&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;cpu -&amp;gt; process/thread&lt;/li&gt;
+&lt;li&gt;ram -&amp;gt; address space&lt;/li&gt;
+&lt;li&gt;disk -&amp;gt; files&lt;br&gt;
+&lt;img alt=&#34;os_abstraction.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/os_abstraction.png&#34;&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;进程属性&#34;&gt;进程属性&lt;/h3&gt;
+&lt;p&gt;进程 process 是一个在执行中的程序, program 是一个静态 static 的实体，有能执行的潜能&lt;br&gt;
+每个线程拥有所有程序运行所需要的状态和属性&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;address space (memory)
+&lt;ul&gt;
+&lt;li&gt;code (text)&lt;/li&gt;
+&lt;li&gt;data (global -&amp;gt; heap)&lt;/li&gt;
+&lt;li&gt;stack (运行状态)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;PC 表示程序运行进度&lt;/li&gt;
+&lt;li&gt;通用reg&lt;/li&gt;
+&lt;li&gt;通用 OS 资源如网络连接等&lt;br&gt;
+进程之间互相 isolate 即不可访问其他线程&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;线程属性&#34;&gt;线程属性&lt;/h3&gt;
+&lt;p&gt;线程表示的是一系列执行流 execution stream&lt;br&gt;
+定义了 PC, SP, register, 没有定义单独的 address space, general process attributes (PID, open files&amp;hellip;)&lt;br&gt;
+每个线程只能归属于一个 process, 一个进程可以有多个线程&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

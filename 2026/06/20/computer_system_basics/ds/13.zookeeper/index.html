@@ -1,173 +1,277 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>ZooKeeper: 不发钥匙, 改立公告板的协调服务 | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="📝 术语别名       handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral &#x2F; sequentia">
-<meta property="og:type" content="article">
-<meta property="og:title" content="ZooKeeper: 不发钥匙, 改立公告板的协调服务">
-<meta property="og:url" content="http://example.com/2026/06/20/computer_system_basics/ds/13.zookeeper/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="📝 术语别名       handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral &#x2F; sequentia">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2026-06-20T06:30:00.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.080Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="distributed_sys">
-<meta property="article:tag" content="Consensus">
-<meta property="article:tag" content="kubernetes">
-<meta property="article:tag" content="ZooKeeper">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2026/06/20/computer_system_basics/ds/13.zookeeper/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'ZooKeeper: 不发钥匙, 改立公告板的协调服务',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>ZooKeeper: 不发钥匙, 改立公告板的协调服务 | Yuchen You</title>
+<meta name="keywords" content="distributed_sys, kubernetes, Consensus, ZooKeeper">
+<meta name="description" content="
+    术语别名
     
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄;
+znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version;
+ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木;
+Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个;
+A-linearizability: ZooKeeper 自己定义的一致性, 写线性 &#43; 同一 client 的请求按发送序进入全局顺序 (per-client FIFO);
+wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline);
+control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发);
+
+  定位: 三家放一起, 真正的分水岭在哪
+这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&quot;, 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 &#43; quorum commit 来护住自己那点 metadata;">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="ZooKeeper: 不发钥匙, 改立公告板的协调服务">
+  <meta property="og:description" content="术语别名 handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木; Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个; A-linearizability: ZooKeeper 自己定义的一致性, 写线性 &#43; 同一 client 的请求按发送序进入全局顺序 (per-client FIFO); wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline); control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发); 定位: 三家放一起, 真正的分水岭在哪 这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&#34;它们内部共识协议不一样啊, Paxos / Zab / Raft&#34;, 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 &#43; quorum commit 来护住自己那点 metadata;">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-06-20T14:30:00+08:00">
+    <meta property="article:modified_time" content="2026-06-20T14:30:00+08:00">
+    <meta property="article:tag" content="Distributed_sys">
+    <meta property="article:tag" content="Kubernetes">
+    <meta property="article:tag" content="Consensus">
+    <meta property="article:tag" content="ZooKeeper">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZooKeeper: 不发钥匙, 改立公告板的协调服务">
+  <meta name="twitter:description" content="术语别名 handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木; Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个; A-linearizability: ZooKeeper 自己定义的一致性, 写线性 &#43; 同一 client 的请求按发送序进入全局顺序 (per-client FIFO); wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline); control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发); 定位: 三家放一起, 真正的分水岭在哪 这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&#34;它们内部共识协议不一样啊, Paxos / Zab / Raft&#34;, 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 &#43; quorum commit 来护住自己那点 metadata;">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "ZooKeeper: 不发钥匙, 改立公告板的协调服务",
+      "item": "https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ZooKeeper: 不发钥匙, 改立公告板的协调服务",
+  "name": "ZooKeeper: 不发钥匙, 改立公告板的协调服务",
+  "description": " 术语别名 handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木; Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个; A-linearizability: ZooKeeper 自己定义的一致性, 写线性 + 同一 client 的请求按发送序进入全局顺序 (per-client FIFO); wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline); control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发); 定位: 三家放一起, 真正的分水岭在哪 这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想\u0026quot;它们内部共识协议不一样啊, Paxos / Zab / Raft\u0026quot;, 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;\n",
+  "keywords": [
+    "distributed_sys", "kubernetes", "Consensus", "ZooKeeper"
+  ],
+  "articleBody": " 术语别名 handle: Chubby 里 client open 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄; znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version; ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木; Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个; A-linearizability: ZooKeeper 自己定义的一致性, 写线性 + 同一 client 的请求按发送序进入全局顺序 (per-client FIFO); wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline); control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发); 定位: 三家放一起, 真正的分水岭在哪 这篇接着 11.chubby 和 12.etcd 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想\"它们内部共识协议不一样啊, Paxos / Zab / Raft\", 但这恰恰不是最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;\n真正把它们区分开的, 是对外暴露的协调抽象:\n系统 内部共识 对外抽象 心智 Chubby Paxos / Multi-Paxos file + handle + lock coordination as ownership ZooKeeper Zab znode + version + watch + ephemeral/sequential coordination as ordered state etcd Raft MVCC KV + revision + watch + lease + txn/CAS coordination as revisioned KV state 一句话先甩在这: Chubby 给你一把钥匙, 谁攥着钥匙谁有权开门; ZooKeeper 给你一块强一致的公告板, 板上的状态按顺序变, 大家看公告行事; 这篇就是把\"为什么是钥匙 vs 公告板\"这件事拆开讲清楚;\nChubby 的 handle 到底是什么 ZooKeeper 论文专门说自己不用 Chubby 那套 handle-based method, 所以得先搞懂 handle 是个啥; 一个常见误解是把 handle 当成 session, 其实不是, handle 是 session 内部的一个对象级引用:\nsession ├── handle1 → /foo ├── handle2 → /bar └── handle3 → /service/master 分工是这样的:\nsession 管\"你还活着吗\": lease 有没有过期, failure detection, client 整体是否在线; handle 管\"你正在操作哪个对象, 你对它有啥状态\": 打开的是哪个 path, open mode, 是否持锁, 缓存状态, stale-handle 检测的 metadata; 所以 handle 最准的一句描述是: 一个 client 打开某个 Chubby path 后拿到的, 绑定 session 的远程对象引用;\nhandle 跟 Unix file descriptor 像不像 很像, 但 handle 是 fd 的分布式增强版; 调用形态几乎一模一样:\nopen(path) → fd / handle read / write(fd / handle) close(fd / handle) 区别全在\"分布式\"那几个字上:\n维度 Unix fd Chubby handle 所在环境 单机 OS kernel 分布式服务 绑定什么 进程 client session / lease distributed lease 无 有 stale client 保护 无 有 master epoch / generation 无 可能有 直接表达分布式锁状态 fd 本身不表达 (flock/fcntl 是额外机制) handle 可绑定 lock state 所以更准的类比是: Chubby handle ≈ distributed file descriptor + lease/session 绑定 + 一致性 metadata;\nZooKeeper 为什么不要 handle Chubby 的 API 心智是 object/handle 为中心: 先 open 一个对象拿 handle, 之后所有操作都通过 handle 走;\nChubby: open(path) → handle → lock(handle) → read/write(handle) ZooKeeper 偏不让你先 open 再操作, 而是每次请求都直接把要操作的 path 报出来:\nZooKeeper: create(path) / delete(path) / setData(path) getData(path) / exists(path, watch=true) 这就导致状态挂的地方完全不同:\n状态挂在哪 应用关心什么 Chubby handle / session / object 谁持有某对象的 ownership? 谁拿到了 lock? 这个 handle 还有效吗? ZooKeeper znode tree / version / watch / 全局顺序 这个 znode 在不在? version 多少? watch 触发没? 这些写的全局顺序是啥? Chubby 是 object-centric, ZooKeeper 是 path / order-centric;\n连 path 的含义都不一样 两边表面都长得像文件系统路径, 但语义重心是反的:\nChubby path 指向 cell 里一个 file / directory / lock object, 比如 /bigtable/master; 应用把它解读成\"某个外部资源或角色的 ownership 位置\", 拿到手第一件事是 open 完 lock; 所以它表示我要打开/加锁/读写的远程对象; ZooKeeper path 指向 znode tree 上的一个状态节点, 比如 /config/serviceA/ready, /election/candidate-00000001; 应用直接对它 create/setData/watch; 所以它表示控制面状态树上的一个状态事实; 收口: Chubby path = object to open/lock, ZooKeeper path = state node to create/watch/version;\n两种用法 pattern: 抢钥匙 vs 看公告 两家都能干 leader election / service discovery / config 管理, 但 pattern 是两条路:\nChubby: acquire lock → become owner → operate resource; 它回答的是\"谁有权做事? 谁是唯一 owner?\"; ZooKeeper: write state → watch/read state → infer what to do; 它回答的是\"系统状态现在是啥? 推进到哪个 phase 了? 某配置 ready 没? 某成员还在不在?\"; 拿 leader election 当标尺最清楚:\nChubby 风格: open(\"/leader\") → handle → lock(handle) 谁拿到 lock, 谁是 leader # 一把锁定输赢 ZooKeeper 风格: create /election/candidate-0000000X ephemeral sequential # 各自建带序号的临时节点 编号最小者是 leader, 其余人 watch 排在自己前面那个 Chubby 靠 lock ownership, ZooKeeper 靠 znode state + sequence order; 这跟 11.chubby 里讲的\"Chubby 大方直接发锁, ZK 抠门只给积木\"是同一件事的两个侧面;\n先别急着比, 它们到底是不是一类东西 是, 三家都是 control-plane metadata / coordination system, 干的活就那几样: leader election, distributed lock, membership, service discovery metadata, configuration state, 小块 metadata 存储;\n但有个常见误会要先掐掉: Envoy 不是同类; Envoy 是 data-plane proxy, 干的是 HTTP/gRPC routing, load balancing, retry, circuit breaking, mTLS 这些真流量上的活; 两者的关系是上下游, 不是替代:\nZooKeeper / etcd / Consul → 存控制面状态 (谁是 leader, 谁还活着, 配置版本几号) Control Plane → 把状态生成路由/服务发现配置 Envoy → 照着配置转发真实流量 内部其实都长一个样: leader-based RSM 把对外抽象的壳剥掉, 三家内部都是 leader-based 的复制状态机; 以 ZooKeeper 的 Zab 为例走一遍:\nclient write → (follower 收到就转发给 leader) → leader 分配 zxid → leader 向 followers 发 proposal → followers 持久化 + ACK → leader 收到 quorum ACK → commit → leader 发 COMMIT → replicas 按 zxid 顺序 apply 所以 ZooKeeper 内部照样有 leader, replicated log (proposal sequence), quorum commit, state machine apply, 只是对外暴露的不是 raw log, 而是这条 log 顺序投影出来的 znode tree;\n这里要顺手拆一个误会: 别以为\"ZooKeeper 有 log, Chubby 没 log, master 直接 apply\"; Chubby 内部必须也有 replicated Paxos log, 否则 master 本地写完就挂, 新 master 不知道这笔写发生过, 一致性当场崩盘; Chubby 内部状态 (file contents, directory metadata, lock ownership, session state, handle metadata, ACL) 全靠 Paxos log 护着; 真正的区别不是有没有 log, 而是:\nZooKeeper: log / order 是对外编程模型的地基, 直接摆给你看; Chubby: log / order 更像内部实现细节, 对外只露 handle / lock / ownership; 比 Chubby 和 ZooKeeper, 别盯着内部共识, 盯对外抽象;\nwait-free + per-client FIFO: A-linearizability 的命根 ZooKeeper 标榜 wait-free, 意思是一个 client 可以同时挂多个 in-flight 请求, 不必等上一个回包再发下一个, 这样能 pipeline, 把吞吐拉上去; 比如要刷一组配置:\ndelete /ready set /cfg/1 set /cfg/2 ... set /cfg/5000 create /ready # 这些请求一股脑异步发出去, 不逐个等 但你一旦允许 pipeline, 就得保证同一个 client 的请求不乱序, 否则 create /ready 可能比 set /cfg/5000 先生效, 灾难; 所以 ZK 给了一条硬保证:\nper-client FIFO ordering: 同一个 session 发出的请求, 虽然异步 pipeline, 进入全局顺序时仍按发送序排列;\n写本身线性一致 + 这条 per-client FIFO, 合起来就是 ZooKeeper 的 A-linearizability; (读那一侧能走任意 follower, 只保 sequential consistency 的事, 在 11.chubby 的\"动刀点 3\"里讲过, 这里不重复)\nready pattern: 它解决什么, 又埋了什么坑 配置更新往往不是一个 key, 而是一坨 metadata 要原子发布:\n/config/a /config/b /config/c /config/ready 直接挨个 set /config/a|b|c, reader 可能读到半新半旧的配置; ZooKeeper 的经典解法是立一个 commit marker:\ndelete /config/ready # 开工: 先把 ready 撤了 set /config/a set /config/b set /config/c create /config/ready # 收工: 配置齐了才重新挂 ready 应用约定: ready 不在 = 配置不可用/正在更新; ready 在 = 配置完整可用; 靠 per-client FIFO + 全局写顺序, reader 一旦看到 ready, 就能推断它前面那串 config 写都已经按序落地了;\n但 ready 不是锁, 多 writer 一上就漏 这是个真实漏洞, 得讲清楚: Zab 只保证单个写进全局顺序, 不会把你这几步自动打包成一个不可插入的大事务; 两个 writer 同时跑这套 recipe, 操作会交错:\nA delete ready B delete ready A set a A set b A create ready # ← A 这里 create 了 ready B set a B set b B create ready A create ready 之后, reader 看到 ready 就以为配置齐了, 可 B 还在写; ready 只是个 commit marker, 既不是锁也不是事务; 要堵这个坑, 得在它之上再叠一层:\nsingle writer / leader election / writer lock (谁能写); epoch / fencing token / version check (CAS) (写出来的东西怎么互斥); 更稳的做法是 versioned config, 写新版本 + 最后 CAS 切指针:\n/config/versions/41/... /config/versions/42/... /config/current = 42 # writer 先把 42 整版写完, 再 CAS 把 current 从 41 翻到 42 reader 要么读到旧版要么读到新版, 永远读不到混合版本;\nZooKeeper 只管 substrate 对不对, 不管你业务语义对不对 顺着上面那个坑往上抽象一层: ZooKeeper 保证的是 coordination substrate correctness, 它不懂你的 application semantic correctness;\n它会替你保证的:\npath 操作是否合法, version check 过没, ACL 准不准; write 是否进了全局 zxid 顺序; ephemeral node 是否随 session 失效而删; watch event 是否按规则触发; 它压根不知道的:\n/config/ready 表示\"配置完整\"这件事; 谁是业务上合法的 leader; reader 该不该等 ready; 当前状态在业务上算不算可用; ZooKeeper guarantees ordering, not meaning; 业务语义得由你的应用协议, 搭在它的 ordering / version / watch / session 之上自己建;\n两种原子性: log ordering vs mutex critical section 退一步看个更普适的取舍: 用 log 顺序做原子, 和用传统 mutex 临界区做原子, 不是一回事:\nmutex / lock 原子性 log ordering / ready marker 原子性 关注 谁能进 critical section? 谁是唯一 updater? 状态变化以啥顺序可见? reader 啥时候能认状态已 commit? 适合 leader election, 单 owner job, 外部资源/shard ownership config publish, membership change, barrier, workflow phase 推进 强项 心智简单, 直接表达 ownership, 适合护外部资源 适合表达状态机推进, watch/notification, 让 reader 认 committed state 软肋 只保证\"别人进不来\", 不保证进去那位中途 crash 后状态完整, 不自动解决 partial update 唯一 writer 不自动保证, ready/epoch/version/CAS 得自己设计, pattern 写错就出语义漏洞 所以最实用的不是二选一, 而是两层叠着用: lock / election 负责\"谁能写\", log ordering / ready / version 负责\"写出来的状态啥时候可见\"; 这也正好解释了上一节那个多-writer 坑的修法 —— ready 这层 ordering 原子性, 底下得垫一层 lock/election 的 ownership 原子性;\n顺带把另一个直觉修一下: 不能简单说\"Chubby 的锁只护外部资源, ZooKeeper 的 log 只护内部 metadata\"; 两家内部 metadata 都各自靠自己的共识护着 (Chubby 用 Paxos 护 file/lock/session, ZK 用 Zab 护 znode tree); Chubby 那把 lock 不是给 Chubby master 写内部 metadata 用的, 而是给外部 client/application 当协调原语用的; 更准的说法只是: Chubby 更自然地表达 ownership, ZooKeeper 更自然地表达 shared state transition;\n两层 leader 别看串了 既然 Chubby 内部已经有 master, 为啥还要 lock? 因为这是两层不同的 leader:\nChubby internal master: 5 个 replica 用 Paxos 选出来的, 负责处理 client 请求, 给内部操作排序, 护 Chubby metadata; application leader: 比如 Bigtable 那几台 server, 通过抢 Chubby 的 /bigtable/master 这把 lock 来选自己的 master; Chubby lock 是给外部应用用的, 不是 Chubby 内部为了写自己 metadata 而用的; 外部系统的 data plane 还能自带任意架构 (single master / per-shard leader / primary-backup / leaderless quorum), Chubby 只帮它定\"谁是 master, 谁拥有 shard-17\", 真正的数据更新协议是外部系统自己的事;\n三家心智模型总结 把这条线浓缩成一张图:\n内部 —— 三家都是 leader-based replicated state machine: Chubby = Paxos / Multi-Paxos, ZooKeeper = Zab, etcd = Raft; 都要全局顺序 + quorum commit 护 metadata, 这层不是它们的分水岭; 对外 —— Chubby = file + handle + lock, 心智是 coordination as ownership; ZooKeeper = znode + version + watch + ephemeral/sequential, 心智是 coordination as ordered state transition; etcd = MVCC KV + revision + watch + lease + txn/CAS, 心智是 coordination as revisioned KV state transition; ZooKeeper 不直接暴露 raw transition log, 而是暴露 log 顺序投影出来的 znode 状态树; wait-free 允许 pipeline, 靠 per-client FIFO 兜住乱序, 合成 A-linearizability; ready pattern 是 commit marker 不是锁/事务, 多 writer 必须再叠 lock/election + epoch/version/CAS, 或干脆走 versioned config + CAS 切指针; ZooKeeper 只保 substrate correctness (ordering), 业务 meaning 得应用自己建; 实战里 lock 管\"谁能写\", ordering 管\"何时可见\", 两层叠着用; 最短一句: Chubby 是 ownership-first, ZooKeeper 是 ordered-state-first, etcd 是 revisioned-KV-state-first; 内部同源, 对外分流; ",
+  "wordCount" : "3837",
+  "inLanguage": "en",
+  "datePublished": "2026-06-20T14:30:00+08:00",
+  "dateModified": "2026-06-20T14:30:00+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">ZooKeeper: 不发钥匙, 改立公告板的协调服务</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-20T06:30:00.000Z" title="Created 2026-06-20 14:30:00">2026-06-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.080Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/notes/">notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="ZooKeeper: 不发钥匙, 改立公告板的协调服务"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="obsidian-callout callout-术语别名" style="border-left: 4px solid #448aff; background: #448aff11; border-radius: 4px; padding: 0; margin: 1em 0;">
-  <div style="padding: 8px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-    <span>📝</span> <span>术语别名</span>
-  </div>
-  <div style="padding: 4px 16px 12px 16px;"><ul>
+    <h1 class="post-title entry-hint-parent">
+      ZooKeeper: 不发钥匙, 改立公告板的协调服务
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-06-20T14:30:00+08:00'>2026-06-20</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#%e5%ae%9a%e4%bd%8d-%e4%b8%89%e5%ae%b6%e6%94%be%e4%b8%80%e8%b5%b7-%e7%9c%9f%e6%ad%a3%e7%9a%84%e5%88%86%e6%b0%b4%e5%b2%ad%e5%9c%a8%e5%93%aa" aria-label="定位: 三家放一起, 真正的分水岭在哪">定位: 三家放一起, 真正的分水岭在哪</a></li>
+            <li>
+                <a href="#chubby-%e7%9a%84-handle-%e5%88%b0%e5%ba%95%e6%98%af%e4%bb%80%e4%b9%88" aria-label="Chubby 的 handle 到底是什么">Chubby 的 handle 到底是什么</a><ul>
+                    
+            <li>
+                <a href="#handle-%e8%b7%9f-unix-file-descriptor-%e5%83%8f%e4%b8%8d%e5%83%8f" aria-label="handle 跟 Unix file descriptor 像不像">handle 跟 Unix file descriptor 像不像</a></li></ul>
+            </li>
+            <li>
+                <a href="#zookeeper-%e4%b8%ba%e4%bb%80%e4%b9%88%e4%b8%8d%e8%a6%81-handle" aria-label="ZooKeeper 为什么不要 handle">ZooKeeper 为什么不要 handle</a><ul>
+                    
+            <li>
+                <a href="#%e8%bf%9e-path-%e7%9a%84%e5%90%ab%e4%b9%89%e9%83%bd%e4%b8%8d%e4%b8%80%e6%a0%b7" aria-label="连 path 的含义都不一样">连 path 的含义都不一样</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e4%b8%a4%e7%a7%8d%e7%94%a8%e6%b3%95-pattern-%e6%8a%a2%e9%92%a5%e5%8c%99-vs-%e7%9c%8b%e5%85%ac%e5%91%8a" aria-label="两种用法 pattern: 抢钥匙 vs 看公告">两种用法 pattern: 抢钥匙 vs 看公告</a></li>
+            <li>
+                <a href="#%e5%85%88%e5%88%ab%e6%80%a5%e7%9d%80%e6%af%94-%e5%ae%83%e4%bb%ac%e5%88%b0%e5%ba%95%e6%98%af%e4%b8%8d%e6%98%af%e4%b8%80%e7%b1%bb%e4%b8%9c%e8%a5%bf" aria-label="先别急着比, 它们到底是不是一类东西">先别急着比, 它们到底是不是一类东西</a></li>
+            <li>
+                <a href="#%e5%86%85%e9%83%a8%e5%85%b6%e5%ae%9e%e9%83%bd%e9%95%bf%e4%b8%80%e4%b8%aa%e6%a0%b7-leader-based-rsm" aria-label="内部其实都长一个样: leader-based RSM">内部其实都长一个样: leader-based RSM</a></li>
+            <li>
+                <a href="#wait-free--per-client-fifo-a-linearizability-%e7%9a%84%e5%91%bd%e6%a0%b9" aria-label="wait-free &#43; per-client FIFO: A-linearizability 的命根">wait-free + per-client FIFO: A-linearizability 的命根</a></li>
+            <li>
+                <a href="#ready-pattern-%e5%ae%83%e8%a7%a3%e5%86%b3%e4%bb%80%e4%b9%88-%e5%8f%88%e5%9f%8b%e4%ba%86%e4%bb%80%e4%b9%88%e5%9d%91" aria-label="ready pattern: 它解决什么, 又埋了什么坑">ready pattern: 它解决什么, 又埋了什么坑</a><ul>
+                    
+            <li>
+                <a href="#%e4%bd%86-ready-%e4%b8%8d%e6%98%af%e9%94%81-%e5%a4%9a-writer-%e4%b8%80%e4%b8%8a%e5%b0%b1%e6%bc%8f" aria-label="但 ready 不是锁, 多 writer 一上就漏">但 ready 不是锁, 多 writer 一上就漏</a></li></ul>
+            </li>
+            <li>
+                <a href="#zookeeper-%e5%8f%aa%e7%ae%a1-substrate-%e5%af%b9%e4%b8%8d%e5%af%b9-%e4%b8%8d%e7%ae%a1%e4%bd%a0%e4%b8%9a%e5%8a%a1%e8%af%ad%e4%b9%89%e5%af%b9%e4%b8%8d%e5%af%b9" aria-label="ZooKeeper 只管 substrate 对不对, 不管你业务语义对不对">ZooKeeper 只管 substrate 对不对, 不管你业务语义对不对</a></li>
+            <li>
+                <a href="#%e4%b8%a4%e7%a7%8d%e5%8e%9f%e5%ad%90%e6%80%a7-log-ordering-vs-mutex-critical-section" aria-label="两种原子性: log ordering vs mutex critical section">两种原子性: log ordering vs mutex critical section</a><ul>
+                    
+            <li>
+                <a href="#%e4%b8%a4%e5%b1%82-leader-%e5%88%ab%e7%9c%8b%e4%b8%b2%e4%ba%86" aria-label="两层 leader 别看串了">两层 leader 别看串了</a>
+            </li>
+        </ul>
+        </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><aside class="note-callout callout-note">
+    <div class="callout-title">术语别名</div>
+    <div class="callout-body"><ul>
 <li>handle: Chubby 里 client <code>open</code> 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄;</li>
 <li>znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version;</li>
 <li>ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木;</li>
@@ -176,180 +280,216 @@
 <li>wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline);</li>
 <li>control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发);</li>
 </ul></div>
-</div>
-<h2 id="定位-三家放一起-真正的分水岭在哪">定位: 三家放一起, 真正的分水岭在哪</h2>
-<p>这篇接着 <a href="#">11.chubby</a> 和 <a href="#">12.etcd</a> 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&quot;, 但这恰恰<strong>不是</strong>最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;</p>
+  </aside><h2 id="定位-三家放一起-真正的分水岭在哪">定位: 三家放一起, 真正的分水岭在哪<a hidden class="anchor" aria-hidden="true" href="#定位-三家放一起-真正的分水岭在哪">#</a></h2>
+<p>这篇接着 <a href="/2026/06/10/computer_system_basics/ds/11.chubby/">11.chubby</a> 和 <a href="/2026/06/09/computer_system_basics/ds/12.etcd/">12.etcd</a> 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&quot;, 但这恰恰<strong>不是</strong>最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;</p>
 <p>真正把它们区分开的, 是<strong>对外暴露的协调抽象</strong>:</p>
 <table>
-<thead>
-<tr>
-<th>系统</th>
-<th>内部共识</th>
-<th>对外抽象</th>
-<th>心智</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chubby</td>
-<td>Paxos / Multi-Paxos</td>
-<td>file + handle + lock</td>
-<td>coordination as <strong>ownership</strong></td>
-</tr>
-<tr>
-<td>ZooKeeper</td>
-<td>Zab</td>
-<td>znode + version + watch + ephemeral/sequential</td>
-<td>coordination as <strong>ordered state</strong></td>
-</tr>
-<tr>
-<td>etcd</td>
-<td>Raft</td>
-<td>MVCC KV + revision + watch + lease + txn/CAS</td>
-<td>coordination as <strong>revisioned KV state</strong></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>系统</th>
+					<th>内部共识</th>
+					<th>对外抽象</th>
+					<th>心智</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Chubby</td>
+					<td>Paxos / Multi-Paxos</td>
+					<td>file + handle + lock</td>
+					<td>coordination as <strong>ownership</strong></td>
+			</tr>
+			<tr>
+					<td>ZooKeeper</td>
+					<td>Zab</td>
+					<td>znode + version + watch + ephemeral/sequential</td>
+					<td>coordination as <strong>ordered state</strong></td>
+			</tr>
+			<tr>
+					<td>etcd</td>
+					<td>Raft</td>
+					<td>MVCC KV + revision + watch + lease + txn/CAS</td>
+					<td>coordination as <strong>revisioned KV state</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>一句话先甩在这: <strong>Chubby 给你一把钥匙, 谁攥着钥匙谁有权开门; ZooKeeper 给你一块强一致的公告板, 板上的状态按顺序变, 大家看公告行事;</strong> 这篇就是把&quot;为什么是钥匙 vs 公告板&quot;这件事拆开讲清楚;</p>
-<h2 id="chubby-的-handle-到底是什么">Chubby 的 handle 到底是什么</h2>
+<h2 id="chubby-的-handle-到底是什么">Chubby 的 handle 到底是什么<a hidden class="anchor" aria-hidden="true" href="#chubby-的-handle-到底是什么">#</a></h2>
 <p>ZooKeeper 论文专门说自己<strong>不用</strong> Chubby 那套 handle-based method, 所以得先搞懂 handle 是个啥; 一个常见误解是把 handle 当成 session, 其实不是, handle 是 session 内部的一个对象级引用:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">session</span><br><span class="line"> ├── handle1 → /foo</span><br><span class="line"> ├── handle2 → /bar</span><br><span class="line"> └── handle3 → /service/master</span><br></pre></td></tr></table></figure>
-<p>分工是这样的:</p>
+<pre tabindex="0"><code>session
+ ├── handle1 → /foo
+ ├── handle2 → /bar
+ └── handle3 → /service/master
+</code></pre><p>分工是这样的:</p>
 <ul>
 <li><strong>session 管&quot;你还活着吗&quot;</strong>: lease 有没有过期, failure detection, client 整体是否在线;</li>
 <li><strong>handle 管&quot;你正在操作哪个对象, 你对它有啥状态&quot;</strong>: 打开的是哪个 path, open mode, 是否持锁, 缓存状态, stale-handle 检测的 metadata;</li>
 </ul>
 <p>所以 handle 最准的一句描述是: <strong>一个 client 打开某个 Chubby path 后拿到的, 绑定 session 的远程对象引用</strong>;</p>
-<h3 id="handle-跟-unix-file-descriptor-像不像">handle 跟 Unix file descriptor 像不像</h3>
+<h3 id="handle-跟-unix-file-descriptor-像不像">handle 跟 Unix file descriptor 像不像<a hidden class="anchor" aria-hidden="true" href="#handle-跟-unix-file-descriptor-像不像">#</a></h3>
 <p>很像, 但 handle 是 fd 的分布式增强版; 调用形态几乎一模一样:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">open(path) → fd / handle</span><br><span class="line">read / write(fd / handle)</span><br><span class="line">close(fd / handle)</span><br></pre></td></tr></table></figure>
-<p>区别全在&quot;分布式&quot;那几个字上:</p>
+<pre tabindex="0"><code>open(path) → fd / handle
+read / write(fd / handle)
+close(fd / handle)
+</code></pre><p>区别全在&quot;分布式&quot;那几个字上:</p>
 <table>
-<thead>
-<tr>
-<th>维度</th>
-<th>Unix fd</th>
-<th>Chubby handle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>所在环境</td>
-<td>单机 OS kernel</td>
-<td>分布式服务</td>
-</tr>
-<tr>
-<td>绑定什么</td>
-<td>进程</td>
-<td>client session / lease</td>
-</tr>
-<tr>
-<td>distributed lease</td>
-<td>无</td>
-<td>有</td>
-</tr>
-<tr>
-<td>stale client 保护</td>
-<td>无</td>
-<td>有</td>
-</tr>
-<tr>
-<td>master epoch / generation</td>
-<td>无</td>
-<td>可能有</td>
-</tr>
-<tr>
-<td>直接表达分布式锁状态</td>
-<td>fd 本身不表达 (<code>flock</code>/<code>fcntl</code> 是额外机制)</td>
-<td>handle 可绑定 lock state</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Unix fd</th>
+					<th>Chubby handle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>所在环境</td>
+					<td>单机 OS kernel</td>
+					<td>分布式服务</td>
+			</tr>
+			<tr>
+					<td>绑定什么</td>
+					<td>进程</td>
+					<td>client session / lease</td>
+			</tr>
+			<tr>
+					<td>distributed lease</td>
+					<td>无</td>
+					<td>有</td>
+			</tr>
+			<tr>
+					<td>stale client 保护</td>
+					<td>无</td>
+					<td>有</td>
+			</tr>
+			<tr>
+					<td>master epoch / generation</td>
+					<td>无</td>
+					<td>可能有</td>
+			</tr>
+			<tr>
+					<td>直接表达分布式锁状态</td>
+					<td>fd 本身不表达 (<code>flock</code>/<code>fcntl</code> 是额外机制)</td>
+					<td>handle 可绑定 lock state</td>
+			</tr>
+	</tbody>
 </table>
 <p>所以更准的类比是: <strong>Chubby handle ≈ distributed file descriptor + lease/session 绑定 + 一致性 metadata</strong>;</p>
-<h2 id="zookeeper-为什么不要-handle">ZooKeeper 为什么不要 handle</h2>
+<h2 id="zookeeper-为什么不要-handle">ZooKeeper 为什么不要 handle<a hidden class="anchor" aria-hidden="true" href="#zookeeper-为什么不要-handle">#</a></h2>
 <p>Chubby 的 API 心智是 object/handle 为中心: 先 <code>open</code> 一个对象拿 handle, 之后所有操作都通过 handle 走;</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Chubby:  open(path) → handle → lock(handle) → read/write(handle)</span><br></pre></td></tr></table></figure>
-<p>ZooKeeper 偏不让你先 open 再操作, 而是<strong>每次请求都直接把要操作的 path 报出来</strong>:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ZooKeeper:  create(path) / delete(path) / setData(path)</span><br><span class="line">            getData(path) / exists(path, watch=true)</span><br></pre></td></tr></table></figure>
-<p>这就导致状态挂的地方完全不同:</p>
+<pre tabindex="0"><code>Chubby:  open(path) → handle → lock(handle) → read/write(handle)
+</code></pre><p>ZooKeeper 偏不让你先 open 再操作, 而是<strong>每次请求都直接把要操作的 path 报出来</strong>:</p>
+<pre tabindex="0"><code>ZooKeeper:  create(path) / delete(path) / setData(path)
+            getData(path) / exists(path, watch=true)
+</code></pre><p>这就导致状态挂的地方完全不同:</p>
 <table>
-<thead>
-<tr>
-<th></th>
-<th>状态挂在哪</th>
-<th>应用关心什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chubby</td>
-<td>handle / session / object</td>
-<td>谁持有某对象的 ownership? 谁拿到了 lock? 这个 handle 还有效吗?</td>
-</tr>
-<tr>
-<td>ZooKeeper</td>
-<td>znode tree / version / watch / 全局顺序</td>
-<td>这个 znode 在不在? version 多少? watch 触发没? 这些写的全局顺序是啥?</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th></th>
+					<th>状态挂在哪</th>
+					<th>应用关心什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Chubby</td>
+					<td>handle / session / object</td>
+					<td>谁持有某对象的 ownership? 谁拿到了 lock? 这个 handle 还有效吗?</td>
+			</tr>
+			<tr>
+					<td>ZooKeeper</td>
+					<td>znode tree / version / watch / 全局顺序</td>
+					<td>这个 znode 在不在? version 多少? watch 触发没? 这些写的全局顺序是啥?</td>
+			</tr>
+	</tbody>
 </table>
 <p>Chubby 是 <strong>object-centric</strong>, ZooKeeper 是 <strong>path / order-centric</strong>;</p>
-<h3 id="连-path-的含义都不一样">连 path 的含义都不一样</h3>
+<h3 id="连-path-的含义都不一样">连 path 的含义都不一样<a hidden class="anchor" aria-hidden="true" href="#连-path-的含义都不一样">#</a></h3>
 <p>两边表面都长得像文件系统路径, 但语义重心是反的:</p>
 <ul>
 <li><strong>Chubby path</strong> 指向 cell 里一个 file / directory / lock object, 比如 <code>/bigtable/master</code>; 应用把它解读成&quot;某个外部资源或角色的 ownership 位置&quot;, 拿到手第一件事是 <code>open</code> 完 <code>lock</code>; 所以它表示<strong>我要打开/加锁/读写的远程对象</strong>;</li>
 <li><strong>ZooKeeper path</strong> 指向 znode tree 上的一个状态节点, 比如 <code>/config/serviceA/ready</code>, <code>/election/candidate-00000001</code>; 应用直接对它 <code>create</code>/<code>setData</code>/<code>watch</code>; 所以它表示<strong>控制面状态树上的一个状态事实</strong>;</li>
 </ul>
 <p>收口: <code>Chubby path = object to open/lock</code>, <code>ZooKeeper path = state node to create/watch/version</code>;</p>
-<h2 id="两种用法-pattern-抢钥匙-vs-看公告">两种用法 pattern: 抢钥匙 vs 看公告</h2>
+<h2 id="两种用法-pattern-抢钥匙-vs-看公告">两种用法 pattern: 抢钥匙 vs 看公告<a hidden class="anchor" aria-hidden="true" href="#两种用法-pattern-抢钥匙-vs-看公告">#</a></h2>
 <p>两家都能干 leader election / service discovery / config 管理, 但 pattern 是两条路:</p>
 <ul>
 <li><strong>Chubby</strong>: <code>acquire lock → become owner → operate resource</code>; 它回答的是&quot;<strong>谁有权做事? 谁是唯一 owner?</strong>&quot;;</li>
 <li><strong>ZooKeeper</strong>: <code>write state → watch/read state → infer what to do</code>; 它回答的是&quot;<strong>系统状态现在是啥? 推进到哪个 phase 了? 某配置 ready 没? 某成员还在不在?</strong>&quot;;</li>
 </ul>
 <p>拿 leader election 当标尺最清楚:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Chubby 风格:</span><br><span class="line">  open(&quot;/leader&quot;) → handle → lock(handle)</span><br><span class="line">  谁拿到 lock, 谁是 leader        # 一把锁定输赢</span><br><span class="line"></span><br><span class="line">ZooKeeper 风格:</span><br><span class="line">  create /election/candidate-0000000X ephemeral sequential   # 各自建带序号的临时节点</span><br><span class="line">  编号最小者是 leader, 其余人 watch 排在自己前面那个</span><br></pre></td></tr></table></figure>
-<p><strong>Chubby 靠 lock ownership, ZooKeeper 靠 znode state + sequence order;</strong> 这跟 <a href="#">11.chubby</a> 里讲的&quot;Chubby 大方直接发锁, ZK 抠门只给积木&quot;是同一件事的两个侧面;</p>
-<h2 id="先别急着比-它们到底是不是一类东西">先别急着比, 它们到底是不是一类东西</h2>
+<pre tabindex="0"><code>Chubby 风格:
+  open(&#34;/leader&#34;) → handle → lock(handle)
+  谁拿到 lock, 谁是 leader        # 一把锁定输赢
+
+ZooKeeper 风格:
+  create /election/candidate-0000000X ephemeral sequential   # 各自建带序号的临时节点
+  编号最小者是 leader, 其余人 watch 排在自己前面那个
+</code></pre><p><strong>Chubby 靠 lock ownership, ZooKeeper 靠 znode state + sequence order;</strong> 这跟 <a href="/2026/06/10/computer_system_basics/ds/11.chubby/">11.chubby</a> 里讲的&quot;Chubby 大方直接发锁, ZK 抠门只给积木&quot;是同一件事的两个侧面;</p>
+<h2 id="先别急着比-它们到底是不是一类东西">先别急着比, 它们到底是不是一类东西<a hidden class="anchor" aria-hidden="true" href="#先别急着比-它们到底是不是一类东西">#</a></h2>
 <p>是, 三家都是 <strong>control-plane metadata / coordination system</strong>, 干的活就那几样: leader election, distributed lock, membership, service discovery metadata, configuration state, 小块 metadata 存储;</p>
 <p>但有个常见误会要先掐掉: <strong>Envoy 不是同类</strong>; Envoy 是 <strong>data-plane proxy</strong>, 干的是 HTTP/gRPC routing, load balancing, retry, circuit breaking, mTLS 这些真流量上的活; 两者的关系是上下游, 不是替代:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ZooKeeper / etcd / Consul   →  存控制面状态 (谁是 leader, 谁还活着, 配置版本几号)</span><br><span class="line">Control Plane               →  把状态生成路由/服务发现配置</span><br><span class="line">Envoy                       →  照着配置转发真实流量</span><br></pre></td></tr></table></figure>
-<h2 id="内部其实都长一个样-leader-based-rsm">内部其实都长一个样: leader-based RSM</h2>
+<pre tabindex="0"><code>ZooKeeper / etcd / Consul   →  存控制面状态 (谁是 leader, 谁还活着, 配置版本几号)
+Control Plane               →  把状态生成路由/服务发现配置
+Envoy                       →  照着配置转发真实流量
+</code></pre><h2 id="内部其实都长一个样-leader-based-rsm">内部其实都长一个样: leader-based RSM<a hidden class="anchor" aria-hidden="true" href="#内部其实都长一个样-leader-based-rsm">#</a></h2>
 <p>把对外抽象的壳剥掉, 三家内部都是 leader-based 的复制状态机; 以 ZooKeeper 的 Zab 为例走一遍:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">client write</span><br><span class="line">  → (follower 收到就转发给 leader)</span><br><span class="line">  → leader 分配 zxid</span><br><span class="line">  → leader 向 followers 发 proposal</span><br><span class="line">  → followers 持久化 + ACK</span><br><span class="line">  → leader 收到 quorum ACK → commit</span><br><span class="line">  → leader 发 COMMIT</span><br><span class="line">  → replicas 按 zxid 顺序 apply</span><br></pre></td></tr></table></figure>
-<p>所以 ZooKeeper 内部照样有 leader, replicated log (proposal sequence), quorum commit, state machine apply, 只是<strong>对外暴露的不是 raw log, 而是这条 log 顺序投影出来的 znode tree</strong>;</p>
+<pre tabindex="0"><code>client write
+  → (follower 收到就转发给 leader)
+  → leader 分配 zxid
+  → leader 向 followers 发 proposal
+  → followers 持久化 + ACK
+  → leader 收到 quorum ACK → commit
+  → leader 发 COMMIT
+  → replicas 按 zxid 顺序 apply
+</code></pre><p>所以 ZooKeeper 内部照样有 leader, replicated log (proposal sequence), quorum commit, state machine apply, 只是<strong>对外暴露的不是 raw log, 而是这条 log 顺序投影出来的 znode tree</strong>;</p>
 <p>这里要顺手拆一个误会: 别以为&quot;ZooKeeper 有 log, Chubby 没 log, master 直接 apply&quot;; Chubby 内部<strong>必须</strong>也有 replicated Paxos log, 否则 master 本地写完就挂, 新 master 不知道这笔写发生过, 一致性当场崩盘; Chubby 内部状态 (file contents, directory metadata, lock ownership, session state, handle metadata, ACL) 全靠 Paxos log 护着; 真正的区别不是有没有 log, 而是:</p>
 <ul>
 <li><strong>ZooKeeper</strong>: log / order 是对外编程模型的<strong>地基</strong>, 直接摆给你看;</li>
 <li><strong>Chubby</strong>: log / order 更像<strong>内部实现细节</strong>, 对外只露 handle / lock / ownership;</li>
 </ul>
 <p><strong>比 Chubby 和 ZooKeeper, 别盯着内部共识, 盯对外抽象;</strong></p>
-<h2 id="wait-free-per-client-fifo-a-linearizability-的命根">wait-free + per-client FIFO: A-linearizability 的命根</h2>
+<h2 id="wait-free--per-client-fifo-a-linearizability-的命根">wait-free + per-client FIFO: A-linearizability 的命根<a hidden class="anchor" aria-hidden="true" href="#wait-free--per-client-fifo-a-linearizability-的命根">#</a></h2>
 <p>ZooKeeper 标榜 wait-free, 意思是一个 client 可以<strong>同时挂多个 in-flight 请求</strong>, 不必等上一个回包再发下一个, 这样能 pipeline, 把吞吐拉上去; 比如要刷一组配置:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">delete /ready</span><br><span class="line">set /cfg/1</span><br><span class="line">set /cfg/2</span><br><span class="line">...</span><br><span class="line">set /cfg/5000</span><br><span class="line">create /ready          # 这些请求一股脑异步发出去, 不逐个等</span><br></pre></td></tr></table></figure>
-<p>但你一旦允许 pipeline, 就得保证同一个 client 的请求<strong>不乱序</strong>, 否则 <code>create /ready</code> 可能比 <code>set /cfg/5000</code> 先生效, 灾难; 所以 ZK 给了一条硬保证:</p>
-<blockquote>
-<p><strong>per-client FIFO ordering</strong>: 同一个 session 发出的请求, 虽然异步 pipeline, 进入全局顺序时仍按发送序排列;</p>
-</blockquote>
-<p>写本身线性一致 + 这条 per-client FIFO, 合起来就是 ZooKeeper 的 <strong>A-linearizability</strong>; (读那一侧能走任意 follower, 只保 sequential consistency 的事, 在 <a href="#">11.chubby</a> 的&quot;动刀点 3&quot;里讲过, 这里不重复)</p>
-<h2 id="ready-pattern-它解决什么-又埋了什么坑">ready pattern: 它解决什么, 又埋了什么坑</h2>
+<pre tabindex="0"><code>delete /ready
+set /cfg/1
+set /cfg/2
+...
+set /cfg/5000
+create /ready          # 这些请求一股脑异步发出去, 不逐个等
+</code></pre><p>但你一旦允许 pipeline, 就得保证同一个 client 的请求<strong>不乱序</strong>, 否则 <code>create /ready</code> 可能比 <code>set /cfg/5000</code> 先生效, 灾难; 所以 ZK 给了一条硬保证:</p>
+<blockquote><p><strong>per-client FIFO ordering</strong>: 同一个 session 发出的请求, 虽然异步 pipeline, 进入全局顺序时仍按发送序排列;</p>
+</blockquote><p>写本身线性一致 + 这条 per-client FIFO, 合起来就是 ZooKeeper 的 <strong>A-linearizability</strong>; (读那一侧能走任意 follower, 只保 sequential consistency 的事, 在 <a href="/2026/06/10/computer_system_basics/ds/11.chubby/">11.chubby</a> 的&quot;动刀点 3&quot;里讲过, 这里不重复)</p>
+<h2 id="ready-pattern-它解决什么-又埋了什么坑">ready pattern: 它解决什么, 又埋了什么坑<a hidden class="anchor" aria-hidden="true" href="#ready-pattern-它解决什么-又埋了什么坑">#</a></h2>
 <p>配置更新往往不是一个 key, 而是一坨 metadata 要<strong>原子发布</strong>:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/config/a   /config/b   /config/c   /config/ready</span><br></pre></td></tr></table></figure>
-<p>直接挨个 <code>set /config/a|b|c</code>, reader 可能读到半新半旧的配置; ZooKeeper 的经典解法是立一个 commit marker:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">delete /config/ready     # 开工: 先把 ready 撤了</span><br><span class="line">set /config/a</span><br><span class="line">set /config/b</span><br><span class="line">set /config/c</span><br><span class="line">create /config/ready     # 收工: 配置齐了才重新挂 ready</span><br></pre></td></tr></table></figure>
-<p>应用约定: <strong>ready 不在 = 配置不可用/正在更新; ready 在 = 配置完整可用;</strong> 靠 per-client FIFO + 全局写顺序, reader 一旦看到 <code>ready</code>, 就能推断它前面那串 config 写都已经按序落地了;</p>
-<h3 id="但-ready-不是锁-多-writer-一上就漏">但 ready 不是锁, 多 writer 一上就漏</h3>
+<pre tabindex="0"><code>/config/a   /config/b   /config/c   /config/ready
+</code></pre><p>直接挨个 <code>set /config/a|b|c</code>, reader 可能读到半新半旧的配置; ZooKeeper 的经典解法是立一个 commit marker:</p>
+<pre tabindex="0"><code>delete /config/ready     # 开工: 先把 ready 撤了
+set /config/a
+set /config/b
+set /config/c
+create /config/ready     # 收工: 配置齐了才重新挂 ready
+</code></pre><p>应用约定: <strong>ready 不在 = 配置不可用/正在更新; ready 在 = 配置完整可用;</strong> 靠 per-client FIFO + 全局写顺序, reader 一旦看到 <code>ready</code>, 就能推断它前面那串 config 写都已经按序落地了;</p>
+<h3 id="但-ready-不是锁-多-writer-一上就漏">但 ready 不是锁, 多 writer 一上就漏<a hidden class="anchor" aria-hidden="true" href="#但-ready-不是锁-多-writer-一上就漏">#</a></h3>
 <p>这是个真实漏洞, 得讲清楚: Zab 只保证<strong>单个写</strong>进全局顺序, <strong>不会</strong>把你这几步自动打包成一个不可插入的大事务; 两个 writer 同时跑这套 recipe, 操作会交错:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">A delete ready</span><br><span class="line">B delete ready</span><br><span class="line">A set a</span><br><span class="line">A set b</span><br><span class="line">A create ready        # ← A 这里 create 了 ready</span><br><span class="line">B set a</span><br><span class="line">B set b</span><br><span class="line">B create ready</span><br></pre></td></tr></table></figure>
-<p>A <code>create ready</code> 之后, reader 看到 ready 就以为配置齐了, 可 B 还在写; <strong>ready 只是个 commit marker, 既不是锁也不是事务</strong>; 要堵这个坑, 得在它之上再叠一层:</p>
+<pre tabindex="0"><code>A delete ready
+B delete ready
+A set a
+A set b
+A create ready        # ← A 这里 create 了 ready
+B set a
+B set b
+B create ready
+</code></pre><p>A <code>create ready</code> 之后, reader 看到 ready 就以为配置齐了, 可 B 还在写; <strong>ready 只是个 commit marker, 既不是锁也不是事务</strong>; 要堵这个坑, 得在它之上再叠一层:</p>
 <ul>
 <li>single writer / leader election / writer lock (谁能写);</li>
 <li>epoch / fencing token / version check (CAS) (写出来的东西怎么互斥);</li>
 </ul>
 <p>更稳的做法是 <strong>versioned config</strong>, 写新版本 + 最后 CAS 切指针:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/config/versions/41/...</span><br><span class="line">/config/versions/42/...</span><br><span class="line">/config/current = 42     # writer 先把 42 整版写完, 再 CAS 把 current 从 41 翻到 42</span><br></pre></td></tr></table></figure>
-<p>reader 要么读到旧版要么读到新版, <strong>永远读不到混合版本</strong>;</p>
-<h2 id="zookeeper-只管-substrate-对不对-不管你业务语义对不对">ZooKeeper 只管 substrate 对不对, 不管你业务语义对不对</h2>
+<pre tabindex="0"><code>/config/versions/41/...
+/config/versions/42/...
+/config/current = 42     # writer 先把 42 整版写完, 再 CAS 把 current 从 41 翻到 42
+</code></pre><p>reader 要么读到旧版要么读到新版, <strong>永远读不到混合版本</strong>;</p>
+<h2 id="zookeeper-只管-substrate-对不对-不管你业务语义对不对">ZooKeeper 只管 substrate 对不对, 不管你业务语义对不对<a hidden class="anchor" aria-hidden="true" href="#zookeeper-只管-substrate-对不对-不管你业务语义对不对">#</a></h2>
 <p>顺着上面那个坑往上抽象一层: ZooKeeper 保证的是 <strong>coordination substrate correctness</strong>, 它不懂你的 <strong>application semantic correctness</strong>;</p>
 <p>它会替你保证的:</p>
 <ul>
@@ -366,53 +506,51 @@
 <li>当前状态在业务上算不算可用;</li>
 </ul>
 <p><strong>ZooKeeper guarantees ordering, not meaning;</strong> 业务语义得由你的应用协议, 搭在它的 ordering / version / watch / session 之上自己建;</p>
-<h2 id="两种原子性-log-ordering-vs-mutex-critical-section">两种原子性: log ordering vs mutex critical section</h2>
+<h2 id="两种原子性-log-ordering-vs-mutex-critical-section">两种原子性: log ordering vs mutex critical section<a hidden class="anchor" aria-hidden="true" href="#两种原子性-log-ordering-vs-mutex-critical-section">#</a></h2>
 <p>退一步看个更普适的取舍: 用 log 顺序做原子, 和用传统 mutex 临界区做原子, 不是一回事:</p>
 <table>
-<thead>
-<tr>
-<th></th>
-<th>mutex / lock 原子性</th>
-<th>log ordering / ready marker 原子性</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>关注</td>
-<td>谁能进 critical section? 谁是唯一 updater?</td>
-<td>状态变化以啥顺序可见? reader 啥时候能认状态已 commit?</td>
-</tr>
-<tr>
-<td>适合</td>
-<td>leader election, 单 owner job, 外部资源/shard ownership</td>
-<td>config publish, membership change, barrier, workflow phase 推进</td>
-</tr>
-<tr>
-<td>强项</td>
-<td>心智简单, 直接表达 ownership, 适合护外部资源</td>
-<td>适合表达状态机推进, watch/notification, 让 reader 认 committed state</td>
-</tr>
-<tr>
-<td>软肋</td>
-<td>只保证&quot;别人进不来&quot;, 不保证进去那位中途 crash 后状态完整, 不自动解决 partial update</td>
-<td>唯一 writer 不自动保证, ready/epoch/version/CAS 得自己设计, pattern 写错就出语义漏洞</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th></th>
+					<th>mutex / lock 原子性</th>
+					<th>log ordering / ready marker 原子性</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>关注</td>
+					<td>谁能进 critical section? 谁是唯一 updater?</td>
+					<td>状态变化以啥顺序可见? reader 啥时候能认状态已 commit?</td>
+			</tr>
+			<tr>
+					<td>适合</td>
+					<td>leader election, 单 owner job, 外部资源/shard ownership</td>
+					<td>config publish, membership change, barrier, workflow phase 推进</td>
+			</tr>
+			<tr>
+					<td>强项</td>
+					<td>心智简单, 直接表达 ownership, 适合护外部资源</td>
+					<td>适合表达状态机推进, watch/notification, 让 reader 认 committed state</td>
+			</tr>
+			<tr>
+					<td>软肋</td>
+					<td>只保证&quot;别人进不来&quot;, 不保证进去那位中途 crash 后状态完整, 不自动解决 partial update</td>
+					<td>唯一 writer 不自动保证, ready/epoch/version/CAS 得自己设计, pattern 写错就出语义漏洞</td>
+			</tr>
+	</tbody>
 </table>
 <p>所以最实用的不是二选一, 而是<strong>两层叠着用</strong>: <strong>lock / election 负责&quot;谁能写&quot;, log ordering / ready / version 负责&quot;写出来的状态啥时候可见&quot;;</strong> 这也正好解释了上一节那个多-writer 坑的修法 —— ready 这层 ordering 原子性, 底下得垫一层 lock/election 的 ownership 原子性;</p>
 <p>顺带把另一个直觉修一下: 不能简单说&quot;Chubby 的锁只护外部资源, ZooKeeper 的 log 只护内部 metadata&quot;; 两家<strong>内部</strong> metadata 都各自靠自己的共识护着 (Chubby 用 Paxos 护 file/lock/session, ZK 用 Zab 护 znode tree); Chubby 那把 lock 不是给 Chubby master 写内部 metadata 用的, 而是给<strong>外部 client/application</strong> 当协调原语用的; 更准的说法只是: Chubby 更自然地表达 ownership, ZooKeeper 更自然地表达 shared state transition;</p>
-<h3 id="两层-leader-别看串了">两层 leader 别看串了</h3>
+<h3 id="两层-leader-别看串了">两层 leader 别看串了<a hidden class="anchor" aria-hidden="true" href="#两层-leader-别看串了">#</a></h3>
 <p>既然 Chubby 内部已经有 master, 为啥还要 lock? 因为这是<strong>两层不同的 leader</strong>:</p>
 <ul>
 <li><strong>Chubby internal master</strong>: 5 个 replica 用 Paxos 选出来的, 负责处理 client 请求, 给内部操作排序, 护 Chubby metadata;</li>
 <li><strong>application leader</strong>: 比如 Bigtable 那几台 server, 通过抢 Chubby 的 <code>/bigtable/master</code> 这把 lock 来选自己的 master;</li>
 </ul>
 <p>Chubby lock 是<strong>给外部应用用的</strong>, 不是 Chubby 内部为了写自己 metadata 而用的; 外部系统的 data plane 还能自带任意架构 (single master / per-shard leader / primary-backup / leaderless quorum), Chubby 只帮它定&quot;谁是 master, 谁拥有 shard-17&quot;, 真正的数据更新协议是外部系统自己的事;</p>
-<div class="obsidian-callout callout-三家心智模型总结" style="border-left: 4px solid #448aff; background: #448aff11; border-radius: 4px; padding: 0; margin: 1em 0;">
-  <div style="padding: 8px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-    <span>📝</span> <span>三家心智模型总结</span>
-  </div>
-  <div style="padding: 4px 16px 12px 16px;"><p>把这条线浓缩成一张图:</p>
+<aside class="note-callout callout-note">
+    <div class="callout-title">三家心智模型总结</div>
+    <div class="callout-body"><p>把这条线浓缩成一张图:</p>
 <ol>
 <li><strong>内部</strong> —— 三家都是 leader-based replicated state machine: Chubby = Paxos / Multi-Paxos, ZooKeeper = Zab, etcd = Raft; 都要全局顺序 + quorum commit 护 metadata, 这层<strong>不是</strong>它们的分水岭;</li>
 <li><strong>对外</strong> —— Chubby = file + handle + lock, 心智是 coordination as <strong>ownership</strong>; ZooKeeper = znode + version + watch + ephemeral/sequential, 心智是 coordination as <strong>ordered state transition</strong>; etcd = MVCC KV + revision + watch + lease + txn/CAS, 心智是 coordination as <strong>revisioned KV state transition</strong>;</li>
@@ -422,5 +560,175 @@
 <li>ZooKeeper 只保 substrate correctness (ordering), 业务 meaning 得应用自己建; 实战里 lock 管&quot;谁能写&quot;, ordering 管&quot;何时可见&quot;, 两层叠着用;</li>
 <li>最短一句: <strong>Chubby 是 ownership-first, ZooKeeper 是 ordered-state-first, etcd 是 revisioned-KV-state-first; 内部同源, 对外分流;</strong></li>
 </ol></div>
-</div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/06/20/computer_system_basics/ds/13.zookeeper/">http://example.com/2026/06/20/computer_system_basics/ds/13.zookeeper/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/distributed-sys/">distributed_sys</a><a class="post-meta__tags" href="/tags/Consensus/">Consensus</a><a class="post-meta__tags" href="/tags/kubernetes/">kubernetes</a><a class="post-meta__tags" href="/tags/ZooKeeper/">ZooKeeper</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/" title="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/" title="Effective context engineering for AI agents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">Effective context engineering for AI agents</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/06/10/computer_system_basics/ds/11.chubby/" title="Google Chubby: 解耦控制数据平面的分布式锁系统"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-10</div><div class="title">Google Chubby: 解耦控制数据平面的分布式锁系统</div></div></a></div><div><a href="/2026/06/09/computer_system_basics/ds/12.etcd/" title="etcd: 把 Raft 包装成 k8s 的事实数据源"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-09</div><div class="title">etcd: 把 Raft 包装成 k8s 的事实数据源</div></div></a></div><div><a href="/2025/12/14/computer_system_basics/ds/10.tradeoff/" title="10. Tradeoffs btw"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-14</div><div class="title">10. Tradeoffs btw</div></div></a></div><div><a href="/2025/10/16/computer_system_basics/ds/5.paxos/" title="5. Consensus: Paxos Made Simple (not to me)"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-16</div><div class="title">5. Consensus: Paxos Made Simple (not to me)</div></div></a></div><div><a href="/2025/12/13/computer_system_basics/ds/6.cap/" title="6. 从 FLP 不可能到 CAP 和 PACELC"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-13</div><div class="title">6. 从 FLP 不可能到 CAP 和 PACELC</div></div></a></div><div><a href="/2025/12/13/computer_system_basics/ds/7.eventual_consistency/" title="7. Eventual Consistency"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-13</div><div class="title">7. Eventual Consistency</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9A%E4%BD%8D-%E4%B8%89%E5%AE%B6%E6%94%BE%E4%B8%80%E8%B5%B7-%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%88%86%E6%B0%B4%E5%B2%AD%E5%9C%A8%E5%93%AA"><span class="toc-number">1.</span> <span class="toc-text">定位: 三家放一起, 真正的分水岭在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#chubby-%E7%9A%84-handle-%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">Chubby 的 handle 到底是什么</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#handle-%E8%B7%9F-unix-file-descriptor-%E5%83%8F%E4%B8%8D%E5%83%8F"><span class="toc-number">2.1.</span> <span class="toc-text">handle 跟 Unix file descriptor 像不像</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#zookeeper-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%A6%81-handle"><span class="toc-number">3.</span> <span class="toc-text">ZooKeeper 为什么不要 handle</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E-path-%E7%9A%84%E5%90%AB%E4%B9%89%E9%83%BD%E4%B8%8D%E4%B8%80%E6%A0%B7"><span class="toc-number">3.1.</span> <span class="toc-text">连 path 的含义都不一样</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E7%A7%8D%E7%94%A8%E6%B3%95-pattern-%E6%8A%A2%E9%92%A5%E5%8C%99-vs-%E7%9C%8B%E5%85%AC%E5%91%8A"><span class="toc-number">4.</span> <span class="toc-text">两种用法 pattern: 抢钥匙 vs 看公告</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%AB%E6%80%A5%E7%9D%80%E6%AF%94-%E5%AE%83%E4%BB%AC%E5%88%B0%E5%BA%95%E6%98%AF%E4%B8%8D%E6%98%AF%E4%B8%80%E7%B1%BB%E4%B8%9C%E8%A5%BF"><span class="toc-number">5.</span> <span class="toc-text">先别急着比, 它们到底是不是一类东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E9%83%A8%E5%85%B6%E5%AE%9E%E9%83%BD%E9%95%BF%E4%B8%80%E4%B8%AA%E6%A0%B7-leader-based-rsm"><span class="toc-number">6.</span> <span class="toc-text">内部其实都长一个样: leader-based RSM</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#wait-free-per-client-fifo-a-linearizability-%E7%9A%84%E5%91%BD%E6%A0%B9"><span class="toc-number">7.</span> <span class="toc-text">wait-free + per-client FIFO: A-linearizability 的命根</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ready-pattern-%E5%AE%83%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88-%E5%8F%88%E5%9F%8B%E4%BA%86%E4%BB%80%E4%B9%88%E5%9D%91"><span class="toc-number">8.</span> <span class="toc-text">ready pattern: 它解决什么, 又埋了什么坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%86-ready-%E4%B8%8D%E6%98%AF%E9%94%81-%E5%A4%9A-writer-%E4%B8%80%E4%B8%8A%E5%B0%B1%E6%BC%8F"><span class="toc-number">8.1.</span> <span class="toc-text">但 ready 不是锁, 多 writer 一上就漏</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#zookeeper-%E5%8F%AA%E7%AE%A1-substrate-%E5%AF%B9%E4%B8%8D%E5%AF%B9-%E4%B8%8D%E7%AE%A1%E4%BD%A0%E4%B8%9A%E5%8A%A1%E8%AF%AD%E4%B9%89%E5%AF%B9%E4%B8%8D%E5%AF%B9"><span class="toc-number">9.</span> <span class="toc-text">ZooKeeper 只管 substrate 对不对, 不管你业务语义对不对</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E7%A7%8D%E5%8E%9F%E5%AD%90%E6%80%A7-log-ordering-vs-mutex-critical-section"><span class="toc-number">10.</span> <span class="toc-text">两种原子性: log ordering vs mutex critical section</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%A4%E5%B1%82-leader-%E5%88%AB%E7%9C%8B%E4%B8%B2%E4%BA%86"><span class="toc-number">10.1.</span> <span class="toc-text">两层 leader 别看串了</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+  </aside>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/distributed_sys/">Distributed_sys</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/kubernetes/">Kubernetes</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/consensus/">Consensus</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/zookeeper/">ZooKeeper</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/">
+    <span class="title">« Prev</span>
+    <span>Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/">
+    <span class="title">Next »</span>
+    <span>Effective context engineering for AI agents</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

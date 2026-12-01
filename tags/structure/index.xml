@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Structure on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/structure/</link>
+    <description>Recent content in Structure on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 31 Aug 2024 13:03:55 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/structure/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>3. 基础容器的实现</title>
+      <link>https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/structure_algorithm/3.%20%E5%9F%BA%E7%A1%80%E5%AE%B9%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0/</link>
+      <pubDate>Sat, 31 Aug 2024 13:03:55 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/structure_algorithm/3.%20%E5%9F%BA%E7%A1%80%E5%AE%B9%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0/</guid>
+      <description>&lt;p&gt;在使用抽象数据类型的时候，我们往往会需要考虑数据结构的存取api的使用逻辑，这我就需要考虑&lt;strong&gt;栈&lt;/strong&gt;和&lt;strong&gt;队列&lt;/strong&gt;了&lt;br&gt;
+数据的存储有两种形式: 连续的 array 型存储 和 离散的 linked list 型存储，我们接下来也会对比二者的效果&lt;/p&gt;
+&lt;h2 id=&#34;栈-stack&#34;&gt;栈 Stack&lt;/h2&gt;
+&lt;p&gt;栈的存储顺序是 &lt;code&gt;LIFO&lt;/code&gt;, 即 last in - first out&lt;br&gt;
+需要两个指针: 指向栈底的 &lt;code&gt;base_ptr&lt;/code&gt; 与 指向栈顶的 &lt;code&gt;top_ptr&lt;/code&gt; , 其中 &lt;code&gt;top_ptr&lt;/code&gt; 指向的是栈顶的&lt;strong&gt;下一个位置&lt;/strong&gt;(悬空)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. 空间复杂度</title>
+      <link>https://www.whoami-wesleyyou.top/2024/06/16/computer_system_basics/structure_algorithm/2.%20%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</link>
+      <pubDate>Sun, 16 Jun 2024 15:50:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/06/16/computer_system_basics/structure_algorithm/2.%20%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</guid>
+      <description>&lt;h2 id=&#34;o1--常量空间复杂度&#34;&gt;O(1) — 常量空间复杂度&lt;/h2&gt;
+&lt;p&gt;不管输入数据的规模如何，算法所需的内存空间大小是固定的。&lt;br&gt;
+数组中查找最大元素。这个操作只需要一个变量来保存当前找到的最大值，因此空间复杂度是O(1)。&lt;/p&gt;
+&lt;h2 id=&#34;olog-n--对数空间复杂度&#34;&gt;O(log n) — 对数空间复杂度&lt;/h2&gt;
+&lt;p&gt;需要的空间随输入数据的规模的对数增长。&lt;br&gt;
+递归实现的二分查找。在每次递归调用中，问题的规模都&lt;strong&gt;减半&lt;/strong&gt;，因此最大的调用深度是log n，相应地，栈的空间也是O(log n)。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. 时间复杂度</title>
+      <link>https://www.whoami-wesleyyou.top/2024/06/14/computer_system_basics/structure_algorithm/1.%20%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</link>
+      <pubDate>Fri, 14 Jun 2024 20:54:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/06/14/computer_system_basics/structure_algorithm/1.%20%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</guid>
+      <description>&lt;h2 id=&#34;o1&#34;&gt;O(1)&lt;/h2&gt;
+&lt;p&gt;常见的就是直接访问一个数组中某个元素的内容&lt;br&gt;
+这种算法一般不会受到输入数据大小的影响&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;];&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;on&#34;&gt;O(n)&lt;/h2&gt;
+&lt;p&gt;线性时间复杂度，一般是&lt;strong&gt;遍历&lt;/strong&gt;一阶数组中的所有元素&lt;br&gt;
+这会随着输入数据量的大小线性增大&lt;/p&gt;
+&lt;h2 id=&#34;olog-n&#34;&gt;O(log n)&lt;/h2&gt;
+&lt;p&gt;对数时间复杂度，一般自常见的是用在对分查找。&lt;br&gt;
+或者常见的 m 叉树结构我们有 $O(log_m n)$ 的时间复杂度&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

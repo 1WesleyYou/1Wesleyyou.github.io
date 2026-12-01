@@ -1,178 +1,278 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MemGPT - Towards LLMs as Operating Systems | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="[!MemGPT 的 OS 类比词典]  main context: LLM 的 context window, 类比物理 RAM external context: 向量库 &#x2F; 关系库 &#x2F; 日志, 类比 disk function call: 模型主动触发的 I&#x2F;O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement pol">
-<meta property="og:type" content="article">
-<meta property="og:title" content="MemGPT - Towards LLMs as Operating Systems">
-<meta property="og:url" content="http://example.com/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="[!MemGPT 的 OS 类比词典]  main context: LLM 的 context window, 类比物理 RAM external context: 向量库 &#x2F; 关系库 &#x2F; 日志, 类比 disk function call: 模型主动触发的 I&#x2F;O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement pol">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2026-05-19T22:09:26.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.060Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="agentsys">
-<meta property="article:tag" content="memory_management">
-<meta property="article:tag" content="llm_inference">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'MemGPT - Towards LLMs as Operating Systems',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>MemGPT - Towards LLMs as Operating Systems | Yuchen You</title>
+<meta name="keywords" content="agentsys, llm_inference, memory_management">
+<meta name="description" content="
+    MemGPT 的 OS 类比词典
     
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+main context: LLM 的 context window, 类比物理 RAM
+external context: 向量库 / 关系库 / 日志, 类比 disk
+function call: 模型主动触发的 I/O, 类比 system call
+queue manager: FIFO 驱逐器, 类比 page replacement policy
+heartbeat: 定时唤醒, 类比 timer interrupt
+
+  Context Window 的硬上限
+现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="MemGPT - Towards LLMs as Operating Systems">
+  <meta property="og:description" content="MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-20T06:09:26+08:00">
+    <meta property="article:modified_time" content="2026-05-20T06:09:26+08:00">
+    <meta property="article:tag" content="Agentsys">
+    <meta property="article:tag" content="Llm_inference">
+    <meta property="article:tag" content="Memory_management">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MemGPT - Towards LLMs as Operating Systems">
+  <meta name="twitter:description" content="MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "MemGPT - Towards LLMs as Operating Systems",
+      "item": "https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MemGPT - Towards LLMs as Operating Systems",
+  "name": "MemGPT - Towards LLMs as Operating Systems",
+  "description": " MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input + output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;\n",
+  "keywords": [
+    "agentsys", "llm_inference", "memory_management"
+  ],
+  "articleBody": " MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input + output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;\n这带来两个根本问题:\n长对话: session 时间够长后, 早期轮次会被挤出窗口, 模型彻底\"忘\"掉用户之前说过的事实 长文档分析: 单份文档已经接近或超过 context 上限, 跨章节的 key-value 关联几乎做不了 两个问题本质都是同一个: context 是昂贵的短期存储, 不能无限扩张, 需要一种外部存储 + 调度机制;\n另外注意, 自注意力的计算量是 $O(n^2)$, 直接把窗口拉到无限大在工程上也不现实, 因此\"扩窗口\"这条路至少短期内是有上限的;\nOS Memory Hierarchy 做类比 传统 OS 已经用几十年解决了完全同构的问题, MemGPT 的直觉就是照搬这套层级:\n层级 容量 延迟 OS 中的角色 MemGPT 中的角色 Register / Cache 极小 极低 CPU 直接取用 attention 直接读取的 prompt token RAM 有限 低 活跃程序的状态 main context — 本轮 forward 能看到 Disk / SSD 很大 高 非活跃程序 / 文件系统 external context — 向量库 / 对话历史 / KV store OS 通过 MMU, page table, page fault handler 让程序看起来有一个几乎无限的虚拟地址空间; MemGPT 想复刻这一套, 让 LLM 看起来有一个几乎无限的上下文;\n区别是: OS 里 page fault 由 MMU 硬件触发, 而 MemGPT 里 page fault 由模型自己通过 function call 主动触发, 所以模型本身扮演了一部分 kernel 的角色;\n论文定位 MemGPT 不是一个新模型, 也不是一个新的 attention 变种, 而是一个围绕现有 function-calling LLM 搭建的 memory management system; 它的核心主张是:\n与其等 context length 继续增长, 不如让模型主动管理自己的 context 让模型通过 function call 发起 “装入 / 驱逐 / 归档” 操作 把 LLM 本身当成 kernel 的一部分, 决定什么该留在 RAM, 什么该换出 论文解决的核心问题 现有方案的不足:\n暴力拉大 context length: 吃 $O(n^2)$ 的 attention 成本, 而且窗口再大也仍然存在超出的风险, 并不是根治 classic RAG: 在一次 forward 之前做一次向量检索, 然后把结果塞进 prompt 头部; 问题是 retrieval 时机固定, 只能被动响应当前 query, 无法在对话中途决定\"我现在需要回忆起三周前那句话\" sliding window / attention sink: 只是延缓遗忘, 没有持久化, 也没有\"回忆\"能力 MemGPT 试图回答:\n能不能让 LLM 自己决定何时去 external storage 拉数据? 能不能让 LLM 自己决定把哪些 context 驱逐 / 归档? 能不能把上面两件事用统一的 function-call 接口暴露, 保持可观测和可扩展? insight 原论文 Figure 3: MemGPT 在固定 8k context window 上叠了一层\"操作系统式\"的存储层级 — 主上下文里再切出 System Instructions (read-only system prompt) / Working Context (read-write 摘要区) / FIFO Queue (read-write 滑动 message 窗口) 三段, 外面挂 Archival Storage (任意 doc / KV) 和 Recall Storage (历次 message), Function Executor 是 LLM 输出 function call 后实际执行检索 / 写入 / 驱逐的总线; 这张图是后文所有 “main context 三段 / external context / function call / queue manager / heartbeat” 章节的视觉总索引;\nMain context 的三段式分层 MemGPT 把 context window 不视作一块扁平的 prompt buffer, 而是切成三个区域:\n分区 可写性 生命周期 类比 System instructions read-only 整个 session 常驻 OS kernel code Working context read-write, 模型显式编辑 跨 turn 持续 进程 heap / 长期状态 Conversational context append-only, FIFO 驱逐 短期, 会被挤出 CPU 的 working set 其中 working context 是最关键的设计: 它是一个模型自己能写的小笔记本, 用于持久化那些\"我希望一直记得的事实\", 比如用户的名字, 偏好, 角色设定; 在 OS 类比里 working context 不是 buffer cache, 而是\"进程自己持有的数据结构\", 模型把它当作第一人称状态来编辑;\nExternal context 的两种后端 超出 main context 的所有内容会流向 external context, 分两类:\nRecall storage: 保存所有历史 event / message 的原始流水, 支持文本或向量检索; FIFO 驱逐下来的消息并不真的被删除, 而是进入 recall storage, 模型之后可以通过 conversation_search 拉回来 Archival storage: 模型主动写入的持久化知识库, 形式上是一组可检索的 document chunks; 比 recall 更结构化, 适合放笔记 / 摘要 / 总结 两者都只有通过 function call 才能被访问, 不会未经请求就被塞进 prompt; 这一点很重要, 它让 external context 的流量是受控的, 不会像 RAG 那样一上来就挤占 prompt 开头;\nFunction calls as system calls MemGPT 依赖 function-calling LLM (原论文用的是 GPT-4), 给模型暴露一组统一接口, 每次 forward 可以输出若干 function call:\nsend_message: 正常回复用户 conversation_search, archival_memory_search: 从 external storage 拉取 core_memory_append, core_memory_replace: 编辑 working context archival_memory_insert: 把新知识沉淀到 archival pause_heartbeats: 暂停后台中断 每个 function call 对应一次\"系统调用\", 返回结果会作为下一次 forward 的 observation 注入; 这种\"模型输出 $\\rightarrow$ kernel 执行 $\\rightarrow$ observation 回注“的循环, 和 OS 里 user space $\\rightarrow$ kernel space $\\rightarrow$ 返回 user space 的切换几乎一一对应;\nQueue manager 与 FIFO 驱逐 Conversational context 的容量有限, 当 token 使用率超过阈值 (论文里用 main context 容量的某个比例) 就触发 queue manager:\n最早一批消息从 conversational context 驱逐 (evict) 同一份内容同时被归档到 recall storage, 保留可检索性 模型可以通过 conversation_search 再把这些内容召回 (recall) 回 main context 这就是一个完整的 page-out $\\rightarrow$ page-in 周期; 与 OS 的 LRU/LFU 不同, 这里的驱逐策略显式采用 FIFO, 因为时间顺序本身就是对话语义的一部分, LRU 的\"最近访问\"在对话里反而不自然;\n关键区分 驱逐不等于删除: 消息仍在 recall storage 里 召回不等于重复: 召回后消息会被重新插入 main context, 但原位归档仍然保留 Heartbeat: 模型的自我中断 对话类场景有一个特殊问题: 模型只在用户有输入的时候才被调用; 但很多\"记忆维护\"动作其实希望在空闲时间做, 比如对一段长对话先做摘要再写入 archival;\nMemGPT 的方案是 heartbeat events:\n系统会在某些条件下主动给模型一条空消息, 等价于一次硬件 timer interrupt 模型也可以在本次 function call 中把 request_heartbeat=true, 表示\"我还有后续工作要做, 请再给我一次机会” 这让模型能做多步连续动作, 而不被\"每轮只能输出一次\"的默认 chat 协议卡住 这和 OS 中 中断 + syscall return 的组合极其相似: function call 返回后如果请求了 heartbeat, 等价于 schedule 一个后续 tick;\nMemGPT vs Classic RAG 维度 Classic RAG MemGPT 检索时机 forward 之前, 固定一次 模型决定何时, 可以任意多次 检索对象 静态知识库 对话历史 + 模型自建 archival 写入能力 只读 模型可写 working / archival 驱逐策略 无 (每次都重构 prompt) FIFO, 保留原始归档 工作方式 reactive — 针对当前 query 拉文档 agentic — 主动管理自己的记忆 失败模式 retrieval miss 直接体现在答案里 模型可以察觉 miss 并重新检索 结论: RAG 是一次性 context 装填, MemGPT 是持续的 context 调度;\n评估: 两个场景都是 context 上限放大器 Deep memory retrieval (多 session 对话) 设定: 给定先前 session 中提到过的事实, 在新 session 里正确引用;\nbaseline (固定 context) 在 session 数超过窗口容量后准确率断崖式下跌; MemGPT 依靠 conversation_search 主动查询早期 session, 能把准确率维持在高位;\n关键启示: 让模型意识到自己应该去查, 比让模型天然记住更可扩展;\nNested key-value retrieval (长文档) 设定: 一个文档内部存在多层引用 (A $\\rightarrow$ B $\\rightarrow$ C $\\rightarrow$ …), 要求模型最终给出末端值;\n固定 context 装不下整份文档, 每次跳转都失败; MemGPT 通过 archival_memory_search 做多次跳转式检索, 能显著延长可成功跳转的层数;\n关键启示: 长文档不是一次性全部装入的问题, 而是如何做受控随机访问的问题;\n四个工程化细节值得留意 Prompt 里的 kernel 协议: 模型要能可靠调用 function, 必须在 system prompt 里用自然语言告诉模型自己是 MemGPT 的一部分, 把 OS 类比直接交代清楚; 这其实是一次 prompt-level 的 OS ABI 定义 Function schema 严格校验: 非 function-calling 模型 (比如早期开源 7B) 很容易出现格式漂移, 论文里用的是 GPT-4, 下游实现需要考虑格式矫正层 Recall 的检索不是向量必选: 论文强调支持文本检索 (BM25) 和向量检索的混合, 因为对话历史里大量是精确字面引用, 向量反而会 miss Archival 的写入是幂等式的: 同一段摘要可能被多次追加, 工程上要做 dedup / merge, 否则 archival 会退化成垃圾场 具体的开源落地在 Letta (原 MemGPT 项目) 里有进一步实现, 工程上的 schema / retry / 格式矫正这里先挖个坑, 后面单独开一篇笔记讨论;\n论文主流观点总结 如果按论文主线浓缩, MemGPT 的主流观点可以总结为:\nContext length 的物理上限短期内不会被彻底抹平, 因此必须引入分级存储思想 LLM 本身已经足够强, 可以扮演 memory management 的决策者, 而不是被动的 context 消费者 Function call 是一种天然的\"用户态 $\\rightarrow$ 内核态\"边界, 把它复用为 memory API 是最小侵入的做法 驱逐策略应当保留语义顺序 (FIFO), 而不是 OS 里常用的 LRU, 因为对话本身是时间敏感的 Heartbeat 机制让 LLM 从\"一次回复 = 一次决策\"进化到\"可以连续做多步内部任务\", 为 agentic 行为打下协议基础 MemGPT 不是 RAG 的替代品, 而是把 RAG 从一次性 retrieval 泛化为可调度的 memory subsystem ",
+  "wordCount" : "3090",
+  "inLanguage": "en",
+  "datePublished": "2026-05-20T06:09:26+08:00",
+  "dateModified": "2026-05-20T06:09:26+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">MemGPT - Towards LLMs as Operating Systems</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-05-19T22:09:26.000Z" title="Created 2026-05-20 06:09:26">2026-05-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.060Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/papers/">papers</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="MemGPT - Towards LLMs as Operating Systems"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
-<p>[!MemGPT 的 OS 类比词典]</p>
-<ul>
+    <h1 class="post-title entry-hint-parent">
+      MemGPT - Towards LLMs as Operating Systems
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#context-window-%e7%9a%84%e7%a1%ac%e4%b8%8a%e9%99%90" aria-label="Context Window 的硬上限">Context Window 的硬上限</a></li>
+            <li>
+                <a href="#os-memory-hierarchy-%e5%81%9a%e7%b1%bb%e6%af%94" aria-label="OS Memory Hierarchy 做类比">OS Memory Hierarchy 做类比</a></li>
+            <li>
+                <a href="#%e8%ae%ba%e6%96%87%e5%ae%9a%e4%bd%8d" aria-label="论文定位">论文定位</a></li>
+            <li>
+                <a href="#%e8%ae%ba%e6%96%87%e8%a7%a3%e5%86%b3%e7%9a%84%e6%a0%b8%e5%bf%83%e9%97%ae%e9%a2%98" aria-label="论文解决的核心问题">论文解决的核心问题</a></li>
+            <li>
+                <a href="#insight" aria-label="insight">insight</a><ul>
+                    
+            <li>
+                <a href="#main-context-%e7%9a%84%e4%b8%89%e6%ae%b5%e5%bc%8f%e5%88%86%e5%b1%82" aria-label="Main context 的三段式分层">Main context 的三段式分层</a></li>
+            <li>
+                <a href="#external-context-%e7%9a%84%e4%b8%a4%e7%a7%8d%e5%90%8e%e7%ab%af" aria-label="External context 的两种后端">External context 的两种后端</a></li>
+            <li>
+                <a href="#function-calls-as-system-calls" aria-label="Function calls as system calls">Function calls as system calls</a></li>
+            <li>
+                <a href="#queue-manager-%e4%b8%8e-fifo-%e9%a9%b1%e9%80%90" aria-label="Queue manager 与 FIFO 驱逐">Queue manager 与 FIFO 驱逐</a></li>
+            <li>
+                <a href="#heartbeat-%e6%a8%a1%e5%9e%8b%e7%9a%84%e8%87%aa%e6%88%91%e4%b8%ad%e6%96%ad" aria-label="Heartbeat: 模型的自我中断">Heartbeat: 模型的自我中断</a></li></ul>
+            </li>
+            <li>
+                <a href="#memgpt-vs-classic-rag" aria-label="MemGPT vs Classic RAG">MemGPT vs Classic RAG</a></li>
+            <li>
+                <a href="#%e8%af%84%e4%bc%b0-%e4%b8%a4%e4%b8%aa%e5%9c%ba%e6%99%af%e9%83%bd%e6%98%af-context-%e4%b8%8a%e9%99%90%e6%94%be%e5%a4%a7%e5%99%a8" aria-label="评估: 两个场景都是 context 上限放大器">评估: 两个场景都是 context 上限放大器</a><ul>
+                    
+            <li>
+                <a href="#deep-memory-retrieval-%e5%a4%9a-session-%e5%af%b9%e8%af%9d" aria-label="Deep memory retrieval (多 session 对话)">Deep memory retrieval (多 session 对话)</a></li>
+            <li>
+                <a href="#nested-key-value-retrieval-%e9%95%bf%e6%96%87%e6%a1%a3" aria-label="Nested key-value retrieval (长文档)">Nested key-value retrieval (长文档)</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e5%9b%9b%e4%b8%aa%e5%b7%a5%e7%a8%8b%e5%8c%96%e7%bb%86%e8%8a%82%e5%80%bc%e5%be%97%e7%95%99%e6%84%8f" aria-label="四个工程化细节值得留意">四个工程化细节值得留意</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><aside class="note-callout callout-note">
+    <div class="callout-title">MemGPT 的 OS 类比词典</div>
+    <div class="callout-body"><ul>
 <li>main context: LLM 的 context window, 类比物理 RAM</li>
 <li>external context: 向量库 / 关系库 / 日志, 类比 disk</li>
 <li>function call: 模型主动触发的 I/O, 类比 system call</li>
 <li>queue manager: FIFO 驱逐器, 类比 page replacement policy</li>
 <li>heartbeat: 定时唤醒, 类比 timer interrupt</li>
-</ul>
-</blockquote>
-<h2 id="context-window-的硬上限">Context Window 的硬上限</h2>
+</ul></div>
+  </aside><h2 id="context-window-的硬上限">Context Window 的硬上限<a hidden class="anchor" aria-hidden="true" href="#context-window-的硬上限">#</a></h2>
 <p>现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input + output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;</p>
 <p>这带来两个根本问题:</p>
 <ul>
@@ -180,56 +280,56 @@
 <li><strong>长文档分析</strong>: 单份文档已经接近或超过 context 上限, 跨章节的 key-value 关联几乎做不了</li>
 </ul>
 <p>两个问题本质都是同一个: <strong>context 是昂贵的短期存储, 不能无限扩张, 需要一种外部存储 + 调度机制;</strong></p>
-<p>另外注意, 自注意力的计算量是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.064108em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, 直接把窗口拉到无限大在工程上也不现实, 因此&quot;扩窗口&quot;这条路至少短期内是有上限的;</p>
-<h2 id="os-memory-hierarchy-做类比">OS Memory Hierarchy 做类比</h2>
+<p>另外注意, 自注意力的计算量是 $O(n^2)$, 直接把窗口拉到无限大在工程上也不现实, 因此&quot;扩窗口&quot;这条路至少短期内是有上限的;</p>
+<h2 id="os-memory-hierarchy-做类比">OS Memory Hierarchy 做类比<a hidden class="anchor" aria-hidden="true" href="#os-memory-hierarchy-做类比">#</a></h2>
 <p>传统 OS 已经用几十年解决了完全同构的问题, MemGPT 的直觉就是照搬这套层级:</p>
 <table>
-<thead>
-<tr>
-<th>层级</th>
-<th>容量</th>
-<th>延迟</th>
-<th>OS 中的角色</th>
-<th>MemGPT 中的角色</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Register / Cache</td>
-<td>极小</td>
-<td>极低</td>
-<td>CPU 直接取用</td>
-<td>attention 直接读取的 prompt token</td>
-</tr>
-<tr>
-<td><strong>RAM</strong></td>
-<td>有限</td>
-<td>低</td>
-<td>活跃程序的状态</td>
-<td><strong>main context</strong> — 本轮 forward 能看到</td>
-</tr>
-<tr>
-<td><strong>Disk / SSD</strong></td>
-<td>很大</td>
-<td>高</td>
-<td>非活跃程序 / 文件系统</td>
-<td><strong>external context</strong> — 向量库 / 对话历史 / KV store</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>层级</th>
+					<th>容量</th>
+					<th>延迟</th>
+					<th>OS 中的角色</th>
+					<th>MemGPT 中的角色</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Register / Cache</td>
+					<td>极小</td>
+					<td>极低</td>
+					<td>CPU 直接取用</td>
+					<td>attention 直接读取的 prompt token</td>
+			</tr>
+			<tr>
+					<td><strong>RAM</strong></td>
+					<td>有限</td>
+					<td>低</td>
+					<td>活跃程序的状态</td>
+					<td><strong>main context</strong> — 本轮 forward 能看到</td>
+			</tr>
+			<tr>
+					<td><strong>Disk / SSD</strong></td>
+					<td>很大</td>
+					<td>高</td>
+					<td>非活跃程序 / 文件系统</td>
+					<td><strong>external context</strong> — 向量库 / 对话历史 / KV store</td>
+			</tr>
+	</tbody>
 </table>
 <p>OS 通过 MMU, page table, page fault handler 让程序<strong>看起来</strong>有一个几乎无限的虚拟地址空间; MemGPT 想复刻这一套, 让 LLM <strong>看起来</strong>有一个几乎无限的上下文;</p>
 <p>区别是: OS 里 page fault 由 MMU 硬件触发, 而 MemGPT 里 page fault <strong>由模型自己通过 function call 主动触发</strong>, 所以模型本身扮演了一部分 kernel 的角色;</p>
-<h2 id="论文定位">论文定位</h2>
+<h2 id="论文定位">论文定位<a hidden class="anchor" aria-hidden="true" href="#论文定位">#</a></h2>
 <p>MemGPT 不是一个新模型, 也不是一个新的 attention 变种, 而是一个<strong>围绕现有 function-calling LLM 搭建的 memory management system</strong>; 它的核心主张是:</p>
 <ul>
 <li>与其等 context length 继续增长, 不如让模型<strong>主动管理</strong>自己的 context</li>
-<li>让模型通过 function call 发起 “装入 / 驱逐 / 归档” 操作</li>
+<li>让模型通过 function call 发起 &ldquo;装入 / 驱逐 / 归档&rdquo; 操作</li>
 <li>把 LLM 本身当成 kernel 的一部分, 决定什么该留在 RAM, 什么该换出</li>
 </ul>
-<h2 id="论文解决的核心问题">论文解决的核心问题</h2>
+<h2 id="论文解决的核心问题">论文解决的核心问题<a hidden class="anchor" aria-hidden="true" href="#论文解决的核心问题">#</a></h2>
 <p>现有方案的不足:</p>
 <ul>
-<li><strong>暴力拉大 context length</strong>: 吃 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.064108em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 的 attention 成本, 而且窗口再大也仍然存在超出的风险, 并不是根治</li>
+<li><strong>暴力拉大 context length</strong>: 吃 $O(n^2)$ 的 attention 成本, 而且窗口再大也仍然存在超出的风险, 并不是根治</li>
 <li><strong>classic RAG</strong>: 在一次 forward 之前做一次向量检索, 然后把结果塞进 prompt 头部; 问题是 <strong>retrieval 时机固定, 只能被动响应当前 query</strong>, 无法在对话中途决定&quot;我现在需要回忆起三周前那句话&quot;</li>
 <li><strong>sliding window / attention sink</strong>: 只是延缓遗忘, 没有持久化, 也没有&quot;回忆&quot;能力</li>
 </ul>
@@ -239,52 +339,50 @@
 <li>能不能让 LLM <strong>自己决定把哪些 context 驱逐 / 归档</strong>?</li>
 <li>能不能把上面两件事用<strong>统一的 function-call 接口</strong>暴露, 保持可观测和可扩展?</li>
 </ol>
-<h2 id="insight">insight</h2>
-<p><img src="/images/memgpt_architecture.png" alt="memgpt_architecture.png"></p>
-<blockquote>
-<p>原论文 Figure 3: MemGPT 在固定 8k context window 上叠了一层&quot;操作系统式&quot;的存储层级 — 主上下文里再切出 System Instructions (read-only system prompt) / Working Context (read-write 摘要区) / FIFO Queue (read-write 滑动 message 窗口) 三段, 外面挂 Archival Storage (任意 doc / KV) 和 Recall Storage (历次 message), Function Executor 是 LLM 输出 function call 后实际执行检索 / 写入 / 驱逐的总线; 这张图是后文所有 “main context 三段 / external context / function call / queue manager / heartbeat” 章节的视觉总索引;</p>
-</blockquote>
-<h3 id="main-context-的三段式分层">Main context 的三段式分层</h3>
+<h2 id="insight">insight<a hidden class="anchor" aria-hidden="true" href="#insight">#</a></h2>
+<p><img alt="memgpt_architecture.png" loading="lazy" src="/images/memgpt_architecture.png"></p>
+<blockquote><p>原论文 Figure 3: MemGPT 在固定 8k context window 上叠了一层&quot;操作系统式&quot;的存储层级 — 主上下文里再切出 System Instructions (read-only system prompt) / Working Context (read-write 摘要区) / FIFO Queue (read-write 滑动 message 窗口) 三段, 外面挂 Archival Storage (任意 doc / KV) 和 Recall Storage (历次 message), Function Executor 是 LLM 输出 function call 后实际执行检索 / 写入 / 驱逐的总线; 这张图是后文所有 &ldquo;main context 三段 / external context / function call / queue manager / heartbeat&rdquo; 章节的视觉总索引;</p>
+</blockquote><h3 id="main-context-的三段式分层">Main context 的三段式分层<a hidden class="anchor" aria-hidden="true" href="#main-context-的三段式分层">#</a></h3>
 <p>MemGPT 把 context window 不视作一块扁平的 prompt buffer, 而是切成三个区域:</p>
 <table>
-<thead>
-<tr>
-<th>分区</th>
-<th>可写性</th>
-<th>生命周期</th>
-<th>类比</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>System instructions</strong></td>
-<td>read-only</td>
-<td>整个 session 常驻</td>
-<td>OS kernel code</td>
-</tr>
-<tr>
-<td><strong>Working context</strong></td>
-<td>read-write, 模型显式编辑</td>
-<td>跨 turn 持续</td>
-<td>进程 heap / 长期状态</td>
-</tr>
-<tr>
-<td><strong>Conversational context</strong></td>
-<td>append-only, FIFO 驱逐</td>
-<td>短期, 会被挤出</td>
-<td>CPU 的 working set</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>分区</th>
+					<th>可写性</th>
+					<th>生命周期</th>
+					<th>类比</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>System instructions</strong></td>
+					<td>read-only</td>
+					<td>整个 session 常驻</td>
+					<td>OS kernel code</td>
+			</tr>
+			<tr>
+					<td><strong>Working context</strong></td>
+					<td>read-write, 模型显式编辑</td>
+					<td>跨 turn 持续</td>
+					<td>进程 heap / 长期状态</td>
+			</tr>
+			<tr>
+					<td><strong>Conversational context</strong></td>
+					<td>append-only, FIFO 驱逐</td>
+					<td>短期, 会被挤出</td>
+					<td>CPU 的 working set</td>
+			</tr>
+	</tbody>
 </table>
 <p>其中 <strong>working context</strong> 是最关键的设计: 它是一个<strong>模型自己能写的小笔记本</strong>, 用于持久化那些&quot;我希望一直记得的事实&quot;, 比如用户的名字, 偏好, 角色设定; 在 OS 类比里 working context 不是 buffer cache, 而是&quot;进程自己持有的数据结构&quot;, 模型把它当作<strong>第一人称状态</strong>来编辑;</p>
-<h3 id="external-context-的两种后端">External context 的两种后端</h3>
+<h3 id="external-context-的两种后端">External context 的两种后端<a hidden class="anchor" aria-hidden="true" href="#external-context-的两种后端">#</a></h3>
 <p>超出 main context 的所有内容会流向 external context, 分两类:</p>
 <ul>
 <li><strong>Recall storage</strong>: 保存所有历史 event / message 的<strong>原始流水</strong>, 支持文本或向量检索; FIFO 驱逐下来的消息并不真的被删除, 而是进入 recall storage, 模型之后可以通过 <code>conversation_search</code> 拉回来</li>
 <li><strong>Archival storage</strong>: 模型<strong>主动写入</strong>的持久化知识库, 形式上是一组可检索的 document chunks; 比 recall 更结构化, 适合放笔记 / 摘要 / 总结</li>
 </ul>
 <p>两者都<strong>只有通过 function call 才能被访问</strong>, 不会未经请求就被塞进 prompt; 这一点很重要, 它让 external context 的流量是受控的, 不会像 RAG 那样一上来就挤占 prompt 开头;</p>
-<h3 id="function-calls-as-system-calls">Function calls as system calls</h3>
+<h3 id="function-calls-as-system-calls">Function calls as system calls<a hidden class="anchor" aria-hidden="true" href="#function-calls-as-system-calls">#</a></h3>
 <p>MemGPT 依赖 function-calling LLM (原论文用的是 GPT-4), 给模型暴露一组统一接口, 每次 forward 可以输出若干 function call:</p>
 <ul>
 <li><code>send_message</code>: 正常回复用户</li>
@@ -293,86 +391,83 @@
 <li><code>archival_memory_insert</code>: 把新知识沉淀到 archival</li>
 <li><code>pause_heartbeats</code>: 暂停后台中断</li>
 </ul>
-<p>每个 function call 对应一次&quot;系统调用&quot;, 返回结果会作为下一次 forward 的 observation 注入; 这种&quot;<strong>模型输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> kernel 执行 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> observation 回注</strong>&quot;的循环, 和 OS 里 user space <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> kernel space <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 返回 user space 的切换几乎一一对应;</p>
-<h3 id="queue-manager-与-fifo-驱逐">Queue manager 与 FIFO 驱逐</h3>
+<p>每个 function call 对应一次&quot;系统调用&quot;, 返回结果会作为下一次 forward 的 observation 注入; 这种&quot;<strong>模型输出 $\rightarrow$ kernel 执行 $\rightarrow$ observation 回注</strong>&ldquo;的循环, 和 OS 里 user space $\rightarrow$ kernel space $\rightarrow$ 返回 user space 的切换几乎一一对应;</p>
+<h3 id="queue-manager-与-fifo-驱逐">Queue manager 与 FIFO 驱逐<a hidden class="anchor" aria-hidden="true" href="#queue-manager-与-fifo-驱逐">#</a></h3>
 <p>Conversational context 的容量有限, 当 token 使用率超过阈值 (论文里用 main context 容量的某个比例) 就触发 queue manager:</p>
 <ul>
 <li>最早一批消息从 conversational context <strong>驱逐 (evict)</strong></li>
 <li>同一份内容同时被<strong>归档到 recall storage</strong>, 保留可检索性</li>
 <li>模型可以通过 <code>conversation_search</code> 再把这些内容<strong>召回 (recall)</strong> 回 main context</li>
 </ul>
-<p>这就是一个完整的 <strong>page-out <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> page-in</strong> 周期; 与 OS 的 LRU/LFU 不同, 这里的驱逐策略<strong>显式采用 FIFO</strong>, 因为<strong>时间顺序本身就是对话语义的一部分</strong>, LRU 的&quot;最近访问&quot;在对话里反而不自然;</p>
-<div class="obsidian-callout callout-关键区分" style="border-left: 4px solid #448aff; background: #448aff11; border-radius: 4px; padding: 0; margin: 1em 0;">
-  <div style="padding: 8px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-    <span>📝</span> <span>关键区分</span>
-  </div>
-  <div style="padding: 4px 16px 12px 16px;"><ul>
+<p>这就是一个完整的 <strong>page-out $\rightarrow$ page-in</strong> 周期; 与 OS 的 LRU/LFU 不同, 这里的驱逐策略<strong>显式采用 FIFO</strong>, 因为<strong>时间顺序本身就是对话语义的一部分</strong>, LRU 的&quot;最近访问&quot;在对话里反而不自然;</p>
+<aside class="note-callout callout-note">
+    <div class="callout-title">关键区分</div>
+    <div class="callout-body"><ul>
 <li>驱逐不等于删除: 消息仍在 recall storage 里</li>
 <li>召回不等于重复: 召回后消息会被重新插入 main context, 但原位归档仍然保留</li>
 </ul></div>
-</div>
-<h3 id="heartbeat-模型的自我中断">Heartbeat: 模型的自我中断</h3>
+  </aside><h3 id="heartbeat-模型的自我中断">Heartbeat: 模型的自我中断<a hidden class="anchor" aria-hidden="true" href="#heartbeat-模型的自我中断">#</a></h3>
 <p>对话类场景有一个特殊问题: <strong>模型只在用户有输入的时候才被调用</strong>; 但很多&quot;记忆维护&quot;动作其实希望在空闲时间做, 比如对一段长对话先做摘要再写入 archival;</p>
 <p>MemGPT 的方案是 <strong>heartbeat events</strong>:</p>
 <ul>
 <li>系统会在某些条件下<strong>主动</strong>给模型一条空消息, 等价于一次硬件 timer interrupt</li>
-<li>模型也可以在本次 function call 中把 <code>request_heartbeat=true</code>, 表示&quot;我还有后续工作要做, 请再给我一次机会&quot;</li>
+<li>模型也可以在本次 function call 中把 <code>request_heartbeat=true</code>, 表示&quot;我还有后续工作要做, 请再给我一次机会&rdquo;</li>
 <li>这让模型能做<strong>多步连续动作</strong>, 而不被&quot;每轮只能输出一次&quot;的默认 chat 协议卡住</li>
 </ul>
 <p>这和 OS 中 <strong>中断 + syscall return</strong> 的组合极其相似: function call 返回后如果请求了 heartbeat, 等价于 schedule 一个后续 tick;</p>
-<h2 id="memgpt-vs-classic-rag">MemGPT vs Classic RAG</h2>
+<h2 id="memgpt-vs-classic-rag">MemGPT vs Classic RAG<a hidden class="anchor" aria-hidden="true" href="#memgpt-vs-classic-rag">#</a></h2>
 <table>
-<thead>
-<tr>
-<th>维度</th>
-<th>Classic RAG</th>
-<th>MemGPT</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>检索时机</td>
-<td>forward 之前, 固定一次</td>
-<td>模型决定何时, 可以任意多次</td>
-</tr>
-<tr>
-<td>检索对象</td>
-<td>静态知识库</td>
-<td>对话历史 + 模型自建 archival</td>
-</tr>
-<tr>
-<td>写入能力</td>
-<td>只读</td>
-<td>模型可写 working / archival</td>
-</tr>
-<tr>
-<td>驱逐策略</td>
-<td>无 (每次都重构 prompt)</td>
-<td>FIFO, 保留原始归档</td>
-</tr>
-<tr>
-<td>工作方式</td>
-<td><strong>reactive</strong> — 针对当前 query 拉文档</td>
-<td><strong>agentic</strong> — 主动管理自己的记忆</td>
-</tr>
-<tr>
-<td>失败模式</td>
-<td>retrieval miss 直接体现在答案里</td>
-<td>模型可以察觉 miss 并重新检索</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Classic RAG</th>
+					<th>MemGPT</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>检索时机</td>
+					<td>forward 之前, 固定一次</td>
+					<td>模型决定何时, 可以任意多次</td>
+			</tr>
+			<tr>
+					<td>检索对象</td>
+					<td>静态知识库</td>
+					<td>对话历史 + 模型自建 archival</td>
+			</tr>
+			<tr>
+					<td>写入能力</td>
+					<td>只读</td>
+					<td>模型可写 working / archival</td>
+			</tr>
+			<tr>
+					<td>驱逐策略</td>
+					<td>无 (每次都重构 prompt)</td>
+					<td>FIFO, 保留原始归档</td>
+			</tr>
+			<tr>
+					<td>工作方式</td>
+					<td><strong>reactive</strong> — 针对当前 query 拉文档</td>
+					<td><strong>agentic</strong> — 主动管理自己的记忆</td>
+			</tr>
+			<tr>
+					<td>失败模式</td>
+					<td>retrieval miss 直接体现在答案里</td>
+					<td>模型可以察觉 miss 并重新检索</td>
+			</tr>
+	</tbody>
 </table>
 <p>结论: <strong>RAG 是一次性 context 装填, MemGPT 是持续的 context 调度;</strong></p>
-<h2 id="评估-两个场景都是-context-上限放大器">评估: 两个场景都是 context 上限放大器</h2>
-<h3 id="deep-memory-retrieval-多-session-对话">Deep memory retrieval (多 session 对话)</h3>
+<h2 id="评估-两个场景都是-context-上限放大器">评估: 两个场景都是 context 上限放大器<a hidden class="anchor" aria-hidden="true" href="#评估-两个场景都是-context-上限放大器">#</a></h2>
+<h3 id="deep-memory-retrieval-多-session-对话">Deep memory retrieval (多 session 对话)<a hidden class="anchor" aria-hidden="true" href="#deep-memory-retrieval-多-session-对话">#</a></h3>
 <p>设定: 给定先前 session 中提到过的事实, 在新 session 里正确引用;</p>
 <p>baseline (固定 context) 在 session 数超过窗口容量后准确率断崖式下跌; MemGPT 依靠 <code>conversation_search</code> 主动查询早期 session, 能把准确率维持在高位;</p>
 <p>关键启示: <strong>让模型意识到自己应该去查, 比让模型天然记住更可扩展;</strong></p>
-<h3 id="nested-key-value-retrieval-长文档">Nested key-value retrieval (长文档)</h3>
-<p>设定: 一个文档内部存在多层引用 (A <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> B <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> C <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> …), 要求模型最终给出末端值;</p>
+<h3 id="nested-key-value-retrieval-长文档">Nested key-value retrieval (长文档)<a hidden class="anchor" aria-hidden="true" href="#nested-key-value-retrieval-长文档">#</a></h3>
+<p>设定: 一个文档内部存在多层引用 (A $\rightarrow$ B $\rightarrow$ C $\rightarrow$ &hellip;), 要求模型最终给出末端值;</p>
 <p>固定 context 装不下整份文档, 每次跳转都失败; MemGPT 通过 <code>archival_memory_search</code> 做多次跳转式检索, 能显著延长可成功跳转的层数;</p>
 <p>关键启示: <strong>长文档不是一次性全部装入的问题, 而是如何做受控随机访问的问题;</strong></p>
-<h2 id="四个工程化细节值得留意">四个工程化细节值得留意</h2>
+<h2 id="四个工程化细节值得留意">四个工程化细节值得留意<a hidden class="anchor" aria-hidden="true" href="#四个工程化细节值得留意">#</a></h2>
 <ol>
 <li><strong>Prompt 里的 kernel 协议</strong>: 模型要能可靠调用 function, 必须在 system prompt 里<strong>用自然语言告诉模型自己是 MemGPT 的一部分</strong>, 把 OS 类比直接交代清楚; 这其实是一次 prompt-level 的 OS ABI 定义</li>
 <li><strong>Function schema 严格校验</strong>: 非 function-calling 模型 (比如早期开源 7B) 很容易出现格式漂移, 论文里用的是 GPT-4, 下游实现需要考虑格式矫正层</li>
@@ -380,18 +475,185 @@
 <li><strong>Archival 的写入是幂等式的</strong>: 同一段摘要可能被多次追加, 工程上要做 dedup / merge, 否则 archival 会退化成垃圾场</li>
 </ol>
 <p>具体的开源落地在 Letta (原 MemGPT 项目) 里有进一步实现, 工程上的 schema / retry / 格式矫正这里先挖个坑, 后面单独开一篇笔记讨论;</p>
-<div class="obsidian-callout callout-论文主流观点总结" style="border-left: 4px solid #448aff; background: #448aff11; border-radius: 4px; padding: 0; margin: 1em 0;">
-  <div style="padding: 8px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-    <span>📝</span> <span>论文主流观点总结</span>
-  </div>
-  <div style="padding: 4px 16px 12px 16px;"><p>如果按论文主线浓缩, MemGPT 的主流观点可以总结为:</p>
+<aside class="note-callout callout-note">
+    <div class="callout-title">论文主流观点总结</div>
+    <div class="callout-body"><p>如果按论文主线浓缩, MemGPT 的主流观点可以总结为:</p>
 <ol>
 <li>Context length 的物理上限短期内不会被彻底抹平, 因此必须引入分级存储思想</li>
 <li>LLM 本身已经足够强, 可以扮演 memory management 的决策者, 而不是被动的 context 消费者</li>
-<li>Function call 是一种天然的&quot;用户态 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">→</span></span></span></span> 内核态&quot;边界, 把它复用为 memory API 是最小侵入的做法</li>
+<li>Function call 是一种天然的&quot;用户态 $\rightarrow$ 内核态&quot;边界, 把它复用为 memory API 是最小侵入的做法</li>
 <li>驱逐策略应当保留语义顺序 (FIFO), 而不是 OS 里常用的 LRU, 因为对话本身是时间敏感的</li>
 <li>Heartbeat 机制让 LLM 从&quot;一次回复 = 一次决策&quot;进化到&quot;可以连续做多步内部任务&quot;, 为 agentic 行为打下协议基础</li>
 <li>MemGPT 不是 RAG 的替代品, 而是把 RAG 从一次性 retrieval 泛化为可调度的 memory subsystem</li>
 </ol></div>
-</div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/">http://example.com/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/agentsys/">agentsys</a><a class="post-meta__tags" href="/tags/memory-management/">memory_management</a><a class="post-meta__tags" href="/tags/llm-inference/">llm_inference</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/05/20/agentsys/rca/rcacopilot/" title="RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</div></div></a></div><div class="next-post pull-right"><a href="/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/" title="ZeRO - memory optimizations toward training trillion parameter models"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">ZeRO - memory optimizations toward training trillion parameter models</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/" title="Effective context engineering for AI agents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-16</div><div class="title">Effective context engineering for AI agents</div></div></a></div><div><a href="/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/" title="Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-26</div><div class="title">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory</div></div></a></div><div><a href="/2026/05/26/agentsys/orchestration/0.mcts/" title="0. 从 Minimax 到 MCTS - 经典博弈树搜索基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-26</div><div class="title">0. 从 Minimax 到 MCTS - 经典博弈树搜索基础</div></div></a></div><div><a href="/2026/05/26/agentsys/planning/0.tree-of-thought/" title="Tree of Thought: 不再是 left-to-right 单向思维架构"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-26</div><div class="title">Tree of Thought: 不再是 left-to-right 单向思维架构</div></div></a></div><div><a href="/2026/05/20/agentsys/rca/onion/" title="Onion - Identifying Incident-indicating Logs for Cloud Systems"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-20</div><div class="title">Onion - Identifying Incident-indicating Logs for Cloud Systems</div></div></a></div><div><a href="/2026/05/20/agentsys/rca/rcacopilot/" title="RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-20</div><div class="title">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#context-window-%E7%9A%84%E7%A1%AC%E4%B8%8A%E9%99%90"><span class="toc-number">1.</span> <span class="toc-text">Context Window 的硬上限</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#os-memory-hierarchy-%E5%81%9A%E7%B1%BB%E6%AF%94"><span class="toc-number">2.</span> <span class="toc-text">OS Memory Hierarchy 做类比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BA%E6%96%87%E5%AE%9A%E4%BD%8D"><span class="toc-number">3.</span> <span class="toc-text">论文定位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BA%E6%96%87%E8%A7%A3%E5%86%B3%E7%9A%84%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">论文解决的核心问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#insight"><span class="toc-number">5.</span> <span class="toc-text">insight</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#main-context-%E7%9A%84%E4%B8%89%E6%AE%B5%E5%BC%8F%E5%88%86%E5%B1%82"><span class="toc-number">5.1.</span> <span class="toc-text">Main context 的三段式分层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#external-context-%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%90%8E%E7%AB%AF"><span class="toc-number">5.2.</span> <span class="toc-text">External context 的两种后端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#function-calls-as-system-calls"><span class="toc-number">5.3.</span> <span class="toc-text">Function calls as system calls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#queue-manager-%E4%B8%8E-fifo-%E9%A9%B1%E9%80%90"><span class="toc-number">5.4.</span> <span class="toc-text">Queue manager 与 FIFO 驱逐</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#heartbeat-%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%87%AA%E6%88%91%E4%B8%AD%E6%96%AD"><span class="toc-number">5.5.</span> <span class="toc-text">Heartbeat: 模型的自我中断</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#memgpt-vs-classic-rag"><span class="toc-number">6.</span> <span class="toc-text">MemGPT vs Classic RAG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%84%E4%BC%B0-%E4%B8%A4%E4%B8%AA%E5%9C%BA%E6%99%AF%E9%83%BD%E6%98%AF-context-%E4%B8%8A%E9%99%90%E6%94%BE%E5%A4%A7%E5%99%A8"><span class="toc-number">7.</span> <span class="toc-text">评估: 两个场景都是 context 上限放大器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#deep-memory-retrieval-%E5%A4%9A-session-%E5%AF%B9%E8%AF%9D"><span class="toc-number">7.1.</span> <span class="toc-text">Deep memory retrieval (多 session 对话)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#nested-key-value-retrieval-%E9%95%BF%E6%96%87%E6%A1%A3"><span class="toc-number">7.2.</span> <span class="toc-text">Nested key-value retrieval (长文档)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E4%B8%AA%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%BB%86%E8%8A%82%E5%80%BC%E5%BE%97%E7%95%99%E6%84%8F"><span class="toc-number">8.</span> <span class="toc-text">四个工程化细节值得留意</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+  </aside>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/agentsys/">Agentsys</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/llm_inference/">Llm_inference</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/memory_management/">Memory_management</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/">
+    <span class="title">« Prev</span>
+    <span>RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/">
+    <span class="title">Next »</span>
+    <span>ZeRO - memory optimizations toward training trillion parameter models</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

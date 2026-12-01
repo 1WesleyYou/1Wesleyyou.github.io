@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Rdma on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/rdma/</link>
+    <description>Recent content in Rdma on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 05 Nov 2026 20:00:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/rdma/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DPDK 模拟物理网卡实现</title>
+      <link>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</link>
+      <pubDate>Thu, 05 Nov 2026 20:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/</guid>
+      <description>&lt;p&gt;这篇记录一个小东西: 在 BlueField-2 (BF2) 的 Arm 上用 DPDK 写一个逐帧严格限速的整形器 &lt;code&gt;dpu_shaper&lt;/code&gt;, 让一张 100G 的网卡老老实实地扮演一根 10G / 25G 的网线. 代码 800 来行 C, 修了四个大 bug, 背后都是同一句话: &lt;strong&gt;把限速从网卡里搬出来以后, 发送方就看不见它了&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;起因-vf-限速是个假的-25g&#34;&gt;起因: VF 限速是个假的 25G&lt;/h2&gt;
+&lt;p&gt;实验要模拟 &amp;ldquo;某个节点网卡变慢了&amp;rdquo; (straggler). 最省事的做法是给它的 VF 设 &lt;code&gt;max_tx_rate&lt;/code&gt;, 长期平均看确实是 25G. 问题在短时间尺度: VF 限速器是一个 token bucket, 额度按 cap 补充没毛病, 离谱的是桶很深 (BF2 上空闲超过约 45 ms, 一次能放出 35-100 MB), 而且有额度时 VF 以网卡内部速度 (约 98G) 整块冲出去.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>NCCL 初始化与连接建立</title>
+      <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</link>
+      <pubDate>Mon, 19 Oct 2026 20:10:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/</guid>
+      <description>&lt;h2 id=&#34;先区分-topo-graph-channel-和-connection&#34;&gt;先区分 topo, graph, channel 和 connection&lt;/h2&gt;
+&lt;p&gt;NCCL 建立连接的主线可以记成 &lt;strong&gt;发现硬件 → 搜索通信图 → 拼出各 channel 的逻辑邻居 → 为邻居建立 transport 连接&lt;/strong&gt;. 建立好之后, collective kernel 和 proxy 才沿着这些连接推进数据.&lt;/p&gt;
+&lt;p&gt;例如两台机器各有两个 rank. NCCL 先知道 GPU 和 NIC 如何连接, 再为某个 channel 选出节点内顺序 &lt;code&gt;[0, 1]&lt;/code&gt; 和 &lt;code&gt;[2, 3]&lt;/code&gt;, 将两段拼成 &lt;code&gt;0 → 1 → 2 → 3 → 0&lt;/code&gt;. 此时 rank 1 知道自己的 &lt;code&gt;prev = 0&lt;/code&gt;, &lt;code&gt;next = 2&lt;/code&gt;. 随后再分别为这两条边准备本地 GPU 通路或跨机网络通路.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>RDMA 基础</title>
+      <link>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/</link>
+      <pubDate>Mon, 19 Oct 2026 16:00:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/</guid>
+      <description>&lt;h2 id=&#34;从一次接收理解-rdma&#34;&gt;从一次接收理解 RDMA&lt;/h2&gt;
+&lt;p&gt;先把 RDMA 理解成应用和网卡之间的一组队列. 应用提交要做的工作, 网卡执行, 再把执行结果放回完成队列. 实际传输的数据放在提前注册的内存中.&lt;/p&gt;
+&lt;p&gt;以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

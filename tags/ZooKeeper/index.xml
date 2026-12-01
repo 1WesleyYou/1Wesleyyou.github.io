@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>ZooKeeper on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/zookeeper/</link>
+    <description>Recent content in ZooKeeper on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 20 Jun 2026 14:30:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/zookeeper/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ZooKeeper: 不发钥匙, 改立公告板的协调服务</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;handle: Chubby 里 client &lt;code&gt;open&lt;/code&gt; 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄;&lt;/li&gt;
+&lt;li&gt;znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version;&lt;/li&gt;
+&lt;li&gt;ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木;&lt;/li&gt;
+&lt;li&gt;Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个;&lt;/li&gt;
+&lt;li&gt;A-linearizability: ZooKeeper 自己定义的一致性, 写线性 + 同一 client 的请求按发送序进入全局顺序 (per-client FIFO);&lt;/li&gt;
+&lt;li&gt;wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline);&lt;/li&gt;
+&lt;li&gt;control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发);&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;定位-三家放一起-真正的分水岭在哪&#34;&gt;定位: 三家放一起, 真正的分水岭在哪&lt;/h2&gt;
+&lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

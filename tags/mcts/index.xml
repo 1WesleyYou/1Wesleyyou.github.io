@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Mcts on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/mcts/</link>
+    <description>Recent content in Mcts on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 26 May 2026 05:59:28 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/mcts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>0. 从 Minimax 到 MCTS - 经典博弈树搜索基础</title>
+      <link>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/</link>
+      <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;博弈树搜索黑称&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;game tree (博弈树): 把所有可能走法画成的有根树, 每个 node 是 state, 每条 edge 是 action&lt;/li&gt;
+&lt;li&gt;zero-sum game: 一方 gain = 另一方 loss, 两边目标完全对立&lt;/li&gt;
+&lt;li&gt;Minimax: 假设对手最优时自己能保证拿到的最佳 outcome&lt;/li&gt;
+&lt;li&gt;Alpha-Beta Pruning: Minimax 的剪枝加速版&lt;/li&gt;
+&lt;li&gt;MCTS (Monte Carlo Tree Search): 用随机采样 + 统计估计替代完整树搜索&lt;/li&gt;
+&lt;li&gt;UCT (Upper Confidence bounds for Trees): MCTS 的 Selection 阶段公式&lt;/li&gt;
+&lt;li&gt;rollout / playout / simulation: 从 leaf 出发 random play 到终局, 拿 1 个 noisy sample&lt;/li&gt;
+&lt;li&gt;Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;为什么要写这一篇&#34;&gt;为什么要写这一篇&lt;/h2&gt;
+&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&amp;#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/&#34;&gt;ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning&lt;/a&gt; 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

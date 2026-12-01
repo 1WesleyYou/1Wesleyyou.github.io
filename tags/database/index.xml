@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Database on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/database/</link>
+    <description>Recent content in Database on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 28 Nov 2025 16:50:38 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/database/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>5. Transaction and ACID DB</title>
+      <link>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/</link>
+      <pubDate>Fri, 28 Nov 2025 16:50:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/</guid>
+      <description>&lt;h2 id=&#34;acid-准则&#34;&gt;ACID 准则&lt;/h2&gt;
+&lt;p&gt;在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: &lt;strong&gt;ACID 准则&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Atomicity (原子性)&lt;/strong&gt;: 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consistency (一致性)&lt;/strong&gt;: 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isolation (隔离性)&lt;/strong&gt;: 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见;
+&lt;ul&gt;
+&lt;li&gt;两个事务并发的时候不能互相冲突&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Durability (持久性)&lt;/strong&gt;: 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失.
+&lt;ul&gt;
+&lt;li&gt;更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 &lt;a href=&#34;&#34;&gt;Recovery&lt;/a&gt; 章节&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;并发控制的数据库系统&#34;&gt;并发控制的数据库系统&lt;/h2&gt;
+&lt;h3 id=&#34;并发控制与隔离性的基础&#34;&gt;并发控制与隔离性的基础&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;事务 (Transaction)&lt;/strong&gt;:  事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能;
+&lt;ul&gt;
+&lt;li&gt;事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),&amp;hellip;);&lt;/li&gt;
+&lt;li&gt;事务始于 &lt;code&gt;BEGIN&lt;/code&gt; 命令, 止于 &lt;code&gt;COMMIT&lt;/code&gt;(保存所有更改)或 &lt;code&gt;ABORT&lt;/code&gt;(撤销所有更改, 如同从未执行过);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发的动机:  允许独立事务并发执行是一种(潜在地)更好的方法;
+&lt;ul&gt;
+&lt;li&gt;目标是为了减少用户的响应时间和提高资源利用率/吞吐量;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;隔离性 (Isolation):  是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(&amp;ldquo;as if alone&amp;rdquo;);
+&lt;ul&gt;
+&lt;li&gt;DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发的挑战:  操作的任意交错可能导致永久不一致性(这是不好的);&lt;br&gt;
+II. 调度的形式化与正确性标准&lt;/li&gt;
+&lt;li&gt;调度 (Schedule) 的正确性标准:  判断调度的正确性在于它是否等价于某种串行执行;&lt;/li&gt;
+&lt;li&gt;串行调度 (Serial Schedule):  不交错不同事务动作的调度;&lt;/li&gt;
+&lt;li&gt;等价调度 (Equivalent Schedules):  对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的;&lt;/li&gt;
+&lt;li&gt;可串行化调度 (Serializable Schedule):  等价于某些串行执行的调度;
+&lt;ul&gt;
+&lt;li&gt;如果每个事务都保持一致性, 则每个可串行化调度也保持一致性;&lt;/li&gt;
+&lt;li&gt;可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;并发控制协议:  这是 DBMS 决定来自多个事务的操作的正确交错方式的机制;
+&lt;ul&gt;
+&lt;li&gt;协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;冲突与冲突可串行化-conflict-serializable&#34;&gt;冲突与冲突可串行化 Conflict Serializable&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;冲突操作 (Conflicting Operations):  实现高效等价性的形式化概念依赖于&amp;quot;冲突&amp;quot;操作;
+&lt;ul&gt;
+&lt;li&gt;两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;交错执行异常 (Interleaved Execution Anomalies):
+&lt;ul&gt;
+&lt;li&gt;读-写冲突 (R-W Conflicts):  例如, 不可重复读 (Unrepeatable Reads);&lt;/li&gt;
+&lt;li&gt;写-读冲突 (W-R Conflicts):  例如, 读取未提交数据(&amp;ldquo;脏读&amp;rdquo;, Dirty Reads);&lt;/li&gt;
+&lt;li&gt;写-写冲突 (W-W Conflicts):  例如, 覆盖未提交数据 (Overwriting Uncommitted Data);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;冲突等价 (Conflict Equivalent):  两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同;&lt;/li&gt;
+&lt;li&gt;冲突可串行化 (Conflict Serializability):  调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的;
+&lt;ul&gt;
+&lt;li&gt;直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的;&lt;/li&gt;
+&lt;li&gt;大多数 DBMS 尝试支持冲突可串行化;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;依赖图与视图可串行化-precedence-graph&#34;&gt;依赖图与视图可串行化 Precedence Graph&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;前驱图 (Precedence Graph):  用于快速判断冲突可串行化的算法;
+&lt;ul&gt;
+&lt;li&gt;图中的每个事务是一个节点;&lt;/li&gt;
+&lt;li&gt;判定规则:  一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;视图可串行化 (View Serializability):  可串行化的另一种(较弱的)概念;
+&lt;ul&gt;
+&lt;li&gt;视图等价 (View Equivalent):  需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变;&lt;/li&gt;
+&lt;li&gt;视图可串行化允许比冲突可串行化略多的调度, 包括&amp;quot;盲写 (blind writes)&amp;quot;;&lt;/li&gt;
+&lt;li&gt;实践限制:  视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;二相锁-2-phase-locking-2pl&#34;&gt;二相锁 2 Phase Locking (2PL)&lt;/h2&gt;
+&lt;h2 id=&#34;log-日志结构&#34;&gt;Log 日志结构&lt;/h2&gt;
+&lt;h2 id=&#34;恢复-recovery&#34;&gt;恢复 Recovery&lt;/h2&gt;
+&lt;h3 id=&#34;non-fuzzy-checkpointing&#34;&gt;Non-Fuzzy Checkpointing&lt;/h3&gt;
+&lt;p&gt;也就是最基本的 checkpointing 机制, 其步骤如下:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Database Storage Structure</title>
+      <link>https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/</link>
+      <pubDate>Thu, 06 Nov 2025 20:46:22 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/</guid>
+      <description>&lt;h2 id=&#34;database-storage&#34;&gt;Database Storage&lt;/h2&gt;
+&lt;h3 id=&#34;disk-based-architecture磁盘架构&#34;&gt;Disk-Based Architecture(磁盘架构)&lt;/h3&gt;
+&lt;p&gt;DBMS 假定数据库的主存储位置在非易失性磁盘 (Disk / SSD);&lt;br&gt;
+系统组件负责在 volatile memory(主存) 与 non-volatile storage(磁盘) 之间移动数据;&lt;/p&gt;
+&lt;h4 id=&#34;storage-hierarchy存储层次&#34;&gt;Storage Hierarchy(存储层次)&lt;/h4&gt;
+&lt;p&gt;CPU Registers &amp;lt; CPU Cache &amp;lt; DRAM &amp;lt; SSD &amp;lt; HDD &amp;lt; Network Storage&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. Normalization</title>
+      <link>https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/</link>
+      <pubDate>Thu, 02 Oct 2025 21:43:37 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/</guid>
+      <description>&lt;h2 id=&#34;为什么需要规范化&#34;&gt;为什么需要规范化&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;坏表的典型问题
+&lt;ul&gt;
+&lt;li&gt;冗余 redundancy: 比如 供应商地址, 商品描述被重复存储&lt;/li&gt;
+&lt;li&gt;插入异常: 插入供应商必须附带商品信息, 关联不大的两个信息要一起插入&lt;/li&gt;
+&lt;li&gt;删除异常: 删除商品时可能导致供应商信息丢失&lt;/li&gt;
+&lt;li&gt;更新异常: 修改供应商地址需要更新多行&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Normalization 目标&lt;/strong&gt;: 避免冗余, 找到不同属性之间的依赖性和继承关系&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. Relational Algebra to SQL Grammar</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/</link>
+      <pubDate>Mon, 15 Sep 2025 14:27:17 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/</guid>
+      <description>&lt;h2 id=&#34;relational-algebra&#34;&gt;Relational Algebra&lt;/h2&gt;
+&lt;h3 id=&#34;选择-selection-from&#34;&gt;选择 (Selection), FROM&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: S/$\sigma$ (sigma), $S_{\text{condition}}(\text{relation})$&lt;/li&gt;
+&lt;li&gt;用法: 从关系中选择满足特定逻辑条件的行(元组)的子集;&lt;/li&gt;
+&lt;li&gt;条件构成: 条件是 bool combitation ($\wedge$ 表示 AND,$\vee$ 表示 OR)的项;每个项的形式为 &lt;code&gt;Attr1 &amp;lt;oper&amp;gt; Attr2&lt;/code&gt; 或 &lt;code&gt;Attr &amp;lt;oper&amp;gt; value&lt;/code&gt;, 其中 &lt;code&gt;&amp;lt;oper&amp;gt;&lt;/code&gt; 包括 {&amp;gt;, $\ge$, =, $\le$, &amp;lt;};&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\sigma_{country=&#39;USA&#39; $\wedge$ sport=&amp;lsquo;gymnastics&amp;rsquo;}(Athlete): 从 Athlete 关系中选择国家为 &amp;lsquo;USA&amp;rsquo; 且运动为 &amp;lsquo;gymnastics&amp;rsquo; 的运动员;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT * FROM Athlete WHERE sport = &#39;gymnastics&#39; AND country = &#39;USA&#39;&lt;/code&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;投影-projection-select&#34;&gt;投影 (Projection), SELECT&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\pi$ (pi)&lt;/li&gt;
+&lt;li&gt;用法: 从关系中 &lt;strong&gt;选择特定的列&lt;/strong&gt; (attributes), 并舍弃不需要的列;此操作还会移除重复的元组, 因为经典关系模型是一个 Set, set 属性确保没有重复的;&lt;/li&gt;
+&lt;li&gt;语法: $\pi$ Attr_list(relation)&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi_{sport, country}(Athlete)$: 从 Athlete 关系中选择 &amp;lsquo;sport&amp;rsquo; 和 &amp;lsquo;country&amp;rsquo; 列;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT sport, country FROM Athlete&lt;/code&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;集合差-set-difference&#34;&gt;集合差 (Set-Difference)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: - (Minus)&lt;/li&gt;
+&lt;li&gt;用法: 返回属于第一个关系但不属于第二个关系的元组;&lt;/li&gt;
+&lt;li&gt;输入条件: 两个关系必须是 &lt;strong&gt;Union-Compatible&lt;/strong&gt; 的, 即具有相同 number 和 type 的 attritbutes, 并且 same order;&lt;/li&gt;
+&lt;li&gt;结果字段名: 使用第一个输入关系的字段名;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 - Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;name - AthleteName: 返回 name 关系中的 record, 但不在 AthleteName 关系中, 即找出不是运动员的名字;&lt;/li&gt;
+&lt;li&gt;对应的SQL语句示例: &lt;code&gt;SELECT * FROM name MINUS SELECT * FROM AthleteName&lt;/code&gt;; (在某些系统中也称为 EXCEPT);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;并集-union&#34;&gt;并集 (Union)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\cup$&lt;/li&gt;
+&lt;li&gt;用法: 返回属于第一个关系或属于第二个关系的元组;&lt;/li&gt;
+&lt;li&gt;输入条件: 同 Minus 的要求, 两个关系必须是 &lt;strong&gt;Union-Compatible&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\cup$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;$\sigma$color=&#39;red&#39; Boats $\cup$ $\sigma$color=&#39;green&#39; Boats&lt;/code&gt;: 返回颜色为红色或绿色的船只;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;重命名-rename&#34;&gt;重命名 (Rename)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: r/$\rho$ (rho)&lt;/li&gt;
+&lt;li&gt;用法: 用于重命名关系或关系中的属性;&lt;/li&gt;
+&lt;li&gt;用例:
+&lt;ul&gt;
+&lt;li&gt;作为简写;&lt;/li&gt;
+&lt;li&gt;执行自连接(Self-joins), 也就是利用同一个表两次需要重命名;&lt;/li&gt;
+&lt;li&gt;当两个关系具有相同字段名时进行区分, 比如 Student.name 和 Employee.name 就需要重命名;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;语法: $\rho_{AFTER}(BEFORE)$ 或 $\rho$(AFTER, BEFORE) (重命名关系); 也可以重命名列, 如 A1.aid name1;&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\rho$(A1, Athlete) $\times$ $\rho$(A2, Athlete): 将 Athlete 关系重命名为 A1 和 A2, 用于自连接;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;笛卡尔积-cross-product--cartesian-product&#34;&gt;笛卡尔积 (Cross-Product / Cartesian Product)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\times$&lt;/li&gt;
+&lt;li&gt;用法: 允许我们将两个关系组合起来;结果是第一个关系的每一行与第二个关系的每一行组合;&lt;/li&gt;
+&lt;li&gt;结果模式: 包含来自两个关系的所有字段, 名称默认继承(如果需要, 可以使用表名进行消歧);&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\times$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;Athlete $\times$ Olympics: 将 Athlete 关系中的每一行与 Olympics 关系中的每一行组合;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;连接-join&#34;&gt;连接 (Join)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\bowtie$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conditional Join or $\Theta$-Join&lt;/strong&gt;: R $\bowtie_{condition}$ S, 其中 c 是连接条件, 先做cross product, 然后在结果上应用一个选择条件 condition;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Equijoin&lt;/strong&gt;: R $\bowtie$ S, 其中连接条件是 R 和 S 之间所有 &lt;strong&gt;同名属性的相等&lt;/strong&gt;;等价于 natural join;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Natural Join&lt;/strong&gt;: R $\bowtie$ S, 自动基于所有 &lt;strong&gt;同名属性&lt;/strong&gt; 进行连接;如果没有同名属性, 则结果等价于笛卡尔积;&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi$sname($\sigma$bid=103(Reserves) $\bowtie$ Sailors): 查找预订了船只 #103 的水手的名字;这里隐式地使用了连接, 将 Reserves 和 Sailors 根据共享属性 sid 进行连接;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;交集-intersection&#34;&gt;交集 (Intersection)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: $\cap$&lt;/li&gt;
+&lt;li&gt;用法: 从基本操作构建的附加操作, 非常有用;返回同时属于两个关系的元组;&lt;/li&gt;
+&lt;li&gt;语法: Relation1 $\cap$ Relation2&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;$\pi$sname(Tempred $\cap$ Tempgreen $\bowtie$ Sailors): 查找预订了红色和绿色船只的水手的名字;Tempred 包含预订红色船只的水手 sid, Tempgreen 包含预订绿色船只的水手 sid;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;除法-division&#34;&gt;除法 (Division)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;符号: /&lt;/li&gt;
+&lt;li&gt;用法: 通常用于处理&amp;quot;找到所有满足某个条件 (&lt;strong&gt;for all&lt;/strong&gt;) 的实体&amp;quot;这类查询;例如, &amp;ldquo;找到预订了所有船只的水手&amp;rdquo;;&lt;/li&gt;
+&lt;li&gt;定义: 如果关系 A 有两个字段 x 和 y, 关系 B 只有一个字段 y, 那么 A/B = {&lt;x&gt; | $\forall$&lt;y&gt;$\in$ B, &amp;lt;x, y&amp;gt;$\in$A}; 对于 B 中的每一个 y 元组(例如船只), A 中都存在一个 &amp;lt;x,y&amp;gt; 元组, 所有这样的 x 元组的集合;&lt;/li&gt;
+&lt;li&gt;语法: RelationA / RelationB&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;假设 sailor 表是一个 (sid, bid) 表示水手-船只租赁关系;&lt;/li&gt;
+&lt;li&gt;$\rho_{sids}$($\pi_{sid}$, bid(Reserves) / $\pi$bid(Boats)) $\bowtie$ Sailors: 查找预订了所有船只的水手的名字;&lt;br&gt;
+理解这些算符对于理解SQL查询处理至关重要;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;sql-grammar&#34;&gt;SQL Grammar&lt;/h2&gt;
+&lt;h3 id=&#34;constraints&#34;&gt;Constraints&lt;/h3&gt;
+&lt;p&gt;对于一个变量如果有数值要求, 可以使用 CHECK 约束;例如:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. Database Management System</title>
+      <link>https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/</link>
+      <pubDate>Sat, 30 Aug 2025 16:39:30 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/</guid>
+      <description>&lt;h2 id=&#34;dbms-database-management-system&#34;&gt;DBMS (Database Management System)&lt;/h2&gt;
+&lt;p&gt;A software package designed to store and manage databases. Often loosely called&lt;br&gt;
+a database.&lt;/p&gt;
+&lt;p&gt;传统的数据管理, 往往是结合 csv&lt;br&gt;
+格式文件来将数据存储起来, 并且允许通过各种约束条件查找,&lt;br&gt;
+但是假设存在一个学生数据库系统, 包括 姓名, 年龄, id,&lt;br&gt;
+成绩等字段, 如果原始数据的存储方式是分成两个 文件, 一个存储 姓名到 id&lt;br&gt;
+的映射, 另一个存储 id 到成绩的映射, 那么采用传统的 c++ 等语言来查找数据,&lt;br&gt;
+会存在很多问题, 例如, atomic 的操作, 很难在确保 performance 的前提下能保证&lt;br&gt;
+consistency&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

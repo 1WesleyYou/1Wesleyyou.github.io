@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Algorithm on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/algorithm/</link>
+    <description>Recent content in Algorithm on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 07 Nov 2024 12:18:55 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/algorithm/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>18. 基础图论</title>
+      <link>https://www.whoami-wesleyyou.top/2024/11/07/computer_system_basics/structure_algorithm/18.%20%E5%9F%BA%E7%A1%80%E5%9B%BE%E8%AE%BA/</link>
+      <pubDate>Thu, 07 Nov 2024 12:18:55 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/11/07/computer_system_basics/structure_algorithm/18.%20%E5%9F%BA%E7%A1%80%E5%9B%BE%E8%AE%BA/</guid>
+      <description>&lt;h2 id=&#34;定义&#34;&gt;定义&lt;/h2&gt;
+&lt;p&gt;一个图 $G = (V,E)$ 由点的集合 $V$ 和边的集合 $E$ 组成&lt;br&gt;
+&lt;strong&gt;平行边&lt;/strong&gt; 两个节点之间存在多条边界&lt;br&gt;
+&lt;strong&gt;self-loop&lt;/strong&gt; 自循环&lt;br&gt;
+没有自循环的图称为 simple graph，两端不同的边称为 simple path&lt;br&gt;
+connect path: 一个 simple path 存在于任意一对 vertices 之间 (节点间均间接/直接相连)&lt;br&gt;
+cycle: 简单路径除了首尾 vertex 相同&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>17. 二叉树和自平衡二叉搜索树</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/</link>
+      <pubDate>Thu, 31 Oct 2024 14:15:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/</guid>
+      <description>&lt;h2 id=&#34;树的定义&#34;&gt;树的定义&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;没有 cycle 的无向图&lt;/li&gt;
+&lt;li&gt;rooted tree
+&lt;ol&gt;
+&lt;li&gt;存在某个 node 作为根节点&lt;/li&gt;
+&lt;li&gt;每个节点事实上都可以作为 root&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;二叉树的操作复杂度&#34;&gt;二叉树的操作复杂度&lt;/h2&gt;
+&lt;p&gt;二叉树的方法时间复杂度看的主要是二叉树自身的结构形状，如果是 complete 树是最好情况; 如果是 每个节点都只有一个子枝，其复杂度最大，是 worst case&lt;/p&gt;
+&lt;h3 id=&#34;数组法&#34;&gt;数组法&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;insert
+&lt;ol&gt;
+&lt;li&gt;最好 O(1)&lt;/li&gt;
+&lt;li&gt;最差 O(n)&lt;/li&gt;
+&lt;li&gt;和树的排布方式有关，如果树的根节点的某个字节点为空那么直接插入，复杂度 O(1); 如果全部排满我们需要遍历找到空节点位置那么时间复杂度 O(n)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;remove
+&lt;ol&gt;
+&lt;li&gt;最差 O(n)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;parent O(1)&lt;/li&gt;
+&lt;li&gt;child O(1)&lt;/li&gt;
+&lt;li&gt;space
+&lt;ol&gt;
+&lt;li&gt;最好 O(n)&lt;/li&gt;
+&lt;li&gt;最差 O(2^n)&lt;/li&gt;
+&lt;li&gt;这里取决于数据的排布方式, 如果是完全二叉树，那只需要 O(n) 空间; 如果是完全一叉树 (每个node最多只有一个节点) 就需要 O(2^n) 空间&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;指针法&#34;&gt;指针法&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;insert 好 O(1) 坏 O(n)&lt;/li&gt;
+&lt;li&gt;remove 坏 O(n)&lt;/li&gt;
+&lt;li&gt;parent O(n) 因为没有爹指针&lt;/li&gt;
+&lt;li&gt;child O(1)&lt;/li&gt;
+&lt;li&gt;space 好 O(n) 坏 O(n)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;遍历方向-ordering&#34;&gt;遍历方向 ordering&lt;/h2&gt;
+&lt;h3 id=&#34;preorder&#34;&gt;preorder&lt;/h3&gt;
+&lt;p&gt;满足 &lt;strong&gt;中左右&lt;/strong&gt; 的顺序&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>15. 排序算法</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/15.%20%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/</link>
+      <pubDate>Tue, 15 Oct 2024 17:33:50 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/15.%20%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/</guid>
+      <description>&lt;h2 id=&#34;排序的分类&#34;&gt;排序的分类&lt;/h2&gt;
+&lt;p&gt;一般我们将排序能不能根据输入数组后能否优化处理的特性将排序算法分为两类&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Non-Adaptive Sort: 不会根据输入数据的特性进行优化处理&lt;/li&gt;
+&lt;li&gt;Adaptive Sort: 会根据输入数据的特性进行优化处理&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;冒泡排序-bubble-sort&#34;&gt;冒泡排序 bubble sort&lt;/h2&gt;
+&lt;p&gt;用两个指针，逐个将相邻的两个节点大小进行比较，每次把最极端的值放到数组的某一边，然后下一层循环减小空间&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>11. 查找与并集</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/11.%20%E6%9F%A5%E6%89%BE%E4%B8%8E%E5%B9%B6%E9%9B%86/</link>
+      <pubDate>Thu, 26 Sep 2024 21:55:52 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/11.%20%E6%9F%A5%E6%89%BE%E4%B8%8E%E5%B9%B6%E9%9B%86/</guid>
+      <description>&lt;h2 id=&#34;对分查找-binary-search&#34;&gt;对分查找 binary search&lt;/h2&gt;
+&lt;p&gt;这个查找的前提是建立在数组有序的基础上，我们可以通过对分的位置判断分区，从而快速找到目标节点&lt;br&gt;
+一般只能返回是否找到目标节点，而不能返回其位置，我们应该使用 标准迭代器&lt;br&gt;
+&lt;code&gt;lower_bound()&lt;/code&gt;, &lt;code&gt;upper_bound()&lt;/code&gt; 进行坐标确定，其中 &lt;code&gt;lower_bouund&lt;/code&gt; 能从右侧逼近最靠近目标元素的位置； &lt;code&gt;upper_bound&lt;/code&gt; 能从最左侧逼近最靠近目标元素的位置&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>7. 贪心算法 Greedy</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/7.%20%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%20Greedy/</link>
+      <pubDate>Thu, 26 Sep 2024 01:57:09 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/7.%20%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%20Greedy/</guid>
+      <description>&lt;h2 id=&#34;排课问题&#34;&gt;排课问题&lt;/h2&gt;
+&lt;p&gt;假设开学季的某一个下午多个社团都想要占用霍体开设招新活动，每个活动的时间长度各不相同且开始和结束的时间都各不相同，那么，学校方希望能尽可能多的开设活动，而并不考虑总活动时长的影响因素&lt;/p&gt;
+&lt;h3 id=&#34;最早结束时间算法-earliest-ending-time-eet&#34;&gt;最早结束时间算法 Earliest Ending Time EET&lt;/h3&gt;
+&lt;p&gt;将这些活动按照时间结束的早晚进行排序，然后选中最前面那个，然后去除所有重叠的活动，然后递归选取下一个&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>10. 堆，优先队列与堆排序</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/</link>
+      <pubDate>Tue, 24 Sep 2024 13:42:44 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/</guid>
+      <description>&lt;h2 id=&#34;堆&#34;&gt;堆&lt;/h2&gt;
+&lt;p&gt;我们将一棵树变得更加特别，即限制其必须为完整的，即每一个树的层级都是满的，除了最后一层。&lt;br&gt;
+然后，我们联想生活中的常见的堆型结构：稻草堆，其特征是上小下大，那么，我们就可以定义数据结构中堆的特性：具有一定的偏序关系(优先级)，且根节点的值总是该偏序关系的一端。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>8. STL 的使用</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/</link>
+      <pubDate>Thu, 19 Sep 2024 22:57:01 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/</guid>
+      <description>&lt;h2 id=&#34;stdmove&#34;&gt;&lt;code&gt;std::move()&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;将参数转换为右值引用，在调用移动构造函数或移动赋值操作符时可以进行资源的转移而非拷贝，从而提高效率&lt;/p&gt;
+&lt;h2 id=&#34;stdswap&#34;&gt;&lt;code&gt;std::swap()&lt;/code&gt;&lt;/h2&gt;
+&lt;h3 id=&#34;实现&#34;&gt;实现&lt;/h3&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;template&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;k&#34;&gt;typename&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;T&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;swap&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;T&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;T&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;b&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;T&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;temp&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;std&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;::&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;move&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;a&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;std&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;::&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;move&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;b&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;b&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;std&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;::&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;move&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;temp&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;功能&#34;&gt;功能&lt;/h3&gt;
+&lt;p&gt;可以交换两个动态数组，但是实际上是交换两个数组的指针，操作量非常小，效率非常高&lt;br&gt;
+也常常用于所谓需要 &amp;ldquo;copy&amp;rdquo; 的地方，特别是需要硬拷贝的类的赋值&lt;br&gt;
+一般类的赋值涉及指针的时候，需要额外 new 一个新的指针进行等于，且在判断是否 new 的时候&lt;strong&gt;需要判断输入对象和执行对象不相同&lt;/strong&gt;（相同的话在析构的时候会将当前的数组指针释放且会重复申请同一个数值的多个指针）&lt;br&gt;
+使用这个 swap 函数进行 就不需要担心这个问题&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>9. 图的最短路径</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</link>
+      <pubDate>Thu, 19 Sep 2024 22:56:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</guid>
+      <description>&lt;h2 id=&#34;问题背景阐述以及分类&#34;&gt;问题背景阐述以及分类&lt;/h2&gt;
+&lt;p&gt;在一个有权有向图(weighted directed graph)中，我们想知道从一个节点到其他某一个节点的路径的权和，注意权重可能是负数，我们这里假设图本身没有形成环&lt;br&gt;
+那么问题会被分成两类&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Single-Source Shortest Paths (SSSP): 单个源出发到达某一节点的最短路径&lt;/li&gt;
+&lt;li&gt;All-pairs Shortest Paths (ASAP): 任意一对节点之间的最短路径&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;两则引理&#34;&gt;两则引理&lt;/h3&gt;
+&lt;h4 id=&#34;引理1&#34;&gt;引理1&lt;/h4&gt;
+&lt;p&gt;如果从 $s$ 到 $t$ 的最短路径经过 $v$ 节点，那么 $s$ 到 $v$  和 $v$ 到 $t$ 均为最短路径&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. 递归算法</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/5.%20%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95/</link>
+      <pubDate>Wed, 11 Sep 2024 21:18:41 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/5.%20%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95/</guid>
+      <description>&lt;h2 id=&#34;尾递归-tail-recursion&#34;&gt;尾递归 Tail Recursion&lt;/h2&gt;
+&lt;p&gt;我们称递归调用在函数最后一步的递归方式为 &lt;strong&gt;尾递归&lt;/strong&gt;&lt;br&gt;
+例如我们在计算阶乘的时候，如果我们这样写：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;def&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;factorial&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;acc&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;n&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;==&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;acc&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;factorial&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;acc&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;那么调用自身的步骤在最后，就是尾递归，这种递归形式由于和 正向递推没有很大的区别，有一些编译器会将其变成 iteration 的形式进行执行，从而避免 stack-overflow 的问题，其占用的时间和空间都会比一般的递归小很多&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. 程序性能的分析</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/4.%20%E7%A8%8B%E5%BA%8F%E6%80%A7%E8%83%BD%E7%9A%84%E5%88%86%E6%9E%90/</link>
+      <pubDate>Wed, 11 Sep 2024 20:49:38 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/4.%20%E7%A8%8B%E5%BA%8F%E6%80%A7%E8%83%BD%E7%9A%84%E5%88%86%E6%9E%90/</guid>
+      <description>&lt;h2 id=&#34;时间的测量&#34;&gt;时间的测量&lt;/h2&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;cp&#34;&gt;#include&lt;/span&gt; &lt;span class=&#34;cpf&#34;&gt;&amp;lt;chrono&amp;gt;&lt;/span&gt;&lt;span class=&#34;cp&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;int&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;main&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(){&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;Timer&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;start&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;stop&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;cout&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;seconds&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;()&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;endl&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;reset&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;start&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;n&#34;&gt;t&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;stop&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;但是多次&lt;strong&gt;查看&lt;/strong&gt;系统时间会导致程序明显变慢&lt;/p&gt;
+&lt;h3 id=&#34;常用的工具-profiling-tools&#34;&gt;常用的工具 profiling tools&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;perf&lt;/code&gt; 指令会显示某些节点花费的时间、cpu占用等性能&lt;br&gt;
+或者在linux 下，可以考虑使用 &lt;code&gt;time prog&lt;/code&gt; 指令，该指令会在命令行输出一行 后面的prog 内容加上 各个部分占用的时间以及cpu占用量&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. 动态规划 Dynamic Programming</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/7.%20%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%20Dynamic%20Programming/</link>
+      <pubDate>Mon, 09 Sep 2024 22:50:32 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/7.%20%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%20Dynamic%20Programming/</guid>
+      <description>&lt;p&gt;在分治算法中，我们已经知道要将一个问题分裂成不同的子问题来解决，但是，如果有些时候子问题之间存在覆盖问题，那么再利用 分治算法得到的时间复杂度就会非常大，所以，我们往往使用制表法来解决这个问题，中文名“动态规划”。&lt;br&gt;
+动态规划的解 （ OP, optimal）往往有很多个, 但是我们会用 value 进行标注这个 解，即我们可以通过比较 value 来找到最优解 (OTV, optimal value)。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. 分治算法 Divide and Conquer</title>
+      <link>https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/6.%20%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%20Divide%20and%20Conquer/</link>
+      <pubDate>Mon, 09 Sep 2024 22:42:54 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/6.%20%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%20Divide%20and%20Conquer/</guid>
+      <description>&lt;h2 id=&#34;分治思想&#34;&gt;分治思想&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;将一个输入变成多个 sub-inputs&lt;/li&gt;
+&lt;li&gt;将一个 subinput 通过递归找到子解决方法&lt;/li&gt;
+&lt;li&gt;结合 (combine, or conquer) 子解决方法得到最终解决方法&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;归并排序&#34;&gt;归并排序&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;将一个线性数组分割成两个等长的数组，长度 n/2&lt;/li&gt;
+&lt;li&gt;对左右子数组分别执行归并排序（递归）复杂度&lt;/li&gt;
+&lt;li&gt;将左右数组进行合并， 复杂度 $O(n)$&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;递归部分复杂度分析&#34;&gt;递归部分复杂度分析&lt;/h3&gt;
+&lt;p&gt;首先我们明确这是一个类似二叉树的结构，所以，从层数上来讲，一共有 $\log_2 n$ 层，每一层的复杂度是 $O(n)$ (每一层都有合并)，所以递归部分的复杂度是 $O(n \log n)$&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. 空间复杂度</title>
+      <link>https://www.whoami-wesleyyou.top/2024/06/16/computer_system_basics/structure_algorithm/2.%20%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</link>
+      <pubDate>Sun, 16 Jun 2024 15:50:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/06/16/computer_system_basics/structure_algorithm/2.%20%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</guid>
+      <description>&lt;h2 id=&#34;o1--常量空间复杂度&#34;&gt;O(1) — 常量空间复杂度&lt;/h2&gt;
+&lt;p&gt;不管输入数据的规模如何，算法所需的内存空间大小是固定的。&lt;br&gt;
+数组中查找最大元素。这个操作只需要一个变量来保存当前找到的最大值，因此空间复杂度是O(1)。&lt;/p&gt;
+&lt;h2 id=&#34;olog-n--对数空间复杂度&#34;&gt;O(log n) — 对数空间复杂度&lt;/h2&gt;
+&lt;p&gt;需要的空间随输入数据的规模的对数增长。&lt;br&gt;
+递归实现的二分查找。在每次递归调用中，问题的规模都&lt;strong&gt;减半&lt;/strong&gt;，因此最大的调用深度是log n，相应地，栈的空间也是O(log n)。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. 时间复杂度</title>
+      <link>https://www.whoami-wesleyyou.top/2024/06/14/computer_system_basics/structure_algorithm/1.%20%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</link>
+      <pubDate>Fri, 14 Jun 2024 20:54:28 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/06/14/computer_system_basics/structure_algorithm/1.%20%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</guid>
+      <description>&lt;h2 id=&#34;o1&#34;&gt;O(1)&lt;/h2&gt;
+&lt;p&gt;常见的就是直接访问一个数组中某个元素的内容&lt;br&gt;
+这种算法一般不会受到输入数据大小的影响&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;];&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;on&#34;&gt;O(n)&lt;/h2&gt;
+&lt;p&gt;线性时间复杂度，一般是&lt;strong&gt;遍历&lt;/strong&gt;一阶数组中的所有元素&lt;br&gt;
+这会随着输入数据量的大小线性增大&lt;/p&gt;
+&lt;h2 id=&#34;olog-n&#34;&gt;O(log n)&lt;/h2&gt;
+&lt;p&gt;对数时间复杂度，一般自常见的是用在对分查找。&lt;br&gt;
+或者常见的 m 叉树结构我们有 $O(log_m n)$ 的时间复杂度&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

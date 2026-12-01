@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Kubernetes on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/kubernetes/</link>
+    <description>Recent content in Kubernetes on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 20 Jun 2026 14:30:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/kubernetes/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ZooKeeper: 不发钥匙, 改立公告板的协调服务</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</link>
+      <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;handle: Chubby 里 client &lt;code&gt;open&lt;/code&gt; 一个 path 后拿到的, 绑定 session 的远程对象引用; 不是 session 本身, 是 session 内部的一个对象级句柄;&lt;/li&gt;
+&lt;li&gt;znode: ZooKeeper 状态树上的一个节点, 既能当目录又能存一小坨 data, 带 version;&lt;/li&gt;
+&lt;li&gt;ephemeral / sequential: 临时节点 (session 一断自动删) / 顺序节点 (创建时由 ZK 追加一个全局单调的编号), 选主 recipe 的两块积木;&lt;/li&gt;
+&lt;li&gt;Zab: ZooKeeper Atomic Broadcast, ZK 内部的 leader-based 原子广播协议, 跟 Paxos / Raft 同级但不是同一个;&lt;/li&gt;
+&lt;li&gt;A-linearizability: ZooKeeper 自己定义的一致性, 写线性 + 同一 client 的请求按发送序进入全局顺序 (per-client FIFO);&lt;/li&gt;
+&lt;li&gt;wait-free: 一个 client 可以同时挂多个 in-flight 请求, 不用等上一个回包就发下一个 (能 pipeline);&lt;/li&gt;
+&lt;li&gt;control plane / data plane: 控制面 (谁是 master, 配置是啥, 谁还活着) / 数据面 (真流量怎么转发);&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;定位-三家放一起-真正的分水岭在哪&#34;&gt;定位: 三家放一起, 真正的分水岭在哪&lt;/h2&gt;
+&lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Google Chubby: 解耦控制数据平面的分布式锁系统</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</link>
+      <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;cell: 一个故障隔离单元, 通常 1 master + 5 replica;&lt;/li&gt;
+&lt;li&gt;coarse-grained lock: 粗粒度锁, 持有时间小时/天级 (典型如&amp;quot;我是这个集群的 master&amp;quot;), 跟毫秒级临界区互斥的 fine-grained lock 相对;&lt;/li&gt;
+&lt;li&gt;advisory lock: 建议锁, 系统不强制, 靠&amp;quot;守规矩的应用&amp;quot;自觉遵守;&lt;/li&gt;
+&lt;li&gt;safety / liveness: 安全性(&amp;ldquo;坏事永不发生&amp;rdquo;, 比如绝不脑裂) / 活性(&amp;ldquo;好事最终发生&amp;rdquo;, 比如最终能达成决定);&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;论文定位&#34;&gt;论文定位&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;Mike Burrows, &amp;ldquo;The Chubby lock service for loosely-coupled distributed systems&amp;rdquo;, OSDI 2006, Google;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>etcd: 把 Raft 包装成 k8s 的事实数据源</title>
+      <link>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</link>
+      <pubDate>Tue, 09 Jun 2026 22:57:07 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;etcd: 一个分布式、强一致、高可用的 KV 存储, 底层用 Raft 做共识, Go 写的, 现属 CNCF, 是 k8s 唯一的事实数据源 (source of truth);&lt;/li&gt;
+&lt;li&gt;revision: etcd 集群级、全局单调递增的版本号, 每次成功的写/事务 +1, 是整个 keyspace 的&amp;quot;全局时钟&amp;quot;;&lt;/li&gt;
+&lt;li&gt;MVCC: Multi-Version Concurrency Control, 多版本并发控制, 写不覆盖旧值而是生成新版本, 让读写互不阻塞;&lt;/li&gt;
+&lt;li&gt;Watch: 订阅某个 key/区间从指定 revision 起的变更, 按序、不丢地推给客户端;&lt;/li&gt;
+&lt;li&gt;Lease: 带 TTL 的 key, 客户端要不断续约 (keepalive), 断了自动删, 拿来做心跳/选主;&lt;/li&gt;
+&lt;li&gt;Txn: etcd 的迷你事务, If/Then/Else, 本质是基于 revision 的 CAS (compare-and-swap);&lt;/li&gt;
+&lt;li&gt;compaction: 压缩, 丢弃某 revision 之前的历史版本来回收空间, 压缩点同时也是 Watch 能回放的最早边界;&lt;/li&gt;
+&lt;li&gt;reconcile: 调谐, 比较&amp;quot;期望状态&amp;quot;和&amp;quot;实际状态&amp;quot;、采取动作把差距抹平的幂等操作;&lt;/li&gt;
+&lt;li&gt;List-Watch: 先全量拉一次基线 (List) 再持续追增量 (Watch) 的模式, k8s informer 的核心范式;&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;从-raft-到-etcd-中间多了什么&#34;&gt;从 Raft 到 etcd: 中间多了什么&lt;/h2&gt;
+&lt;p&gt;上回书我们学完了 Raft, 知道 Raft 解决的是「一组节点如何就一条有序日志达成一致」; 它是个 replicated state machine 的框架, 但它不规定状态机到底是什么, 只保证所有副本以相同顺序看到相同的 log entry;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Vllm on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/vllm/</link>
+    <description>Recent content in Vllm on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 07 Jul 2026 23:27:49 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/vllm/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>3. PagedAttention and the vLLM Engine</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/</link>
+      <pubDate>Tue, 07 Jul 2026 23:27:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/</guid>
+      <description>&lt;h2 id=&#34;kv-cache-优化的讨论&#34;&gt;KV Cache 优化的讨论&lt;/h2&gt;
+&lt;p&gt;对于一个 Transformer Block, 我们应该有 token tensor -&amp;gt; projection -&amp;gt; attention -&amp;gt; FFN 这几个核心步骤; 那么使用 kv cache 的话在 decode 阶段可以把 attention 计算的复杂度降低到 $O(N)$，并且这个可以同时利好 projection 和后续的 ffn 让其不再需要处理完整的 prompt 而是只有最后一个新的 token; 因此 kv cache 的 &lt;strong&gt;存在&lt;/strong&gt; 可以极大地优化一个 decode 推理流程;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

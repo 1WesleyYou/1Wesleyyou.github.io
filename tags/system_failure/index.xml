@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>System_failure on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/system_failure/</link>
+    <description>Recent content in System_failure on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 01 Jun 2025 17:16:15 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/system_failure/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</link>
+      <pubDate>Sun, 01 Jun 2025 17:16:15 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章系统性地提出并定义了云计算系统中的&amp;quot;灰色故障&amp;quot;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;gray failure&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;component failures whose manifestations are fairly subtle&lt;br&gt;
+and thus defy quick and definitive detection&lt;/p&gt;
+&lt;p&gt;系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&amp;quot;失败即停&amp;quot; (fail-stop) 故障, 后者更易被监测和处理&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>6. Fail Stutter Fault Tolerance</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</link>
+      <pubDate>Sat, 31 May 2025 18:32:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;h3 id=&#34;背景问题缺陷&#34;&gt;背景问题缺陷&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Byzantine 模型假设组件可能出现任意错误甚至恶意行为, &lt;strong&gt;过于复杂难以实施&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但&lt;strong&gt;忽视了现代硬件中常见的&amp;quot;性能故障&amp;quot;&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;本文特点&#34;&gt;本文特点&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Fail-Stutter 模型&lt;/strong&gt;&lt;/em&gt;: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. Fail-Slow at Scale</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</link>
+      <pubDate>Tue, 27 May 2025 15:11:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇论文 &lt;em&gt;Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems&lt;/em&gt; 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上&lt;/p&gt;
+&lt;p&gt;系统性地揭示了在大规模生产系统中&amp;quot;fail-slow&amp;quot;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. Metastable Failures in Distributed Systems</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</link>
+      <pubDate>Thu, 22 May 2025 21:38:11 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;metastable failures 亚稳态故障&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;a failure pattern in distributed systems&lt;/p&gt;
+&lt;p&gt;Currently, metastable failures manifest themselves as &lt;em&gt;black swan events(黑天鹅事故)&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;they are &lt;strong&gt;outliers&lt;/strong&gt;(异常事故) because nothing in the past points to their possibility&lt;/li&gt;
+&lt;li&gt;have a &lt;strong&gt;severe impact&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;much easier to explain in hindsight(事后) than to predict.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Although instances of metastable failures can &lt;strong&gt;look different at the surface&lt;/strong&gt;, deeper analysis shows that they can be understood within the &lt;strong&gt;same framework&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;By reviewing experiences from a decade of operating &lt;strong&gt;hyperscale distributed systems&lt;/strong&gt;, we identify a class of failures that can &lt;strong&gt;disrupt&lt;/strong&gt; them, even when there are &lt;strong&gt;no hardware failures, configuration errors, or software bugs&lt;/strong&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Metastable Failures in the Wild</title>
+      <link>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</link>
+      <pubDate>Thu, 22 May 2025 21:33:26 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界&lt;/p&gt;
+&lt;p&gt;In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies&lt;/p&gt;
+&lt;p&gt;In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2).&lt;/li&gt;
+&lt;li&gt;An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3).&lt;/li&gt;
+&lt;li&gt;An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4).&lt;/li&gt;
+&lt;li&gt;Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;metastability-in-the-wild&#34;&gt;Metastability in the Wild&lt;/h2&gt;
+&lt;p&gt;这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

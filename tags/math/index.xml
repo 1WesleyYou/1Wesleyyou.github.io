@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Math on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/math/</link>
+    <description>Recent content in Math on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 27 Jul 2026 17:01:45 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/math/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>1. 时序概率建模: 从 Binomial 到 Weibull</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/27/computer_system_basics/math/1.poisson_to_weibull/</link>
+      <pubDate>Mon, 27 Jul 2026 17:01:45 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/27/computer_system_basics/math/1.poisson_to_weibull/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;到达过程黑话&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;arrival process (到达过程): 事件在时间轴上一个个冒出来的随机过程&lt;/li&gt;
+&lt;li&gt;$N(t)$: 到时刻 $t$ 为止发生了多少次事件 (计数视角)&lt;/li&gt;
+&lt;li&gt;$T_k$: 第 $k$ 次事件发生的时刻 (等待视角)&lt;/li&gt;
+&lt;li&gt;$\lambda$: rate, 单位时间平均发生几次&lt;/li&gt;
+&lt;li&gt;survival function $S(t) = P(T &gt; t)$: &amp;ldquo;撑到 $t$ 还没出事&amp;rdquo; 的概率&lt;/li&gt;
+&lt;li&gt;hazard rate $h(t)$: 风险率, 已经活到 $t$ 了, 下一瞬间出事的密度&lt;/li&gt;
+&lt;li&gt;shape parameter $k$: Weibull 里控制 hazard 走势的那个形状参数&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Binomial (n 次独立试验, 每次概率 p)
+   ↓ n → ∞, p → 0, np = λt 固定
+Poisson(λt)          &amp;#34;固定一段时间 t, 数一数发生了几次&amp;#34;
+   ↓ 反过来问: 等第 1 次要多久
+Exponential(λ)       &amp;#34;间隔时间, 无记忆&amp;#34;
+   ↓ 把 k 个间隔加起来
+Gamma(k, λ)          &amp;#34;等到第 k 次要多久&amp;#34;
+   ↓ 放弃 λ 恒定的假设, 让风险率随时间变
+Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;poisson-把二项分布拉到极限&#34;&gt;Poisson: 把二项分布拉到极限&lt;/h2&gt;
+&lt;p&gt;先讲怎么来的; 我们把一段长度为 $t$ 的时间切成 $n$ 个极小的格子, 每个格子里最多发生一次事件, 发生的概率是 $p$; 既然平均下来这段时间要发生 $\lambda t$ 次, 那么每格的概率就是&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

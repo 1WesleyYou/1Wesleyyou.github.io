@@ -1,167 +1,1922 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Archives | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="Archives">
-<meta property="og:url" content="http://example.com/archives/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="Coder, UMich, SJTU, CS">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/archives/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Archives',
-  isPost: false,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2026-11-06 05:37:25'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Archive | Yuchen You</title>
+<meta name="keywords" content="">
+<meta name="description" content="All posts by year.">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/archives/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/archives/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/archives/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Archive">
+  <meta property="og:description" content="All posts by year.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Archive">
+  <meta name="twitter:description" content="All posts by year.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Archive",
+      "item": "https://www.whoami-wesleyyou.top/archives/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Archive",
+  "name": "Archive",
+  "description": "All posts by year.",
+  "keywords": [
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url('/img/diaochan.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="page-site-info"><h1 id="site-title">Archives</h1></div></header><main class="layout" id="content-inner"><div id="archive"><div class="article-sort-title">Articles - 140</div><div class="article-sort"><div class="article-sort-item year">2026</div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div><a class="article-sort-item-title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div><a class="article-sort-item-title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div><a class="article-sort-item-title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div><a class="article-sort-item-title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div><a class="article-sort-item-title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-10-19T08:00:00.000Z" title="Created 2026-10-19 16:00:00">2026-10-19</time></div><a class="article-sort-item-title" href="/2026/10/19/computer_system_basics/network/rdma-basics/" title="RDMA 基础">RDMA 基础</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-09-21T13:12:56.000Z" title="Created 2026-09-21 21:12:56">2026-09-21</time></div><a class="article-sort-item-title" href="/2026/09/21/notes/network/nccl/prims_simple.h/" title="prims_simple.h">prims_simple.h</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-09-02T15:43:10.000Z" title="Created 2026-09-02 23:43:10">2026-09-02</time></div><a class="article-sort-item-title" href="/2026/09/02/mlsys/LanguageModel/10.kimi-linear/" title="Kimi Linear: An Expressive, Efficient Attention Architecture">Kimi Linear: An Expressive, Efficient Attention Architecture</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-09-02T13:27:27.000Z" title="Created 2026-09-02 21:27:27">2026-09-02</time></div><a class="article-sort-item-title" href="/2026/09/02/mlsys/Paper/FreeToken%20-%20Efficient%20Edge-Native%20MoE%20Serving%20with%20Bandwidth-Adaptive%20Execution/" title="FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution">FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-09-01T02:00:00.000Z" title="Created 2026-09-01 10:00:00">2026-09-01</time></div><a class="article-sort-item-title" href="/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/" title="4. Inference-Time Intervention (Steering 与 Rollback)">4. Inference-Time Intervention (Steering 与 Rollback)</a></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/archives/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/archives/page/14/">14</a><a class="extend next" rel="next" href="/archives/page/2/"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>Categories</span>
-            
+  ],
+  "articleBody": "",
+  "wordCount" : "0",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/archives/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
             </div>
-            <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/notes/"><span class="card-category-list-name">notes</span><span class="card-category-list-count">93</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/papers/"><span class="card-category-list-name">papers</span><span class="card-category-list-count">46</span></a></li>
-            </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/computability/" style="font-size: 1.26em; color: #999fa8">computability</a> <a href="/tags/runtime/" style="font-size: 1.1em; color: #999">runtime</a> <a href="/tags/rdma/" style="font-size: 1.18em; color: #999ca1">rdma</a> <a href="/tags/memory/" style="font-size: 1.18em; color: #999ca1">memory</a> <a href="/tags/ZooKeeper/" style="font-size: 1.1em; color: #999">ZooKeeper</a> <a href="/tags/probability/" style="font-size: 1.1em; color: #999">probability</a> <a href="/tags/dpdk/" style="font-size: 1.1em; color: #999">dpdk</a> <a href="/tags/vpn/" style="font-size: 1.1em; color: #999">vpn</a> <a href="/tags/vllm/" style="font-size: 1.1em; color: #999">vllm</a> <a href="/tags/acpi/" style="font-size: 1.1em; color: #999">acpi</a> <a href="/tags/cyber-security/" style="font-size: 1.38em; color: #99a4b4">cyber_security</a> <a href="/tags/linear-attention/" style="font-size: 1.1em; color: #999">linear_attention</a> <a href="/tags/llm/" style="font-size: 1.34em; color: #99a3b0">llm</a> <a href="/tags/reasoning/" style="font-size: 1.14em; color: #999b9d">reasoning</a> <a href="/tags/operating-system/" style="font-size: 1.5em; color: #99a9bf">operating_system</a> <a href="/tags/algorithm/" style="font-size: 1.42em; color: #99a6b7">algorithm</a> <a href="/tags/cloud-incidents/" style="font-size: 1.14em; color: #999b9d">cloud_incidents</a> <a href="/tags/reflection/" style="font-size: 1.1em; color: #999">reflection</a> <a href="/tags/gpu/" style="font-size: 1.14em; color: #999b9d">gpu</a> <a href="/tags/etcd/" style="font-size: 1.1em; color: #999">etcd</a> <a href="/tags/virtual-machine/" style="font-size: 1.22em; color: #999ea4">virtual_machine</a> <a href="/tags/computer-composition/" style="font-size: 1.46em; color: #99a7bb">computer_composition</a> <a href="/tags/transformer/" style="font-size: 1.18em; color: #999ca1">transformer</a> <a href="/tags/decoding/" style="font-size: 1.1em; color: #999">decoding</a> <a href="/tags/self-improvement/" style="font-size: 1.1em; color: #999">self_improvement</a> <a href="/tags/kvcache/" style="font-size: 1.14em; color: #999b9d">kvcache</a> <a href="/tags/p-np/" style="font-size: 1.14em; color: #999b9d">p_np</a> <a href="/tags/agentsys/" style="font-size: 1.3em; color: #99a1ac">agentsys</a> <a href="/tags/rca/" style="font-size: 1.14em; color: #999b9d">rca</a> <a href="/tags/optimization/" style="font-size: 1.1em; color: #999">optimization</a> <a href="/tags/Chubby/" style="font-size: 1.1em; color: #999">Chubby</a> <a href="/tags/lora/" style="font-size: 1.1em; color: #999">lora</a> <a href="/tags/prompt-engineering/" style="font-size: 1.1em; color: #999">prompt_engineering</a> <a href="/tags/rollback/" style="font-size: 1.1em; color: #999">rollback</a> <a href="/tags/ml-training/" style="font-size: 1.14em; color: #999b9d">ml_training</a> <a href="/tags/chaos-system/" style="font-size: 1.14em; color: #999b9d">chaos_system</a> <a href="/tags/jvm/" style="font-size: 1.1em; color: #999">jvm</a> <a href="/tags/icmp/" style="font-size: 1.1em; color: #999">icmp</a> <a href="/tags/mlsys/" style="font-size: 1.42em; color: #99a6b7">mlsys</a> <a href="/tags/cloud-native/" style="font-size: 1.1em; color: #999">cloud_native</a></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span><a class="card-more-btn" href="/archives/" title="View More">
-    <i class="fas fa-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/10/"><span class="card-archive-list-date">October 2026</span><span class="card-archive-list-count">2</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">September 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">July 2026</span><span class="card-archive-list-count">11</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">June 2026</span><span class="card-archive-list-count">6</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><span class="card-archive-list-count">12</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">April 2026</span><span class="card-archive-list-count">3</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">March 2026</span><span class="card-archive-list-count">2</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article :</div><div class="item-count">140</div></div><div class="webinfo-item"><div class="item-name">UV :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">PV :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-11-05T21:37:25.567Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span class="active">Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<header class="page-header">
+  <h1>
+    Archive
+  </h1>
+</header>
+<div class="archive-year">
+  <h2 class="archive-year-header" id="2026">
+    <a class="archive-header-link" href="#2026">2026</a>
+    <sup class="archive-count">&nbsp;45</sup>
+  </h2>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-November">
+      <a class="archive-header-link" href="#2026-November">November</a>
+      <sup class="archive-count">&nbsp;4</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">DPDK 模拟物理网卡实现
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-11-05T20:00:00+08:00'>2026-11-05</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to DPDK 模拟物理网卡实现" href="https://www.whoami-wesleyyou.top/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">MILP 与 SMT
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-11-04T00:00:00+08:00'>2026-11-04</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to MILP 与 SMT" href="https://www.whoami-wesleyyou.top/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Theseus
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-11-04T00:00:00+08:00'>2026-11-04</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Theseus" href="https://www.whoami-wesleyyou.top/2026/11/04/mlsys/theseus/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">LoRA 与 QLoRA
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-11-02T00:00:00+08:00'>2026-11-02</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to LoRA 与 QLoRA" href="https://www.whoami-wesleyyou.top/2026/11/02/mlsys/lora-qlora/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-October">
+      <a class="archive-header-link" href="#2026-October">October</a>
+      <sup class="archive-count">&nbsp;2</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">NCCL 初始化与连接建立
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-10-19T20:10:00+08:00'>2026-10-19</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to NCCL 初始化与连接建立" href="https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/nccl-init-connections/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">RDMA 基础
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-10-19T16:00:00+08:00'>2026-10-19</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to RDMA 基础" href="https://www.whoami-wesleyyou.top/2026/10/19/computer_system_basics/network/rdma-basics/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-September">
+      <a class="archive-header-link" href="#2026-September">September</a>
+      <sup class="archive-count">&nbsp;4</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">prims_simple.h
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-09-21T21:12:56+08:00'>2026-09-21</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to prims_simple.h" href="https://www.whoami-wesleyyou.top/2026/09/21/notes/network/nccl/prims_simple.h/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Kimi Linear: An Expressive, Efficient Attention Architecture
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-09-02T23:43:10+08:00'>2026-09-02</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Kimi Linear: An Expressive, Efficient Attention Architecture" href="https://www.whoami-wesleyyou.top/2026/09/02/mlsys/LanguageModel/10.kimi-linear/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-09-02T21:27:27+08:00'>2026-09-02</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution" href="https://www.whoami-wesleyyou.top/2026/09/02/mlsys/Paper/FreeToken%20-%20Efficient%20Edge-Native%20MoE%20Serving%20with%20Bandwidth-Adaptive%20Execution/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Inference-Time Intervention (Steering 与 Rollback)</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-09-01T10:00:00+08:00'>2026-09-01</span>&nbsp;·&nbsp;<span>16 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Inference-Time Intervention (Steering 与 Rollback)" href="https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-July">
+      <a class="archive-header-link" href="#2026-July">July</a>
+      <sup class="archive-count">&nbsp;11</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">8.deepseekv2
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-29T16:43:19+08:00'>2026-07-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8.deepseekv2" href="https://www.whoami-wesleyyou.top/2026/07/29/mlsys/InferenceEngine/8.deepseekv2/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>时序概率建模: 从 Binomial 到 Weibull</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-27T17:01:45+08:00'>2026-07-27</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 时序概率建模: 从 Binomial 到 Weibull" href="https://www.whoami-wesleyyou.top/2026/07/27/computer_system_basics/math/1.poisson_to_weibull/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>Speculative Decoding</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-23T14:17:34+08:00'>2026-07-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. Speculative Decoding" href="https://www.whoami-wesleyyou.top/2026/07/23/mlsys/LanguageModel/3.speculativedecoding/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">7.cachegen
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-16T13:46:08+08:00'>2026-07-16</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7.cachegen" href="https://www.whoami-wesleyyou.top/2026/07/16/mlsys/InferenceEngine/7.cachegen/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>FlashAttention</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-15T21:30:24+08:00'>2026-07-15</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. FlashAttention" href="https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>MoE 架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-14T11:05:09+08:00'>2026-07-14</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. MoE 架构" href="https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="0">
+<li>transformer 架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-12T16:34:25+08:00'>2026-07-12</span>&nbsp;·&nbsp;<span>0 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 0. transformer 架构" href="https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>sglang</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-11T20:57:19+08:00'>2026-07-11</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. sglang" href="https://www.whoami-wesleyyou.top/2026/07/11/mlsys/InferenceEngine/6.sglang/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Sarathi-Serve: PD 分离架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-08T19:44:51+08:00'>2026-07-08</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Sarathi-Serve: PD 分离架构" href="https://www.whoami-wesleyyou.top/2026/07/08/mlsys/InferenceEngine/4.sarathi-serve/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>PagedAttention and the vLLM Engine</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-07T23:27:49+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. PagedAttention and the vLLM Engine" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Orca: Iteration Level Scheduling and Selective Batching</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-07-07T14:04:10+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Orca: Iteration Level Scheduling and Selective Batching" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/2.orca/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-June">
+      <a class="archive-header-link" href="#2026-June">June</a>
+      <sup class="archive-count">&nbsp;6</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">ZooKeeper: 不发钥匙, 改立公告板的协调服务
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-20T14:30:00+08:00'>2026-06-20</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to ZooKeeper: 不发钥匙, 改立公告板的协调服务" href="https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Effective context engineering for AI agents
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-16T09:49:17+08:00'>2026-06-16</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Effective context engineering for AI agents" href="https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="0">
+<li>分布式系统编年史: 2000-2020</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-11T23:18:42+08:00'>2026-06-11</span>&nbsp;·&nbsp;<span>14 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 0. 分布式系统编年史: 2000-2020" href="https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Google Chubby: 解耦控制数据平面的分布式锁系统
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-10T00:22:06+08:00'>2026-06-10</span>&nbsp;·&nbsp;<span>17 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Google Chubby: 解耦控制数据平面的分布式锁系统" href="https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">etcd: 把 Raft 包装成 k8s 的事实数据源
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-06-09T22:57:07+08:00'>2026-06-09</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to etcd: 把 Raft 包装成 k8s 的事实数据源" href="https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-May">
+      <a class="archive-header-link" href="#2026-May">May</a>
+      <sup class="archive-count">&nbsp;12</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-31T18:10:00+08:00'>2026-05-31</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道" href="https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Tree of Thought: 不再是 left-to-right 单向思维架构
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-26T09:06:11+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Tree of Thought: 不再是 left-to-right 单向思维架构" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="0">
+<li>从 Minimax 到 MCTS - 经典博弈树搜索基础</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-26T05:59:28+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 0. 从 Minimax 到 MCTS - 经典博弈树搜索基础" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Unix 电源管理
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-25T00:00:00+08:00'>2026-05-25</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Unix 电源管理" href="https://www.whoami-wesleyyou.top/2026/05/25/computer_system_basics/os/7.%20Unix%20%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-21T04:09:00+08:00'>2026-05-21</span>&nbsp;·&nbsp;<span>20 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning" href="https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Onion - Identifying Incident-indicating Logs for Cloud Systems
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T06:09:58+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Onion - Identifying Incident-indicating Logs for Cloud Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T06:09:42+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">ZeRO - memory optimizations toward training trillion parameter models
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T06:00:30+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to ZeRO - memory optimizations toward training trillion parameter models" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T06:00:23+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T05:34:48+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Megatron-LM%20-%20Training%20Multi-Billion%20Parameter%20Language%20Models%20Using%20Model%20Parallelism/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">GPipe - efficient training of giant neural networks using pipeline parallelism
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-April">
+      <a class="archive-header-link" href="#2026-April">April</a>
+      <sup class="archive-count">&nbsp;3</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>JVM GC 工作思路</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-04-25T14:30:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. JVM GC 工作思路" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>Unix ping 与 ICMP 协议</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-04-25T13:50:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. Unix ping 与 ICMP 协议" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>Docker 网络栈协议</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-04-24T16:44:13+08:00'>2026-04-24</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. Docker 网络栈协议" href="https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-March">
+      <a class="archive-header-link" href="#2026-March">March</a>
+      <sup class="archive-count">&nbsp;2</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">kubernetes
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-03-29T15:35:50+08:00'>2026-03-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to kubernetes" href="https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>Distributed Data Parallel</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-03-19T12:45:37+08:00'>2026-03-19</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. Distributed Data Parallel" href="https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2026-January">
+      <a class="archive-header-link" href="#2026-January">January</a>
+      <sup class="archive-count">&nbsp;1</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="0">
+<li>基本 GPU 架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2026-01-14T13:52:09+08:00'>2026-01-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 0. 基本 GPU 架构" href="https://www.whoami-wesleyyou.top/2026/01/14/mlsys/0.%20%E5%9F%BA%E6%9C%AC%20GPU%20%E6%9E%B6%E6%9E%84/"></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="archive-year">
+  <h2 class="archive-year-header" id="2025">
+    <a class="archive-header-link" href="#2025">2025</a>
+    <sup class="archive-count">&nbsp;59</sup>
+  </h2>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-December">
+      <a class="archive-header-link" href="#2025-December">December</a>
+      <sup class="archive-count">&nbsp;4</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="10">
+<li>Tradeoffs btw</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-12-14T17:02:26+08:00'>2025-12-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 10. Tradeoffs btw" href="https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="8">
+<li>Sharding, Facebook and Implementation</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-12-13T20:25:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>15 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8. Sharding, Facebook and Implementation" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="7">
+<li>Eventual Consistency</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-12-13T17:00:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7. Eventual Consistency" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>从 FLP 不可能到 CAP 和 PACELC</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-November">
+      <a class="archive-header-link" href="#2025-November">November</a>
+      <sup class="archive-count">&nbsp;3</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="9">
+<li>分布式事务系统与 Spanner</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-11-28T20:55:08+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 9. 分布式事务系统与 Spanner" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>Transaction and ACID DB</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-11-28T16:50:38+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. Transaction and ACID DB" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Database Storage Structure</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-11-06T20:46:22+08:00'>2025-11-06</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Database Storage Structure" href="https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-October">
+      <a class="archive-header-link" href="#2025-October">October</a>
+      <sup class="archive-count">&nbsp;5</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>Consensus: Paxos Made Simple (not to me)</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-10-16T19:22:07+08:00'>2025-10-16</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. Consensus: Paxos Made Simple (not to me)" href="https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Primary-Backup Storage System Design and Implementation (PBSSDI)</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-10-13T11:05:15+08:00'>2025-10-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Primary-Backup Storage System Design and Implementation (PBSSDI)" href="https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="21">
+<li>The Design and Implementation of a Log-Structured File System</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-10-06T13:07:17+08:00'>2025-10-06</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 21. The Design and Implementation of a Log-Structured File System" href="https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>Normalization</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-10-02T21:43:37+08:00'>2025-10-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. Normalization" href="https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="20">
+<li>Lottery Scheduling: Flexible Proportional-Share Resource Management</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-10-01T20:38:57+08:00'>2025-10-01</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 20. Lottery Scheduling: Flexible Proportional-Share Resource Management" href="https://www.whoami-wesleyyou.top/2025/10/01/computer_system_basics/os/historical/20.lottery_scheduling/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-September">
+      <a class="archive-header-link" href="#2025-September">September</a>
+      <sup class="archive-count">&nbsp;16</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="19">
+<li>Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-30T21:23:07+08:00'>2025-09-30</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism" href="https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">18.vmware_esx_mem
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-29T13:19:27+08:00'>2025-09-29</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 18.vmware_esx_mem" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">17.superpage
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 17.superpage" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">3.PB-Replication &amp; Linearizability
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-25T21:20:55+08:00'>2025-09-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3.PB-Replication &amp; Linearizability" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">15.vm_lighter_than_container
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-23T19:03:49+08:00'>2025-09-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 15.vm_lighter_than_container" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">14.turtle_IBM.md
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-22T12:50:08+08:00'>2025-09-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 14.turtle_IBM.md" href="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">13.x86virt_comp
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-21T20:22:43+08:00'>2025-09-21</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 13.x86virt_comp" href="https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">12.xen
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-15T20:16:57+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 12.xen" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Lamport Clock, RSM</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-15T17:12:02+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Lamport Clock, RSM" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/ds/2.lamport_clock/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Relational Algebra to SQL Grammar</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-15T14:27:17+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Relational Algebra to SQL Grammar" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">11.disco
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-15T13:17:28+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 11.disco" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">6.Mach
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-13T16:04:59+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6.Mach" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">7.micro-Kernel
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-13T16:04:51+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7.micro-Kernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">9.exokernel
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-13T16:04:42+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 9.exokernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">5.Plan9_9P
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-13T16:04:35+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5.Plan9_9P" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">8.L4
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-09-08T16:30:05+08:00'>2025-09-08</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8.L4" href="https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-August">
+      <a class="archive-header-link" href="#2025-August">August</a>
+      <sup class="archive-count">&nbsp;3</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="0">
+<li>Golang Tutorial</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-08-31T14:37:15+08:00'>2025-08-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 0. Golang Tutorial" href="https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">1.design_purpose
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-08-30T18:13:48+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1.design_purpose" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>Database Management System</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-08-30T16:39:30+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. Database Management System" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-June">
+      <a class="archive-header-link" href="#2025-June">June</a>
+      <sup class="archive-count">&nbsp;1</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="7">
+<li>Gray Failure the Achilles&rsquo; Heel of Cloud-Scale Systems</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-06-01T17:16:15+08:00'>2025-06-01</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems" href="https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-May">
+      <a class="archive-header-link" href="#2025-May">May</a>
+      <sup class="archive-count">&nbsp;6</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>Fail Stutter Fault Tolerance</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-31T18:32:49+08:00'>2025-05-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. Fail Stutter Fault Tolerance" href="https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>Fail-Slow at Scale</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-27T15:11:00+08:00'>2025-05-27</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. Fail-Slow at Scale" href="https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>Metastable Failures in Distributed Systems</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-22T21:38:11+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. Metastable Failures in Distributed Systems" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Metastable Failures in the Wild</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-22T21:33:26+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Metastable Failures in the Wild" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-13T16:01:27+08:00'>2025-05-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions" href="https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-05-12T22:03:24+08:00'>2025-05-12</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds" href="https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-April">
+      <a class="archive-header-link" href="#2025-April">April</a>
+      <sup class="archive-count">&nbsp;2</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="9">
+<li>数字取证 Digital-Forensics</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-04-02T16:45:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 9. 数字取证 Digital-Forensics" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>数据链路层</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-04-02T13:31:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. 数据链路层" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-March">
+      <a class="archive-header-link" href="#2025-March">March</a>
+      <sup class="archive-count">&nbsp;8</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>File System</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-26T14:56:38+08:00'>2025-03-26</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. File System" href="https://www.whoami-wesleyyou.top/2025/03/26/computer_system_basics/os/6.%20File%20System/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="8">
+<li>隐私权限 privacy</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-24T10:05:08+08:00'>2025-03-24</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8. 隐私权限 privacy" href="https://www.whoami-wesleyyou.top/2025/03/24/computer_system_basics/network/security/8.%20%E9%9A%90%E7%A7%81%E6%9D%83%E9%99%90%20privacy/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="7">
+<li>访问权限控制攻击 Access Control</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-20T12:58:08+08:00'>2025-03-20</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7. 访问权限控制攻击 Access Control" href="https://www.whoami-wesleyyou.top/2025/03/20/computer_system_basics/network/security/7.%20%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%94%BB%E5%87%BB%20Access%20Control/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>binary 二进制攻击</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-12T12:58:08+08:00'>2025-03-12</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. binary 二进制攻击" href="https://www.whoami-wesleyyou.top/2025/03/12/computer_system_basics/network/security/6.%20binary%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E5%87%BB/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>内存空间抽象 Address Space</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-11T14:56:38+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. 内存空间抽象 Address Space" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/os/5.%20%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E6%8A%BD%E8%B1%A1%20Address%20Space/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>密码攻击 Password Attack</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-11T14:01:08+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. 密码攻击 Password Attack" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/security/5.%20%E5%AF%86%E7%A0%81%E6%94%BB%E5%87%BB%20Password%20Attack/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>网络层</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-11T12:08:08+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>19 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 网络层" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">John the Ripper
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-03-07T13:55:47+08:00'>2025-03-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to John the Ripper" href="https://www.whoami-wesleyyou.top/2025/03/07/computer_system_basics/network/security/John-the-Ripper/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-February">
+      <a class="archive-header-link" href="#2025-February">February</a>
+      <sup class="archive-count">&nbsp;8</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Network 基础</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-19T09:27:08+08:00'>2025-02-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Network 基础" href="https://www.whoami-wesleyyou.top/2025/02/19/computer_system_basics/network/security/4.%20Network%20%E5%9F%BA%E7%A1%80%20%28%E8%AF%A6%E8%A7%81489%29/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>死锁 Deadlock</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-18T23:04:38+08:00'>2025-02-18</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. 死锁 Deadlock" href="https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/4.%20%E6%AD%BB%E9%94%81%20Deadlock/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>信号量 Semaphore</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-18T23:04:25+08:00'>2025-02-18</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 信号量 Semaphore" href="https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/3.%20%E4%BF%A1%E5%8F%B7%E9%87%8F%20Semaphore/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>HTTP 攻击防御</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-13T16:49:47+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. HTTP 攻击防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Web 攻击与防御</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-13T16:47:23+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Web 攻击与防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>传输层</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. 传输层" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>线程调度的实现</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-09T16:18:53+08:00'>2025-02-09</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. 线程调度的实现" href="https://www.whoami-wesleyyou.top/2025/02/09/computer_system_basics/os/2.%20%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>多线程同步机制</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-02-01T15:29:56+08:00'>2025-02-01</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 多线程同步机制" href="https://www.whoami-wesleyyou.top/2025/02/01/computer_system_basics/os/1.%20%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2025-January">
+      <a class="archive-header-link" href="#2025-January">January</a>
+      <sup class="archive-count">&nbsp;3</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">网络 Socket 编程
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-01-19T12:14:16+08:00'>2025-01-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 网络 Socket 编程" href="https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>密码学基础</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-01-13T20:16:03+08:00'>2025-01-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 密码学基础" href="https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>OSI 概述与应用层</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2025-01-13T19:04:40+08:00'>2025-01-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. OSI 概述与应用层" href="https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/"></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="archive-year">
+  <h2 class="archive-year-header" id="2024">
+    <a class="archive-header-link" href="#2024">2024</a>
+    <sup class="archive-count">&nbsp;36</sup>
+  </h2>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-November">
+      <a class="archive-header-link" href="#2024-November">November</a>
+      <sup class="archive-count">&nbsp;3</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="18">
+<li>基础图论</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-11-07T12:18:55+08:00'>2024-11-07</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 18. 基础图论" href="https://www.whoami-wesleyyou.top/2024/11/07/computer_system_basics/structure_algorithm/18.%20%E5%9F%BA%E7%A1%80%E5%9B%BE%E8%AE%BA/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>Cook-Levin Theorem</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-11-04T13:16:00+08:00'>2024-11-04</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. Cook-Levin Theorem" href="https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/4.%20Cook-Levin%20Theorem/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>NP-Complete</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-11-04T13:15:44+08:00'>2024-11-04</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. NP-Complete" href="https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/3.%20NP-Complete/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-October">
+      <a class="archive-header-link" href="#2024-October">October</a>
+      <sup class="archive-count">&nbsp;9</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="17">
+<li>二叉树和自平衡二叉搜索树</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-31T14:15:45+08:00'>2024-10-31</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 17. 二叉树和自平衡二叉搜索树" href="https://www.whoami-wesleyyou.top/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="8">
+<li>缓存 cache</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-29T21:45:09+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8. 缓存 cache" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/computer_composition/8.%20%E7%BC%93%E5%AD%98%20cache/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>NP-Hardness</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-29T21:23:34+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. NP-Hardness" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>计算的复杂性 complexity</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-29T21:23:14+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 计算的复杂性 complexity" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/1.%20%E8%AE%A1%E7%AE%97%E7%9A%84%E5%A4%8D%E6%9D%82%E6%80%A7%20complexity/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="7">
+<li>流水线指令 pipeline</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-23T22:58:11+08:00'>2024-10-23</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7. 流水线指令 pipeline" href="https://www.whoami-wesleyyou.top/2024/10/23/computer_system_basics/computer_composition/7.%20%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%8C%87%E4%BB%A4%20pipeline/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>组合逻辑与串行逻辑 combinational logic and sequential logic</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-23T22:58:02+08:00'>2024-10-23</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. 组合逻辑与串行逻辑 combinational logic and sequential logic" href="https://www.whoami-wesleyyou.top/2024/10/23/computer_system_basics/computer_composition/6.%20%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91%E4%B8%8E%E4%B8%B2%E8%A1%8C%E9%80%BB%E8%BE%91%20combinational%20logic%20and%20sequential%20logic/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>从不可定到不可认知 From Undecidable to Unrecognizable Problem</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-15T18:38:14+08:00'>2024-10-15</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 从不可定到不可认知 From Undecidable to Unrecognizable Problem" href="https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/3.%20%E4%BB%8E%E4%B8%8D%E5%8F%AF%E5%AE%9A%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%AE%A4%E7%9F%A5%20From%20Undecidable%20to%20Unrecognizable%20Problem/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>从罗素悖论到不可解决的问题 Undecidable Problem</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-15T18:38:00+08:00'>2024-10-15</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. 从罗素悖论到不可解决的问题 Undecidable Problem" href="https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/computation_theory/2.%20%E4%BB%8E%E7%BD%97%E7%B4%A0%E6%82%96%E8%AE%BA%E5%88%B0%E4%B8%8D%E5%8F%AF%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98%20Undecidable%20Problem/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="15">
+<li>排序算法</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-10-15T17:33:50+08:00'>2024-10-15</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 15. 排序算法" href="https://www.whoami-wesleyyou.top/2024/10/15/computer_system_basics/structure_algorithm/15.%20%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-September">
+      <a class="archive-header-link" href="#2024-September">September</a>
+      <sup class="archive-count">&nbsp;17</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="11">
+<li>查找与并集</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-26T21:55:52+08:00'>2024-09-26</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 11. 查找与并集" href="https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/11.%20%E6%9F%A5%E6%89%BE%E4%B8%8E%E5%B9%B6%E9%9B%86/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>浮点数算法</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-26T02:00:08+08:00'>2024-09-26</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 浮点数算法" href="https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/computer_composition/lab_coding/3.%20%E6%B5%AE%E7%82%B9%E6%95%B0%E7%AE%97%E6%B3%95/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>链接步骤 linking</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-26T01:57:50+08:00'>2024-09-26</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. 链接步骤 linking" href="https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/computer_composition/5.%20%E9%93%BE%E6%8E%A5%E6%AD%A5%E9%AA%A4%20linking/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="7">
+<li>贪心算法 Greedy</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-26T01:57:09+08:00'>2024-09-26</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 7. 贪心算法 Greedy" href="https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/7.%20%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%20Greedy/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="10">
+<li>堆，优先队列与堆排序</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-24T13:42:44+08:00'>2024-09-24</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 10. 堆，优先队列与堆排序" href="https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="8">
+<li>STL 的使用</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="9">
+<li>图的最短路径</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-19T22:56:49+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 9. 图的最短路径" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>Multiplier</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-15T01:28:54+08:00'>2024-09-15</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. Multiplier" href="https://www.whoami-wesleyyou.top/2024/09/15/computer_system_basics/computer_composition/lab_coding/2.%20Multiplier/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>从 C 语言到 汇编指令</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-14T14:34:55+08:00'>2024-09-14</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. 从 C 语言到 汇编指令" href="https://www.whoami-wesleyyou.top/2024/09/14/computer_system_basics/computer_composition/4.%20%E4%BB%8E%20C%20%E8%AF%AD%E8%A8%80%E5%88%B0%20%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>lc-2k 指令集架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-12T14:46:07+08:00'>2024-09-12</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. lc-2k 指令集架构" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/2.%20lc-2k%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>ARM 指令集架构</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-12T14:45:57+08:00'>2024-09-12</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. ARM 指令集架构" href="https://www.whoami-wesleyyou.top/2024/09/12/computer_system_basics/computer_composition/3.%20ARM%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>递归算法</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-11T21:18:41+08:00'>2024-09-11</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. 递归算法" href="https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/5.%20%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="4">
+<li>程序性能的分析</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-11T20:49:38+08:00'>2024-09-11</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 4. 程序性能的分析" href="https://www.whoami-wesleyyou.top/2024/09/11/computer_system_basics/structure_algorithm/4.%20%E7%A8%8B%E5%BA%8F%E6%80%A7%E8%83%BD%E7%9A%84%E5%88%86%E6%9E%90/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="6">
+<li>动态规划 Dynamic Programming</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-09T22:50:32+08:00'>2024-09-09</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 6. 动态规划 Dynamic Programming" href="https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/7.%20%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%20Dynamic%20Programming/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="5">
+<li>分治算法 Divide and Conquer</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-09T22:42:54+08:00'>2024-09-09</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 5. 分治算法 Divide and Conquer" href="https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/6.%20%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%20Divide%20and%20Conquer/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent">基本门电路图标识
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-01T11:01:07+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 基本门电路图标识" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/0.%20%E5%9F%BA%E6%9C%AC%E9%97%A8%E7%94%B5%E8%B7%AF%E5%9B%BE%E6%A0%87%E8%AF%86/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>Bit Manipulation</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-09-01T10:39:31+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. Bit Manipulation" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-August">
+      <a class="archive-header-link" href="#2024-August">August</a>
+      <sup class="archive-count">&nbsp;4</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>基础容器的实现</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-08-31T13:03:55+08:00'>2024-08-31</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 基础容器的实现" href="https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/structure_algorithm/3.%20%E5%9F%BA%E7%A1%80%E5%AE%B9%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>指令集架构 Instruction Set Architecture, ISA</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-08-31T13:03:24+08:00'>2024-08-31</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 指令集架构 Instruction Set Architecture, ISA" href="https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/computer_composition/1.%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84%20Instruction%20Set%20Architecture,%20ISA/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="3">
+<li>寄存器 与 计数器 register and counter</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-08-05T20:03:22+08:00'>2024-08-05</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 3. 寄存器 与 计数器 register and counter" href="https://www.whoami-wesleyyou.top/2024/08/05/computer_system_basics/computer_composition/basic_circuits/3.%20%E5%AF%84%E5%AD%98%E5%99%A8%20%E4%B8%8E%20%E8%AE%A1%E6%95%B0%E5%99%A8%20register%20and%20counter/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>继电器，电子管和晶体管</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-08-05T20:03:05+08:00'>2024-08-05</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 继电器，电子管和晶体管" href="https://www.whoami-wesleyyou.top/2024/08/05/computer_system_basics/computer_composition/basic_circuits/1.%20%E7%BB%A7%E7%94%B5%E5%99%A8%EF%BC%8C%E7%94%B5%E5%AD%90%E7%AE%A1%E5%92%8C%E6%99%B6%E4%BD%93%E7%AE%A1/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-July">
+      <a class="archive-header-link" href="#2024-July">July</a>
+      <sup class="archive-count">&nbsp;1</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>加法器，减法器和乘法器</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-07-05T01:47:35+08:00'>2024-07-05</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. 加法器，减法器和乘法器" href="https://www.whoami-wesleyyou.top/2024/07/05/computer_system_basics/computer_composition/basic_circuits/2.%20%E5%8A%A0%E6%B3%95%E5%99%A8%EF%BC%8C%E5%87%8F%E6%B3%95%E5%99%A8%E5%92%8C%E4%B9%98%E6%B3%95%E5%99%A8/"></a>
+      </div>
+    </div>
+  </div>
+  <div class="archive-month">
+    <h3 class="archive-month-header" id="2024-June">
+      <a class="archive-header-link" href="#2024-June">June</a>
+      <sup class="archive-count">&nbsp;2</sup>
+    </h3>
+    <div class="archive-posts">
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol start="2">
+<li>空间复杂度</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-06-16T15:50:24+08:00'>2024-06-16</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 2. 空间复杂度" href="https://www.whoami-wesleyyou.top/2024/06/16/computer_system_basics/structure_algorithm/2.%20%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/"></a>
+      </div>
+      <div class="archive-entry">
+        <h3 class="archive-entry-title entry-hint-parent"><ol>
+<li>时间复杂度</li>
+</ol>
+
+        </h3>
+        <div class="archive-meta">
+
+<span title='2024-06-14T20:54:28+08:00'>2024-06-14</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></div>
+        <a class="entry-link" aria-label="post link to 1. 时间复杂度" href="https://www.whoami-wesleyyou.top/2024/06/14/computer_system_basics/structure_algorithm/1.%20%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/"></a>
+      </div>
+    </div>
+  </div>
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

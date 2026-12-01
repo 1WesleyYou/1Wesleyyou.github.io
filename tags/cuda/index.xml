@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Cuda on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/cuda/</link>
+    <description>Recent content in Cuda on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 15 Jul 2026 21:30:24 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/cuda/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2. FlashAttention</title>
+      <link>https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/</link>
+      <pubDate>Wed, 15 Jul 2026 21:30:24 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/07/15/mlsys/LanguageModel/2.flashattention/</guid>
+      <description>&lt;h2 id=&#34;复杂度分析从-flops-到-hbm-ios&#34;&gt;复杂度分析：从 FLOPS 到 HBM IOs&lt;/h2&gt;
+&lt;p&gt;传统计算的优化，比如 gemm 的 cublas 实现分析都是专注于减少一个计算中 gpu flops 的数量，但是实际上 gpu 的高速内存 SRAM 和相对低速内存 HBM 的读写 IO 率也是影响整体程序性能的重要的因素；因此本文提出做一个 IO-aware attention kernel 来减少 IO 吞吐数量&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;flashattention_problem_statement.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/flashattention_problem_statement.png&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;tiling&#34;&gt;Tiling&lt;/h2&gt;
+&lt;p&gt;传统 gemm 中的 tiling 是指每次处理一个 block 而不是完整读写一整个行向量，这样可以提升 io 的连续性从而提升性能；但是这里的 attention 计算不能直接用 gemm 的优化，因为存在一个 需要全局 reduce 的 softmax 函数，并且需要用到全局最大值来做 max trick，这个其实是很不利于 tiling 这样分块的实现的&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. Distributed Data Parallel</title>
+      <link>https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/</link>
+      <pubDate>Thu, 19 Mar 2026 12:45:37 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/</guid>
+      <description>&lt;h2 id=&#34;ddp-是什么&#34;&gt;DDP 是什么&lt;/h2&gt;
+&lt;p&gt;DDP(Distributed Data Parallel)是 &lt;a href=&#34;https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html&#34;&gt;PyTorch 官方提供的分布式数据并行训练机制&lt;/a&gt;;&lt;/p&gt;
+&lt;p&gt;它的核心思想是:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;让多个训练进程各自持有同一个模型的副本, 分别处理不同的数据子集, 并在反向传播阶段自动同步梯度, 从而保持所有模型副本的一致更新;&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id=&#34;ddp-要解决什么问题&#34;&gt;DDP 要解决什么问题&lt;/h2&gt;
+&lt;p&gt;深度学习训练通常面临两个核心限制:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>0. 基本 GPU 架构</title>
+      <link>https://www.whoami-wesleyyou.top/2026/01/14/mlsys/0.%20%E5%9F%BA%E6%9C%AC%20GPU%20%E6%9E%B6%E6%9E%84/</link>
+      <pubDate>Wed, 14 Jan 2026 13:52:09 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/01/14/mlsys/0.%20%E5%9F%BA%E6%9C%AC%20GPU%20%E6%9E%B6%E6%9E%84/</guid>
+      <description>&lt;h2 id=&#34;data-level-parallelism-dlp&#34;&gt;Data-Level Parallelism (DLP)&lt;/h2&gt;
+&lt;p&gt;在前面的工作中我们主要学习的 并行架构 就是 pipelining&lt;br&gt;
+简单的做法就是并行使用多个 核 core 或者使用多个硬件结构实现并行, 但是这里要讨论的是 数据层面的并行&lt;br&gt;
+在固有的处理器中, 我们计算如下公式&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;for&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;i&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;lt;&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;100&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;++&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; &lt;span class=&#34;n&#34;&gt;z&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;A&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;x&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;y&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;];&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;很显然这一步可以用矩阵和向量等式进行优化&lt;br&gt;
+即表达式 $\vec z = A\cdot \vec x + \vec y$&lt;br&gt;
+那么接下来的问题就是如何用硬件快速计算向量&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,177 +1,291 @@
-<!DOCTYPE html><html lang="en-US" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道 | Yuchen You</title><meta name="author" content="Yuchen You (Wesley)"><meta name="copyright" content="Yuchen You (Wesley)"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="这篇把两段东西并在一起读： 上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN； 下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuar">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道">
-<meta property="og:url" content="http://example.com/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/index.html">
-<meta property="og:site_name" content="Yuchen You">
-<meta property="og:description" content="这篇把两段东西并在一起读： 上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN； 下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuar">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/img/me_new.jpeg">
-<meta property="article:published_time" content="2026-05-31T10:10:00.000Z">
-<meta property="article:modified_time" content="2026-09-03T00:47:39.094Z">
-<meta property="article:author" content="Yuchen You (Wesley)">
-<meta property="article:tag" content="network">
-<meta property="article:tag" content="vpn">
-<meta property="article:tag" content="security">
-<meta property="article:tag" content="go">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/me_new.jpeg"><link rel="shortcut icon" href="/img/hackerrank.svg"><link rel="canonical" href="http://example.com/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found"}},
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Error',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: true,
-    post: true
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道',
-  isPost: true,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: true,
-  postUpdate: '2026-09-03 08:47:39'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道 | Yuchen You</title>
+<meta name="keywords" content="network, vpn, security, go">
+<meta name="description" content="这篇把两段东西并在一起读：
+上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；
+下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。
+源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。
+">
+<meta name="author" content="Yuchen You">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
         }
 
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
-        document.head.appendChild(script)
-      })
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/">
+  <meta property="og:site_name" content="Yuchen You">
+  <meta property="og:title" content="Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道">
+  <meta property="og:description" content="这篇把两段东西并在一起读：
+上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；
+下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。
+源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-31T18:10:00+08:00">
+    <meta property="article:modified_time" content="2026-05-31T18:10:00+08:00">
+    <meta property="article:tag" content="Network">
+    <meta property="article:tag" content="Vpn">
+    <meta property="article:tag" content="Security">
+    <meta property="article:tag" content="Go">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道">
+  <meta name="twitter:description" content="这篇把两段东西并在一起读：
+上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；
+下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。
+源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.whoami-wesleyyou.top/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道",
+      "item": "https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道",
+  "name": "Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道",
+  "description": "这篇把两段东西并在一起读：\n上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；\n下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。\n源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。\n",
+  "keywords": [
+    "network", "vpn", "security", "go"
+  ],
+  "articleBody": "这篇把两段东西并在一起读：\n上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；\n下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。\n源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。\n一、理论与动机 VPN 史前简介 VPN 这个名字里的 virtual 来自 1990 年代企业的实际诉求, 当时跨地办公要靠租用专线, 业界想用便宜的公网 Internet 模拟出专线效果, virtual 是说虚拟出一根原本要靠物理拉线才有的专网;\n接下来 30 年里, VPN 的主流协议大致经过三代:\nIPsec (1998, IETF), 工作在 IP 层, 由 ESP (加密 + 认证), AH (只认证), IKE (密钥协商) 三个子协议拼成; 内核态实现, 算法可协商, 规范文档加起来几千页, 配置极其复杂, 但靠厂商生态吃下了企业 site-to-site 市场; Linux 内核里对应的模块叫 XFRM; OpenVPN (2001, James Yonan), 用户态实现, 复用 OpenSSL 和 TLS 做加密认证, 用 tun / tap 接管网络, 跑 UDP 1194 或 TCP 443; 部署只要一个二进制, 跨平台友好, 是 2000s 到 2010s 商业 VPN (NordVPN 等) 的默认协议; 但用户态架构和 TLS overhead 让它性能输给下一代, 吞吐只有 WireGuard 的四分之一左右; WireGuard (2016, Jason Donenfeld), 一个人写出来的, 内核版 C 代码约 4000 行, 算法写死为 ChaCha20-Poly1305 + Curve25519 + BLAKE2s + HKDF, 握手用 Noise 协议的 IK 模式一个 1-RTT 完成, 2020 年进 Linux 5.6 内核主线; 把这三代的关系一句话拎出来: IPsec 代表什么都能配, OpenVPN 代表用 TLS 给 VPN 续命, WireGuard 代表拒绝协商, 算法写死, 代码极简; 后者的胜利不是技术天才, 而是工程克制;\n论文怎么批判 IPsec WireGuard 论文 §1 开篇就把 IPsec 当反派来 frame, 批判分成三个角度;\n协议复杂性 IPsec 不是一个协议, 而是 ESP, AH, IKEv1, IKEv2, ISAKMP, SAD/SPD, NAT-T, IPComp 七八个 RFC 拼出来的生态, 一个\"协议\"要 7 个 RFC 才能描述清楚, 设计本身就有问题;\n最具体的批判点: 协议被硬拆成用户态 + 内核态两半, IKE daemon (用户态守护进程, 比如 strongSwan 的 charon) 跑密钥协商, 内核里的 XFRM (Linux Transform Layer, 源码 net/xfrm/, transform 的缩写) 跑数据加解密和 SA 管理, 两者通过 netlink 接口同步状态机, 任何一边状态不对整条隧道就废; 这种双状态机互相依赖的设计是 IPsec 运维噩梦的根源, “我的 phase 2 起不来” 几乎是每个网工的童年阴影;\n配置复杂性 算法可协商带来组合爆炸, ESP 支持 AES-CBC, AES-GCM, 3DES, ChaCha20, 各种 HMAC, 各种 DH group; 双方必须协商一致, 协商过程本身又是攻击面 (TLS 历史上一半 CVE 来自 downgrade 攻击, IPsec 同理); 即使是有经验的管理员都经常配错, 普通用户基本不可能配对;\n直观感受一下 strongSwan 一份典型配置和 WireGuard 的对比, 同样是 site-to-site, 前者要 20 多行 + 证书库 + CA, 后者就这么几行:\n[Interface] PrivateKey = xxx ListenPort = 51820 [Peer] PublicKey = yyy AllowedIPs = 10.0.2.0/24 Endpoint = 5.6.7.8:51820 实现脆弱性 复杂必然带 bug, 代码量对比就很说明问题:\n实现 大致代码行数 strongSwan (IKE daemon + 工具链) ~400,000 Linux XFRM (内核 IPsec) ~13,000 WireGuard (内核版完整实现) ~4,000 TCB (Trusted Computing Base) 大一两个数量级, CVE 多几个数量级是必然; 2018 年 IKEv1 还在出 Bleichenbacher 攻击 (CVE-2018-5389), 2019 年 strongSwan 有远程 DoS, 2020 年 Linux XFRM 多个堆溢出, 不是实现者不努力, 而是协议本身复杂度太高, 实现层无法保证正确性;\nDonenfeld 没说 IPsec 该死, 他说的是 IPsec 不应该被推荐给新场景; IPsec 现在的市场基本盘是企业级 site-to-site VPN, 靠的是厂商生态 (Cisco / Juniper / Fortinet 路由器开箱即用), 网络认证体系 (CCNP / CCIE 写进考纲), 行业合规要求, 以及几百万台已部署设备的沉没成本; 但在 2016 年这个时间点设计新协议, 还沿用 IPsec 那套思路就是抱残守缺;\n为什么 VPN 走 UDP 而不是 TCP 读 abstract 时会注意到 WireGuard 明确写 “over UDP”, 这不是性能选择, 而是正确性选择;\n核心问题是 TCP-over-TCP meltdown: 如果用 OpenVPN over TCP 跑一个 HTTP 下载, 内层应用 TCP-A 和外层隧道 TCP-B 各自有重传和拥塞控制, 一旦外层丢包, 两层 TCP 同时触发重传, 互相打架, 缓冲区堆积, 延迟雪崩; 经典分析见 2001 年 Olaf Titz 的 “Why TCP Over TCP Is A Bad Idea”;\n用 UDP 做外层就完全没这个问题, UDP 不重传, 内层 TCP 感知到的网络行为就和直接跑公网一样, 自己的拥塞控制能正常工作; 顺带还有低延迟, NAT 友好, 无队头阻塞等好处;\nOpenVPN 保留 TCP 模式只是为了实在没办法时的 fallback (突破只放 443/TCP 的企业防火墙), 性能换隐蔽性; WireGuard 拒绝这种妥协, 只支持 UDP, 要伪装就在外面单独套一层 (Tailscale 的 DERP, 或 Xray, Shadowsocks 这类专门做混淆的代理), 把传输和伪装解耦;\n顺便一提, IPsec ESP 走的是 IP 协议号 50, 既不是 TCP 也不是 UDP, 这是它极难穿 NAT 的根本原因 (NAT 设备认 TCP/UDP 端口, 不认 ESP), 后来打补丁 NAT-T 才把 ESP 再包一层 UDP 4500; WireGuard 选 UDP 单端口正是吸取了这个教训;\n为什么 Go 能写一个完整的 VPN WireGuard 是个协议, 它有多个独立实现, Linux 走内核态, 其他平台几乎都靠 Donenfeld 自己写的 wireguard-go, 这是个约 4000 行 Go 的用户态实现, 走的是 /dev/net/tun 这条经典通路 (用户态进程通过虚拟网卡读 IP 包, 加密后用 UDP 发出去, 对端解密写回 tun); macOS, Windows, BSD, Android 客户端的统一底座都是它, Tailscale 这种跨平台 VPN 产品本质上就是 wireguard-go 加一层控制平面;\n用户态加 Go runtime 调度让 wireguard-go 性能只有内核版的 1/5 到 1/10, 但跨平台收益换回来了, 也让它成为学习整个 WireGuard 协议的最佳读物 (比啃内核 C 容易得多);\n理解到这里, 自然就想自己上手写一个。本篇下半场就是这件事, 配套的笔记/实现计划是三步走:\n把 WireGuard 论文 (NDSS 2017) 的核心机制 (Cryptokey Routing, Noise IK 握手, timer state machine) 过一遍; 读 wireguard-go 的源码结构, 重点看 device/, tun/, conn/ 三个目录; 用 Go 写一个不加密的 toy tun 隧道, 然后逐步加上 ChaCha20-Poly1305, 看看离真实的 wireguard-go 还差什么 —— 这一条已经动手, 就是下面的 mini-vpn-go。 二、动手实现：mini-vpn-go 理论铺完, 下面把它落地。mini-vpn-go 的设计是逐 phase 加料, 每个阶段都是一个能独立跑通验证的实物, 跑通了再进下一阶段:\nPhase 主题 状态 1 从 TUN 网卡读取并解析 IP 包 ✅ 2 明文 IP-in-UDP 隧道（双 netns 实验） ✅ 3 PSK + ChaCha20-Poly1305 对称加密 🚧 4 Curve25519 ECDH 密钥交换 ⬜ 5 Noise IK 握手协议 ⬜ 6 真实公网路由 + NAT 穿透 ⬜ 下面记录已经跑通的 Phase 2——第一个\"能跑通的 VPN 数据面\", 但它是裸奔的, 不碰任何加密。这一阶段的目标只有一个: 把\"读 TUN → 发 UDP → 写 TUN\"这条数据通路真正打通, 让两台命名空间隔离的主机能 ping 通隧道地址。\n2.0 一句话本质 一个 VPN，机械地看，就是把两个读写循环用两个 goroutine 粘在一起：一个 TUN 设备 + 一个 UDP socket。\nTUN 设备 = 内核给用户态开的一个\"假网卡\"。往里写一个 IP 包，内核会当成从真网卡收到的包来处理；从里读，拿到的是内核本来要发出去的整包 IP 报文。 UDP socket = 把那个 IP 包原封不动塞进 UDP 载荷，发给对端的公网地址。 两个搬运方向各跑一个 goroutine，互不阻塞。 Phase 2 没有任何\"协议\"——UDP 载荷里就是裸的 IP 包，没有头、没有序号、没有加密。后面的 phase 3/4/5 才往这条管子里逐步加密钥、加握手。\n2.1 两层网络：overlay vs underlay 这是理解整个实验的关键。隧道方案天然有两层地址：\n层 设备 网段 角色 overlay（隧道内） tun0 10.0.0.0/24 虚拟内网。ping 10.0.0.2 打的是这一层，用户只看得到这层 underlay（承载层） veth-a / veth-b 192.168.100.0/24 模拟\"公网\"。UDP 数据报真正在这一层上跑 隧道做的事就是：把 overlay 的 IP 包，装进 underlay 上的 UDP 报文里运过去，到对端再拆出来还原成 overlay 的包。这就是 “IP-in-UDP”。\n┌─────────────────────────────┐ ┌─────────────────────────────┐ │ netns: n1 │ │ netns: n2 │ │ ping 10.0.0.2 │ │ │ │ │ │ │ │ │ ▼ │ │ │ │ tun0 (10.0.0.1) ← overlay│ │ tun0 (10.0.0.2) │ │ │ phase2 进程 │ │ ▲ phase2 进程 │ │ ▼ │ │ │ │ │ veth-a (192.168.100.1) ───┼────UDP──┼──► veth-b (192.168.100.2) │ └─────────────────────────────┘ └─────────────────────────────┘ underlay = 192.168.100.0/24（模拟公网） overlay = 10.0.0.0/24（隧道内虚拟网） 2.2 为什么必须用 network namespace（最重要的坑） 最自然的想法是：在同一台机器上配 10.0.0.1 和 10.0.0.2 两个地址直接对 ping。这样做隧道永远不会被触发。\n原因：当源和目的地址都属于本机时，内核的 local 路由表会把这次通信识别为\"本地到本地\"，直接走 lo 回环短路——把 output 直接 copy 成 input，完全绕过 IP 转发逻辑和 TUN 设备。你的 phase2 进程根本读不到包。\n解决办法：把两个端点放进各自独立的 network namespace（n1、n2），中间用一对 veth（虚拟网线）连起来。netns 之间网络栈隔离，流量被迫走一条\"真实\"的网络路径，才会命中 tun0 的路由、被 phase2 截获。\n几个连带的细节：\n两端的 TUN 都叫 tun0，不是 tun0/tun1。因为接口名是 netns 作用域的，各 ns 里第一个 TUN 都是 tun0，互不冲突。 这是本地交付（local delivery / input）而不是转发（forwarding）：每个 netns 自己做路由查找，目的地址（10.0.0.x）就是它本地 tun0 的地址，所以不需要开 ip_forward，也没有路由器角色，是纯点对点。 overlay 地址用 ip addr add 10.0.0.1 peer 10.0.0.2 dev tun0 的点对点（peer）形式配置——这一句同时把\"去往对端的路由\"也装好了。如果忘了给 tun0 配地址，会直接 Network is unreachable。 2.3 一次 ping 10.0.0.2 的完整旅程 n1: ping 10.0.0.2 → 路由查找：命中 tun0（10.0.0.x 走 tun0） → ICMP echo request 写入 tun0 → n1 phase2 的 tunToUDP: ifce.Read() 读出整个 IP 包 → conn.WriteToUDP(包, 192.168.100.2:8080) # 走 veth 到对端 ─────────────────────── underlay (UDP over veth) ─────────────────────── → n2 phase2 的 udpToTun: conn.ReadFromUDP() 收到载荷（就是裸 IP 包） → ifce.Write(包) 注入 n2 的 tun0 → 内核看到目的是本地 10.0.0.2 → 本地交付给 ICMP 模块 → 内核 ICMP 自动生成 echo reply（应用层不参与！） → reply 路由命中 tun0 → n2 phase2 读出 → UDP 发回 n1 → n1 phase2 写回 tun0 → 内核向上交付给在等待的 ping 进程 ping 看到 reply，往返成功。 值得记住的一点：回包（echo reply）是内核 ICMP 协议栈自动生成的，phase2 完全不知道自己在转发的是 request 还是 reply，它只是无脑搬运 IP 包。这正说明了隧道的\"透明性\"——它工作在 IP 包这一层，对上层协议无感知。\n2.4 核心代码（tunnel.go，package main，约 154 行） 整个数据面就是两个对称的循环，各跑一个 goroutine：\n// 出向：TUN → UDP func tunToUDP(ifce *water.Interface, conn *net.UDPConn, peer *net.UDPAddr) error { buf := make([]byte, 2000) for { leng, err := ifce.Read(buf) // 一次 Read 恰好返回一个完整 IP 包 if err != nil { return err } if _, err2 := conn.WriteToUDP(buf[:leng], peer); err2 != nil { continue // UDP 瞬时错误：跳过，不让循环挂掉 } } } // 入向：UDP → TUN func udpToTun(conn *net.UDPConn, ifce *water.Interface) error { buf := make([]byte, 2000) for { length, _, err := conn.ReadFromUDP(buf) // 源地址被忽略：单 peer 场景用不上 if err != nil { return err } if _, err2 := ifce.Write(buf[:length]); err2 != nil { continue } phase1.SummarizeIPv4(buf[:length]) // 复用 phase1 打一行包摘要日志 } } main() 的骨架：\n// 参数： ifce, _ := water.New(water.Config{DeviceType: water.TUN}) // 开 TUN localUDP, _ := net.ResolveUDPAddr(\"udp\", listenAddr) conn, _ := net.ListenUDP(\"udp\", localUDP) // 绑 UDP peer, _ := net.ResolveUDPAddr(\"udp\", peerAddr) done := make(chan error, 2) // 缓冲 2，避免另一个 goroutine 泄漏 go func() { done \u003c- tunToUDP(ifce, conn, peer) }() go func() { done \u003c- udpToTun(conn, ifce) }() log.Fatal(\u003c-done) // 任一循环出错就整体退出 设计上的小要点：\nbuf 设 2000 字节，略大于以太网 1500 MTU，足够装下一个 TUN 包。 单 peer 假设：ReadFromUDP 的来源地址直接丢弃；对端地址在启动时写死成命令行参数。多 peer（按对端公钥/地址分流）是后面 phase 的事。 错误处理分两档：Read/ReadFromUDP 出错（设备/socket 级）→ return err 让程序退出；Write 出错（瞬时）→ continue 容忍。 复用 phase1 做 library：import \".../phase1\" 调 phase1.SummarizeIPv4。phase1 原本是个 main，这一阶段配套的提交把它改成了 package phase1 导出函数（解析 version、protocol(byte 9)、src(12–15)、dst(16–19)，打印一行 [tun] IPv4 src -\u003e dst proto=ICMP len=...）。这是\"每个 phase 都能独立运行、又能被后面复用\"的体现。 2.5 实验脚本（net_exp.sh） 三个子命令，把上面那套拓扑一键搭起来：\nsetup：① ip netns add n1/n2；② 建 veth-a/veth-b 并各塞进一个 ns；③ 配 underlay 192.168.100.1/.2/24，up veth 和 lo；④ 在两个 ns 里各启动一个 ./phase2（n1 监听 .1:8080 peer .2:8080，n2 对称）；⑤ sleep 0.5 等 tun0 出现；⑥ 给 tun0 配 overlay 点对点地址并 up。 exp：ip netns exec n1 ping -c 10 10.0.0.2。 reset：pkill -f ./phase2 + ip netns del n1/n2（veth 随 ns 删除一起消失）。 这里有个已知的脆弱点 tun0 只有在 phase2 进程调用 water.New() 之后才存在。脚本现在用 sleep 0.5 来\"等\"它出现——这是个竞态：机器慢一点 0.5s 不够，第 ⑥ 步 ip addr add ... dev tun0 就会因为 tun0 还没建好而失败。更稳的写法是轮询：\nuntil ip netns exec n1 ip link show tun0 \u0026\u003e/dev/null; do sleep 0.05; done 另外 set -euo pipefail 配合后台进程有个隐患：setup 中途任何一步失败直接 abort，会留下半残的 netns 和孤儿 phase2 进程。生产化的话应该加 trap reset EXIT 之类的清理钩子。（这些是笔记层面的改进点，当前脚本还没改。）\n2.6 运行环境 TUN 设备和 ip netns 都是 Linux-only。songgao/water 库也只在 Linux 上能开 TUN。 在 macOS 上开发：仓库自带 Dockerfile + .devcontainer，在容器里跑，需要 --cap-add=NET_ADMIN 和挂 /dev/net/tun。 构建运行：go build -o phase2 . 然后 sudo ./net_exp.sh setup \u0026\u0026 sudo ./net_exp.sh exp。 构建坑：tunnel.go 必须是 package main，否则 go build 产出的是不可执行的库归档（.a），脚本里 ./phase2 跑不起来。 2.7 Phase 2 在整个项目里的位置 Phase 2 是第一个\"能跑通的 VPN 数据面\"，但它是裸奔的：任何能嗅探 underlay 的人都能看到原始 IP 包。它把数据通路这件事彻底夯实，留下一个干净的切入点——phase 3 只需要在 tunToUDP 发出前加密、在 udpToTun 写入前解密，就能把这根明文管子升级成加密隧道。再往后的 phase 4（Curve25519 ECDH）、phase 5（Noise IK 握手）才逐步逼近上半场理论里讲的真实 WireGuard。\n2.8 三个最该记住的 takeaway 隧道 = 两个读写循环 + 两层地址。 overlay 给用户看，underlay 真正承载，VPN 程序只是在两者之间无脑搬运 IP 包。 同主机会被 lo 短路，所以必须 netns + veth 才能逼出一条真实网络路径来触发隧道。 隧道对上层透明： 回包是内核自动生成的，搬运程序对 ICMP/TCP/包的方向一无所知——它只认 IP 包这一层。 参考资料 WireGuard 论文: https://www.wireguard.com/papers/wireguard.pdf wireguard-go 源码: https://git.zx2c4.com/wireguard-go/ songgao/water 库: https://github.com/songgao/water Noise 协议规范: https://noiseprotocol.org/noise.html Linux TUN/TAP 文档: https://www.kernel.org/doc/Documentation/networking/tuntap.txt “Why TCP Over TCP Is A Bad Idea” (Olaf Titz, 2001): http://sites.inka.de/bigred/devel/tcp-tcp.html ",
+  "wordCount" : "5621",
+  "inLanguage": "en",
+  "datePublished": "2026-05-31T18:10:00+08:00",
+  "dateModified": "2026-05-31T18:10:00+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Yuchen You"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yuchen You",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.whoami-wesleyyou.top/" accesskey="h" title="Yuchen You (Alt + H)">Yuchen You</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/" title="Yuchen You">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/archives/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.whoami-wesleyyou.top/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.2.0"><link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" />
-<style>
-.obsidian-callout { margin: 1em 0; }
-.obsidian-callout blockquote { border-left: none; margin: 0; padding: 0; background: transparent; }
-.obsidian-callout p { margin: 0.4em 0; }
-.obsidian-callout details > summary { list-style: none; }
-.obsidian-callout details > summary::-webkit-details-marker { display: none; }
-</style></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/me_new.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/math_master.jpeg')"><nav id="nav"><span id="blog-info"><a href="/" title="Yuchen You"><img class="site-icon" src="/img/avatar.png"/><span class="site-name">Yuchen You</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-05-31T10:10:00.000Z" title="Created 2026-05-31 18:10:00">2026-05-31</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-09-03T00:47:39.094Z" title="Updated 2026-09-03 08:47:39">2026-09-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/notes/">notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
-<p>这篇把两段东西并在一起读：<br>
+    <h1 class="post-title entry-hint-parent">
+      Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-05-31T18:10:00+08:00'>2026-05-31</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#%e4%b8%80%e7%90%86%e8%ae%ba%e4%b8%8e%e5%8a%a8%e6%9c%ba" aria-label="一、理论与动机">一、理论与动机</a><ul>
+                    
+            <li>
+                <a href="#vpn-%e5%8f%b2%e5%89%8d%e7%ae%80%e4%bb%8b" aria-label="VPN 史前简介">VPN 史前简介</a></li>
+            <li>
+                <a href="#%e8%ae%ba%e6%96%87%e6%80%8e%e4%b9%88%e6%89%b9%e5%88%a4-ipsec" aria-label="论文怎么批判 IPsec">论文怎么批判 IPsec</a><ul>
+                    
+            <li>
+                <a href="#%e5%8d%8f%e8%ae%ae%e5%a4%8d%e6%9d%82%e6%80%a7" aria-label="协议复杂性">协议复杂性</a></li>
+            <li>
+                <a href="#%e9%85%8d%e7%bd%ae%e5%a4%8d%e6%9d%82%e6%80%a7" aria-label="配置复杂性">配置复杂性</a></li>
+            <li>
+                <a href="#%e5%ae%9e%e7%8e%b0%e8%84%86%e5%bc%b1%e6%80%a7" aria-label="实现脆弱性">实现脆弱性</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e4%b8%ba%e4%bb%80%e4%b9%88-vpn-%e8%b5%b0-udp-%e8%80%8c%e4%b8%8d%e6%98%af-tcp" aria-label="为什么 VPN 走 UDP 而不是 TCP">为什么 VPN 走 UDP 而不是 TCP</a></li>
+            <li>
+                <a href="#%e4%b8%ba%e4%bb%80%e4%b9%88-go-%e8%83%bd%e5%86%99%e4%b8%80%e4%b8%aa%e5%ae%8c%e6%95%b4%e7%9a%84-vpn" aria-label="为什么 Go 能写一个完整的 VPN">为什么 Go 能写一个完整的 VPN</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e4%ba%8c%e5%8a%a8%e6%89%8b%e5%ae%9e%e7%8e%b0mini-vpn-go" aria-label="二、动手实现：mini-vpn-go">二、动手实现：mini-vpn-go</a><ul>
+                    
+            <li>
+                <a href="#20-%e4%b8%80%e5%8f%a5%e8%af%9d%e6%9c%ac%e8%b4%a8" aria-label="2.0 一句话本质">2.0 一句话本质</a></li>
+            <li>
+                <a href="#21-%e4%b8%a4%e5%b1%82%e7%bd%91%e7%bb%9coverlay-vs-underlay" aria-label="2.1 两层网络：overlay vs underlay">2.1 两层网络：overlay vs underlay</a></li>
+            <li>
+                <a href="#22-%e4%b8%ba%e4%bb%80%e4%b9%88%e5%bf%85%e9%a1%bb%e7%94%a8-network-namespace%e6%9c%80%e9%87%8d%e8%a6%81%e7%9a%84%e5%9d%91" aria-label="2.2 为什么必须用 network namespace（最重要的坑）">2.2 为什么必须用 network namespace（最重要的坑）</a></li>
+            <li>
+                <a href="#23-%e4%b8%80%e6%ac%a1-ping-10002-%e7%9a%84%e5%ae%8c%e6%95%b4%e6%97%85%e7%a8%8b" aria-label="2.3 一次 ping 10.0.0.2 的完整旅程">2.3 一次 ping 10.0.0.2 的完整旅程</a></li>
+            <li>
+                <a href="#24-%e6%a0%b8%e5%bf%83%e4%bb%a3%e7%a0%81tunnelgopackage-main%e7%ba%a6-154-%e8%a1%8c" aria-label="2.4 核心代码（tunnel.go，package main，约 154 行）">2.4 核心代码（tunnel.go，package main，约 154 行）</a></li>
+            <li>
+                <a href="#25-%e5%ae%9e%e9%aa%8c%e8%84%9a%e6%9c%acnet_expsh" aria-label="2.5 实验脚本（net_exp.sh）">2.5 实验脚本（net_exp.sh）</a><ul>
+                    
+            <li>
+                <a href="#%e8%bf%99%e9%87%8c%e6%9c%89%e4%b8%aa%e5%b7%b2%e7%9f%a5%e7%9a%84%e8%84%86%e5%bc%b1%e7%82%b9" aria-label="这里有个已知的脆弱点">这里有个已知的脆弱点</a></li></ul>
+            </li>
+            <li>
+                <a href="#26-%e8%bf%90%e8%a1%8c%e7%8e%af%e5%a2%83" aria-label="2.6 运行环境">2.6 运行环境</a></li>
+            <li>
+                <a href="#27-phase-2-%e5%9c%a8%e6%95%b4%e4%b8%aa%e9%a1%b9%e7%9b%ae%e9%87%8c%e7%9a%84%e4%bd%8d%e7%bd%ae" aria-label="2.7 Phase 2 在整个项目里的位置">2.7 Phase 2 在整个项目里的位置</a></li>
+            <li>
+                <a href="#28-%e4%b8%89%e4%b8%aa%e6%9c%80%e8%af%a5%e8%ae%b0%e4%bd%8f%e7%9a%84-takeaway" aria-label="2.8 三个最该记住的 takeaway">2.8 三个最该记住的 takeaway</a></li>
+            <li>
+                <a href="#%e5%8f%82%e8%80%83%e8%b5%84%e6%96%99" aria-label="参考资料">参考资料</a>
+            </li>
+        </ul>
+        </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><blockquote><p>这篇把两段东西并在一起读：<br>
 <strong>上半场（理论与动机）</strong> 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；<br>
 <strong>下半场（动手实现）</strong> 是顺着这套理论真正写起来的个人项目 <code>mini-vpn-go</code>（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。<br>
 源码：<code>~/Desktop/tun_example/phase2/</code>（仓库名是 <code>tun_example</code>，但 Go module 是 <code>github.com/1WesleyYou/mini-vpn-go</code>）。</p>
-</blockquote>
-<hr>
-<h1 id="一-理论与动机">一、理论与动机</h1>
-<h2 id="vpn-史前简介">VPN 史前简介</h2>
+</blockquote><hr>
+<h1 id="一理论与动机">一、理论与动机<a hidden class="anchor" aria-hidden="true" href="#一理论与动机">#</a></h1>
+<h2 id="vpn-史前简介">VPN 史前简介<a hidden class="anchor" aria-hidden="true" href="#vpn-史前简介">#</a></h2>
 <p>VPN 这个名字里的 virtual 来自 1990 年代企业的实际诉求, 当时跨地办公要靠租用专线, 业界想用便宜的公网 Internet 模拟出专线效果, <strong>virtual 是说虚拟出一根原本要靠物理拉线才有的专网</strong>;</p>
 <p>接下来 30 年里, VPN 的主流协议大致经过三代:</p>
 <ul>
@@ -180,48 +294,55 @@
 <li><strong>WireGuard (2016, Jason Donenfeld)</strong>, 一个人写出来的, 内核版 C 代码约 4000 行, 算法写死为 ChaCha20-Poly1305 + Curve25519 + BLAKE2s + HKDF, 握手用 Noise 协议的 IK 模式一个 1-RTT 完成, 2020 年进 Linux 5.6 内核主线;</li>
 </ul>
 <p>把这三代的关系一句话拎出来: <strong>IPsec 代表什么都能配, OpenVPN 代表用 TLS 给 VPN 续命, WireGuard 代表拒绝协商, 算法写死, 代码极简</strong>; 后者的胜利不是技术天才, 而是工程克制;</p>
-<h2 id="论文怎么批判-ipsec">论文怎么批判 IPsec</h2>
+<h2 id="论文怎么批判-ipsec">论文怎么批判 IPsec<a hidden class="anchor" aria-hidden="true" href="#论文怎么批判-ipsec">#</a></h2>
 <p>WireGuard 论文 §1 开篇就把 IPsec 当反派来 frame, 批判分成三个角度;</p>
-<h3 id="协议复杂性">协议复杂性</h3>
+<h3 id="协议复杂性">协议复杂性<a hidden class="anchor" aria-hidden="true" href="#协议复杂性">#</a></h3>
 <p>IPsec 不是一个协议, 而是 ESP, AH, IKEv1, IKEv2, ISAKMP, SAD/SPD, NAT-T, IPComp 七八个 RFC 拼出来的生态, 一个&quot;协议&quot;要 7 个 RFC 才能描述清楚, 设计本身就有问题;</p>
-<p>最具体的批判点: <strong>协议被硬拆成用户态 + 内核态两半</strong>, IKE daemon (用户态守护进程, 比如 strongSwan 的 <code>charon</code>) 跑密钥协商, 内核里的 <strong>XFRM</strong> (Linux Transform Layer, 源码 <code>net/xfrm/</code>, transform 的缩写) 跑数据加解密和 SA 管理, 两者通过 netlink 接口同步状态机, 任何一边状态不对整条隧道就废; 这种<strong>双状态机互相依赖</strong>的设计是 IPsec 运维噩梦的根源, “我的 phase 2 起不来” 几乎是每个网工的童年阴影;</p>
-<h3 id="配置复杂性">配置复杂性</h3>
+<p>最具体的批判点: <strong>协议被硬拆成用户态 + 内核态两半</strong>, IKE daemon (用户态守护进程, 比如 strongSwan 的 <code>charon</code>) 跑密钥协商, 内核里的 <strong>XFRM</strong> (Linux Transform Layer, 源码 <code>net/xfrm/</code>, transform 的缩写) 跑数据加解密和 SA 管理, 两者通过 netlink 接口同步状态机, 任何一边状态不对整条隧道就废; 这种<strong>双状态机互相依赖</strong>的设计是 IPsec 运维噩梦的根源, &ldquo;我的 phase 2 起不来&rdquo; 几乎是每个网工的童年阴影;</p>
+<h3 id="配置复杂性">配置复杂性<a hidden class="anchor" aria-hidden="true" href="#配置复杂性">#</a></h3>
 <p>算法可协商带来组合爆炸, ESP 支持 AES-CBC, AES-GCM, 3DES, ChaCha20, 各种 HMAC, 各种 DH group; 双方必须协商一致, 协商过程本身又是攻击面 (TLS 历史上一半 CVE 来自 downgrade 攻击, IPsec 同理); <strong>即使是有经验的管理员都经常配错, 普通用户基本不可能配对</strong>;</p>
 <p>直观感受一下 strongSwan 一份典型配置和 WireGuard 的对比, 同样是 site-to-site, 前者要 20 多行 + 证书库 + CA, 后者就这么几行:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[Interface]</span><br><span class="line">PrivateKey = xxx</span><br><span class="line">ListenPort = 51820</span><br><span class="line"></span><br><span class="line">[Peer]</span><br><span class="line">PublicKey = yyy</span><br><span class="line">AllowedIPs = 10.0.2.0/24</span><br><span class="line">Endpoint = 5.6.7.8:51820</span><br></pre></td></tr></table></figure>
-<h3 id="实现脆弱性">实现脆弱性</h3>
+<pre tabindex="0"><code>[Interface]
+PrivateKey = xxx
+ListenPort = 51820
+
+[Peer]
+PublicKey = yyy
+AllowedIPs = 10.0.2.0/24
+Endpoint = 5.6.7.8:51820
+</code></pre><h3 id="实现脆弱性">实现脆弱性<a hidden class="anchor" aria-hidden="true" href="#实现脆弱性">#</a></h3>
 <p>复杂必然带 bug, 代码量对比就很说明问题:</p>
 <table>
-<thead>
-<tr>
-<th>实现</th>
-<th>大致代码行数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>strongSwan (IKE daemon + 工具链)</td>
-<td>~400,000</td>
-</tr>
-<tr>
-<td>Linux XFRM (内核 IPsec)</td>
-<td>~13,000</td>
-</tr>
-<tr>
-<td><strong>WireGuard (内核版完整实现)</strong></td>
-<td><strong>~4,000</strong></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>实现</th>
+					<th>大致代码行数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>strongSwan (IKE daemon + 工具链)</td>
+					<td>~400,000</td>
+			</tr>
+			<tr>
+					<td>Linux XFRM (内核 IPsec)</td>
+					<td>~13,000</td>
+			</tr>
+			<tr>
+					<td><strong>WireGuard (内核版完整实现)</strong></td>
+					<td><strong>~4,000</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>TCB (Trusted Computing Base) 大一两个数量级, CVE 多几个数量级是必然; 2018 年 IKEv1 还在出 Bleichenbacher 攻击 (CVE-2018-5389), 2019 年 strongSwan 有远程 DoS, 2020 年 Linux XFRM 多个堆溢出, 不是实现者不努力, 而是<strong>协议本身复杂度太高, 实现层无法保证正确性</strong>;</p>
 <p><strong>Donenfeld 没说 IPsec 该死, 他说的是 IPsec 不应该被推荐给新场景</strong>; IPsec 现在的市场基本盘是企业级 site-to-site VPN, 靠的是厂商生态 (Cisco / Juniper / Fortinet 路由器开箱即用), 网络认证体系 (CCNP / CCIE 写进考纲), 行业合规要求, 以及几百万台已部署设备的沉没成本; 但在 2016 年这个时间点设计新协议, 还沿用 IPsec 那套思路就是抱残守缺;</p>
-<h2 id="为什么-vpn-走-udp-而不是-tcp">为什么 VPN 走 UDP 而不是 TCP</h2>
-<p>读 abstract 时会注意到 WireGuard 明确写 “over UDP”, 这不是性能选择, 而是<strong>正确性选择</strong>;</p>
-<p>核心问题是 <strong>TCP-over-TCP meltdown</strong>: 如果用 OpenVPN over TCP 跑一个 HTTP 下载, 内层应用 TCP-A 和外层隧道 TCP-B 各自有重传和拥塞控制, 一旦外层丢包, 两层 TCP 同时触发重传, 互相打架, 缓冲区堆积, 延迟雪崩; 经典分析见 2001 年 Olaf Titz 的 “Why TCP Over TCP Is A Bad Idea”;</p>
+<h2 id="为什么-vpn-走-udp-而不是-tcp">为什么 VPN 走 UDP 而不是 TCP<a hidden class="anchor" aria-hidden="true" href="#为什么-vpn-走-udp-而不是-tcp">#</a></h2>
+<p>读 abstract 时会注意到 WireGuard 明确写 &ldquo;over UDP&rdquo;, 这不是性能选择, 而是<strong>正确性选择</strong>;</p>
+<p>核心问题是 <strong>TCP-over-TCP meltdown</strong>: 如果用 OpenVPN over TCP 跑一个 HTTP 下载, 内层应用 TCP-A 和外层隧道 TCP-B 各自有重传和拥塞控制, 一旦外层丢包, 两层 TCP 同时触发重传, 互相打架, 缓冲区堆积, 延迟雪崩; 经典分析见 2001 年 Olaf Titz 的 &ldquo;Why TCP Over TCP Is A Bad Idea&rdquo;;</p>
 <p>用 UDP 做外层就完全没这个问题, UDP 不重传, 内层 TCP 感知到的网络行为就和直接跑公网一样, 自己的拥塞控制能正常工作; 顺带还有低延迟, NAT 友好, 无队头阻塞等好处;</p>
 <p>OpenVPN 保留 TCP 模式只是为了<strong>实在没办法时的 fallback</strong> (突破只放 443/TCP 的企业防火墙), 性能换隐蔽性; WireGuard 拒绝这种妥协, 只支持 UDP, 要伪装就在外面单独套一层 (Tailscale 的 DERP, 或 Xray, Shadowsocks 这类专门做混淆的代理), <strong>把传输和伪装解耦</strong>;</p>
 <p>顺便一提, IPsec ESP 走的是 IP 协议号 50, 既不是 TCP 也不是 UDP, 这是它极难穿 NAT 的根本原因 (NAT 设备认 TCP/UDP 端口, 不认 ESP), 后来打补丁 NAT-T 才把 ESP 再包一层 UDP 4500; WireGuard 选 UDP 单端口正是吸取了这个教训;</p>
-<h2 id="为什么-go-能写一个完整的-vpn">为什么 Go 能写一个完整的 VPN</h2>
+<h2 id="为什么-go-能写一个完整的-vpn">为什么 Go 能写一个完整的 VPN<a hidden class="anchor" aria-hidden="true" href="#为什么-go-能写一个完整的-vpn">#</a></h2>
 <p>WireGuard 是个协议, 它有多个独立实现, Linux 走内核态, 其他平台几乎都靠 Donenfeld 自己写的 <strong>wireguard-go</strong>, 这是个约 4000 行 Go 的用户态实现, 走的是 <code>/dev/net/tun</code> 这条经典通路 (用户态进程通过虚拟网卡读 IP 包, 加密后用 UDP 发出去, 对端解密写回 tun); macOS, Windows, BSD, Android 客户端的统一底座都是它, Tailscale 这种跨平台 VPN 产品本质上就是 wireguard-go 加一层控制平面;</p>
 <p>用户态加 Go runtime 调度让 wireguard-go 性能只有内核版的 1/5 到 1/10, 但跨平台收益换回来了, 也让它成为<strong>学习整个 WireGuard 协议的最佳读物</strong> (比啃内核 C 容易得多);</p>
 <p>理解到这里, 自然就想自己上手写一个。本篇下半场就是这件事, 配套的笔记/实现计划是三步走:</p>
@@ -231,51 +352,51 @@
 <li><strong>用 Go 写一个不加密的 toy tun 隧道, 然后逐步加上 ChaCha20-Poly1305, 看看离真实的 wireguard-go 还差什么</strong> —— 这一条已经动手, 就是下面的 <code>mini-vpn-go</code>。</li>
 </ol>
 <hr>
-<h1 id="二-动手实现：mini-vpn-go">二、动手实现：mini-vpn-go</h1>
+<h1 id="二动手实现mini-vpn-go">二、动手实现：mini-vpn-go<a hidden class="anchor" aria-hidden="true" href="#二动手实现mini-vpn-go">#</a></h1>
 <p>理论铺完, 下面把它落地。<code>mini-vpn-go</code> 的设计是<strong>逐 phase 加料</strong>, 每个阶段都是一个能独立跑通验证的实物, 跑通了再进下一阶段:</p>
 <table>
-<thead>
-<tr>
-<th>Phase</th>
-<th>主题</th>
-<th>状态</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>从 TUN 网卡读取并解析 IP 包</td>
-<td>✅</td>
-</tr>
-<tr>
-<td><strong>2</strong></td>
-<td><strong>明文 IP-in-UDP 隧道（双 netns 实验）</strong></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>3</td>
-<td>PSK + ChaCha20-Poly1305 对称加密</td>
-<td>🚧</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Curve25519 ECDH 密钥交换</td>
-<td>⬜</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Noise IK 握手协议</td>
-<td>⬜</td>
-</tr>
-<tr>
-<td>6</td>
-<td>真实公网路由 + NAT 穿透</td>
-<td>⬜</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Phase</th>
+					<th>主题</th>
+					<th>状态</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>从 TUN 网卡读取并解析 IP 包</td>
+					<td>✅</td>
+			</tr>
+			<tr>
+					<td><strong>2</strong></td>
+					<td><strong>明文 IP-in-UDP 隧道（双 netns 实验）</strong></td>
+					<td>✅</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>PSK + ChaCha20-Poly1305 对称加密</td>
+					<td>🚧</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Curve25519 ECDH 密钥交换</td>
+					<td>⬜</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Noise IK 握手协议</td>
+					<td>⬜</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>真实公网路由 + NAT 穿透</td>
+					<td>⬜</td>
+			</tr>
+	</tbody>
 </table>
 <p>下面记录已经跑通的 <strong>Phase 2</strong>——第一个&quot;能跑通的 VPN 数据面&quot;, 但它是<strong>裸奔</strong>的, 不碰任何加密。这一阶段的目标只有一个: 把&quot;读 TUN → 发 UDP → 写 TUN&quot;这条数据通路真正打通, 让两台命名空间隔离的主机能 <code>ping</code> 通隧道地址。</p>
-<h2 id="2-0-一句话本质">2.0 一句话本质</h2>
+<h2 id="20-一句话本质">2.0 一句话本质<a hidden class="anchor" aria-hidden="true" href="#20-一句话本质">#</a></h2>
 <p><strong>一个 VPN，机械地看，就是把两个读写循环用两个 goroutine 粘在一起：一个 TUN 设备 + 一个 UDP socket。</strong></p>
 <ul>
 <li>TUN 设备 = 内核给用户态开的一个&quot;假网卡&quot;。往里写一个 IP 包，内核会当成从真网卡收到的包来处理；从里读，拿到的是内核本来要发出去的整包 IP 报文。</li>
@@ -283,35 +404,46 @@
 <li>两个搬运方向各跑一个 goroutine，互不阻塞。</li>
 </ul>
 <p>Phase 2 没有任何&quot;协议&quot;——UDP 载荷里就是裸的 IP 包，没有头、没有序号、没有加密。后面的 phase 3/4/5 才往这条管子里逐步加密钥、加握手。</p>
-<h2 id="2-1-两层网络：overlay-vs-underlay">2.1 两层网络：overlay vs underlay</h2>
+<h2 id="21-两层网络overlay-vs-underlay">2.1 两层网络：overlay vs underlay<a hidden class="anchor" aria-hidden="true" href="#21-两层网络overlay-vs-underlay">#</a></h2>
 <p>这是理解整个实验的关键。隧道方案天然有两层地址：</p>
 <table>
-<thead>
-<tr>
-<th>层</th>
-<th>设备</th>
-<th>网段</th>
-<th>角色</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>overlay</strong>（隧道内）</td>
-<td><code>tun0</code></td>
-<td><code>10.0.0.0/24</code></td>
-<td>虚拟内网。<code>ping 10.0.0.2</code> 打的是这一层，用户只看得到这层</td>
-</tr>
-<tr>
-<td><strong>underlay</strong>（承载层）</td>
-<td><code>veth-a</code> / <code>veth-b</code></td>
-<td><code>192.168.100.0/24</code></td>
-<td>模拟&quot;公网&quot;。UDP 数据报真正在这一层上跑</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>设备</th>
+					<th>网段</th>
+					<th>角色</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>overlay</strong>（隧道内）</td>
+					<td><code>tun0</code></td>
+					<td><code>10.0.0.0/24</code></td>
+					<td>虚拟内网。<code>ping 10.0.0.2</code> 打的是这一层，用户只看得到这层</td>
+			</tr>
+			<tr>
+					<td><strong>underlay</strong>（承载层）</td>
+					<td><code>veth-a</code> / <code>veth-b</code></td>
+					<td><code>192.168.100.0/24</code></td>
+					<td>模拟&quot;公网&quot;。UDP 数据报真正在这一层上跑</td>
+			</tr>
+	</tbody>
 </table>
-<p>隧道做的事就是：把 overlay 的 IP 包，装进 underlay 上的 UDP 报文里运过去，到对端再拆出来还原成 overlay 的包。这就是 “IP-in-UDP”。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">┌─────────────────────────────┐         ┌─────────────────────────────┐</span><br><span class="line">│         netns: n1           │         │         netns: n2           │</span><br><span class="line">│   ping 10.0.0.2             │         │                             │</span><br><span class="line">│      │                      │         │                             │</span><br><span class="line">│      ▼                      │         │                             │</span><br><span class="line">│   tun0 (10.0.0.1)  ← overlay│         │   tun0 (10.0.0.2)           │</span><br><span class="line">│      │  phase2 进程          │         │      ▲  phase2 进程          │</span><br><span class="line">│      ▼                      │         │      │                      │</span><br><span class="line">│   veth-a (192.168.100.1) ───┼────UDP──┼──► veth-b (192.168.100.2)   │</span><br><span class="line">└─────────────────────────────┘         └─────────────────────────────┘</span><br><span class="line">        underlay = 192.168.100.0/24（模拟公网）</span><br><span class="line">        overlay  = 10.0.0.0/24（隧道内虚拟网）</span><br></pre></td></tr></table></figure>
-<h2 id="2-2-为什么必须用-network-namespace-最重要的坑">2.2 为什么必须用 network namespace（最重要的坑）</h2>
+<p>隧道做的事就是：把 overlay 的 IP 包，装进 underlay 上的 UDP 报文里运过去，到对端再拆出来还原成 overlay 的包。这就是 &ldquo;IP-in-UDP&rdquo;。</p>
+<pre tabindex="0"><code>┌─────────────────────────────┐         ┌─────────────────────────────┐
+│         netns: n1           │         │         netns: n2           │
+│   ping 10.0.0.2             │         │                             │
+│      │                      │         │                             │
+│      ▼                      │         │                             │
+│   tun0 (10.0.0.1)  ← overlay│         │   tun0 (10.0.0.2)           │
+│      │  phase2 进程          │         │      ▲  phase2 进程          │
+│      ▼                      │         │      │                      │
+│   veth-a (192.168.100.1) ───┼────UDP──┼──► veth-b (192.168.100.2)   │
+└─────────────────────────────┘         └─────────────────────────────┘
+        underlay = 192.168.100.0/24（模拟公网）
+        overlay  = 10.0.0.0/24（隧道内虚拟网）
+</code></pre><h2 id="22-为什么必须用-network-namespace最重要的坑">2.2 为什么必须用 network namespace（最重要的坑）<a hidden class="anchor" aria-hidden="true" href="#22-为什么必须用-network-namespace最重要的坑">#</a></h2>
 <p>最自然的想法是：在<strong>同一台机器</strong>上配 <code>10.0.0.1</code> 和 <code>10.0.0.2</code> 两个地址直接对 ping。<strong>这样做隧道永远不会被触发。</strong></p>
 <p>原因：当源和目的地址都属于本机时，内核的 <code>local</code> 路由表会把这次通信识别为&quot;本地到本地&quot;，直接走 <code>lo</code> 回环短路——把 output 直接 copy 成 input，<strong>完全绕过 IP 转发逻辑和 TUN 设备</strong>。你的 phase2 进程根本读不到包。</p>
 <p>解决办法：把两个端点放进<strong>各自独立的 network namespace</strong>（<code>n1</code>、<code>n2</code>），中间用一对 <code>veth</code>（虚拟网线）连起来。netns 之间网络栈隔离，流量被迫走一条&quot;真实&quot;的网络路径，才会命中 tun0 的路由、被 phase2 截获。</p>
@@ -321,55 +453,274 @@
 <li>这是<strong>本地交付（local delivery / input）而不是转发（forwarding）</strong>：每个 netns 自己做路由查找，目的地址（10.0.0.x）就是它本地 tun0 的地址，所以不需要开 <code>ip_forward</code>，也没有路由器角色，是纯点对点。</li>
 <li>overlay 地址用 <code>ip addr add 10.0.0.1 peer 10.0.0.2 dev tun0</code> 的<strong>点对点（peer）形式</strong>配置——这一句同时把&quot;去往对端的路由&quot;也装好了。如果忘了给 tun0 配地址，会直接 <code>Network is unreachable</code>。</li>
 </ul>
-<h2 id="2-3-一次-ping-10-0-0-2-的完整旅程">2.3 一次 <code>ping 10.0.0.2</code> 的完整旅程</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">n1: ping 10.0.0.2</span><br><span class="line">  → 路由查找：命中 tun0（10.0.0.x 走 tun0）</span><br><span class="line">  → ICMP echo request 写入 tun0</span><br><span class="line">  → n1 phase2 的 tunToUDP: ifce.Read() 读出整个 IP 包</span><br><span class="line">  → conn.WriteToUDP(包, 192.168.100.2:8080)        # 走 veth 到对端</span><br><span class="line">─────────────────────── underlay (UDP over veth) ───────────────────────</span><br><span class="line">  → n2 phase2 的 udpToTun: conn.ReadFromUDP() 收到载荷（就是裸 IP 包）</span><br><span class="line">  → ifce.Write(包)  注入 n2 的 tun0</span><br><span class="line">  → 内核看到目的是本地 10.0.0.2 → 本地交付给 ICMP 模块</span><br><span class="line">  → 内核 ICMP 自动生成 echo reply（应用层不参与！）</span><br><span class="line">  → reply 路由命中 tun0 → n2 phase2 读出 → UDP 发回 n1</span><br><span class="line">  → n1 phase2 写回 tun0 → 内核向上交付给在等待的 ping 进程</span><br><span class="line">ping 看到 reply，往返成功。</span><br></pre></td></tr></table></figure>
-<p>值得记住的一点：<strong>回包（echo reply）是内核 ICMP 协议栈自动生成的</strong>，phase2 完全不知道自己在转发的是 request 还是 reply，它只是无脑搬运 IP 包。这正说明了隧道的&quot;透明性&quot;——它工作在 IP 包这一层，对上层协议无感知。</p>
-<h2 id="2-4-核心代码-tunnel-go-package-main-约-154-行">2.4 核心代码（<code>tunnel.go</code>，package main，约 154 行）</h2>
+<h2 id="23-一次-ping-10002-的完整旅程">2.3 一次 <code>ping 10.0.0.2</code> 的完整旅程<a hidden class="anchor" aria-hidden="true" href="#23-一次-ping-10002-的完整旅程">#</a></h2>
+<pre tabindex="0"><code>n1: ping 10.0.0.2
+  → 路由查找：命中 tun0（10.0.0.x 走 tun0）
+  → ICMP echo request 写入 tun0
+  → n1 phase2 的 tunToUDP: ifce.Read() 读出整个 IP 包
+  → conn.WriteToUDP(包, 192.168.100.2:8080)        # 走 veth 到对端
+─────────────────────── underlay (UDP over veth) ───────────────────────
+  → n2 phase2 的 udpToTun: conn.ReadFromUDP() 收到载荷（就是裸 IP 包）
+  → ifce.Write(包)  注入 n2 的 tun0
+  → 内核看到目的是本地 10.0.0.2 → 本地交付给 ICMP 模块
+  → 内核 ICMP 自动生成 echo reply（应用层不参与！）
+  → reply 路由命中 tun0 → n2 phase2 读出 → UDP 发回 n1
+  → n1 phase2 写回 tun0 → 内核向上交付给在等待的 ping 进程
+ping 看到 reply，往返成功。
+</code></pre><p>值得记住的一点：<strong>回包（echo reply）是内核 ICMP 协议栈自动生成的</strong>，phase2 完全不知道自己在转发的是 request 还是 reply，它只是无脑搬运 IP 包。这正说明了隧道的&quot;透明性&quot;——它工作在 IP 包这一层，对上层协议无感知。</p>
+<h2 id="24-核心代码tunnelgopackage-main约-154-行">2.4 核心代码（<code>tunnel.go</code>，package main，约 154 行）<a hidden class="anchor" aria-hidden="true" href="#24-核心代码tunnelgopackage-main约-154-行">#</a></h2>
 <p>整个数据面就是两个对称的循环，各跑一个 goroutine：</p>
-<figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 出向：TUN → UDP</span></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">tunToUDP</span><span class="params">(ifce *water.Interface, conn *net.UDPConn, peer *net.UDPAddr)</span></span> <span class="type">error</span> &#123;</span><br><span class="line">    buf := <span class="built_in">make</span>([]<span class="type">byte</span>, <span class="number">2000</span>)</span><br><span class="line">    <span class="keyword">for</span> &#123;</span><br><span class="line">        leng, err := ifce.Read(buf)              <span class="comment">// 一次 Read 恰好返回一个完整 IP 包</span></span><br><span class="line">        <span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">            <span class="keyword">return</span> err</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> _, err2 := conn.WriteToUDP(buf[:leng], peer); err2 != <span class="literal">nil</span> &#123;</span><br><span class="line">            <span class="keyword">continue</span>                             <span class="comment">// UDP 瞬时错误：跳过，不让循环挂掉</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 入向：UDP → TUN</span></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">udpToTun</span><span class="params">(conn *net.UDPConn, ifce *water.Interface)</span></span> <span class="type">error</span> &#123;</span><br><span class="line">    buf := <span class="built_in">make</span>([]<span class="type">byte</span>, <span class="number">2000</span>)</span><br><span class="line">    <span class="keyword">for</span> &#123;</span><br><span class="line">        length, _, err := conn.ReadFromUDP(buf)  <span class="comment">// 源地址被忽略：单 peer 场景用不上</span></span><br><span class="line">        <span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">            <span class="keyword">return</span> err</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> _, err2 := ifce.Write(buf[:length]); err2 != <span class="literal">nil</span> &#123;</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        &#125;</span><br><span class="line">        phase1.SummarizeIPv4(buf[:length])       <span class="comment">// 复用 phase1 打一行包摘要日志</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p><code>main()</code> 的骨架：</p>
-<figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 参数：&lt;listen-addr&gt; &lt;peer-addr&gt;</span></span><br><span class="line">ifce, _ := water.New(water.Config&#123;DeviceType: water.TUN&#125;)  <span class="comment">// 开 TUN</span></span><br><span class="line">localUDP, _ := net.ResolveUDPAddr(<span class="string">&quot;udp&quot;</span>, listenAddr)</span><br><span class="line">conn, _ := net.ListenUDP(<span class="string">&quot;udp&quot;</span>, localUDP)                  <span class="comment">// 绑 UDP</span></span><br><span class="line">peer, _ := net.ResolveUDPAddr(<span class="string">&quot;udp&quot;</span>, peerAddr)</span><br><span class="line"></span><br><span class="line">done := <span class="built_in">make</span>(<span class="keyword">chan</span> <span class="type">error</span>, <span class="number">2</span>)                                <span class="comment">// 缓冲 2，避免另一个 goroutine 泄漏</span></span><br><span class="line"><span class="keyword">go</span> <span class="function"><span class="keyword">func</span><span class="params">()</span></span> &#123; done &lt;- tunToUDP(ifce, conn, peer) &#125;()</span><br><span class="line"><span class="keyword">go</span> <span class="function"><span class="keyword">func</span><span class="params">()</span></span> &#123; done &lt;- udpToTun(conn, ifce) &#125;()</span><br><span class="line">log.Fatal(&lt;-done)                                          <span class="comment">// 任一循环出错就整体退出</span></span><br></pre></td></tr></table></figure>
-<p>设计上的小要点：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="c1">// 出向：TUN → UDP</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">tunToUDP</span><span class="p">(</span><span class="nx">ifce</span><span class="w"> </span><span class="o">*</span><span class="nx">water</span><span class="p">.</span><span class="nx">Interface</span><span class="p">,</span><span class="w"> </span><span class="nx">conn</span><span class="w"> </span><span class="o">*</span><span class="nx">net</span><span class="p">.</span><span class="nx">UDPConn</span><span class="p">,</span><span class="w"> </span><span class="nx">peer</span><span class="w"> </span><span class="o">*</span><span class="nx">net</span><span class="p">.</span><span class="nx">UDPAddr</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">buf</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">([]</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">leng</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ifce</span><span class="p">.</span><span class="nf">Read</span><span class="p">(</span><span class="nx">buf</span><span class="p">)</span><span class="w">              </span><span class="c1">// 一次 Read 恰好返回一个完整 IP 包</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nf">WriteToUDP</span><span class="p">(</span><span class="nx">buf</span><span class="p">[:</span><span class="nx">leng</span><span class="p">],</span><span class="w"> </span><span class="nx">peer</span><span class="p">);</span><span class="w"> </span><span class="nx">err2</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">continue</span><span class="w">                             </span><span class="c1">// UDP 瞬时错误：跳过，不让循环挂掉</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// 入向：UDP → TUN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">udpToTun</span><span class="p">(</span><span class="nx">conn</span><span class="w"> </span><span class="o">*</span><span class="nx">net</span><span class="p">.</span><span class="nx">UDPConn</span><span class="p">,</span><span class="w"> </span><span class="nx">ifce</span><span class="w"> </span><span class="o">*</span><span class="nx">water</span><span class="p">.</span><span class="nx">Interface</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">buf</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">([]</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nf">ReadFromUDP</span><span class="p">(</span><span class="nx">buf</span><span class="p">)</span><span class="w">  </span><span class="c1">// 源地址被忽略：单 peer 场景用不上</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ifce</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="nx">buf</span><span class="p">[:</span><span class="nx">length</span><span class="p">]);</span><span class="w"> </span><span class="nx">err2</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">continue</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">phase1</span><span class="p">.</span><span class="nf">SummarizeIPv4</span><span class="p">(</span><span class="nx">buf</span><span class="p">[:</span><span class="nx">length</span><span class="p">])</span><span class="w">       </span><span class="c1">// 复用 phase1 打一行包摘要日志</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p><code>main()</code> 的骨架：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="c1">// 参数：&lt;listen-addr&gt; &lt;peer-addr&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">ifce</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">water</span><span class="p">.</span><span class="nf">New</span><span class="p">(</span><span class="nx">water</span><span class="p">.</span><span class="nx">Config</span><span class="p">{</span><span class="nx">DeviceType</span><span class="p">:</span><span class="w"> </span><span class="nx">water</span><span class="p">.</span><span class="nx">TUN</span><span class="p">})</span><span class="w">  </span><span class="c1">// 开 TUN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">localUDP</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">net</span><span class="p">.</span><span class="nf">ResolveUDPAddr</span><span class="p">(</span><span class="s">&#34;udp&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">listenAddr</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">conn</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">net</span><span class="p">.</span><span class="nf">ListenUDP</span><span class="p">(</span><span class="s">&#34;udp&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">localUDP</span><span class="p">)</span><span class="w">                  </span><span class="c1">// 绑 UDP</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">peer</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">net</span><span class="p">.</span><span class="nf">ResolveUDPAddr</span><span class="p">(</span><span class="s">&#34;udp&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">peerAddr</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">done</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">(</span><span class="kd">chan</span><span class="w"> </span><span class="kt">error</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                                </span><span class="c1">// 缓冲 2，避免另一个 goroutine 泄漏</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">go</span><span class="w"> </span><span class="kd">func</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">done</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">tunToUDP</span><span class="p">(</span><span class="nx">ifce</span><span class="p">,</span><span class="w"> </span><span class="nx">conn</span><span class="p">,</span><span class="w"> </span><span class="nx">peer</span><span class="p">)</span><span class="w"> </span><span class="p">}()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">go</span><span class="w"> </span><span class="kd">func</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">done</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">udpToTun</span><span class="p">(</span><span class="nx">conn</span><span class="p">,</span><span class="w"> </span><span class="nx">ifce</span><span class="p">)</span><span class="w"> </span><span class="p">}()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">log</span><span class="p">.</span><span class="nf">Fatal</span><span class="p">(</span><span class="o">&lt;-</span><span class="nx">done</span><span class="p">)</span><span class="w">                                          </span><span class="c1">// 任一循环出错就整体退出</span><span class="w">
+</span></span></span></code></pre></div><p>设计上的小要点：</p>
 <ul>
 <li><strong><code>buf</code> 设 2000 字节</strong>，略大于以太网 1500 MTU，足够装下一个 TUN 包。</li>
 <li><strong>单 peer 假设</strong>：<code>ReadFromUDP</code> 的来源地址直接丢弃；对端地址在启动时写死成命令行参数。多 peer（按对端公钥/地址分流）是后面 phase 的事。</li>
 <li><strong>错误处理分两档</strong>：<code>Read/ReadFromUDP</code> 出错（设备/socket 级）→ <code>return err</code> 让程序退出；<code>Write</code> 出错（瞬时）→ <code>continue</code> 容忍。</li>
 <li><strong>复用 phase1 做 library</strong>：<code>import &quot;.../phase1&quot;</code> 调 <code>phase1.SummarizeIPv4</code>。phase1 原本是个 <code>main</code>，这一阶段配套的提交把它改成了 <code>package phase1</code> 导出函数（解析 version、protocol(byte 9)、src(12–15)、dst(16–19)，打印一行 <code>[tun] IPv4 src -&gt; dst proto=ICMP len=...</code>）。这是&quot;每个 phase 都能独立运行、又能被后面复用&quot;的体现。</li>
 </ul>
-<h2 id="2-5-实验脚本-net-exp-sh">2.5 实验脚本（<code>net_exp.sh</code>）</h2>
+<h2 id="25-实验脚本net_expsh">2.5 实验脚本（<code>net_exp.sh</code>）<a hidden class="anchor" aria-hidden="true" href="#25-实验脚本net_expsh">#</a></h2>
 <p>三个子命令，把上面那套拓扑一键搭起来：</p>
 <ul>
 <li><strong><code>setup</code></strong>：① <code>ip netns add n1/n2</code>；② 建 <code>veth-a/veth-b</code> 并各塞进一个 ns；③ 配 underlay <code>192.168.100.1/.2/24</code>，up veth 和 lo；④ 在两个 ns 里各启动一个 <code>./phase2</code>（n1 监听 <code>.1:8080</code> peer <code>.2:8080</code>，n2 对称）；⑤ <code>sleep 0.5</code> 等 tun0 出现；⑥ 给 tun0 配 overlay 点对点地址并 up。</li>
 <li><strong><code>exp</code></strong>：<code>ip netns exec n1 ping -c 10 10.0.0.2</code>。</li>
 <li><strong><code>reset</code></strong>：<code>pkill -f ./phase2</code> + <code>ip netns del n1/n2</code>（veth 随 ns 删除一起消失）。</li>
 </ul>
-<h3 id="这里有个已知的脆弱点">这里有个已知的脆弱点</h3>
+<h3 id="这里有个已知的脆弱点">这里有个已知的脆弱点<a hidden class="anchor" aria-hidden="true" href="#这里有个已知的脆弱点">#</a></h3>
 <p><code>tun0</code> 只有在 phase2 进程调用 <code>water.New()</code> <strong>之后</strong>才存在。脚本现在用 <code>sleep 0.5</code> 来&quot;等&quot;它出现——这是个竞态：机器慢一点 0.5s 不够，第 ⑥ 步 <code>ip addr add ... dev tun0</code> 就会因为 tun0 还没建好而失败。更稳的写法是轮询：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">until</span> ip netns <span class="built_in">exec</span> n1 ip <span class="built_in">link</span> show tun0 &amp;&gt;/dev/null; <span class="keyword">do</span> <span class="built_in">sleep</span> 0.05; <span class="keyword">done</span></span><br></pre></td></tr></table></figure>
-<p>另外 <code>set -euo pipefail</code> 配合后台进程有个隐患：setup 中途任何一步失败直接 abort，会留下半残的 netns 和孤儿 phase2 进程。生产化的话应该加 <code>trap reset EXIT</code> 之类的清理钩子。（这些是笔记层面的改进点，当前脚本还没改。）</p>
-<h2 id="2-6-运行环境">2.6 运行环境</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">until</span> ip netns <span class="nb">exec</span> n1 ip link show tun0 <span class="p">&amp;</span>&gt;/dev/null<span class="p">;</span> <span class="k">do</span> sleep 0.05<span class="p">;</span> <span class="k">done</span>
+</span></span></code></pre></div><p>另外 <code>set -euo pipefail</code> 配合后台进程有个隐患：setup 中途任何一步失败直接 abort，会留下半残的 netns 和孤儿 phase2 进程。生产化的话应该加 <code>trap reset EXIT</code> 之类的清理钩子。（这些是笔记层面的改进点，当前脚本还没改。）</p>
+<h2 id="26-运行环境">2.6 运行环境<a hidden class="anchor" aria-hidden="true" href="#26-运行环境">#</a></h2>
 <ul>
 <li><strong>TUN 设备和 <code>ip netns</code> 都是 Linux-only</strong>。<code>songgao/water</code> 库也只在 Linux 上能开 TUN。</li>
 <li>在 macOS 上开发：仓库自带 <code>Dockerfile</code> + <code>.devcontainer</code>，在容器里跑，需要 <code>--cap-add=NET_ADMIN</code> 和挂 <code>/dev/net/tun</code>。</li>
 <li>构建运行：<code>go build -o phase2 .</code> 然后 <code>sudo ./net_exp.sh setup &amp;&amp; sudo ./net_exp.sh exp</code>。</li>
 <li><strong>构建坑</strong>：<code>tunnel.go</code> 必须是 <code>package main</code>，否则 <code>go build</code> 产出的是不可执行的库归档（<code>.a</code>），脚本里 <code>./phase2</code> 跑不起来。</li>
 </ul>
-<h2 id="2-7-phase-2-在整个项目里的位置">2.7 Phase 2 在整个项目里的位置</h2>
+<h2 id="27-phase-2-在整个项目里的位置">2.7 Phase 2 在整个项目里的位置<a hidden class="anchor" aria-hidden="true" href="#27-phase-2-在整个项目里的位置">#</a></h2>
 <p>Phase 2 是第一个&quot;能跑通的 VPN 数据面&quot;，但它是<strong>裸奔</strong>的：任何能嗅探 underlay 的人都能看到原始 IP 包。它把数据通路这件事彻底夯实，留下一个干净的切入点——phase 3 只需要在 <code>tunToUDP</code> 发出前加密、在 <code>udpToTun</code> 写入前解密，就能把这根明文管子升级成加密隧道。再往后的 phase 4（Curve25519 ECDH）、phase 5（Noise IK 握手）才逐步逼近上半场理论里讲的真实 WireGuard。</p>
-<h2 id="2-8-三个最该记住的-takeaway">2.8 三个最该记住的 takeaway</h2>
+<h2 id="28-三个最该记住的-takeaway">2.8 三个最该记住的 takeaway<a hidden class="anchor" aria-hidden="true" href="#28-三个最该记住的-takeaway">#</a></h2>
 <ol>
 <li><strong>隧道 = 两个读写循环 + 两层地址。</strong> overlay 给用户看，underlay 真正承载，VPN 程序只是在两者之间无脑搬运 IP 包。</li>
 <li><strong>同主机会被 <code>lo</code> 短路，所以必须 netns + veth</strong> 才能逼出一条真实网络路径来触发隧道。</li>
 <li><strong>隧道对上层透明：</strong> 回包是内核自动生成的，搬运程序对 ICMP/TCP/包的方向一无所知——它只认 IP 包这一层。</li>
 </ol>
 <hr>
-<h2 id="参考资料">参考资料</h2>
+<h2 id="参考资料">参考资料<a hidden class="anchor" aria-hidden="true" href="#参考资料">#</a></h2>
 <ul>
-<li>WireGuard 论文: <a target="_blank" rel="noopener" href="https://www.wireguard.com/papers/wireguard.pdf">https://www.wireguard.com/papers/wireguard.pdf</a></li>
-<li>wireguard-go 源码: <a target="_blank" rel="noopener" href="https://git.zx2c4.com/wireguard-go/">https://git.zx2c4.com/wireguard-go/</a></li>
-<li>songgao/water 库: <a target="_blank" rel="noopener" href="https://github.com/songgao/water">https://github.com/songgao/water</a></li>
-<li>Noise 协议规范: <a target="_blank" rel="noopener" href="https://noiseprotocol.org/noise.html">https://noiseprotocol.org/noise.html</a></li>
-<li>Linux TUN/TAP 文档: <a target="_blank" rel="noopener" href="https://www.kernel.org/doc/Documentation/networking/tuntap.txt">https://www.kernel.org/doc/Documentation/networking/tuntap.txt</a></li>
-<li>“Why TCP Over TCP Is A Bad Idea” (Olaf Titz, 2001): <a target="_blank" rel="noopener" href="http://sites.inka.de/bigred/devel/tcp-tcp.html">http://sites.inka.de/bigred/devel/tcp-tcp.html</a></li>
+<li>WireGuard 论文: <a href="https://www.wireguard.com/papers/wireguard.pdf">https://www.wireguard.com/papers/wireguard.pdf</a></li>
+<li>wireguard-go 源码: <a href="https://git.zx2c4.com/wireguard-go/">https://git.zx2c4.com/wireguard-go/</a></li>
+<li>songgao/water 库: <a href="https://github.com/songgao/water">https://github.com/songgao/water</a></li>
+<li>Noise 协议规范: <a href="https://noiseprotocol.org/noise.html">https://noiseprotocol.org/noise.html</a></li>
+<li>Linux TUN/TAP 文档: <a href="https://www.kernel.org/doc/Documentation/networking/tuntap.txt">https://www.kernel.org/doc/Documentation/networking/tuntap.txt</a></li>
+<li>&ldquo;Why TCP Over TCP Is A Bad Idea&rdquo; (Olaf Titz, 2001): <a href="http://sites.inka.de/bigred/devel/tcp-tcp.html">http://sites.inka.de/bigred/devel/tcp-tcp.html</a></li>
 </ul>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">Yuchen You (Wesley)</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/">http://example.com/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/network/">network</a><a class="post-meta__tags" href="/tags/vpn/">vpn</a><a class="post-meta__tags" href="/tags/security/">security</a><a class="post-meta__tags" href="/tags/go/">go</a></div><div class="post_share"><div class="social-share" data-image="/img/me_new.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/09/computer_system_basics/ds/12.etcd/" title="etcd: 把 Raft 包装成 k8s 的事实数据源"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">etcd: 把 Raft 包装成 k8s 的事实数据源</div></div></a></div><div class="next-post pull-right"><a href="/2026/05/26/agentsys/planning/0.tree-of-thought/" title="Tree of Thought: 不再是 left-to-right 单向思维架构"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">Tree of Thought: 不再是 left-to-right 单向思维架构</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/" title="1. OSI 概述与应用层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-13</div><div class="title">1. OSI 概述与应用层</div></div></a></div><div><a href="/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/" title="2. 传输层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-13</div><div class="title">2. 传输层</div></div></a></div><div><a href="/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/" title="3. 网络层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-11</div><div class="title">3. 网络层</div></div></a></div><div><a href="/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/" title="4. 数据链路层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-04-02</div><div class="title">4. 数据链路层</div></div></a></div><div><a href="/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/" title="5. Docker 网络栈协议"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-24</div><div class="title">5. Docker 网络栈协议</div></div></a></div><div><a href="/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/" title="6. Unix ping 与 ICMP 协议"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-25</div><div class="title">6. Unix ping 与 ICMP 协议</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/me_new.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Yuchen You (Wesley)</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">140</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">87</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1WesleyYou"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/1Wesleyyou" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yuchenxr@umich.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/yuchen-you-a74940314/?locale=en_US" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #4a4dbe;"></i></a><a class="social-icon" href="/Yuchen_CV.pdf" target="_blank" title="CV"><i class="fas fa-address-card" style="color: #251456;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80-%E7%90%86%E8%AE%BA%E4%B8%8E%E5%8A%A8%E6%9C%BA"><span class="toc-number">1.</span> <span class="toc-text">一、理论与动机</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#vpn-%E5%8F%B2%E5%89%8D%E7%AE%80%E4%BB%8B"><span class="toc-number">1.1.</span> <span class="toc-text">VPN 史前简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BA%E6%96%87%E6%80%8E%E4%B9%88%E6%89%B9%E5%88%A4-ipsec"><span class="toc-number">1.2.</span> <span class="toc-text">论文怎么批判 IPsec</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%8F%E8%AE%AE%E5%A4%8D%E6%9D%82%E6%80%A7"><span class="toc-number">1.2.1.</span> <span class="toc-text">协议复杂性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%A4%8D%E6%9D%82%E6%80%A7"><span class="toc-number">1.2.2.</span> <span class="toc-text">配置复杂性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E8%84%86%E5%BC%B1%E6%80%A7"><span class="toc-number">1.2.3.</span> <span class="toc-text">实现脆弱性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-vpn-%E8%B5%B0-udp-%E8%80%8C%E4%B8%8D%E6%98%AF-tcp"><span class="toc-number">1.3.</span> <span class="toc-text">为什么 VPN 走 UDP 而不是 TCP</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-go-%E8%83%BD%E5%86%99%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%9A%84-vpn"><span class="toc-number">1.4.</span> <span class="toc-text">为什么 Go 能写一个完整的 VPN</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C-%E5%8A%A8%E6%89%8B%E5%AE%9E%E7%8E%B0%EF%BC%9Amini-vpn-go"><span class="toc-number">2.</span> <span class="toc-text">二、动手实现：mini-vpn-go</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-0-%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%9C%AC%E8%B4%A8"><span class="toc-number">2.1.</span> <span class="toc-text">2.0 一句话本质</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E4%B8%A4%E5%B1%82%E7%BD%91%E7%BB%9C%EF%BC%9Aoverlay-vs-underlay"><span class="toc-number">2.2.</span> <span class="toc-text">2.1 两层网络：overlay vs underlay</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E7%94%A8-network-namespace-%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E5%9D%91"><span class="toc-number">2.3.</span> <span class="toc-text">2.2 为什么必须用 network namespace（最重要的坑）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-%E4%B8%80%E6%AC%A1-ping-10-0-0-2-%E7%9A%84%E5%AE%8C%E6%95%B4%E6%97%85%E7%A8%8B"><span class="toc-number">2.4.</span> <span class="toc-text">2.3 一次 ping 10.0.0.2 的完整旅程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81-tunnel-go-package-main-%E7%BA%A6-154-%E8%A1%8C"><span class="toc-number">2.5.</span> <span class="toc-text">2.4 核心代码（tunnel.go，package main，约 154 行）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-5-%E5%AE%9E%E9%AA%8C%E8%84%9A%E6%9C%AC-net-exp-sh"><span class="toc-number">2.6.</span> <span class="toc-text">2.5 实验脚本（net_exp.sh）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%99%E9%87%8C%E6%9C%89%E4%B8%AA%E5%B7%B2%E7%9F%A5%E7%9A%84%E8%84%86%E5%BC%B1%E7%82%B9"><span class="toc-number">2.6.1.</span> <span class="toc-text">这里有个已知的脆弱点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-6-%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83"><span class="toc-number">2.7.</span> <span class="toc-text">2.6 运行环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-7-phase-2-%E5%9C%A8%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">2.8.</span> <span class="toc-text">2.7 Phase 2 在整个项目里的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-8-%E4%B8%89%E4%B8%AA%E6%9C%80%E8%AF%A5%E8%AE%B0%E4%BD%8F%E7%9A%84-takeaway"><span class="toc-number">2.9.</span> <span class="toc-text">2.8 三个最该记住的 takeaway</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-number">2.10.</span> <span class="toc-text">参考资料</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/computer_system_basics/network/dpdk-dpu-shaper/" title="DPDK 模拟物理网卡实现">DPDK 模拟物理网卡实现</a><time datetime="2026-11-05T12:00:00.000Z" title="Created 2026-11-05 20:00:00">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/computer_system_basics/structure_algorithm/milp-smt/" title="MILP 与 SMT">MILP 与 SMT</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/04/mlsys/theseus/" title="Theseus">Theseus</a><time datetime="2026-11-03T16:00:00.000Z" title="Created 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/02/mlsys/lora-qlora/" title="LoRA 与 QLoRA">LoRA 与 QLoRA</a><time datetime="2026-11-01T16:00:00.000Z" title="Created 2026-11-02 00:00:00">2026-11-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/19/computer_system_basics/network/nccl-init-connections/" title="NCCL 初始化与连接建立">NCCL 初始化与连接建立</a><time datetime="2026-10-19T12:10:00.000Z" title="Created 2026-10-19 20:10:00">2026-10-19</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Yuchen You (Wesley)</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">welcome to my blog!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading the Database</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.whoami-wesleyyou.top/tags/network/">Network</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/vpn/">Vpn</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/security/">Security</a></li>
+      <li><a href="https://www.whoami-wesleyyou.top/tags/go/">Go</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/">
+    <span class="title">« Prev</span>
+    <span>etcd: 把 Raft 包装成 k8s 的事实数据源</span>
+  </a>
+  <a class="next" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/">
+    <span class="title">Next »</span>
+    <span>Tree of Thought: 不再是 left-to-right 单向思维架构</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.whoami-wesleyyou.top/">Yuchen You</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

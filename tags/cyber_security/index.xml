@@ -1,0 +1,1080 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Cyber_security on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/cyber_security/</link>
+    <description>Recent content in Cyber_security on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 02 Apr 2025 16:45:08 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/cyber_security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>9. 数字取证 Digital-Forensics</title>
+      <link>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/</link>
+      <pubDate>Wed, 02 Apr 2025 16:45:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/</guid>
+      <description>&lt;h2 id=&#34;数字取证流程digital-forensics-process&#34;&gt;数字取证流程(Digital Forensics Process)&lt;/h2&gt;
+&lt;h3 id=&#34;四个核心阶段&#34;&gt;四个核心阶段&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;识别(Identification)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;确定存储关键数据的物理/数字对象(如计算机, 硬盘, 移动设备, 外接媒体等);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;收集(Collection)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;保护证据完整性, 建立&lt;strong&gt;链式监管(Chain of Custody)&lt;/strong&gt;, 记录证据哈希(Hash of Image)以验证来源;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;分析(Analysis)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;检查文件系统, 日志, 内存等, 恢复删除文件(Deleted Files)或&lt;strong&gt;残留数据(Slack Space)&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;报告(Reporting)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;形成专家报告, 提供法律证据(Legal Evidence);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;数据收集与保存data-collection--preservation&#34;&gt;数据收集与保存(Data Collection &amp;amp; Preservation)&lt;/h2&gt;
+&lt;h3 id=&#34;数据来源&#34;&gt;数据来源&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;computer&lt;/li&gt;
+&lt;li&gt;other harddrive&lt;/li&gt;
+&lt;li&gt;monitor&lt;/li&gt;
+&lt;li&gt;keyboard and mouse&lt;/li&gt;
+&lt;li&gt;media (dvd, cd, usb)&lt;/li&gt;
+&lt;li&gt;printer&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;digital forensics did not replace traditional (physical) forensic analysis&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;需要确保数据的原始性, 任何经过操作的数据都不能完全展示当时的情况, 因此需要创建&lt;br&gt;
+forensic image (carefully created copy) 来进行保存&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Principle for collecting evidence&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Maintain a chain of custody
+&lt;ul&gt;
+&lt;li&gt;physically secure items of evidence&lt;/li&gt;
+&lt;li&gt;track possession step by step&lt;/li&gt;
+&lt;li&gt;keep documentation (hash image) to trace evidence to the src&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Priotize collection by volatility
+&lt;ul&gt;
+&lt;li&gt;脆弱的数据首先保存&lt;/li&gt;
+&lt;li&gt;RAM &amp;gt; disk &amp;gt; external media&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;21-法医镜像forensic-image&#34;&gt;2.1 法医镜像(Forensic Image)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;: 全盘位对位拷贝(Bit-for-Bit Copy), 保留所有数据(包括删除文件, slack/internal fragmentation 空间);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工具&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;dd if=/path/to/forensic/src of=/path/to/store&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;需使用 &lt;strong&gt;写阻止器(Write-Blocker)&lt;/strong&gt; 防止修改原始数据; (只允许 read)
+&lt;ul&gt;
+&lt;li&gt;从而防止分析的 pc 篡改数据&lt;/li&gt;
+&lt;li&gt;一般会额外计算一个 hash 来确保数据的完整性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;22-内存取证live-memory-forensics&#34;&gt;2.2 内存取证(Live-Memory Forensics)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;只将 ram 里面的数据进行复制
+&lt;ul&gt;
+&lt;li&gt;利用了 thunderbolt&lt;br&gt;
+(由英特尔(Intel)和苹果(Apple)共同开发的一种高速数据传输接口技术, 它集数据传输, 视频输出和供电于一体)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;冷启动攻击(Cold-Boot Attack)&lt;/strong&gt;: 通过物理重启并快速镜像未擦除的RAM数据;
+&lt;ul&gt;
+&lt;li&gt;一般情况下电脑重启会擦除 RAM 中的数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;虚拟化快照(VM Snapshot)&lt;/strong&gt;: 同时捕获内存与磁盘状态;&lt;/li&gt;
+&lt;li&gt;对于不可以重启的OS, 可以考虑 freeze disk+ram (mem chip) 并且移存至其他硬件设备&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;23-移动设备取证mobile-device-forensics&#34;&gt;2.3 移动设备取证(Mobile Device Forensics)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;挑战&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;可能会被 无线电波 radio 连接进行数据篡改&lt;/li&gt;
+&lt;li&gt;远程擦除防御: 使用 &lt;strong&gt;法拉第袋(Faraday Bag)&lt;/strong&gt; 屏蔽无线信号;&lt;/li&gt;
+&lt;li&gt;硬件级加密(Hardware-Backed Security)与取证工具对抗;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;3-存储结构与取证线索storage-structure--clues&#34;&gt;3. 存储结构与取证线索(Storage Structure &amp;amp; Clues)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;低级别存储(Low-Level Storage)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;块(Blocks)&lt;/strong&gt;: 存储设备基本单元(通常4KB);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;文件系统(Filesystem)&lt;/strong&gt;: 通过 &lt;strong&gt;索引节点(I-Node)&lt;/strong&gt; 管理文件元数据(Metadata)与块指针;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;删除与残留数据&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;删除文件&lt;/strong&gt;: 仅移除I-Node, 实际数据保留至被覆盖;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;碎片(Fragmentation)&lt;/strong&gt;: 文件扩展导致的数据块分散, 可能暴露历史操作痕迹;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;通过读取这些残留数据, 可以获得以前的数据, 这也是为什么可以删除恢复的原因&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;取证工具与技术forensic-tools--techniques&#34;&gt;取证工具与技术(Forensic Tools &amp;amp; Techniques)&lt;/h2&gt;
+&lt;h3 id=&#34;取证的起始步&#34;&gt;取证的起始步&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;如果当前设备开机了: 不能关机, 直接 image 当前状态
+&lt;ul&gt;
+&lt;li&gt;关机会导致部分有用的数据丢失&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;如果当前设备关机了: 不能开机, 直接用 write-blocker&lt;br&gt;
+等设备和额外的存储设备将当前数据转存复制&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;常用工具&#34;&gt;常用工具&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Encase&lt;/strong&gt;: 商业级取证软件, 支持快速搜索与分析;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Autopsy&lt;/strong&gt;: 开源工具, 提供案例管理与数据恢复功能;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;数据隐藏技术data-hiding-techniques&#34;&gt;数据隐藏技术(Data Hiding Techniques)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;加密(Encryption)&lt;/strong&gt;: 需密钥解密数据(如全盘加密);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;混淆(Obfuscation)&lt;/strong&gt;: 修改代码结构以隐藏功能(常见于恶意软件), 使其难以被人类或自动化工具理解或分析;
+&lt;ul&gt;
+&lt;li&gt;通过改变代码结构, 插入无关逻辑, 打乱变量名等手段来干扰逆向工程&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;隐写术(Steganography)&lt;/strong&gt;: 在图像/音频的LSB(Least Significant Bits)中嵌入隐藏信息;
+&lt;ul&gt;
+&lt;li&gt;文件的&amp;quot;冗余&amp;quot;或&amp;quot;最低有效位&amp;quot;里嵌入信息;表面上文件看似正常, 但实际包含了隐藏内容&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;水印(Watermarking)&lt;/strong&gt;: 在文件中添加抗移除标记(用于追踪或反盗版);
+&lt;ul&gt;
+&lt;li&gt;在文件中嵌入可追溯的标记或&amp;quot;签名&amp;quot;, 即使文件被复制或部分修改, 也能识别其来源或所有者&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;反取证技术anti-forensic-techniques&#34;&gt;反取证技术(Anti-Forensic Techniques)&lt;/h2&gt;
+&lt;h3 id=&#34;安全删除secure-deletion&#34;&gt;安全删除(Secure Deletion)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;挑战&lt;/strong&gt;: 闪存(Flash)因磨损均衡(Wear-Leveling)难以完全覆盖历史数据;
+&lt;ul&gt;
+&lt;li&gt;即使使用&amp;quot;安全擦除&amp;quot;或&amp;quot;覆盖写&amp;quot;等方法, 也可能在某些缓存, 日志, 交换分区, 备份或未覆盖到的磁盘扇区里留下残留&lt;/li&gt;
+&lt;li&gt;磨损均衡: flash 可用范围会大于 os (一些 os 认为无法写入的内存可以被 flash&lt;br&gt;
+访问)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;策略&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;加密数据后丢弃密钥;
+&lt;ul&gt;
+&lt;li&gt;这样没有 erase key 的困难&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;与其事后再尝试彻底删除数据, 不如在一开始就尽量避免数据被写入存储设备;&lt;/li&gt;
+&lt;li&gt;例如使用只在内存中运行, 不落盘的应用; 或采用端到端加密并减少日志记录; 或使用一次性匿名账号等方式, 尽量减少数据在系统上留下痕迹&lt;/li&gt;
+&lt;li&gt;物理销毁介质(如研磨芯片);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;全盘加密full-disk-encryption-fde&#34;&gt;全盘加密(Full Disk Encryption, FDE)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;实现&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;protects data at rest by encrypting every sector of a storage partition&lt;br&gt;
+using a secret key&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;风险&lt;/strong&gt;: 冷启动攻击可窃取内存中的解密密钥;&lt;/li&gt;
+&lt;li&gt;攻击模型:
+&lt;ul&gt;
+&lt;li&gt;当物理设备被控制, 攻击者拥有物理权限但是没有key&lt;/li&gt;
+&lt;li&gt;Windows Bitlocker&lt;/li&gt;
+&lt;li&gt;MacOS FileVault&lt;/li&gt;
+&lt;li&gt;similar iOS and Android Features&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;如何存储密钥?
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;密钥存储&lt;/strong&gt;: 通过密码派生函数(KDF)或可信平台模块(TPM)保护密钥;
+&lt;ul&gt;
+&lt;li&gt;KDF: $key = E_{kdf(p)}(k)$, 其中 p 为用户指定的 PIN,  而 k 表示给硬盘&lt;br&gt;
+sector 加密的密钥
+&lt;ul&gt;
+&lt;li&gt;缺点: 如果 boot 分区被加密了 OS 无法打开直到用户输入了 pin, OS&lt;br&gt;
+不开启则用户用不了 gui; server 没有 interface, os&lt;br&gt;
+没有开启则用户无法远程访问之&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;TPM: 给密钥加密通过一个可以信赖的中间平台 (trusted platform module),&lt;br&gt;
+这个平台防篡改, 并且测量 boot-time code, 这个平台只有在 kernel&lt;br&gt;
+没有被更改的情况下会发送key
+&lt;ul&gt;
+&lt;li&gt;缺点: 启动的时候会将密钥复制到 ram 中, 会被 cold-boot attack&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;预防数据记录&#34;&gt;预防数据记录&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tails Linux&lt;/strong&gt;: 默认只读模式, 避免写入敏感数据;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;浏览器无痕模式(Incognito Mode)&lt;/strong&gt;: 不保存历史与缓存;&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>8. 隐私权限 privacy</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/24/computer_system_basics/network/security/8.%20%E9%9A%90%E7%A7%81%E6%9D%83%E9%99%90%20privacy/</link>
+      <pubDate>Mon, 24 Mar 2025 10:05:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/24/computer_system_basics/network/security/8.%20%E9%9A%90%E7%A7%81%E6%9D%83%E9%99%90%20privacy/</guid>
+      <description>&lt;h2 id=&#34;数据隐私概述&#34;&gt;数据隐私概述&lt;/h2&gt;
+&lt;h3 id=&#34;数据生成与收集&#34;&gt;数据生成与收集&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;数据爆炸&lt;/strong&gt;: 每天生成约2.5千亿字节数据(如社交媒体互动, 在线购物记录)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数据聚合者&lt;/strong&gt;: 如Acxiom和Oracle, 整合多源数据构建用户画像并出售&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;隐私的定义&#34;&gt;隐私的定义&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;经典定义&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;隔离权&lt;/strong&gt;(Louis Brandeis): 免受他人侵扰的权利&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;控制权&lt;/strong&gt;: 选择何时, 如何共享个人信息的控制能力&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;保密权&lt;/strong&gt;(Richard Posner): 隐藏可能对自身不利的信息&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自由基础&lt;/strong&gt;: 隐私是言论自由与个人自主的前提&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;隐私侵犯案例&#34;&gt;隐私侵犯案例&lt;/h2&gt;
+&lt;h3 id=&#34;医疗数据泄露&#34;&gt;医疗数据泄露&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;案例&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Jane Doe因雇主获知其携带亨廷顿病基因被解雇&lt;/li&gt;
+&lt;li&gt;Kate Smith基因突变检测结果导致健康保险费飙升&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;商业数据滥用&#34;&gt;商业数据滥用&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Target预测怀孕&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;通过购物模式预测用户怀孕状态, 误向未成年少女发送婴儿用品优惠券&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Strava热图泄露军事基地&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;用户运动轨迹数据暴露美军在叙利亚, 阿富汗的军事基地位置&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;匿名化失效&#34;&gt;匿名化失效&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GIC链接攻击&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;通过马萨诸塞州选民登记数据(公开)与匿名医疗数据关联, 重新识别州长 William Weld&lt;/li&gt;
+&lt;li&gt;关键信息: 出生日期 + 5位 zip 可识别69%美国人, 9位 zip 可识别97%&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Netflix匿名数据集破解&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;结合公开的IMDb评分数据, 重新识别用户观影记录&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;数据匿名化的局限&#34;&gt;数据匿名化的局限&lt;/h2&gt;
+&lt;h3 id=&#34;匿名化流程&#34;&gt;匿名化流程&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;步骤&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;移除直接标识符(&lt;strong&gt;PII&lt;/strong&gt; Personal Information Identifier, 如姓名, 身份证号)&lt;/li&gt;
+&lt;li&gt;保留准标识符(&lt;strong&gt;QID&lt;/strong&gt;, 如邮编, 年龄, 性别)和敏感属性(&lt;strong&gt;SA&lt;/strong&gt; Sensitive Attribute, 如疾病)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;示例&lt;/strong&gt;:
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;QID(邮编, 年龄, 性别)&lt;/th&gt;
+					&lt;th&gt;SA(疾病)&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;47627, 59, F&lt;/td&gt;
+					&lt;td&gt;卵巢癌&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;匿名化的脆弱性&#34;&gt;匿名化的脆弱性&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;链接攻击(Linkage Attack)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;利用公共数据(如选民登记, 社交媒体)与匿名数据集结合, 重新识别个体&lt;/li&gt;
+&lt;li&gt;关键技术: 准标识符组合的唯一性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四-隐私保护法规&#34;&gt;四, 隐私保护法规&lt;/h2&gt;
+&lt;h3 id=&#34;全球隐私法规&#34;&gt;全球隐私法规&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;欧盟&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GDPR&lt;/strong&gt;(通用数据保护条例): 严格限制数据收集与处理, 赋予用户&amp;quot;被遗忘权&amp;quot;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;美国&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CCPA&lt;/strong&gt;(加州消费者隐私法): 允许用户查询, 删除个人数据&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HIPAA&lt;/strong&gt;(健康保险流通与责任法案): 保护医疗信息隐私&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;印度&lt;/strong&gt;: &lt;strong&gt;DPDPA&lt;/strong&gt;(数字个人数据保护法): 规范企业数据使用&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;加拿大&lt;/strong&gt;: &lt;strong&gt;PIPEDA&lt;/strong&gt;(个人信息保护与电子文档法)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;政策趋势&#34;&gt;政策趋势&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;拜登行政令&lt;/strong&gt;: 推动人工智能安全与隐私保护&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI法案&lt;/strong&gt;(欧盟): 限制高风险AI系统的数据使用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;隐私与效用的权衡&#34;&gt;隐私与效用的权衡&lt;/h2&gt;
+&lt;h3 id=&#34;核心问题&#34;&gt;核心问题&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;数据效用&lt;/strong&gt;: 数据分析(如医疗研究, 商业推荐)需依赖详细信息&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;隐私风险&lt;/strong&gt;: 详细数据易导致重新识别与滥用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;解决方案方向&#34;&gt;解决方案方向&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;差分隐私(Differential Privacy)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;添加噪声使个体数据不可区分, 同时保留整体统计特性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数据聚合(Aggregation)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;发布群体统计结果(如平均值), 避免暴露个体记录&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;数据匿名化与攻击风险&#34;&gt;数据匿名化与攻击风险&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;数据匿名化(Data Anonymization)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;移除个人可识别信息(PII, Personally Identifiable Information)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;链接攻击(Linkage Attack)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;结合公开信息(如邮编, 生日, 性别)可重新识别个体, 破坏匿名化效果&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;聚合数据的隐私漏洞&#34;&gt;聚合数据的隐私漏洞&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;聚合数据风险(Aggregation Risks)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;统计查询(如计数, 均值)可能泄露个体信息&lt;/li&gt;
+&lt;li&gt;示例:
+&lt;ul&gt;
+&lt;li&gt;查询1(A1=103)与查询2(A2=102)的差值揭示唯一用户的偏好&lt;/li&gt;
+&lt;li&gt;2010年美国人口普查中, 46%人口记录通过统计数据库被重构&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;重构攻击reconstruction-attack&#34;&gt;重构攻击(Reconstruction Attack)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;核心原理&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;利用多个统计约束(如中位数, 均值)反推原始数据&lt;/li&gt;
+&lt;li&gt;使用数学建模与SAT求解器(SAT Solver)生成满足所有约束的变量组合&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;案例&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;虚构区块统计表(Table 1)中, 通过年龄中位数(30)和均值(44)限制, 从317,750种组合中筛选出30种可能&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;机器学习模型的信息泄露&#34;&gt;机器学习模型的信息泄露&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;训练数据记忆(Training Data Memorization)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;模型可能泄露训练数据细节(如GPT-2生成包含真实电话号码的文本)&lt;/li&gt;
+&lt;li&gt;Carlini等人研究(2021): 从大语言模型中提取训练数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;隐私与效用的权衡privacyutility-tradeoff&#34;&gt;隐私与效用的权衡(Privacy/Utility Tradeoff)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;核心矛盾&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;数据的&lt;strong&gt;有用性分析&lt;/strong&gt;必然泄露部分个体信息&lt;/li&gt;
+&lt;li&gt;多次分析或发布导致信息泄露累积&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;信息恢复基本定律(Fundamental Law of Information Recovery)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;过多精确回答将彻底破坏隐私(Dinur &amp;amp; Nissim, 2003)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;差分隐私differential-privacy-dp&#34;&gt;差分隐私(Differential Privacy, DP)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;随机算法满足ε-DP, 当对相邻数据集(D, D&amp;rsquo;)的输出概率比满足:&lt;br&gt;
+
+$$\frac{Pr[M(D)=o]}{Pr[M(D&#39;)=o]} \leq e^\epsilon$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;隐私参数\epsilon&lt;/strong&gt;: $\epsilon$ 越小, 隐私保护越强&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;核心特性&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;自动选择退出(Automatic Opt-out)&lt;/strong&gt;: 个体数据是否参与对输出影响微小;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;合理否认(Plausible Deniability)&lt;/strong&gt;: 输出无法确定个体真实数据;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;噪声注入(Noise Addition)&lt;/strong&gt;: 通过拉普拉斯分布(Laplace Distribution)添加可控噪声;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;应用案例&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;谷歌Chrome, COVID-19社区流动报告&lt;/li&gt;
+&lt;li&gt;2020年美国人口普查采用DP保护数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;差分隐私实现机制&#34;&gt;差分隐私实现机制&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;拉普拉斯机制(Laplace Mechanism)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;对查询函数 \( f(D) \) 添加噪声:&lt;br&gt;
+
+$$M(D) = f(D) + v$$&lt;ul&gt;
+&lt;li&gt;$v$ 服从拉普拉斯分布 $\text{Lap}(\mu, b)$, 参数 $b = \frac{\Delta f}{\epsilon}$, $\Delta f$ 为函数敏感度;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;随机响应(Randomized Response)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;随机化应答流程
+&lt;ul&gt;
+&lt;li&gt;先掷一次, 如果是正面(head), 则&amp;quot;如实回答&amp;quot;问题&lt;/li&gt;
+&lt;li&gt;如果是反面, 再掷一次骰子, 正面回答 yes, 反面回答 no&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>7. 访问权限控制攻击 Access Control</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/20/computer_system_basics/network/security/7.%20%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%94%BB%E5%87%BB%20Access%20Control/</link>
+      <pubDate>Thu, 20 Mar 2025 12:58:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/20/computer_system_basics/network/security/7.%20%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%94%BB%E5%87%BB%20Access%20Control/</guid>
+      <description>&lt;h2 id=&#34;访问控制基础-access-control-basics&#34;&gt;访问控制基础 Access Control Basics&lt;/h2&gt;
+&lt;h3 id=&#34;核心概念&#34;&gt;核心概念&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;安全模型(Security Model)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;系统抽象, 用于描述和制定安全策略&lt;/li&gt;
+&lt;li&gt;三要素: 主体(Subject), 客体(Object), 操作(Operation)
+&lt;ul&gt;
+&lt;li&gt;主体 Subject: users, Android Apps, Web Origins&lt;/li&gt;
+&lt;li&gt;客体: &lt;strong&gt;resources&lt;/strong&gt;, including 文件, 目录, 数据库表, 设备(如UNIX文件, 进程)&lt;/li&gt;
+&lt;li&gt;操作: 读, 写, 执行, 调用等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;安全策略(Security Policy)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;定义访问控制矩阵, 明确主体对客体的权限
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;主体/客体&lt;/th&gt;
+					&lt;th&gt;文件1&lt;/th&gt;
+					&lt;th&gt;文件2&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Alice&lt;/td&gt;
+					&lt;td&gt;读&lt;/td&gt;
+					&lt;td&gt;读/写&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Bob&lt;/td&gt;
+					&lt;td&gt;读&lt;/td&gt;
+					&lt;td&gt;无权限&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;安全机制(Security Mechanism)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;实现安全策略的技术(如操作系统内核, 加密)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>6. binary 二进制攻击</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/12/computer_system_basics/network/security/6.%20binary%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E5%87%BB/</link>
+      <pubDate>Wed, 12 Mar 2025 12:58:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/12/computer_system_basics/network/security/6.%20binary%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E5%87%BB/</guid>
+      <description>&lt;h2 id=&#34;控制劫持基础control-hijacking-basics&#34;&gt;控制劫持基础(Control Hijacking Basics)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;: 通过&lt;strong&gt;二进制利用(Binary Exploitation)&lt;strong&gt;破坏应用程序的信任边界, 典型手段为&lt;/strong&gt;内存损坏(Memory Corruption)&lt;/strong&gt;;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;目标&lt;/strong&gt;: 实现远程代码执行(Remote Code Execution, RCE)或提权(Privilege Escalation);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;常见攻击类型&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;缓冲区溢出(Buffer Overflow)&lt;/li&gt;
+&lt;li&gt;格式化字符串攻击(Format String)&lt;/li&gt;
+&lt;li&gt;整数溢出(Integer Overflow)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;内存与汇编基础memory--assembly-fundamentals&#34;&gt;内存与汇编基础(Memory &amp;amp; Assembly Fundamentals)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;内存布局&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;x64&lt;/code&gt; 架构的每一个 entry 尺寸为 64b = 8B;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;代码段(Text Segment)&lt;/strong&gt;: 存储可执行指令;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数据段(Data Segment)&lt;/strong&gt;: 存储全局变量;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;堆(Heap)&lt;/strong&gt;: 动态分配内存;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;栈(Stack)&lt;/strong&gt;: 管理函数调用与局部变量(后进先出);
+&lt;ul&gt;
+&lt;li&gt;从高地址向低地址增长;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;0xffffffff&lt;/code&gt; -&amp;gt; &lt;code&gt;0x00000000&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;$rsp&lt;/code&gt; 地址小于等于 &lt;code&gt;$rbp&lt;/code&gt; 地址;&lt;/li&gt;
+&lt;li&gt;栈上数据的填充是&lt;strong&gt;从低地址向高地址&lt;/strong&gt;进行填充的&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;关键寄存器&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;RIP&lt;/strong&gt;: pc, 指向下一条执行指令;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RSP&lt;/strong&gt;: stack top pointer, 指向栈顶;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RBP&lt;/strong&gt;: stack base pointer, 标记当前栈帧起始;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;汇编指令&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;mov&lt;/code&gt;: 数据移动;
+&lt;ul&gt;
+&lt;li&gt;mov 的功能实际上是复制, 不会影响源数据&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mov rax, rbx&lt;/code&gt; 将 rbx 的值复制到 rax&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mov rax, 0x1234ABCD&lt;/code&gt; 将立即数 0x1234ABCD 复制到 rax&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mov rax, [rbx]&lt;/code&gt; 将 rbx &lt;strong&gt;指向的内存地址的值&lt;/strong&gt;复制到 rax&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mov rax, [rbp-8]&lt;/code&gt; 将 rbp - (8 Byte) &lt;strong&gt;指向的内存地址的值&lt;/strong&gt;复制到 rax&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;jmp&lt;/code&gt;/&lt;code&gt;call&lt;/code&gt;: 控制流跳转;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;call&lt;/code&gt;会将返回地址压栈;
+&lt;ul&gt;
+&lt;li&gt;call = push(rip) + jmp;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;jmp&lt;/code&gt;不会返回;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;push&lt;/code&gt;/&lt;code&gt;pop&lt;/code&gt;: 栈操作;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;lea&lt;/code&gt;: (Load Effective Address) 加载有效地址,&lt;br&gt;
+可以将计算有效地址加载到寄存器中, 而不访问/读取地址的数据;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;lea rax, [rbp-8]&lt;/code&gt; 将 rbp - (8 Byte) &lt;strong&gt;指向的内存地址&lt;/strong&gt;复制到 rax&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sub&lt;/code&gt; 减法, 常用来给数组预留空间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;x64-函数调用汇编-pattern&#34;&gt;&lt;code&gt;x64&lt;/code&gt; 函数调用汇编 pattern&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Caller&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;函数参数调用:
+&lt;ul&gt;
+&lt;li&gt;前6个参数依次存入 RDI, RSI, RDX, RCX, R8, R9;&lt;/li&gt;
+&lt;li&gt;其余参数通过栈传递;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;push(rip)&lt;/li&gt;
+&lt;li&gt;jmp&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Callee&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;push(rbp) 存入 stack base 地址&lt;/li&gt;
+&lt;li&gt;mov(rbp, rsp) 把当前栈顶地址存入 stack base&lt;/li&gt;
+&lt;li&gt;&amp;hellip; 函数体&lt;/li&gt;
+&lt;li&gt;leave: mov(rsp, rbp) + pop(rbp)&lt;/li&gt;
+&lt;li&gt;ret: pop(rip)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;x86-isa-寄存器分类&#34;&gt;&lt;code&gt;x86&lt;/code&gt; isa 寄存器分类&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;4个数据寄存器(EAX, EBX, ECX和EDX)&lt;/li&gt;
+&lt;li&gt;2个&lt;strong&gt;变址&lt;/strong&gt;寄存器 Index Register (ESI和EDI)
+&lt;ul&gt;
+&lt;li&gt;主要用于存放存储单元在段内的偏移量, 用它们可实现多种存储器操作数的寻址方式&lt;/li&gt;
+&lt;li&gt;32位CPU有2个32位通用寄存器ESI和EDI;其低16位对应SI和DI, 对低16位数据的存取, 不影响高16位的数据;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;2个&lt;strong&gt;指针&lt;/strong&gt;寄存器(ESP和EBP)
+&lt;ul&gt;
+&lt;li&gt;32位CPU有2个32位通用寄存器EBP和ESP;其低16位对应BP和SP, 对低16位数据的存取, 不影响高16位的数据;&lt;/li&gt;
+&lt;li&gt;主要用于存放堆栈内存储单元的偏移量&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;6个段寄存器(ES, CS, SS, DS, FS和GS)&lt;/li&gt;
+&lt;li&gt;1个指令指针寄存器(EIP) 1个标志寄存器(EFlags)&lt;/li&gt;
+&lt;li&gt;9个控制寄存器(C0, C1, C2, C3, C4, C5, C6, C7, C8)其中C5~C7架构保留;&lt;/li&gt;
+&lt;li&gt;3保护模式寄存器(GDTR, LDTR, IDTR)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;esi-source-index&#34;&gt;ESI (Source Index)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;通常指向操作的源数据地址(如字符串, 数组的起始位置);&lt;/li&gt;
+&lt;li&gt;在字符串指令(如 MOVSB, LODSB)中, 配合 DS 段寄存器使用;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;edi-destination-index&#34;&gt;EDI (Destination Index)&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;通常指向操作的目标地址(如写入数据的内存位置);&lt;/li&gt;
+&lt;li&gt;在字符串指令(如 MOVSB, STOSB)中, 配合 ES 段寄存器使用;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;缓冲区溢出buffer-overflow&#34;&gt;缓冲区溢出(Buffer Overflow)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;原理&lt;/strong&gt;: 输入数据超出缓冲区边界, 覆盖返回地址或关键数据;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;示例代码漏洞&lt;/strong&gt;:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;foo&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;kt&#34;&gt;char&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;str&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;kt&#34;&gt;char&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;buffer&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;4&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;];&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nf&#34;&gt;strcpy&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;buffer&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;str&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;// 无边界检查
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id=&#34;数据执行保护-dep-防御&#34;&gt;数据执行保护 (DEP) 防御&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;内存分区的写与执行权限隔离(Write XOR Execute 原则)
+&lt;ul&gt;
+&lt;li&gt;一段内存要么只能写入读取要么只能执行而不能修改&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;可以有效防御 最基础的 buffer overflow 和 stack shellcode 攻击&lt;/li&gt;
+&lt;li&gt;无法防御下面的 rop 攻击&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;return-oriented-programming-rop&#34;&gt;Return Oriented Programming (ROP)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;核心思想&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;利用现有代码片段(Gadgets)构建攻击链, 不会注入执行代码, 只会覆盖返回地址&lt;/li&gt;
+&lt;li&gt;Gadget特征: 以&lt;code&gt;ret&lt;/code&gt;结尾的短指令序列&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ROP链构建&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;示例Gadgets: &lt;code&gt;mov rax, 0x10; ret&lt;/code&gt;, &lt;code&gt;add rax, rbp; ret&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;通过栈控制指令流(链式调用Gadgets)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;分类&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;ret2libc: 寻找合适的 ret 附近的汇编代码, 找到 reg&lt;br&gt;
+填充数值合适的位置进行返回地址覆盖, 返回地址指向 libc 中的函数&lt;/li&gt;
+&lt;li&gt;ret2syscall: 同理, 返回地址指向系统调用函数&lt;/li&gt;
+&lt;li&gt;ret2shellcode: 返回地址指向 shellcode 的位置, 执行 shellcode&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;防御: Extraneous Function Removal&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;在编译/链接的时候删除没有额比引用的函数, 变量或者库代码来减少 &lt;strong&gt;(不是消除所有)&lt;/strong&gt; 攻击面&lt;/li&gt;
+&lt;li&gt;由于仍然会剩下使用的函数, 还是会遭受 rop 攻击&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;x86的指令弱点&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;在 x86&lt;br&gt;
+架构下指令长度是不确定的, 因此攻击者可以从意料之外的字节开始解码来构造额外的&lt;br&gt;
+gadget , 即任意包含 &lt;code&gt;c3&lt;/code&gt; 的字节都可以被当做 &lt;code&gt;ret&lt;/code&gt; 指令来使用, 增大了攻击面&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ROP Chain&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;对于多输入函数如 &lt;code&gt;execve(&amp;quot;/bin/sh&amp;quot;,NULL,NULL)&lt;/code&gt; 需要同时填充 &lt;code&gt;rdi&lt;/code&gt;, &lt;code&gt;rsi&lt;/code&gt;, &lt;code&gt;rdx&lt;/code&gt; 3 个寄存器, 可以通过连续覆盖不同地址的返回地址来实现连续覆盖并且确保多个 reg 数值合理&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ASLR 防御&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;地址空间随机化 (Address Space Layout Randomization)&lt;br&gt;
+指程序在运行时在运行的时候随机加入一个随机的偏移量, 使得攻击者无法预测函数的地址&lt;/li&gt;
+&lt;li&gt;随机化代码段, 堆, 栈的基地址&lt;/li&gt;
+&lt;li&gt;局限性:
+&lt;ul&gt;
+&lt;li&gt;部分代码段未完全随机化&lt;/li&gt;
+&lt;li&gt;通过内存泄露 (如 Heartbleed 漏洞) 获取地址&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Fine-grained ASLR&lt;/code&gt; 细粒度随机化, 随机化函数内的指令地址&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stack Canaries 栈金丝雀&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;在函数返回地址的前面添加一个保护位&lt;/li&gt;
+&lt;li&gt;每次返回之前对 canary xor initial_value 进行校验, 如果不一致 (xor = 1) 则说明栈被破坏&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;buffer-over-read&#34;&gt;Buffer Over-read&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;原理&lt;/strong&gt;: 读取超出缓冲区边界的数据, 可能导致敏感信息泄露;
+&lt;ul&gt;
+&lt;li&gt;攻击者可以首先读取 canary 然后合理覆盖&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Heartbleed 漏洞: 读取超长数据导致内存泄露;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;整数溢出与类型混淆&#34;&gt;整数溢出与类型混淆&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;数值范围: 对于 &lt;code&gt;unsigned int&lt;/code&gt; 类型的变量, 最大值为 &lt;code&gt;2^32-1&lt;/code&gt;, 那么如果要执行&lt;br&gt;
+&lt;code&gt;(2^32 - 1) * 4&lt;/code&gt; 计算溢出得到 &lt;code&gt;0xFFFFFFFC&lt;/code&gt;, 这会导致分配的内存小于预期;
+&lt;ul&gt;
+&lt;li&gt;对于 &lt;code&gt;signed int&lt;/code&gt; 类型的变量, 最大值为 &lt;code&gt;2^31-1&lt;/code&gt;, 如果执行 &lt;code&gt;(2^31 - 1) * 4&lt;/code&gt; 计算溢出得到 &lt;code&gt;0xFFFFFFFC&lt;/code&gt; 为负数, 这会导致分配的内存小于预期;&lt;/li&gt;
+&lt;li&gt;常见的场景是 &lt;code&gt;malloc(len * sizeof(int))&lt;/code&gt; 中 &lt;code&gt;len&lt;/code&gt; 过大 (不超过 uint 上限) 导致 len * 4 超过上限而被覆盖&lt;/li&gt;
+&lt;li&gt;常用数值: &lt;code&gt;0x40000001&lt;/code&gt; 如果 * 4 就会得到 &lt;code&gt;0x00000004&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;符号类型混淆(有符号数误用为无符号数)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;防御: 使用安全类型(如&lt;code&gt;size_t&lt;/code&gt;)和边界检查&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四-其他攻击技术&#34;&gt;四, 其他攻击技术&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;格式化字符串漏洞&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;利用&lt;code&gt;printf(user_input)&lt;/code&gt;泄露内存或篡改数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use-After-Free(UAF)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;释放后重用内存对象(常见于多线程环境)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;缓冲区越界读取(Buffer Over-read)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;示例: Heartbleed漏洞(读取超长数据泄露敏感信息)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;五-防御与自动化工具&#34;&gt;五, 防御与自动化工具&lt;/h2&gt;
+&lt;h3 id=&#34;1-自动化漏洞检测&#34;&gt;1. 自动化漏洞检测&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;模糊测试(Fuzzing)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;生成随机/畸形输入触发程序崩溃&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;静态分析工具&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;检测不安全函数(如&lt;code&gt;strcpy&lt;/code&gt;), 类型混淆&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;动态分析工具&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;内存检查(如Valgrind)捕获越界访问, UAF&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-安全编码实践&#34;&gt;2. 安全编码实践&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;替换危险函数: &lt;code&gt;strncpy&lt;/code&gt;替代&lt;code&gt;strcpy&lt;/code&gt;, &lt;code&gt;snprintf&lt;/code&gt;替代&lt;code&gt;sprintf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;启用编译选项: &lt;code&gt;-fstack-protector&lt;/code&gt;(栈金丝雀), &lt;code&gt;-pie&lt;/code&gt;(ASLR支持)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;六-攻击链与综合利用&#34;&gt;六, 攻击链与综合利用&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;多漏洞组合利用(Bug Chains)&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;示例:
+&lt;ol&gt;
+&lt;li&gt;缓冲区溢出泄露ASLR偏移&lt;/li&gt;
+&lt;li&gt;ROP链禁用DEP&lt;/li&gt;
+&lt;li&gt;注入并执行Shellcode&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;现实案例&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Heartbleed(OpenSSL漏洞): 越界读取服务器内存&lt;/li&gt;
+&lt;li&gt;返回libc攻击: 调用&lt;code&gt;execv(&amp;quot;/bin/sh&amp;quot;)&lt;/code&gt;获取Shell&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;gdb-指令简介&#34;&gt;GDB 指令简介&lt;/h2&gt;
+&lt;h3 id=&#34;break-point-断点设置&#34;&gt;break point 断点设置&lt;/h3&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-gdb&#34; data-lang=&#34;gdb&#34;&gt;break *0xffffffff # 设置断点在指定地址, 没有执行该行
+break vulnerable  # 设置断点在函数 vulnerable 处, 执行到该行
+&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;显示地址内存&#34;&gt;显示地址内存&lt;/h3&gt;
+&lt;p&gt;以下指令需要在断点中才能显示&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>5. 密码攻击 Password Attack</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/security/5.%20%E5%AF%86%E7%A0%81%E6%94%BB%E5%87%BB%20Password%20Attack/</link>
+      <pubDate>Tue, 11 Mar 2025 14:01:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/security/5.%20%E5%AF%86%E7%A0%81%E6%94%BB%E5%87%BB%20Password%20Attack/</guid>
+      <description>&lt;h2 id=&#34;认证基础authentication-basics&#34;&gt;认证基础(Authentication Basics)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;: 确认实体声明的属性真实性, 常用于验证用户或设备的&lt;strong&gt;身份(Identity)&lt;/strong&gt;;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;目的&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;实施访问控制策略(Access Control Policies)&lt;/li&gt;
+&lt;li&gt;防止冒充攻击(Impersonation Attacks)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;示例&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;网站通过密码认证用户&lt;/li&gt;
+&lt;li&gt;手机通过指纹识别机主&lt;/li&gt;
+&lt;li&gt;浏览器通过证书验证服务器&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;认证方式authentication-factors&#34;&gt;认证方式(Authentication Factors)&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;所知之物(Something You Know)&lt;/strong&gt;&lt;br&gt;
+密码(Password), PIN码, 密钥&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;所有之物(Something You Have)&lt;/strong&gt;&lt;br&gt;
+手机, 安全令牌(Security Token), 身份证&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;所是之物(Something You Are)&lt;/strong&gt;&lt;br&gt;
+生物特征(Biometrics): 指纹, 面部识别(FaceID), 虹膜扫描&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;密码问题与防御password-problems--defenses&#34;&gt;密码问题与防御(Password Problems &amp;amp; Defenses)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;常见弱密码问题&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;用户倾向于选择简单密码(如&lt;code&gt;123456&lt;/code&gt;, &lt;code&gt;password&lt;/code&gt;);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;防御建议&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;用户&lt;/strong&gt;: 使用密码管理器(Password Manager), 启用双因素认证(2FA/MFA);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开发者&lt;/strong&gt;: 避免强制密码复杂度规则, 支持第三方登录(OAuth);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;在线密码猜测攻击(Online Guessing)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;攻击方法&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;单个网站多次测试登陆: 会被 Lock Account after n Guess&lt;br&gt;
+方法防御, 但是这个方法会有一定的缺点: 攻击者可以暴力测试密码让原用户&lt;br&gt;
+被拒绝服务&lt;/li&gt;
+&lt;li&gt;多个网站测试同一密码&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;防御措施&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;账户锁定(Lock Account after n Guess): 缺点如上&lt;/li&gt;
+&lt;li&gt;登录速率限制(Rate-Limit): 一定时间内限制登录次数, 可以有效解决上述问题&lt;/li&gt;
+&lt;li&gt;异常检测 (Anomaly Detection): 检测异常登录行为, 如异地 (短时间内登录地点变化很大) 登录&lt;/li&gt;
+&lt;li&gt;CAPTCHA验证(Completely Automated Public Turing Test): 防止机器人攻击,&lt;br&gt;
+生成的密码让人类很容易解决但是很难被机器人解决&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>John the Ripper</title>
+      <link>https://www.whoami-wesleyyou.top/2025/03/07/computer_system_basics/network/security/John-the-Ripper/</link>
+      <pubDate>Fri, 07 Mar 2025 13:55:47 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/03/07/computer_system_basics/network/security/John-the-Ripper/</guid>
+      <description>&lt;h2 id=&#34;简介和背景&#34;&gt;简介和背景&lt;/h2&gt;
+&lt;p&gt;由于Linux是Internet最流行的服务器操作系统,因此它的安全性备受关注,这种安全主要靠口令实现&lt;/p&gt;
+&lt;p&gt;Linux使用一个单向函数 &lt;code&gt;crypt()&lt;/code&gt; 来加密用户口令;单向函数 &lt;code&gt;crypt()&lt;/code&gt; 从数学原理上保证了从加密的密文得到加密前的明文是不可能的或是非常困难的; 当用户登录系统时,系统并不是去解密已加密的口令, 而是将输入的口令明文字符串传给加密函数, 将加密函数的输出与 &lt;code&gt;/etc/passwd&lt;/code&gt; 文件中该用户的PASSWORD域进行比较,若匹配成功,则允许用户登录系统;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>4. Network 基础</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/19/computer_system_basics/network/security/4.%20Network%20%E5%9F%BA%E7%A1%80%20%28%E8%AF%A6%E8%A7%81489%29/</link>
+      <pubDate>Wed, 19 Feb 2025 09:27:08 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/19/computer_system_basics/network/security/4.%20Network%20%E5%9F%BA%E7%A1%80%20%28%E8%AF%A6%E8%A7%81489%29/</guid>
+      <description>&lt;h2 id=&#34;物理层攻击&#34;&gt;物理层攻击&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&#34;physical_layer_concept.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/physical_layer_concept.png&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;数据链路层攻击&#34;&gt;数据链路层攻击&lt;/h2&gt;
+&lt;h3 id=&#34;ethernet&#34;&gt;Ethernet&lt;/h3&gt;
+&lt;p&gt;以太网(Ethernet) 是最常见的数据链路层协议, 用于在本地网络中传输数据:&lt;br&gt;
+• 通过 MAC 地址寻址(而不是 IP 地址);&lt;br&gt;
+• 传输单位是帧(Frame), 而不是 IP 包;&lt;br&gt;
+• 可以在有线(RJ45)或无线(Wi-Fi)网络上运行;&lt;br&gt;
+• 每个以太网帧大约 1500 字节&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3. HTTP 攻击防御</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/</link>
+      <pubDate>Thu, 13 Feb 2025 16:49:47 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/</guid>
+      <description>&lt;h2 id=&#34;tls-transport-layer-security&#34;&gt;TLS Transport Layer Security&lt;/h2&gt;
+&lt;p&gt;在传输层中 tcp 协议并不能保证信息的 confidentiality, integrity, authenticity 因此在 传输层和应用层之间加了一层专门用来保护安全的协议&lt;br&gt;
+&lt;img alt=&#34;tls_concept.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/tls_concept.png&#34;&gt;&lt;br&gt;
+tls 协议假设用户端和服务器端是安全的，而沟通信道 network 是危险的 (malicious) 并且在网络上有两种攻击模式:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;passive: only eavesdrops&lt;/li&gt;
+&lt;li&gt;active: can see inject modify or block&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;tls-功能&#34;&gt;TLS 功能&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;confidentiality and integrity protection for app data&lt;/li&gt;
+&lt;li&gt;client 可以确保服务器的身份 (authenticate)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;无法做到&#34;&gt;无法做到&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;用户端/服务器内病毒&lt;/li&gt;
+&lt;li&gt;应用软件本身脆弱性&lt;/li&gt;
+&lt;li&gt;社会工程学等信息泄漏&lt;/li&gt;
+&lt;li&gt;浏览记录、网页元数据分析&lt;/li&gt;
+&lt;li&gt;Denial of Service (DoS) 攻击&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;发展历史&#34;&gt;发展历史&lt;/h3&gt;
+&lt;p&gt;现代 tls 拥有超过 30 年的研制历史&lt;br&gt;
+&lt;img alt=&#34;ssl_history.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/ssl_history.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>2. Web 攻击与防御</title>
+      <link>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/</link>
+      <pubDate>Thu, 13 Feb 2025 16:47:23 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/</guid>
+      <description>&lt;h1 id=&#34;web平台安全知识点大纲&#34;&gt;Web平台安全知识点大纲&lt;/h1&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;1-web安全目标与攻击模型&#34;&gt;1. Web安全目标与攻击模型&lt;/h2&gt;
+&lt;h3 id=&#34;11-核心目标&#34;&gt;1.1 核心目标&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;用户保护&lt;/strong&gt;: 防范恶意网站和网络攻击;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;站点隔离&lt;/strong&gt;: 确保不同站点间数据隔离;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;完整性&lt;/strong&gt;: 站点A无法篡改站点B的用户会话;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;机密性&lt;/strong&gt;: 站点A无法窃取站点B的用户数据;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;12-攻击模型&#34;&gt;1.2 攻击模型&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;恶意网站&lt;/strong&gt;: 通过钓鱼或注入攻击危害用户;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;恶意外部资源&lt;/strong&gt;: 第三方脚本/广告携带攻击载荷;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;网络攻击者&lt;/strong&gt;: 窃听或篡改HTTP流量;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;恶意软件攻击者&lt;/strong&gt;: 控制用户设备或浏览器;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;2-web基础技术&#34;&gt;2. Web基础技术&lt;/h2&gt;
+&lt;h3 id=&#34;21-html与安全转义&#34;&gt;2.1 HTML与安全转义&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTML结构&lt;/strong&gt;: 通过标签定义文档结构与内容;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;转义规则&lt;/strong&gt;: 特殊字符需转义为实体（如&lt;code&gt;&amp;lt;&lt;/code&gt;→&lt;code&gt;&amp;amp;lt;&lt;/code&gt;）;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;示例漏洞&lt;/strong&gt;: 未转义的用户输入可能导致XSS攻击;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;22-javascript与dom&#34;&gt;2.2 JavaScript与DOM&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;动态交互&lt;/strong&gt;: JavaScript可修改DOM内容;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;示例代码&lt;/strong&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-html&#34; data-lang=&#34;html&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;script&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;kd&#34;&gt;function&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;addTodo&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;text&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;kd&#34;&gt;var&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;newitem&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;document&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;createElement&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;li&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;nx&#34;&gt;newitem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;textContent&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nx&#34;&gt;text&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;nb&#34;&gt;document&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;getElementById&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;todo&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;).&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;appendChild&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;newitem&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;script&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;安全风险&lt;/strong&gt;: 恶意脚本可劫持用户操作或窃取数据;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>1. 密码学基础</title>
+      <link>https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/</link>
+      <pubDate>Mon, 13 Jan 2025 20:16:03 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/</guid>
+      <description>&lt;h2 id=&#34;message-integrity-信息完整性&#34;&gt;Message Integrity 信息完整性&lt;/h2&gt;
+&lt;h3 id=&#34;定义&#34;&gt;定义&lt;/h3&gt;
+&lt;p&gt;ensures that attackers cannot modify a message w/o being detected.&lt;/p&gt;
+&lt;h3 id=&#34;mitm-模型&#34;&gt;MITM 模型&lt;/h3&gt;
+&lt;h4 id=&#34;传输部分&#34;&gt;传输部分&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;并不完全相信网络的信息的真实性&lt;/li&gt;
+&lt;li&gt;希望 Bob 接收到的完全就是 Alice 发出的信息&lt;br&gt;
+&lt;img alt=&#34;mitm_model.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/mitm_model.png&#34;&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;威胁模型-threat-model&#34;&gt;威胁模型 threat model&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Mallory 可以 see/modify/forge(伪造) message&lt;/li&gt;
+&lt;li&gt;Mallory 的目的是让 Bob 相信一个不是由 Alice 发出的信息&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;防御威胁的方法论&#34;&gt;防御威胁的方法论&lt;/h3&gt;
+&lt;h4 id=&#34;verifier-验证器&#34;&gt;verifier 验证器&lt;/h4&gt;
+&lt;p&gt;如图所示，在发送的时候额外传送一个验证码，即要求验证码 $v = f(m)$&lt;br&gt;
+&lt;img alt=&#34;message_verifier_model.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/message_verifier_model.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

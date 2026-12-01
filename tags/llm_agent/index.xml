@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Llm_agent on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/llm_agent/</link>
+    <description>Recent content in Llm_agent on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 21 May 2026 04:09:00 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/llm_agent/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning</title>
+      <link>https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/</link>
+      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;联读黑称 / 术语速查&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;p&gt;ReAct 协议:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;thought: 模型自言自语写出的 reasoning trace, 不出现在环境里&lt;/li&gt;
+&lt;li&gt;action: 模型对外发出的工具调用 / 环境指令, 会被执行&lt;/li&gt;
+&lt;li&gt;observation: 工具或环境返回给模型的下一段输入&lt;/li&gt;
+&lt;li&gt;trajectory: thought $\rightarrow$ action $\rightarrow$ observation $\rightarrow$ thought $\rightarrow$ &amp;hellip; 的整条交替序列&lt;/li&gt;
+&lt;li&gt;act-only: 没有 thought, 只对外发 action 的 baseline (WebGPT, SayCan 那一派)&lt;/li&gt;
+&lt;li&gt;CoT-only: 全程在脑子里推, 不调外部工具的 baseline (Wei et al. 2022)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Reflexion 协议:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套了一层 ReAct 协议的 GPT&lt;/li&gt;
+&lt;li&gt;Evaluator: 产生 reward signal 的判官, 可以是 ground-truth, heuristic, 或者另一个 LM&lt;/li&gt;
+&lt;li&gt;Self-Reflection: 把 trajectory + reward 翻译成自然语言 critique 的 LM&lt;/li&gt;
+&lt;li&gt;short-term memory: 当前 episode 的 trajectory 本身 (thought / action / observation 序列)&lt;/li&gt;
+&lt;li&gt;long-term memory: 跨 episode 累积的 reflection 文本, 拼到下一次 prompt 头部&lt;/li&gt;
+&lt;li&gt;verbal RL: 用自然语言 critique 代替梯度更新, 把 reward 从标量空间搬进语言空间&lt;/li&gt;
+&lt;li&gt;trial: 一个完整的 episode (尝试一次任务), 失败后做 reflection, 再开下一个 trial&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Container on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/container/</link>
+    <description>Recent content in Container on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 24 Apr 2026 16:44:13 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/container/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>5. Docker 网络栈协议</title>
+      <link>https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/</link>
+      <pubDate>Fri, 24 Apr 2026 16:44:13 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/</guid>
+      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
+    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
+    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
+&lt;li&gt;NIC: Network Interface Card, 物理网卡, 真正的硬件;&lt;/li&gt;
+&lt;li&gt;net_device: Linux 内核里描述&amp;quot;一张网卡&amp;quot;的统一抽象, 虚拟和物理共用同一个数据结构;&lt;/li&gt;
+&lt;li&gt;虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge;&lt;/li&gt;
+&lt;li&gt;tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配;&lt;/li&gt;
+&lt;li&gt;netns: Linux network namespace, 内核提供的网络栈隔离机制;&lt;/li&gt;
+&lt;li&gt;veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道;&lt;/li&gt;
+&lt;li&gt;bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域;&lt;/li&gt;
+&lt;li&gt;DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&amp;quot;出口走主机 IP&amp;quot;的核心;&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+  &lt;/aside&gt;&lt;h2 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h2&gt;
+&lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>15.vm_lighter_than_container</title>
+      <link>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</link>
+      <pubDate>Tue, 23 Sep 2025 19:03:49 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;背景&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器;&lt;/li&gt;
+&lt;li&gt;容器优势:
+&lt;ul&gt;
+&lt;li&gt;快速实例化(毫秒~百毫秒)&lt;/li&gt;
+&lt;li&gt;高密度运行(单机可数千~上万实例)&lt;/li&gt;
+&lt;li&gt;内存占用小, 镜像体积小&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;问题&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;安全性不足:
+&lt;ul&gt;
+&lt;li&gt;容器暴露 &lt;strong&gt;400+ syscalls&lt;/strong&gt;, 内核攻击面巨大;&lt;/li&gt;
+&lt;li&gt;隔离性不如 VM, 常需要&amp;quot;容器运行在 VM 内&amp;quot;来补强;&lt;/li&gt;
+&lt;li&gt;资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;目标&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;结合容器的轻量性与 VM 的强隔离;&lt;/li&gt;
+&lt;li&gt;需求:
+&lt;ul&gt;
+&lt;li&gt;毫秒级实例化&lt;/li&gt;
+&lt;li&gt;高密度运行&lt;/li&gt;
+&lt;li&gt;小镜像/低内存占用&lt;/li&gt;
+&lt;li&gt;快速挂起/恢复&lt;/li&gt;
+&lt;li&gt;保持 VM 的硬件隔离安全性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;贡献&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;分析 Xen 性能瓶颈, 重构控制面:
+&lt;ul&gt;
+&lt;li&gt;移除 XenStore (&lt;strong&gt;noxs&lt;/strong&gt;), 消除中心化瓶颈;&lt;/li&gt;
+&lt;li&gt;新工具链 &lt;strong&gt;chaos/libchaos&lt;/strong&gt; + &lt;strong&gt;split toolstack&lt;/strong&gt;;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;提出 &lt;strong&gt;Tinyx&lt;/strong&gt; 工具, 生成极小 Linux VM; 支持 unikernel;&lt;/li&gt;
+&lt;li&gt;实现 &lt;strong&gt;LightVM&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

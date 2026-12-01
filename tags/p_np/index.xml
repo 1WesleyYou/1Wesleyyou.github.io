@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>P_np on Yuchen You</title>
+    <link>https://www.whoami-wesleyyou.top/tags/p_np/</link>
+    <description>Recent content in P_np on Yuchen You</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 29 Oct 2024 21:23:34 +0800</lastBuildDate>
+    <atom:link href="https://www.whoami-wesleyyou.top/tags/p_np/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2. NP-Hardness</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/</link>
+      <pubDate>Tue, 29 Oct 2024 21:23:34 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/2.%20NP-Hardness/</guid>
+      <description>&lt;h2 id=&#34;np-hard-定义&#34;&gt;NP-hard 定义&lt;/h2&gt;
+&lt;p&gt;一个语言 $L$ 是 NP-hard 若对任意 NP 中的语言 X 存在关系 $X\le_p L$&lt;br&gt;
+定义这个关系为：at least as hard as&lt;br&gt;
+并不要求 NP-hard 问题属于 NP&lt;/p&gt;
+&lt;h3 id=&#34;np-complete&#34;&gt;NP-complete&lt;/h3&gt;
+&lt;p&gt;定义语言 $L$ 是 NP-complete 的如果 1. $L\in$ NP 且 2. $L\in$ NP-hard&lt;br&gt;
+从简单上来认识这个 class，可以理解为这是最难解决的 NP 问题&lt;/p&gt;
+&lt;h3 id=&#34;np-hard-的复杂度性质&#34;&gt;NP-hard 的复杂度性质&lt;/h3&gt;
+&lt;p&gt;如果对于任何一个 NP-hard 的问题，存在一个 多项式复杂度的解 那么任何 NP 问题都可以在 P 时间内解决&lt;br&gt;
+因此有两种可能性:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>1. 计算的复杂性 complexity</title>
+      <link>https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/1.%20%E8%AE%A1%E7%AE%97%E7%9A%84%E5%A4%8D%E6%9D%82%E6%80%A7%20complexity/</link>
+      <pubDate>Tue, 29 Oct 2024 21:23:14 +0800</pubDate>
+      <guid>https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/structure_algorithm/P=NP/1.%20%E8%AE%A1%E7%AE%97%E7%9A%84%E5%A4%8D%E6%9D%82%E6%80%A7%20complexity/</guid>
+      <description>&lt;h2 id=&#34;p-类-多项式可解类&#34;&gt;P 类 多项式可解类&lt;/h2&gt;
+&lt;p&gt;定义 P class:= 所有的 decidable 的 problem 中可以在多项式中决定的集合&lt;br&gt;
+即若有 $L\in P$, 那么就会存在图灵机 $M$ decides $L$, 且 $M$ 的时间复杂度是 $O(n^k)$&lt;/p&gt;
+&lt;h3 id=&#34;难以解决的问题-例-traveling-salesperson-problem--tsp-旅行商问题&#34;&gt;难以解决的问题-例: traveling salesperson problem  (TSP) 旅行商问题&lt;/h3&gt;
+&lt;p&gt;在一个图中，是否存在一条路径经过每个点一次且路径权值和小于常数 b ?&lt;br&gt;
+这个问题的求解步骤或许非常麻烦，但是当我们提出一种解之后，我们很容易就可以根据定义来进行验证其真伪，我们称这类容易验证的问题为 efficiently verifiable&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
