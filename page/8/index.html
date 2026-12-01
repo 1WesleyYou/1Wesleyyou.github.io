@@ -153,230 +153,222 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. 数据链路层
+    <h2 class="entry-hint-parent">3. HTTP 攻击防御
     </h2>
   </header>
   <div class="entry-content">
-    <p>性质 基本职能 成帧 Framing: encapsulate network layer data 数据链路层会将来自网络层(第三层)的数据进行分组, 添加头部和尾部信息, 以形成一个个帧(Frame) 链路访问 Link Access: Medium access control (MAC) protocol defines when to transmit frames 在多点接入的介质 (例如共享式以太网, 无线网络等) 中, 多个设备可能需要同时传输数据 需要负责决定什么时候由哪一个设备向链路发送数据 可靠交付 Reliable Delivery: Primarily for mediums with high error rates (wireless) 某些网络环境中可能会受到干扰而导致帧丢失或损坏 数据链路层可以提供重传, 确认等机制, 确保帧能可靠地到达接收方 虽然TCP/IP协议栈中大多由传输层(TCP)来保证可靠性, 但一些链路层协议(如PPP)也会提供基本的可靠性功能 差错检测与纠正 Error detection and correction 帧的尾部通常会包含检错码(例如CRC校验), 用于检测帧在传输过程中是否出错 ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-04-02T13:31:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. 数据链路层" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">6. File System
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>文件系统抽象 File System Abstraction attribute Hardware Reality OS abstraction interface heterogeneous uniform storage objects a few (disks) many (files) name structure simple numeric name (id) rich name (symbolic, hierarchical, unified) access speed slow fast crash resilience unreliable reliable 硬件层到 os 的转变方式 Heterogeneity 原因: many i/o devices, each with its own idiosyncrasy Solution: abstraction build a common interface (Application 层和 File System 层之间设置统一接口 POSIX) write device driver for each device Linux src code 70% is drivers Disk interface 硬件接口表现为 linear array of sectors (扇区) 扇区为最小的物理存储单位, 每个扇区为512字节 (typically) write atomically, 要么全部写入要么全部没有写入 4KB in advanced format disk disk 会将逻辑 sector 映射到物理 sector 逻辑 sector: 由 OS 决定 物理 sector: 由 disk 决定 os 不知道 mapping 机械硬盘结构 Disk Geometry/Structure Platter: 磁盘盘片 Data is stored by inducing magnetic changes to it Each platter has 2 sides, each called a surface Spindle: 磁盘主轴 围绕 spindle 旋转 Spindle rotates the platters at a constant speed (unit RPM) Track: 磁道 A circular path on a platter (Concentric circles of sectors) All tracks at the same distance from the spindle form a cylinder 每个 surface 包含上千个 track Cylinder: 柱面 A stack of tracks of fixed radius Heads record and sense data along cylinders
-(不同层的head指向同一个 xy 坐标位置) Generally only one head active at a time 分区的最小单位 ext2 文件系统分区结构体: struct partition{ u8 drive; // 0x80 u8 head; u8 sector; u8 cylinder; u8 sys_type; //分区类型 5为扩展分区 u8 end_head; u8 end_sector; u8 end_cylinder; u32 start_sector; //起始扇区开始计数的第n个扇区 u32 nr_sectors; //分区中的扇区个数 } 磁盘分区是告诉操作系统&#34;我这块磁盘在此分区可以访问的区域是A柱面到B柱面之间的块&#34;,
-这样操作系统就知道它可以在所指定的块内进行文件数据的读, 写, 查找等操作;磁盘分区即指定分区的起始与结束柱面 机械硬盘访问 disk 的方式 流程: Seek, Rotate, Transfer Seek: 移动磁头到指定 track 花费时间: 1-10ms 是一个物理运动过程, 很难减少时间 Rotate: 等待 disk 旋转到读写头的位置上 花费时间: 取决于 rpm 转速, 一般 $(rpm/2)^{-1}$ 用来表示平均等待时间 Transfer: 读写数据 最终的 io 操作 非常快, 依赖于 rpm 和 sector density 能达到 100 MB/s 的最大传输速度 优化 i/o 性能 General Strategy Avoid doing I/O (disk is slow) 方法: 使用 write-back cache Reduce overhead (particularly seek time) 放置数据的位置很重要 disk 角度要用更好的 scheduler 来改变内存访问顺序 Amortize overhead over larger requests Disk Scheduling FIFO: 容易出现左右不断摇摆的情况, 读写头路程过大 SSTF (Shortest seek time first): 选取距离目前读写头最近的 track 访问 优点: 减少 seek time 缺点: 会导致 starvation SCAN: 电梯调度算法 Sweep across disk, servicing all requests passed Like SSTF, but next seek must be in same direction Switch directions only if no further requests 优点: 避免 starvation 缺点: 会导致某些 track 无法访问 CSCAN: only sweep in one direction Amortizing Overhead: Efficiency = transfer time / (overhead &#43; transfer time) 为了达到 50% efficiency, 固态硬盘的结构 Solid State Disk (SSD, flash memory)
-Increasing popular storage medium remembering data by storing charge Low power consumption No mechanical seek time (better random read performance) Better shock resistance (抗冲击性) limited times of overwrite possible limited durability ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-26T14:56:38+08:00'>2025-03-26</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. File System" href="https://www.whoami-wesleyyou.top/2025/03/26/computer_system_basics/os/6.%20File%20System/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">8. 隐私权限 privacy
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>数据隐私概述 数据生成与收集 数据爆炸: 每天生成约2.5千亿字节数据(如社交媒体互动, 在线购物记录) 数据聚合者: 如Acxiom和Oracle, 整合多源数据构建用户画像并出售 隐私的定义 经典定义: 隔离权(Louis Brandeis): 免受他人侵扰的权利 控制权: 选择何时, 如何共享个人信息的控制能力 保密权(Richard Posner): 隐藏可能对自身不利的信息 自由基础: 隐私是言论自由与个人自主的前提 隐私侵犯案例 医疗数据泄露 案例: Jane Doe因雇主获知其携带亨廷顿病基因被解雇 Kate Smith基因突变检测结果导致健康保险费飙升 商业数据滥用 Target预测怀孕: 通过购物模式预测用户怀孕状态, 误向未成年少女发送婴儿用品优惠券 Strava热图泄露军事基地: 用户运动轨迹数据暴露美军在叙利亚, 阿富汗的军事基地位置 匿名化失效 GIC链接攻击: 通过马萨诸塞州选民登记数据(公开)与匿名医疗数据关联, 重新识别州长 William Weld 关键信息: 出生日期 &#43; 5位 zip 可识别69%美国人, 9位 zip 可识别97% Netflix匿名数据集破解: 结合公开的IMDb评分数据, 重新识别用户观影记录 数据匿名化的局限 匿名化流程 步骤: 移除直接标识符(PII Personal Information Identifier, 如姓名, 身份证号) 保留准标识符(QID, 如邮编, 年龄, 性别)和敏感属性(SA Sensitive Attribute, 如疾病) 示例: QID(邮编, 年龄, 性别) SA(疾病) 47627, 59, F 卵巢癌 匿名化的脆弱性 链接攻击(Linkage Attack): 利用公共数据(如选民登记, 社交媒体)与匿名数据集结合, 重新识别个体 关键技术: 准标识符组合的唯一性 四, 隐私保护法规 全球隐私法规 欧盟: GDPR(通用数据保护条例): 严格限制数据收集与处理, 赋予用户&#34;被遗忘权&#34; 美国: CCPA(加州消费者隐私法): 允许用户查询, 删除个人数据 HIPAA(健康保险流通与责任法案): 保护医疗信息隐私 印度: DPDPA(数字个人数据保护法): 规范企业数据使用 加拿大: PIPEDA(个人信息保护与电子文档法) 政策趋势 拜登行政令: 推动人工智能安全与隐私保护 AI法案(欧盟): 限制高风险AI系统的数据使用 隐私与效用的权衡 核心问题 数据效用: 数据分析(如医疗研究, 商业推荐)需依赖详细信息 隐私风险: 详细数据易导致重新识别与滥用 解决方案方向 差分隐私(Differential Privacy): 添加噪声使个体数据不可区分, 同时保留整体统计特性 数据聚合(Aggregation): 发布群体统计结果(如平均值), 避免暴露个体记录 数据匿名化与攻击风险 数据匿名化(Data Anonymization) 移除个人可识别信息(PII, Personally Identifiable Information) 链接攻击(Linkage Attack) 结合公开信息(如邮编, 生日, 性别)可重新识别个体, 破坏匿名化效果 聚合数据的隐私漏洞 聚合数据风险(Aggregation Risks) 统计查询(如计数, 均值)可能泄露个体信息 示例: 查询1(A1=103)与查询2(A2=102)的差值揭示唯一用户的偏好 2010年美国人口普查中, 46%人口记录通过统计数据库被重构 重构攻击(Reconstruction Attack) 核心原理 利用多个统计约束(如中位数, 均值)反推原始数据 使用数学建模与SAT求解器(SAT Solver)生成满足所有约束的变量组合 案例 虚构区块统计表(Table 1)中, 通过年龄中位数(30)和均值(44)限制, 从317,750种组合中筛选出30种可能 机器学习模型的信息泄露 训练数据记忆(Training Data Memorization) 模型可能泄露训练数据细节(如GPT-2生成包含真实电话号码的文本) Carlini等人研究(2021): 从大语言模型中提取训练数据 隐私与效用的权衡(Privacy/Utility Tradeoff) 核心矛盾 数据的有用性分析必然泄露部分个体信息 多次分析或发布导致信息泄露累积 信息恢复基本定律(Fundamental Law of Information Recovery) 过多精确回答将彻底破坏隐私(Dinur &amp; Nissim, 2003) 差分隐私(Differential Privacy, DP) 定义 随机算法满足ε-DP, 当对相邻数据集(D, D’)的输出概率比满足:
-$$\frac{Pr[M(D)=o]}{Pr[M(D&#39;)=o]} \leq e^\epsilon$$ 隐私参数\epsilon: $\epsilon$ 越小, 隐私保护越强 核心特性 自动选择退出(Automatic Opt-out): 个体数据是否参与对输出影响微小; 合理否认(Plausible Deniability): 输出无法确定个体真实数据; 噪声注入(Noise Addition): 通过拉普拉斯分布(Laplace Distribution)添加可控噪声; 应用案例 谷歌Chrome, COVID-19社区流动报告 2020年美国人口普查采用DP保护数据 差分隐私实现机制 拉普拉斯机制(Laplace Mechanism)
-对查询函数 \( f(D) \) 添加噪声:
-$$M(D) = f(D) &#43; v$$ $v$ 服从拉普拉斯分布 $\text{Lap}(\mu, b)$, 参数 $b = \frac{\Delta f}{\epsilon}$, $\Delta f$ 为函数敏感度; 随机响应(Randomized Response)
-随机化应答流程 先掷一次, 如果是正面(head), 则&#34;如实回答&#34;问题 如果是反面, 再掷一次骰子, 正面回答 yes, 反面回答 no ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-24T10:05:08+08:00'>2025-03-24</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 8. 隐私权限 privacy" href="https://www.whoami-wesleyyou.top/2025/03/24/computer_system_basics/network/security/8.%20%E9%9A%90%E7%A7%81%E6%9D%83%E9%99%90%20privacy/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">7. 访问权限控制攻击 Access Control
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>访问控制基础 Access Control Basics 核心概念 安全模型(Security Model)
-系统抽象, 用于描述和制定安全策略 三要素: 主体(Subject), 客体(Object), 操作(Operation) 主体 Subject: users, Android Apps, Web Origins 客体: resources, including 文件, 目录, 数据库表, 设备(如UNIX文件, 进程) 操作: 读, 写, 执行, 调用等 安全策略(Security Policy)
-定义访问控制矩阵, 明确主体对客体的权限 主体/客体 文件1 文件2 Alice 读 读/写 Bob 读 无权限 安全机制(Security Mechanism)
-实现安全策略的技术(如操作系统内核, 加密) ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-20T12:58:08+08:00'>2025-03-20</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 7. 访问权限控制攻击 Access Control" href="https://www.whoami-wesleyyou.top/2025/03/20/computer_system_basics/network/security/7.%20%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%94%BB%E5%87%BB%20Access%20Control/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">6. binary 二进制攻击
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>控制劫持基础(Control Hijacking Basics) 定义: 通过二进制利用(Binary Exploitation)破坏应用程序的信任边界, 典型手段为内存损坏(Memory Corruption); 目标: 实现远程代码执行(Remote Code Execution, RCE)或提权(Privilege Escalation); 常见攻击类型: 缓冲区溢出(Buffer Overflow) 格式化字符串攻击(Format String) 整数溢出(Integer Overflow) 内存与汇编基础(Memory &amp; Assembly Fundamentals) 内存布局: x64 架构的每一个 entry 尺寸为 64b = 8B; 代码段(Text Segment): 存储可执行指令; 数据段(Data Segment): 存储全局变量; 堆(Heap): 动态分配内存; 栈(Stack): 管理函数调用与局部变量(后进先出); 从高地址向低地址增长; 0xffffffff -&gt; 0x00000000; $rsp 地址小于等于 $rbp 地址; 栈上数据的填充是从低地址向高地址进行填充的 关键寄存器: RIP: pc, 指向下一条执行指令; RSP: stack top pointer, 指向栈顶; RBP: stack base pointer, 标记当前栈帧起始; 汇编指令: mov: 数据移动; mov 的功能实际上是复制, 不会影响源数据 mov rax, rbx 将 rbx 的值复制到 rax mov rax, 0x1234ABCD 将立即数 0x1234ABCD 复制到 rax mov rax, [rbx] 将 rbx 指向的内存地址的值复制到 rax mov rax, [rbp-8] 将 rbp - (8 Byte) 指向的内存地址的值复制到 rax jmp/call: 控制流跳转; call会将返回地址压栈; call = push(rip) &#43; jmp; jmp不会返回; push/pop: 栈操作; lea: (Load Effective Address) 加载有效地址,
-可以将计算有效地址加载到寄存器中, 而不访问/读取地址的数据; lea rax, [rbp-8] 将 rbp - (8 Byte) 指向的内存地址复制到 rax sub 减法, 常用来给数组预留空间 x64 函数调用汇编 pattern Caller: 函数参数调用: 前6个参数依次存入 RDI, RSI, RDX, RCX, R8, R9; 其余参数通过栈传递; push(rip) jmp Callee: push(rbp) 存入 stack base 地址 mov(rbp, rsp) 把当前栈顶地址存入 stack base … 函数体 leave: mov(rsp, rbp) &#43; pop(rbp) ret: pop(rip) x86 isa 寄存器分类 4个数据寄存器(EAX, EBX, ECX和EDX) 2个变址寄存器 Index Register (ESI和EDI) 主要用于存放存储单元在段内的偏移量, 用它们可实现多种存储器操作数的寻址方式 32位CPU有2个32位通用寄存器ESI和EDI;其低16位对应SI和DI, 对低16位数据的存取, 不影响高16位的数据; 2个指针寄存器(ESP和EBP) 32位CPU有2个32位通用寄存器EBP和ESP;其低16位对应BP和SP, 对低16位数据的存取, 不影响高16位的数据; 主要用于存放堆栈内存储单元的偏移量 6个段寄存器(ES, CS, SS, DS, FS和GS) 1个指令指针寄存器(EIP) 1个标志寄存器(EFlags) 9个控制寄存器(C0, C1, C2, C3, C4, C5, C6, C7, C8)其中C5~C7架构保留; 3保护模式寄存器(GDTR, LDTR, IDTR) ESI (Source Index) 通常指向操作的源数据地址(如字符串, 数组的起始位置); 在字符串指令(如 MOVSB, LODSB)中, 配合 DS 段寄存器使用; EDI (Destination Index) 通常指向操作的目标地址(如写入数据的内存位置); 在字符串指令(如 MOVSB, STOSB)中, 配合 ES 段寄存器使用; 缓冲区溢出(Buffer Overflow) 原理: 输入数据超出缓冲区边界, 覆盖返回地址或关键数据; 示例代码漏洞: void foo(char *str) { char buffer[4]; strcpy(buffer, str); // 无边界检查 } 数据执行保护 (DEP) 防御 内存分区的写与执行权限隔离(Write XOR Execute 原则) 一段内存要么只能写入读取要么只能执行而不能修改 可以有效防御 最基础的 buffer overflow 和 stack shellcode 攻击 无法防御下面的 rop 攻击 Return Oriented Programming (ROP) 核心思想 利用现有代码片段(Gadgets)构建攻击链, 不会注入执行代码, 只会覆盖返回地址 Gadget特征: 以ret结尾的短指令序列 ROP链构建 示例Gadgets: mov rax, 0x10; ret, add rax, rbp; ret 通过栈控制指令流(链式调用Gadgets) 分类: ret2libc: 寻找合适的 ret 附近的汇编代码, 找到 reg
-填充数值合适的位置进行返回地址覆盖, 返回地址指向 libc 中的函数 ret2syscall: 同理, 返回地址指向系统调用函数 ret2shellcode: 返回地址指向 shellcode 的位置, 执行 shellcode 防御: Extraneous Function Removal: 在编译/链接的时候删除没有额比引用的函数, 变量或者库代码来减少 (不是消除所有) 攻击面 由于仍然会剩下使用的函数, 还是会遭受 rop 攻击 x86的指令弱点 在 x86
-架构下指令长度是不确定的, 因此攻击者可以从意料之外的字节开始解码来构造额外的
-gadget , 即任意包含 c3 的字节都可以被当做 ret 指令来使用, 增大了攻击面 ROP Chain 对于多输入函数如 execve(&#34;/bin/sh&#34;,NULL,NULL) 需要同时填充 rdi, rsi, rdx 3 个寄存器, 可以通过连续覆盖不同地址的返回地址来实现连续覆盖并且确保多个 reg 数值合理 ASLR 防御 地址空间随机化 (Address Space Layout Randomization)
-指程序在运行时在运行的时候随机加入一个随机的偏移量, 使得攻击者无法预测函数的地址 随机化代码段, 堆, 栈的基地址 局限性: 部分代码段未完全随机化 通过内存泄露 (如 Heartbleed 漏洞) 获取地址 Fine-grained ASLR 细粒度随机化, 随机化函数内的指令地址 Stack Canaries 栈金丝雀 在函数返回地址的前面添加一个保护位 每次返回之前对 canary xor initial_value 进行校验, 如果不一致 (xor = 1) 则说明栈被破坏 Buffer Over-read 原理: 读取超出缓冲区边界的数据, 可能导致敏感信息泄露; 攻击者可以首先读取 canary 然后合理覆盖 Heartbleed 漏洞: 读取超长数据导致内存泄露; 整数溢出与类型混淆 数值范围: 对于 unsigned int 类型的变量, 最大值为 2^32-1, 那么如果要执行
-(2^32 - 1) * 4 计算溢出得到 0xFFFFFFFC, 这会导致分配的内存小于预期; 对于 signed int 类型的变量, 最大值为 2^31-1, 如果执行 (2^31 - 1) * 4 计算溢出得到 0xFFFFFFFC 为负数, 这会导致分配的内存小于预期; 常见的场景是 malloc(len * sizeof(int)) 中 len 过大 (不超过 uint 上限) 导致 len * 4 超过上限而被覆盖 常用数值: 0x40000001 如果 * 4 就会得到 0x00000004 符号类型混淆(有符号数误用为无符号数) 防御: 使用安全类型(如size_t)和边界检查 四, 其他攻击技术 格式化字符串漏洞 利用printf(user_input)泄露内存或篡改数据 Use-After-Free(UAF) 释放后重用内存对象(常见于多线程环境) 缓冲区越界读取(Buffer Over-read) 示例: Heartbleed漏洞(读取超长数据泄露敏感信息) 五, 防御与自动化工具 1. 自动化漏洞检测 模糊测试(Fuzzing) 生成随机/畸形输入触发程序崩溃 静态分析工具 检测不安全函数(如strcpy), 类型混淆 动态分析工具 内存检查(如Valgrind)捕获越界访问, UAF 2. 安全编码实践 替换危险函数: strncpy替代strcpy, snprintf替代sprintf 启用编译选项: -fstack-protector(栈金丝雀), -pie(ASLR支持) 六, 攻击链与综合利用 多漏洞组合利用(Bug Chains) 示例: 缓冲区溢出泄露ASLR偏移 ROP链禁用DEP 注入并执行Shellcode 现实案例 Heartbleed(OpenSSL漏洞): 越界读取服务器内存 返回libc攻击: 调用execv(&#34;/bin/sh&#34;)获取Shell GDB 指令简介 break point 断点设置 break *0xffffffff # 设置断点在指定地址, 没有执行该行 break vulnerable # 设置断点在函数 vulnerable 处, 执行到该行 显示地址内存 以下指令需要在断点中才能显示
+    <p>TLS Transport Layer Security 在传输层中 tcp 协议并不能保证信息的 confidentiality, integrity, authenticity 因此在 传输层和应用层之间加了一层专门用来保护安全的协议
+tls 协议假设用户端和服务器端是安全的，而沟通信道 network 是危险的 (malicious) 并且在网络上有两种攻击模式:
+passive: only eavesdrops active: can see inject modify or block TLS 功能 confidentiality and integrity protection for app data client 可以确保服务器的身份 (authenticate) 无法做到 用户端/服务器内病毒 应用软件本身脆弱性 社会工程学等信息泄漏 浏览记录、网页元数据分析 Denial of Service (DoS) 攻击 发展历史 现代 tls 拥有超过 30 年的研制历史
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-03-12T12:58:08+08:00'>2025-03-12</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. binary 二进制攻击" href="https://www.whoami-wesleyyou.top/2025/03/12/computer_system_basics/network/security/6.%20binary%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E5%87%BB/"></a>
+<span title='2025-02-13T16:49:47+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. HTTP 攻击防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">5. 内存空间抽象 Address Space
+    <h2 class="entry-hint-parent">2. Web 攻击与防御
     </h2>
   </header>
   <div class="entry-content">
-    <p>地址空间与抽象 Address Space and Abstract os视角: 地址空间是在 process
-内部的用于不同进程之间对物理内存高效, 安全访问的一种抽象方式; Process = one or more threads running in an address space; 组成: 包括 code, data, heap, stack Phisical Machine Interface: 多个任务共享同一个物理内存, 比如一个 config 文件 Virtual Machine Interface: 每个任务有独立的虚拟内存空间 地址空间抽象的三条准则 Address Space Independence: Protection (controlled isolation): Large Address Space: 单进程执行缺陷 多个进程执行 动态地址翻译 Dynamic Address Translation Method 1: Base &#43; Bound 机制 优点 缺点 Method 2: Segmentation Method 3: Paging 页地址转换方式 页替换基础(Page Replacement Basics) 触发条件: 当发生页错误(Page Fault)且物理页框(Page Frame)已满时, 需选择牺牲页(Victim Page)替换; 目标: 最小化页错误率(Page Fault Rate), 提升虚拟内存(Virtual Memory)性能; 关键概念: 局部性原理(Locality): 时间局部性(Temporal Locality): 近期访问的页可能再次被访问; 空间局部性(Spatial Locality): 邻近地址的页可能被连续访问; 页替换算法(Page Replacement Algorithms) 1. 先进先出(First-In First-Out, FIFO) 机制: 淘汰最早进入内存的页; 缺陷: Belady异常(Belady’s Anomaly): (主要是fifo情况会导致)增加num of page in memory 可能增加 page fault; 2. 最优替换(Optimal Replacement, OPT) 机制: 淘汰 未来 最长时间不被访问的页(需预知未来访问序列); 困难: 很难预知未来访问模式, 仅作为理论基准; 意义: 作为理论 opt 基准(Yardstick)评估其他算法; 3. 最近最少使用(Least Recently Used, LRU) 机制: 淘汰最久未被访问的页, 基于最优 temporal locality, 对比 opt
-更加展现过去的访问模式; 最不利于 lru 算法的访问顺序: 正序访问一个大于物理内存大小的page array,
-使得每次访问都需要替换一个页; Implement Problem: 记录每次调用的时候的 cpu 时间, evict 的时候找到时间最老的 page: 占用内存更大, 且 Scanning 所有优先级的时间开销很大; 使用一个 doubly-linked list, 每次访问将当前 node 放到尾部: 内存开销很大 4. 时钟队列算法(Clock Queue Algorithm) MMU 存储每个 page 的访问位(Accessed/Referenced Bit); evict 未被访问的页(ref=0), 访问过的页 ref = 0 并跳过(防止死循环); 二次机会(Second-Chance): 别称 evict 页处理 data 写回? 可能有 write-back 和 write-through 策略; write-back: 仅dirty页且非swap数据页需写回, 需要额外记录 dirty-bit 页替换优化(Optimizations) 脏位管理(Dirty Bit Management): 脏位(Dirty Bit): 标记页是否被修改, 或者说内存中的数据和磁盘中的数据是否一致; 写回策略(Write-Back): 仅脏页需写回; 硬件支持: 访问位(Accessed Bit): 由内存管理单元(MMU)自动更新, 用于近似LRU; 页表项(Page Table Entry, PTE): 包含物理页号, 有效位(Valid), 驻留位(Resident), 保护位(Protection), 脏位(Dirty), 访问位(Accessed); pte 优化策略 valid: mmu 可以不用保存 valid bit, 而由 os (Pager) 根据 r/w 权限来判断是否
-valid, 即将 invalid page 标记为 non-resident, 只需要判断是否 resident 就行; resident: mmu 可以不用保存 resident bit, 而由 os (Pager) 根据 r/w 来判断是否 resident,
-即将 non-resident 标记为 r=0, w=0, 只需要判断是否 resident 就行; dirty: mmu 可以不用保存 dirty bit, 而由 os (Pager) 自行记录是否 dirty
-就可以, 即将每次写入的 page 标记为 dirty ref: mmu 可以不用保存 ref bit, 而由 os (Pager) 自行记录是否 accessed
-就可以, 即将每次访问的 page 标记为 accessed 算法对比与选择 算法 优点 缺点 FIFO 实现简单 Belady异常, 忽略访问模式 OPT 理论最优 不可实现(需预知未来) LRU 近似OPT, 利用时间局部性 实现开销大, 需硬件支持 时钟算法(Clock) 低开销, 近似LRU 可能淘汰频繁访问页(循环扫描) </p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-11T14:56:38+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5. 内存空间抽象 Address Space" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/os/5.%20%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E6%8A%BD%E8%B1%A1%20Address%20Space/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">5. 密码攻击 Password Attack
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>认证基础(Authentication Basics) 定义: 确认实体声明的属性真实性, 常用于验证用户或设备的身份(Identity); 目的: 实施访问控制策略(Access Control Policies) 防止冒充攻击(Impersonation Attacks) 示例: 网站通过密码认证用户 手机通过指纹识别机主 浏览器通过证书验证服务器 认证方式(Authentication Factors) 所知之物(Something You Know)
-密码(Password), PIN码, 密钥 所有之物(Something You Have)
-手机, 安全令牌(Security Token), 身份证 所是之物(Something You Are)
-生物特征(Biometrics): 指纹, 面部识别(FaceID), 虹膜扫描 密码问题与防御(Password Problems &amp; Defenses) 常见弱密码问题:
-用户倾向于选择简单密码(如123456, password); 防御建议: 用户: 使用密码管理器(Password Manager), 启用双因素认证(2FA/MFA); 开发者: 避免强制密码复杂度规则, 支持第三方登录(OAuth); 在线密码猜测攻击(Online Guessing):
-攻击方法:
-单个网站多次测试登陆: 会被 Lock Account after n Guess
-方法防御, 但是这个方法会有一定的缺点: 攻击者可以暴力测试密码让原用户
-被拒绝服务 多个网站测试同一密码 防御措施:
-账户锁定(Lock Account after n Guess): 缺点如上 登录速率限制(Rate-Limit): 一定时间内限制登录次数, 可以有效解决上述问题 异常检测 (Anomaly Detection): 检测异常登录行为, 如异地 (短时间内登录地点变化很大) 登录 CAPTCHA验证(Completely Automated Public Turing Test): 防止机器人攻击,
-生成的密码让人类很容易解决但是很难被机器人解决 ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-11T14:01:08+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5. 密码攻击 Password Attack" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/security/5.%20%E5%AF%86%E7%A0%81%E6%94%BB%E5%87%BB%20Password%20Attack/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">3. 网络层
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>网络层基础 核心功能:
-寻址(Addressing) 转发(Forwarding): 将数据包定向到正确接口(基于本地转发表); 路由(Routing): 全局计算转发表(通过路由协议); 架构分层:
-数据平面(Data Plane): 处理单个数据包的转发(快速, 本地决策); 控制平面(Control Plane): 计算转发表的分布式算法(全局, 慢速); IP协议核心设计 IP数据包结构:
-Header:
-字段名 位数 功能 版本号(Version) 4 标识IP版本(如IPv4=4); 头部长度(IHL) 4 以32位word为单位的头部长度(如无选项时为5, 对应20字节, 最长 60B 因为 IHL 最长 4bit 即 0xF word = 60B); 服务类型(ToS/DSCP) 8 定义优先级或拥塞通知(如ECN); 总长度(Total Length) 16 整个IP包的总字节数(最大65535字节); 生存时间(TTL) 8 防环路, 每经过一跳减1, 归零时丢弃包; 协议(Protocol) 8 标识上层协议(如TCP=6, UDP=17); 头部校验和(Checksum) 16 仅校验头部完整性, 每跳重新计算; 源/目的IP地址 32×2 端到端通信的基础; 分片相关字段:
-标识符(Identification): 唯一标记同一原始包的分片; 标志位(Flags): DF(Don’t Fragment): 禁止分片(若MTU不足则丢弃并返回ICMP错误); MF(More Fragments): 标记是否为最后一个分片; 偏移量(Fragment Offset): 以8字节为单位, 指示分片在原始包中的位置; TTL (8b): 防止 loop
-目的: 防止数据包在网络中无限循环; 实现: 每经过一个路由器, TTL 值减1, 当 TTL 为0 时, 路由器丢弃该包并发送 Time exceeded 错误消息给 src; 校验和(Checksum): 仅校验头部, 每经过一个路由器需重新计算;
-由于 header 的 ttl 在每一个路由器都会发生变化, 所以每一个路由器都需要重新计算校验和 Type of Service (ToS): 支持 优先级和服务质量(QoS) 特殊处理
-目的: 可针对服务 priority, congestion notification 特殊处理一些包; 现在称为 DSCP (Differentiated Service Code Point) Options: 可选字段, 用于调试或特殊需求;
-示例: 记录路由(Record Router), 时间戳(Timestamp), Strict/Loose Source Route 等; Protocol: 指明上层协议类型;
-常见值: TCP=6, UDP=17, ICMP=1; 作用: help with demultiplexing at the destination; 接收方 task: 1. 根据 transport layer header 来确定上层执行函数; 2. 发送
-response 到src ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-03-11T12:08:08+08:00'>2025-03-11</span>&nbsp;·&nbsp;<span>19 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. 网络层" href="https://www.whoami-wesleyyou.top/2025/03/11/computer_system_basics/network/3.%20%E7%BD%91%E7%BB%9C%E5%B1%82/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">John the Ripper
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>简介和背景 由于Linux是Internet最流行的服务器操作系统,因此它的安全性备受关注,这种安全主要靠口令实现
-Linux使用一个单向函数 crypt() 来加密用户口令;单向函数 crypt() 从数学原理上保证了从加密的密文得到加密前的明文是不可能的或是非常困难的; 当用户登录系统时,系统并不是去解密已加密的口令, 而是将输入的口令明文字符串传给加密函数, 将加密函数的输出与 /etc/passwd 文件中该用户的PASSWORD域进行比较,若匹配成功,则允许用户登录系统;
+    <p>Web平台安全知识点大纲 1. Web安全目标与攻击模型 1.1 核心目标 用户保护: 防范恶意网站和网络攻击; 站点隔离: 确保不同站点间数据隔离; 完整性: 站点A无法篡改站点B的用户会话; 机密性: 站点A无法窃取站点B的用户数据; 1.2 攻击模型 恶意网站: 通过钓鱼或注入攻击危害用户; 恶意外部资源: 第三方脚本/广告携带攻击载荷; 网络攻击者: 窃听或篡改HTTP流量; 恶意软件攻击者: 控制用户设备或浏览器; 2. Web基础技术 2.1 HTML与安全转义 HTML结构: 通过标签定义文档结构与内容; 转义规则: 特殊字符需转义为实体（如&lt;→&amp;lt;）; 示例漏洞: 未转义的用户输入可能导致XSS攻击; 2.2 JavaScript与DOM 动态交互: JavaScript可修改DOM内容;
+示例代码:
+&lt;script&gt; function addTodo(text) { var newitem = document.createElement(&#34;li&#34;); newitem.textContent = text; document.getElementById(&#34;todo&#34;).appendChild(newitem); } &lt;/script&gt; 安全风险: 恶意脚本可劫持用户操作或窃取数据;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-03-07T13:55:47+08:00'>2025-03-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to John the Ripper" href="https://www.whoami-wesleyyou.top/2025/03/07/computer_system_basics/network/security/John-the-Ripper/"></a>
+<span title='2025-02-13T16:47:23+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Web 攻击与防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/2.%20Web%20%E6%94%BB%E5%87%BB%E4%B8%8E%E9%98%B2%E5%BE%A1/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Network 基础
+    <h2 class="entry-hint-parent">2. 传输层
     </h2>
   </header>
   <div class="entry-content">
-    <p>物理层攻击 数据链路层攻击 Ethernet 以太网(Ethernet) 是最常见的数据链路层协议, 用于在本地网络中传输数据:
-• 通过 MAC 地址寻址(而不是 IP 地址);
-• 传输单位是帧(Frame), 而不是 IP 包;
-• 可以在有线(RJ45)或无线(Wi-Fi)网络上运行;
-• 每个以太网帧大约 1500 字节
+    <p>传输层的目的是将从 终端-终端通信的 ip 协议转变为 app-app 的通信
+IP 是一种弱连接服务模型, 数据包有可能损坏, 延迟, 丢包, 重复等, 以及物理线路流量问题(例如流量大的时候如何明智的选择时机发送包), 处理这些问题也可以让应用层避免考虑这些棘手的问题
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-02-19T09:27:08+08:00'>2025-02-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Network 基础" href="https://www.whoami-wesleyyou.top/2025/02/19/computer_system_basics/network/security/4.%20Network%20%E5%9F%BA%E7%A1%80%20%28%E8%AF%A6%E8%A7%81489%29/"></a>
+<span title='2025-02-13T16:42:12+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. 传输层" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/2.%20%E4%BC%A0%E8%BE%93%E5%B1%82/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. 死锁 Deadlock
+    <h2 class="entry-hint-parent">2. 线程调度的实现
     </h2>
   </header>
   <div class="entry-content">
-    <p>死锁简介 (Introduction to Deadlock) 定义 (Definition): 线程因循环等待资源 (Cyclical Resource Waiting) 而无限期阻塞的状态. 为了确保程序合理运行的必要条件: 安全性 (Safety): 所有操作必须正确 (避免非法交错). 活性 (Liveness): 操作必须持续进行; 死锁违反活性. Fix Attempts Ignore: 1. 0S会自己完成的; 2. 这个方法占用cpu时间为0; Detect and Fix: Kill the deadlock threads:会导致一定!的 invariant条件破裂 Rollback actions and then try again:某些指令如 output 并不能 roll back Prevent: 得知道有哪些造成 deadlock 的必要条件 等待图 (Wait-for Graph): 顶点 (Vertices): 线程和资源. 边 (Edges): 线程 → 资源 (线程等待资源). 资源 → 线程 (资源被线程持有). 循环检测 (Cycle Detection): 图中存在循环即表明死锁. 死锁的构成要素 (Components of Deadlock) 有限资源 (Limited Resources): 线程所需的实体 (如锁 Locks, CPU, Memory). 不可剥夺 (No Preemption): 不能强制线程放弃资源. Preemption: no
-indefinite waiting, 系统不能强制从资源占有者处释放资源 获取且等待 (Hold and Wait): 线程持有资源同时等待其他资源. 循环等待 (Circular Wait): 线程A等待线程B, 线程B等待线程C, 线程C等待线程A. Fix Attempts Limited Resources: increase the number of resources No Preemption: Enable preemption, Hold and Wait: 1. Move the resources acquisition to the first step; 2.
-Acquire all the resources atomically, if not, release all its resources and retry 仍然会导致问题:
-如果对于中间用户左右资源被左右用户轮流占用,则中间用户本身也无法获取资源.
-解决方案: 定义一个 Global Ordering 来规定资源的获取顺序.
+    <p>Resource Acquisition Is Initialization (RAII) Resource 资源 定义: 持有价值昂贵的，可以被获取和释放的对象为资源，常见的有 Memory, Mutex, File
+Lifetime 生命周期 一个变量通过调用构造函数来实现 introduction 和 initialization
+在退出 {} 的时候，系统会按照与定义相反的方向进行析构函数
+RAII 定义: 利用变量的生命周期来实现资源的构造和析构管理
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-02-18T23:04:38+08:00'>2025-02-18</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. 死锁 Deadlock" href="https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/4.%20%E6%AD%BB%E9%94%81%20Deadlock/"></a>
+<span title='2025-02-09T16:18:53+08:00'>2025-02-09</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. 线程调度的实现" href="https://www.whoami-wesleyyou.top/2025/02/09/computer_system_basics/os/2.%20%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">3. 信号量 Semaphore
+    <h2 class="entry-hint-parent">1. 多线程同步机制
     </h2>
   </header>
   <div class="entry-content">
-    <p>信号量基础 (Semaphore Basics) 定义 (Definition): 一种抽象的整数计数器 (Integer Counter), 用于控制多线程对共享资源的访问. 核心操作 (Core Operations): down() (或 P()/wait()): 原子性地减少计数器值; 若值为0则阻塞线程. up() (或 V()/signal()): 原子性地增加计数器值; 唤醒等待的线程. 类型 (Types): 二进制信号量 (Binary Semaphore): 值仅0或1, 初始化为 1 的情况下等效于锁 (Lock). 计数信号量 (Counting Semaphore): 值可为任意非负整数, 表示资源的可用数量. 信号量的应用场景 (Applications of Semaphores) 互斥 (Mutual Exclusion):
-semaphore sem(1); sem.down(); // 临界区 (Critical Section) sem.up(); 顺序约束 (Ordering Constraints):
-例如确保线程A先执行任务再启动线程B, 功能类似cv:
-semaphore sem(0); // 线程A taskA(); sem.up(); // 线程B sem.down(); taskB(); ...</p>
+    <p>OS 抽象机制 OS 是一种对硬件功能映射到软件层的抽象机制
+cpu -&gt; process/thread ram -&gt; address space disk -&gt; files
+进程属性 进程 process 是一个在执行中的程序, program 是一个静态 static 的实体，有能执行的潜能
+每个线程拥有所有程序运行所需要的状态和属性
+address space (memory) code (text) data (global -&gt; heap) stack (运行状态) PC 表示程序运行进度 通用reg 通用 OS 资源如网络连接等
+进程之间互相 isolate 即不可访问其他线程 线程属性 线程表示的是一系列执行流 execution stream
+定义了 PC, SP, register, 没有定义单独的 address space, general process attributes (PID, open files…)
+每个线程只能归属于一个 process, 一个进程可以有多个线程
+...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-02-18T23:04:25+08:00'>2025-02-18</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. 信号量 Semaphore" href="https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/3.%20%E4%BF%A1%E5%8F%B7%E9%87%8F%20Semaphore/"></a>
+<span title='2025-02-01T15:29:56+08:00'>2025-02-01</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. 多线程同步机制" href="https://www.whoami-wesleyyou.top/2025/02/01/computer_system_basics/os/1.%20%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">网络 Socket 编程
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Socket 定义 socket 即套接字，是一个双向通信通道，两端为两个process或者两个机器
+socket是对网络通信的一种抽象 提供了数据交换的 api 去处了一些网卡交互的细节 服务器工作流 server flow 用户工作流 client flow 工作流解读 SC 交互 socket() 构造 参数为 socket(int domain, int type, int protocol, 都使用宏定义进行输入的
+domain 表示交流的范围，对于 IPv4 使用宏 AF_NET type 定义了交流的semantics, 对于双向交流的 socket，使用宏 SOCK_STREAM protocol 定义了协议，使用宏 IPPROTO_tCP 即可
+整个函数定义在 &lt;sys/socket.h&gt; bind() 绑定 参数为 bind(int sockfd, const struct sockaddr_in * addr, socklen_t addrlen);
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-01-19T12:14:16+08:00'>2025-01-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 网络 Socket 编程" href="https://www.whoami-wesleyyou.top/2025/01/19/computer_system_basics/network/%E7%BD%91%E7%BB%9C%20Socket%20%E7%BC%96%E7%A8%8B/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. 密码学基础
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Message Integrity 信息完整性 定义 ensures that attackers cannot modify a message w/o being detected.
+MITM 模型 传输部分 并不完全相信网络的信息的真实性 希望 Bob 接收到的完全就是 Alice 发出的信息
+威胁模型 threat model Mallory 可以 see/modify/forge(伪造) message Mallory 的目的是让 Bob 相信一个不是由 Alice 发出的信息 防御威胁的方法论 verifier 验证器 如图所示，在发送的时候额外传送一个验证码，即要求验证码 $v = f(m)$
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-01-13T20:16:03+08:00'>2025-01-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. 密码学基础" href="https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/security/1.%20%E5%AF%86%E7%A0%81%E5%AD%A6%E5%9F%BA%E7%A1%80/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. OSI 概述与应用层
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>概述 网络信息传播需要遵循 应用(Application) -&gt; 封装送货信息&#43;路由选择(Transport) -&gt; 国际地址封装(Network) -&gt; 地区地址封装(Data Link) -&gt; 物理层发送(Physical) 的五层收发结构
+低层级 (后面的不需要知道前面发生了什么) 每一层只负责该层任务以及与相邻层的 api 交互 同层之间遵循同样的协议，可以互相交流
+分层的优缺点 优点 reduce complexity improve flexibility better manageability increase redundancy (冗余多): 每一层都有自己的恢复措施，因此可靠性更强 缺点 high overhead cross layer information is often useful speed decreased 封装形式 Header: 每一层协议，除了物理层都会给数据包在前面 append 一个表头表示 instructions on how to process payload. Payload: 表示有效的数据部分 semantic message Protocol 表示的是不同端共用的交流途径
+传输模型 在网络数据传输模型中，只有两端的 end system (host) 可以拥有上面两层 application 和 transport 层，每一个 node 都会有下 3 层，其中链路交换机 (switch) 和路由器 (router) 有以下不同
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-01-13T19:04:40+08:00'>2025-01-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. OSI 概述与应用层" href="https://www.whoami-wesleyyou.top/2025/01/13/computer_system_basics/network/1.%20OSI%20%E6%A6%82%E8%BF%B0%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">18. 基础图论
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>定义 一个图 $G = (V,E)$ 由点的集合 $V$ 和边的集合 $E$ 组成
+平行边 两个节点之间存在多条边界
+self-loop 自循环
+没有自循环的图称为 simple graph，两端不同的边称为 simple path
+connect path: 一个 simple path 存在于任意一对 vertices 之间 (节点间均间接/直接相连)
+cycle: 简单路径除了首尾 vertex 相同
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-11-07T12:18:55+08:00'>2024-11-07</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 18. 基础图论" href="https://www.whoami-wesleyyou.top/2024/11/07/computer_system_basics/structure_algorithm/18.%20%E5%9F%BA%E7%A1%80%E5%9B%BE%E8%AE%BA/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. Cook-Levin Theorem
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>定理内容 SAT 问题是 NP-complete 问题
+由于 SAT 问题在给定 certificate 的情况下只需要逐个检验是否符合, 复杂度是 polynomial -&gt; NP, 因此这里只需要证明其是 NP-hard 即可
+证明 NP-Hard 利用 NP-hard 的定义, 这里需要证明对所有的 language $L\in NP$ 都有 $L\le_p SAT$ (因为 SAT 问题往往会作为 NP-hard origin 来归纳其他的问题是否 NP-hard, 这里不能用其他 NP-hard 来归纳之)
+因此假设我们有一个任意 np 问题的 instance x 和一个输入语言 L $\in$ NP, 即存在 $Verify-L$ 可以在多项式时间内决定 L;
+证明目的是是否存在一个 SAT instance $\phi$ satisfiable iff 存在 c 使得 Verify-L(x,c) accept
+定义 VL 算法为一个 TM, 并将其编码为一个 $|x|^k\times |x|^k$ 的一个表格 tableau of Verify-L(x,c)
+表格的每一行表示图灵机执行了一步, 其中每个元素是 x 的值 alphabet 或者 c 的 alphabet 或者 TM 的状态 $q_i$ 以及 $\bot$
+定义存在性函数 $t_{i,j,s} = \{T,F\}$ 表示在表格 i 行 j 列位置上是否数值为 s
+定义 clause $\phi$ 为部分 t 的表达式子的 and / or 逻辑结果, 那么可以将这个 TM 是否有解转变为满足几个条件
+那么利用这个定义可以将证明目的变成 construct instance $\phi$ satisfiable iff 存在 c 使得 tableau of VL contains $q_{accept}$
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-11-04T13:16:00+08:00'>2024-11-04</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Cook-Levin Theorem" href="https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/4.%20Cook-Levin%20Theorem/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3. NP-Complete
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>定义 A language $L$ is NP-complete if
+$L\in$ NP $L$ is NP-hard 证明方法: polynomial-time mapping reduction 定义归纳关系 $A\le_p B$ 表示 $\exists f \text{ s.t. } x \in A\Leftrightarrow f(x) \in B$
+引理 lemma $B\in P \Rightarrow A \in P$ $A$ NP-hard $\Rightarrow$ B NP-hard 用法 选取一个已知的 NP-hard 问题 A 来归纳关系 $A\le_p B$ 定义问题转变映射: 如何将问题集合 A 的某个确定 instance 转变为 B 的对应的 instance 证明这个转变 f 的时间复杂度是 polynomial 证明 correctness: 证明一个能解决 A 的 answer 同样在转变的问题中可以以同样的答案解决 B (suppose when given the solution of $x\in A$, then this solution to $f(x)\in B$ is also correct) 证明能解决 B 的 answer 能以同样答案解决 A Set Cover 问题 有 n 个工人，每人有各自的技术集合, 目标是在定义的全技术集合中雇佣的工人能覆盖所有的技术 (假设每个技术不会被三个人及以上的拥有)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-11-04T13:15:44+08:00'>2024-11-04</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. NP-Complete" href="https://www.whoami-wesleyyou.top/2024/11/04/computer_system_basics/structure_algorithm/P=NP/3.%20NP-Complete/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">17. 二叉树和自平衡二叉搜索树
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>树的定义 没有 cycle 的无向图 rooted tree 存在某个 node 作为根节点 每个节点事实上都可以作为 root 二叉树的操作复杂度 二叉树的方法时间复杂度看的主要是二叉树自身的结构形状，如果是 complete 树是最好情况; 如果是 每个节点都只有一个子枝，其复杂度最大，是 worst case
+数组法 insert 最好 O(1) 最差 O(n) 和树的排布方式有关，如果树的根节点的某个字节点为空那么直接插入，复杂度 O(1); 如果全部排满我们需要遍历找到空节点位置那么时间复杂度 O(n) remove 最差 O(n) parent O(1) child O(1) space 最好 O(n) 最差 O(2^n) 这里取决于数据的排布方式, 如果是完全二叉树，那只需要 O(n) 空间; 如果是完全一叉树 (每个node最多只有一个节点) 就需要 O(2^n) 空间 指针法 insert 好 O(1) 坏 O(n) remove 坏 O(n) parent O(n) 因为没有爹指针 child O(1) space 好 O(n) 坏 O(n) 遍历方向 ordering preorder 满足 中左右 的顺序
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-10-31T14:15:45+08:00'>2024-10-31</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 17. 二叉树和自平衡二叉搜索树" href="https://www.whoami-wesleyyou.top/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

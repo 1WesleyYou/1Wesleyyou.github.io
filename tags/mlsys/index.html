@@ -210,23 +210,6 @@ KDA layer 的输入, 状态更新与输出 生成第 $t&#43;1$ 个 token 时, KD
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Inference-Time Intervention (Steering 与 Rollback)
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?
-这份笔记把&#34;检测之后的动作&#34;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。
-分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 “continuous intervention”, A4/A5/A6 合并成 “generative rollback”, 更接近现有说法。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-09-01T10:00:00+08:00'>2026-09-01</span>&nbsp;·&nbsp;<span>16 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Inference-Time Intervention (Steering 与 Rollback)" href="https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">6. sglang
     </h2>
   </header>
@@ -336,6 +319,24 @@ attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34
 
 <span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Distributed Data Parallel
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DDP 是什么 DDP(Distributed Data Parallel)是 PyTorch 官方提供的分布式数据并行训练机制;
+它的核心思想是:
+让多个训练进程各自持有同一个模型的副本, 分别处理不同的数据子集, 并在反向传播阶段自动同步梯度, 从而保持所有模型副本的一致更新;
+DDP 要解决什么问题 深度学习训练通常面临两个核心限制:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-03-19T12:45:37+08:00'>2026-03-19</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Distributed Data Parallel" href="https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

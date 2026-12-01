@@ -158,204 +158,212 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">6. 从 FLP 不可能到 CAP 和 PACELC
+    <h2 class="entry-hint-parent">3.PB-Replication &amp; Linearizability
     </h2>
   </header>
   <div class="entry-content">
-    <p>分布式系统的不稳定性 综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:
-故障模型 (Failure Model) 在这个模型中, 对节点和网络特性的定义如下:
-节点(Nodes): 它们可以无限期地失败; 它们在恢复时不会丢失持久状态; 对任何特定的计算, 它们都没有时间限制; 网络(Network): 网络可以丢弃 drop 或延迟 latency 消息; 消息可能被无限期地延迟; 网络也可能对消息进行重新排序; 异步模型 (Asynchronous Model) 上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:
+    <p>Visibility 可见性 这是分布式设计的一个核心概念, 也就是只有让用户看到的结果才是重要的, 无所谓系统内部在某一个时刻某一个进程/node 的状态是什么样的
+这篇笔记在讨论主备复制的情况的时候, 我们的目标是在拥有 2 台主机(不一定都可用)的单位分布式系统中维持 one fault-tolerant, 也就是说允许一个节点失败, 但是系统整体不宕机
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
+<span title='2025-09-25T21:20:55+08:00'>2025-09-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3.PB-Replication &amp; Linearizability" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">9. 分布式事务系统与 Spanner
+    <h2 class="entry-hint-parent">15.vm_lighter_than_container
     </h2>
   </header>
   <div class="entry-content">
-    <p>分布式事务系统 Distributed Transaction 根据分布式数据库系统的类似要求, 我们设计的分布式系统要支持 ACID 准则:
-Atomicity (原子性): 事务要么全部完成, 要么全部不做; Consistency (一致性): 事务执行前后, 数据库必须处于一致状态; Isolation (隔离性): 并发执行的事务彼此隔离, 互不干扰; Durability (持久性): 一旦事务提交, 其结果是永久性的, 即使系统崩溃也不会丢失; 如何区分 Linearizability 和 Serializability? Linearizability (线性一致性): 每个操作看起来像是瞬间发生的, 并且所有的 read 都会反映已经发生的所有 write 的结果 Serializability (可串行化): 并发执行的事务的结果与某个串行执行的顺序相同 Strict Serializability: 结合了线性一致性和可串行化的概念 也就是外界看到的顺序和实际执行的顺序是一致的 Isolation 问题与二相锁 (2PL) 一个常见的 isolation 冲突问题: 两个 client 处理线程同时尝试修改一个 entry, 可能会互相影响, 在传统 OS 思路上, 应该用 mutex 来保护这个 entry; 但是这个和我们的 OS 设计有很大不同:
-回忆 482 p4 的文件系统中锁的使用: 用了读写锁来保护每个 block, 并不需要担心太多, 这是因为我们的文件系统实际上是一个 tree 结构, 而 tree 其天然就是一个 acyclic graph 结构, 也就是有向无环图, 所以其不容易产生死锁; 而如果一个数据库系统中, tuple 本身的存放并不符合一个 tree 结构, 那么就很容易产生死锁问题; 所以在分布式存储系统中, 为了解决这个 “无序上锁导致死锁” 的问题, 工程界引入了 二相锁 (Two-Phase Locking, 2PL) 的概念:
+    <p>Introduction 背景
+容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
+结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
+分析 Xen 性能瓶颈, 重构控制面: 移除 XenStore (noxs), 消除中心化瓶颈; 新工具链 chaos/libchaos &#43; split toolstack; 提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel; 实现 LightVM ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-23T19:03:49+08:00'>2025-09-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 15.vm_lighter_than_container" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">14.turtle_IBM.md
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
+1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力&#34;复用&#34;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX &amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-11-28T20:55:08+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 9. 分布式事务系统与 Spanner" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/"></a>
+<span title='2025-09-22T12:50:08+08:00'>2025-09-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 14.turtle_IBM.md" href="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">5. Transaction and ACID DB
+    <h2 class="entry-hint-parent">13.x86virt_comp
     </h2>
   </header>
   <div class="entry-content">
-    <p>ACID 准则 在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: ACID 准则.
-Atomicity (原子性): 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做; Consistency (一致性): 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态; Isolation (隔离性): 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见; 两个事务并发的时候不能互相冲突 Durability (持久性): 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失. 更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 Recovery 章节 并发控制的数据库系统 并发控制与隔离性的基础 事务 (Transaction): 事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能; 事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),…); 事务始于 BEGIN 命令, 止于 COMMIT(保存所有更改)或 ABORT(撤销所有更改, 如同从未执行过); 并发的动机: 允许独立事务并发执行是一种(潜在地)更好的方法; 目标是为了减少用户的响应时间和提高资源利用率/吞吐量; 隔离性 (Isolation): 是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(“as if alone”); DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发; 并发的挑战: 操作的任意交错可能导致永久不一致性(这是不好的);
-II. 调度的形式化与正确性标准 调度 (Schedule) 的正确性标准: 判断调度的正确性在于它是否等价于某种串行执行; 串行调度 (Serial Schedule): 不交错不同事务动作的调度; 等价调度 (Equivalent Schedules): 对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的; 可串行化调度 (Serializable Schedule): 等价于某些串行执行的调度; 如果每个事务都保持一致性, 则每个可串行化调度也保持一致性; 可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性; 并发控制协议: 这是 DBMS 决定来自多个事务的操作的正确交错方式的机制; 协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类; 冲突与冲突可串行化 Conflict Serializable 冲突操作 (Conflicting Operations): 实现高效等价性的形式化概念依赖于&#34;冲突&#34;操作; 两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作; 交错执行异常 (Interleaved Execution Anomalies): 读-写冲突 (R-W Conflicts): 例如, 不可重复读 (Unrepeatable Reads); 写-读冲突 (W-R Conflicts): 例如, 读取未提交数据(“脏读”, Dirty Reads); 写-写冲突 (W-W Conflicts): 例如, 覆盖未提交数据 (Overwriting Uncommitted Data); 冲突等价 (Conflict Equivalent): 两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同; 冲突可串行化 (Conflict Serializability): 调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的; 直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的; 大多数 DBMS 尝试支持冲突可串行化; 依赖图与视图可串行化 Precedence Graph 前驱图 (Precedence Graph): 用于快速判断冲突可串行化的算法; 图中的每个事务是一个节点; 判定规则: 一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题; 视图可串行化 (View Serializability): 可串行化的另一种(较弱的)概念; 视图等价 (View Equivalent): 需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变; 视图可串行化允许比冲突可串行化略多的调度, 包括&#34;盲写 (blind writes)&#34;; 实践限制: 视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化; 二相锁 2 Phase Locking (2PL) Log 日志结构 恢复 Recovery Non-Fuzzy Checkpointing 也就是最基本的 checkpointing 机制, 其步骤如下:
+    <p>The main technical contributions of this paper are:
+a review of VMware Workstation’s software VMM, focusing on performance properties of the virtual instruction execution engine; a review of the emerging hardware support, identifying performance trade-offs; a quantitative performance comparison of a software and a hardware VMM. Establishes three essential characteristics for system software to be considered a VMM
+Fidelity(保真性) Software on the VMM executes identically to its execution on hardware, barring timing effects. Performance(高性能) An overwhelming majority of guest instructions are executed by the hardware without the intervention of the VMM. Safety(安全性) The VMM manages all hardware resources. 1. 基础概念 VMM vs Hypervisor VMM (Virtual Machine Monitor):
+来自 Popek &amp; Goldberg (1974), 强调核心虚拟化功能(trap &amp; emulate, BT, shadow structures); 负责虚拟机执行控制; Hypervisor:
+工程上更常用的术语, 指整个虚拟化层; 包含 VMM, 同时提供调度, 资源分配, 设备模型, 管理接口; Type 1(bare-metal, 如 Xen, ESXi), Type 2(hosted, 如 VMware Workstation); ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-21T20:22:43+08:00'>2025-09-21</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 13.x86virt_comp" href="https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">12.xen
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>背景 应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-11-28T16:50:38+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5. Transaction and ACID DB" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/"></a>
+<span title='2025-09-15T20:16:57+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 12.xen" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Database Storage Structure
+    <h2 class="entry-hint-parent">2. Lamport Clock, RSM
     </h2>
   </header>
   <div class="entry-content">
-    <p>Database Storage Disk-Based Architecture(磁盘架构) DBMS 假定数据库的主存储位置在非易失性磁盘 (Disk / SSD);
-系统组件负责在 volatile memory(主存) 与 non-volatile storage(磁盘) 之间移动数据;
-Storage Hierarchy(存储层次) CPU Registers &lt; CPU Cache &lt; DRAM &lt; SSD &lt; HDD &lt; Network Storage
+    <p>Overview 本简报回顾了分布式系统中逻辑时钟的核心概念, 其在处理事件排序方面的必要性, 以及它如何解决传统时间戳的局限性;重点介绍了&#34;先行发生&#34; (Happens-Before) 关系, Lamport 逻辑时钟的构造与规则, 以及如何通过扩展逻辑时钟实现分布式系统中的全序 (Total Ordering);
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-11-06T20:46:22+08:00'>2025-11-06</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Database Storage Structure" href="https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/"></a>
+<span title='2025-09-15T17:12:02+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Lamport Clock, RSM" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/ds/2.lamport_clock/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">5. Consensus: Paxos Made Simple (not to me)
+    <h2 class="entry-hint-parent">2. Relational Algebra to SQL Grammar
     </h2>
   </header>
   <div class="entry-content">
-    <p>Introduction 上回书我们说到, PB 复制存储的设计对比 Replicated State Machine (RSM) 有 Fault Tolerant 方向的极大优点, 也就是 RSM 在某个节点卡住的时候会导致整个系统卡顿, 因为 RSM 利用了 Lamport Clock 逻辑顺序的 握手机制来达到实际上的全局一致顺序, 如果局部卡死我们这里的握手就无法达成, 逻辑链就断掉了
+    <p>Relational Algebra 选择 (Selection), FROM 符号: S/$\sigma$ (sigma), $S_{\text{condition}}(\text{relation})$ 用法: 从关系中选择满足特定逻辑条件的行(元组)的子集; 条件构成: 条件是 bool combitation ($\wedge$ 表示 AND,$\vee$ 表示 OR)的项;每个项的形式为 Attr1 &lt;oper&gt; Attr2 或 Attr &lt;oper&gt; value, 其中 &lt;oper&gt; 包括 {&gt;, $\ge$, =, $\le$, &lt;}; 示例: $\sigma_{country=&#39;USA&#39; $\wedge$ sport=‘gymnastics’}(Athlete): 从 Athlete 关系中选择国家为 ‘USA’ 且运动为 ‘gymnastics’ 的运动员; 对应的SQL语句示例: SELECT * FROM Athlete WHERE sport = &#39;gymnastics&#39; AND country = &#39;USA&#39;; 投影 (Projection), SELECT 符号: $\pi$ (pi) 用法: 从关系中 选择特定的列 (attributes), 并舍弃不需要的列;此操作还会移除重复的元组, 因为经典关系模型是一个 Set, set 属性确保没有重复的; 语法: $\pi$ Attr_list(relation) 示例: $\pi_{sport, country}(Athlete)$: 从 Athlete 关系中选择 ‘sport’ 和 ‘country’ 列; 对应的SQL语句示例: SELECT sport, country FROM Athlete; 集合差 (Set-Difference) 符号: - (Minus) 用法: 返回属于第一个关系但不属于第二个关系的元组; 输入条件: 两个关系必须是 Union-Compatible 的, 即具有相同 number 和 type 的 attritbutes, 并且 same order; 结果字段名: 使用第一个输入关系的字段名; 语法: Relation1 - Relation2 示例: name - AthleteName: 返回 name 关系中的 record, 但不在 AthleteName 关系中, 即找出不是运动员的名字; 对应的SQL语句示例: SELECT * FROM name MINUS SELECT * FROM AthleteName; (在某些系统中也称为 EXCEPT); 并集 (Union) 符号: $\cup$ 用法: 返回属于第一个关系或属于第二个关系的元组; 输入条件: 同 Minus 的要求, 两个关系必须是 Union-Compatible; 语法: Relation1 $\cup$ Relation2 示例: $\sigma$color=&#39;red&#39; Boats $\cup$ $\sigma$color=&#39;green&#39; Boats: 返回颜色为红色或绿色的船只; 重命名 (Rename) 符号: r/$\rho$ (rho) 用法: 用于重命名关系或关系中的属性; 用例: 作为简写; 执行自连接(Self-joins), 也就是利用同一个表两次需要重命名; 当两个关系具有相同字段名时进行区分, 比如 Student.name 和 Employee.name 就需要重命名; 语法: $\rho_{AFTER}(BEFORE)$ 或 $\rho$(AFTER, BEFORE) (重命名关系); 也可以重命名列, 如 A1.aid name1; 示例: $\rho$(A1, Athlete) $\times$ $\rho$(A2, Athlete): 将 Athlete 关系重命名为 A1 和 A2, 用于自连接; 笛卡尔积 (Cross-Product / Cartesian Product) 符号: $\times$ 用法: 允许我们将两个关系组合起来;结果是第一个关系的每一行与第二个关系的每一行组合; 结果模式: 包含来自两个关系的所有字段, 名称默认继承(如果需要, 可以使用表名进行消歧); 语法: Relation1 $\times$ Relation2 示例: Athlete $\times$ Olympics: 将 Athlete 关系中的每一行与 Olympics 关系中的每一行组合; 连接 (Join) 符号: $\bowtie$ Conditional Join or $\Theta$-Join: R $\bowtie_{condition}$ S, 其中 c 是连接条件, 先做cross product, 然后在结果上应用一个选择条件 condition; Equijoin: R $\bowtie$ S, 其中连接条件是 R 和 S 之间所有 同名属性的相等;等价于 natural join; Natural Join: R $\bowtie$ S, 自动基于所有 同名属性 进行连接;如果没有同名属性, 则结果等价于笛卡尔积; 示例: $\pi$sname($\sigma$bid=103(Reserves) $\bowtie$ Sailors): 查找预订了船只 #103 的水手的名字;这里隐式地使用了连接, 将 Reserves 和 Sailors 根据共享属性 sid 进行连接; 交集 (Intersection) 符号: $\cap$ 用法: 从基本操作构建的附加操作, 非常有用;返回同时属于两个关系的元组; 语法: Relation1 $\cap$ Relation2 示例: $\pi$sname(Tempred $\cap$ Tempgreen $\bowtie$ Sailors): 查找预订了红色和绿色船只的水手的名字;Tempred 包含预订红色船只的水手 sid, Tempgreen 包含预订绿色船只的水手 sid; 除法 (Division) 符号: / 用法: 通常用于处理&#34;找到所有满足某个条件 (for all) 的实体&#34;这类查询;例如, “找到预订了所有船只的水手”; 定义: 如果关系 A 有两个字段 x 和 y, 关系 B 只有一个字段 y, 那么 A/B = { | $\forall$$\in$ B, &lt;x, y&gt;$\in$A}; 对于 B 中的每一个 y 元组(例如船只), A 中都存在一个 &lt;x,y&gt; 元组, 所有这样的 x 元组的集合; 语法: RelationA / RelationB 示例: 假设 sailor 表是一个 (sid, bid) 表示水手-船只租赁关系; $\rho_{sids}$($\pi_{sid}$, bid(Reserves) / $\pi$bid(Boats)) $\bowtie$ Sailors: 查找预订了所有船只的水手的名字;
+理解这些算符对于理解SQL查询处理至关重要; SQL Grammar Constraints 对于一个变量如果有数值要求, 可以使用 CHECK 约束;例如:
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-10-16T19:22:07+08:00'>2025-10-16</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5. Consensus: Paxos Made Simple (not to me)" href="https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/"></a>
+<span title='2025-09-15T14:27:17+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Relational Algebra to SQL Grammar" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Primary-Backup Storage System Design and Implementation (PBSSDI)
+    <h2 class="entry-hint-parent">11.disco
     </h2>
   </header>
   <div class="entry-content">
-    <p>本文是针对 UMich EECS491 (这课抄了致敬 MIT CS 6.824) 的 project2 的设计思路和实现的总结, 也可以作为一般的 primary-backup 1-fault-tolerant distributed storage system 的设计参考.
-本文不会涉及具体的实现细节, 只会涉及一些 high-level 的设计思路 如果有 JI/GC 同学当了 IA/GSI 希望不要举报我
-Lexical Confinement: 串行逻辑链 在分布式系统的高并发请求中并不会完全像我们在单机操作系统中看到的 performance
-是最重要的, 在分布式系统中 consistency 才是最重要的, 为了避免各种不同步的分布式
-failure 导致的不一致问题以及编码实现的复杂性, 我们可以通过串行化的方式来简化
+    <p>这篇论文是 VMware 的基石论文
+历史背景和硬件 在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:
+在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离
+这里的硬件背景:
+Stanford FLASH shared memory multiprocessor experimental cache coherent non-uniform memory architecture (ccNUMA) 传统的不足 硬件的革新需要 significant OS changes OS 本体代码量过大并不适合修改来适配硬件 buggy/incompatible system software can significantly impact the success of such machines commodity OS system software 具有 constraints &#43; inflexibility 的缺点 关键词 scalable: 设计的系统可以适配不同的(未来的)硬件 意味着系统设计能随着处理器数量的增加(几十到几百个 CPU)依然保持良好性能 传统系统只有少量 cpu 并且用一条总线通信, 但是随着 cpu 数量增加, 总线会成为瓶颈 UMA: 统一内存访问, 所有 cpu 访问内存的速度相同, 也就是用上文的总线通信, 随着 cpu 数量增加, 总线压力增大, 性能下降 NUMA: 非统一内存访问, 每个 cpu 有自己的本地内存, 访问本地内存速度快, 访问其他 cpu 的内存速度慢, 这样随着 cpu 数量增加, 性能下降不明显 ccNUMA 的 cc: cache-coherent, 每个 cpu 有自己的缓存, 但是缓存之间需要保持一致性, 这样可以提高性能,但是也增加了复杂度 常见方式是 目录协议 (directory-based coherence), 每个内存块有一个目录记录谁缓存了它, 当有更新时通知或失效这些缓存 flexible: 可以适配不同的 OS (注意 scalable 强调的是硬件的多样性, flexible 强调的是软件的多样性) 系统能支持多样化的使用场景, 工作负载和配置, 而不是只能针对单一情况优化 这里着重强调对 variety of workloads 的支持, 例如 cpu 密集型, io 密集型, 内存密集型等 commodity OS: 现成的, 广泛使用的操作系统, 例如 Linux, Windows, 能应对各种应用场景, 但缺乏针对特定硬件的优化 specialized OS: 针对特定硬件或应用场景优化的操作系统, 例如实时操作系统, 嵌入式系统, 但缺乏通用性 shared memory multiprocessor: 多个处理器可以访问同一块内存 所有处理器访问 同一个全局内存地址空间(不像分布式系统那样各有独立内存); 好处: 编程模型更简单(多个 CPU 看起来就像在同一个大内存上操作); 问题: 容易出现 内存访问冲突 和 一致性问题; FLASH 硬件: 多个节点, 每个节点有 CPU, 内存和 I/O, 通过高速互连组成; 采用目录协议保持缓存一致性, 因此对软件呈现的是一个 共享内存多处理器, 带有 NUMA 特性 VM 方案的缺点 Overheads(性能开销) 需要软件模拟特权指令, 虚拟化 I/O, 带来额外异常处理和执行开销; 每个 VM 都要复制 OS 和应用的代码/数据, 还会重复维护大内存结构(如文件系统 buffer cache), 导致内存浪费; Resource Management (资源管理问题) VMM 缺乏操作系统的高层语义, 只能&#34;盲目&#34;调度; 例如无法区分 idle loop (busy waiting 对 vmm 层透明) 与有效计算, 可能浪费 CPU 时间; 也无法知道某页内存是否已不再使用, 导致内存分配效率低; Communication and Sharing(通信与共享困难) 不同 VM 之间的文件, 磁盘, 应用难以共享; 例如在 VM/370 上, 一个用户的虚拟磁盘若被一个 VM 占用, 另一个 VM 无法访问; 作者观点: 虽然这些缺点依然存在, 但通过结合现代操作系统对分布式环境的支持, 以及 VMM 的新设计技巧, 它们的影响可以大大减轻;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-10-13T11:05:15+08:00'>2025-10-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Primary-Backup Storage System Design and Implementation (PBSSDI)" href="https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/"></a>
+<span title='2025-09-15T13:17:28+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 11.disco" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">21. The Design and Implementation of a Log-Structured File System
+    <h2 class="entry-hint-parent">6.Mach
     </h2>
   </header>
   <div class="entry-content">
-    <p>Design for File Systems of the 1990’s 文件系统的设计受到两种力量驱动:
-技术 (Technology): 提供基本的硬件能力与性能边界; 工作负载 (Workload): 决定系统需要高效完成的操作类型; 本节总结了 1990 年代的技术变迁及其对文件系统设计的影响, 并说明为何当时的传统文件系统难以适应这些变化, 从而引出了 Sprite LFS(Log-Structured File System) 的设计动机;
+    <p>Mach System 硬件平台 (Hardware) Mach 最初运行在 DEC VAX 系列机器上, 后来被移植到 IBM RT PC, Sun-3 (68k), Encore Multimax, Sequent Symmetry 等多处理器系统;
+这些平台通常配备 数 MB 到数十 MB 的内存 (RAM), 数百 MB 到数 GB 的磁盘存储, 以当时标准算是中高端配置;
+通过这些硬件, Mach 展示了良好的可移植性和对对称多处理器 (SMP) 的支持, 并能在有限资源下探索虚拟内存与分布式操作系统的先进机制;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-10-06T13:07:17+08:00'>2025-10-06</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 21. The Design and Implementation of a Log-Structured File System" href="https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/"></a>
+<span title='2025-09-13T16:04:59+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6.Mach" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">3. Normalization
+    <h2 class="entry-hint-parent">7.micro-Kernel
     </h2>
   </header>
   <div class="entry-content">
-    <p>为什么需要规范化 坏表的典型问题 冗余 redundancy: 比如 供应商地址, 商品描述被重复存储 插入异常: 插入供应商必须附带商品信息, 关联不大的两个信息要一起插入 删除异常: 删除商品时可能导致供应商信息丢失 更新异常: 修改供应商地址需要更新多行 Normalization 目标: 避免冗余, 找到不同属性之间的依赖性和继承关系
+    <p>On $\mu$-Kernel Construction 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
+以及为什么当前已有的 measurement 很难说明这一点
+设计目标 微内核支持 modular 外部系统可以使用 micro kernel 提供的 mechanism 微内核系统更加 flexible 和 tailorable 明确 target 决定整个 $\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality 也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务 系统应该能支持 protection independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption 这里的子系统指的是进程, 也就是用户态的资源分割单位 integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信 Address Space 从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-10-02T21:43:37+08:00'>2025-10-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. Normalization" href="https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/"></a>
+<span title='2025-09-13T16:04:51+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7.micro-Kernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">20. Lottery Scheduling: Flexible Proportional-Share Resource Management
+    <h2 class="entry-hint-parent">9.exokernel
     </h2>
   </header>
   <div class="entry-content">
-    <p>Lottery Scheduling 基本机制 Resource Rights (资源权利) 彩票 (ticket) 表示资源权利, 具有 三个性质: 抽象 (abstract): 与具体机器细节无关; 相对 (relative): 票所代表的份额随竞争情况 (总彩票数量) 动态变化; 统一 (uniform): 异构资源都能抽象为 tickets; 比如各种 CPU, I/O 设备; Lotteries (抽签调度) 每次调度就是一次抽签, 任务的获胜概率: $p = \frac{t}{T}$, 其中 t = 本任务票数, T = 总票数;
-获胜次数服从 binomial distribution; 等待第一次获胜的时间服从 geometric distribution;
-长期看, 任务的资源份额 $\approx$ 票份额; 因此保证概率公平 (probabilistic fairness);
-任何持有 非零 票数的任务都会在有限时间内赢得抽签, 因此不会出现饿死 (starvation);
-问题: 如果一个任务的彩票数量很少, 为什么不会 starvation? 它被运行的概率不是应该很低吗?
-回答: 只要任务持有的票数大于零, 它在每次抽签中都有非零的获胜概率;虽然概率可能很小, 但等待时间服从几何分布, 期望为 1/p, 是有限的;因此平均响应时间有限, 任务最终一定会运行, 不会像传统优先级调度中那样被永久饿死;
+    <p>Exokernel: An Operating System Architecture for Application-Level Resource Management “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)
+Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-10-01T20:38:57+08:00'>2025-10-01</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 20. Lottery Scheduling: Flexible Proportional-Share Resource Management" href="https://www.whoami-wesleyyou.top/2025/10/01/computer_system_basics/os/historical/20.lottery_scheduling/"></a>
+<span title='2025-09-13T16:04:42+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9.exokernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism
+    <h2 class="entry-hint-parent">5.Plan9_9P
     </h2>
   </header>
   <div class="entry-content">
-    <p>背景 并行计算的效果, 取决于创建和管理并行的开销; 开销大的话即使 coarse grained parallelism 也不划算; 开销小的话, 即使 fine grained parallelism 也划算; 传统 UNIX 进程 = 单地址空间 &#43; 单执行流; 设计目标是单核多道程序环境(multiprogramming), 适合粗粒度并行, 不适合细粒度并行; 线程支持的两种方式 用户级线程 (User-level threads) 通过 runtime library 库实现(不改内核); 优点: 性能好: 上下文切换, 创建销毁的代价接近过程调用; 灵活: 可以按语言/应用需求定制; 缺点: 内核对线程不可见, 仍然只认识&#34;进程&#34;; 进程就像虚拟 CPU, 被内核调度到物理 CPU 上; 遇到 I/O 阻塞, 页面缺页, 多道并发 时, 线程库感知不到真实 CPU 情况, 导致性能下降甚至错误; 内核级线程 (Kernel threads) 内核直接提供多线程支持, 每个线程对内核可见, 内核负责调度;
-优点:
-与系统资源和调度机制直接集成, 没有&#34;virtual/real processor 错位&#34;的问题; 不会出现用户级线程那种 “一挂全挂”(比如一个线程阻塞整个进程); 缺点:
-内核操作比用户空间 heavyweight 得多; 性能明显比用户级线程差 (通常差一个数量级); 对于很多并行程序仍然&#34;太重&#34;; ULT 库会在程序启动时调用内核 API(比如现代系统里 pthread_create())来创建一批内核线程;
-数量一般与物理 CPU 数接近, 用来&#34;占位&#34;, 相当于&#34;虚拟 CPU 池&#34;; ULT 线程 绑定 在这些 KLT 上运行
-每个内核线程里跑的是用户线程库的调度循环; 库自己决定哪个用户线程在这个内核线程里执行; 所以用户线程确实是基于内核线程执行的; ...</p>
+    <p>Plan 9 System (Bell Lab) 硬件设备 目标环境: 便宜的小型机(办公室个人使用)&#43; 集中管理的大型服务器(file server, cpu server)
+分布式环境设计, 强调网络互联和资源共享
+UTF-8
+/proc
+rfork
+硬件存储抽象
+软件文件系统抽象
+包括网络的分布式一致性
+创新点
+设计目标 maintainence: 分布式的个人 pc 进行 administer 一个系统的开销太大太困难了
+也就是通过 centralized administration 来实现集中管理 统一接口: 一切皆文件, 通过 9P 协议访问
+每个进程拥有独立的命名空间, 可通过 bind 和 mount 重新组合
+支持透明分布式: 远程资源与本地资源无差别
+简洁内核, 核心任务是 9P 消息的 multiplex/demultiplex
+...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-30T21:23:07+08:00'>2025-09-30</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism" href="https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">18.vmware_esx_mem
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
-In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.
-machine addr: real hardware address physical addr: guest OS’s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -&gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制 ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-29T13:19:27+08:00'>2025-09-29</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 18.vmware_esx_mem" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">17.superpage
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). </p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 17.superpage" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"></a>
+<span title='2025-09-13T16:04:35+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5.Plan9_9P" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

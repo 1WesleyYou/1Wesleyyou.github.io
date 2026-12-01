@@ -143,114 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. Orca: Iteration Level Scheduling and Selective Batching
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Prefill 阶段的计算复杂度 工业常见 dense LLM 的 hidden dimension 大概是 4K 到 16K 量级
-无法 batch 的几种情况 其实卡住 batch 的原因都是在 attention 模块的计算部分
-两个进程都在 prefill 阶段但是二者张量的形状不同; prefill 阶段二者都要计算完整的 $softmax(\frac{QK^t}{\sqrt{d_k}})V$, 如果要一起计算就需要 $X.shape(-1)$ 和 $X.shape(-2)$ 分别相等，也就是张量形状一致; 两个进程都在 decode 阶段但是二者的 token id 不同; decode 阶段计算是最后一个 token 对应的 query 去和前面所有的 K 和 V 做匹配，如果二者的 index 不同，说明其前面的 K 和 V 的行数 (sequence id/维度) 不同，从而导致形状不同 两个进程处在不同的 p/d 阶段; 计算量不同，一个是矩阵 times 向量; 一个是矩阵 times 矩阵 Orca 的局限性 Orca 的设计目的是实现 iteration level scheduling 的问题，一次 iteration 就是 transformer 完整的模块吐出一个 token 的粒度，那么在这个粒度内部，如果存在 prefill 和 decode 并行的情况，那么我们会注意到问题:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-07T14:04:10+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. Orca: Iteration Level Scheduling and Selective Batching" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/2.orca/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Effective context engineering for AI agents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语速查 / 黑称 context: 从 LLM 采样时塞进窗口的那一整坨 token —— system prompt, tools, MCP, 外部数据, message history 全算在内; attention budget: 模型的 “注意力预算”, 每多塞一个 token 就从里面扣一点, 不是免费的; context rot: context 越长, 模型越记不住前面说过啥 —— “上下文腐烂”, 每个模型都有这毛病; just-in-time: 不在 inference 前把数据全嚼碎喂进去, 而是让 agent 攥着轻量标识 (文件路径, query, 链接), 运行时按需 拉回 数据; progressive disclosure: agent 靠探索一点点把相关 context 挖出来 —— 文件大小暗示复杂度, 命名暗示用途, 时间戳暗示新鲜度; compaction: context 快满时, 把对话 压 成摘要, 拿摘要开一个新窗口接着跑; 前置直觉: 为什么 context 越长反而越笨 先讲个最朴素的画面: 人塞太多东西进脑子也会断片; LLM 一模一样;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-16T09:49:17+08:00'>2026-06-16</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Effective context engineering for AI agents" href="https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Tree of Thought: 不再是 left-to-right 单向思维架构
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 概念别名 thought: 一个&#34;思考单元&#34;, 不是单 token, 也不是一整道解, 而是介于两者之间的中间步骤; state $s$: 输入 &#43; 当前已有的 thought 序列 $[z_1, z_2, \dots, z_i]$; thought generator $G(p_\theta, s, k)$: 在 state $s$ 下产生 $k$ 个候选下一步 thought; state evaluator $V(p_\theta, S)$: 给一组 state 打分, 用来指导搜索; 为什么需要 Agent Planning 单纯 CoT 把推理当作&#34;一条链&#34;, 一旦中间某一步走错就没机会回头, 也没法在多个候选方案之间挑最好的; 对于需要 explore, lookahead, backtrack 的任务 (数学求解, 写作规划, 字谜填空), 我们需要让 LM 不止一次地, 沿着多条路径思考, 并且在每一步都做出&#34;哪条路更靠谱&#34;的判断;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-26T09:06:11+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Tree of Thought: 不再是 left-to-right 单向思维架构" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 联读黑称 / 术语速查 ReAct 协议:
-thought: 模型自言自语写出的 reasoning trace, 不出现在环境里 action: 模型对外发出的工具调用 / 环境指令, 会被执行 observation: 工具或环境返回给模型的下一段输入 trajectory: thought $\rightarrow$ action $\rightarrow$ observation $\rightarrow$ thought $\rightarrow$ … 的整条交替序列 act-only: 没有 thought, 只对外发 action 的 baseline (WebGPT, SayCan 那一派) CoT-only: 全程在脑子里推, 不调外部工具的 baseline (Wei et al. 2022) Reflexion 协议:
-Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套了一层 ReAct 协议的 GPT Evaluator: 产生 reward signal 的判官, 可以是 ground-truth, heuristic, 或者另一个 LM Self-Reflection: 把 trajectory &#43; reward 翻译成自然语言 critique 的 LM short-term memory: 当前 episode 的 trajectory 本身 (thought / action / observation 序列) long-term memory: 跨 episode 累积的 reflection 文本, 拼到下一次 prompt 头部 verbal RL: 用自然语言 critique 代替梯度更新, 把 reward 从标量空间搬进语言空间 trial: 一个完整的 episode (尝试一次任务), 失败后做 reflection, 再开下一个 trial ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-21T04:09:00+08:00'>2026-05-21</span>&nbsp;·&nbsp;<span>20 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning" href="https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Onion - Identifying Incident-indicating Logs for Cloud Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 II-log: Incident-Indicating Log, 真正能告诉你故障在哪的那批 log; Log clique: 一组高度相似 / 频繁共现的 log template, 是 Onion 聚类的产物; Anomalous server: incident 时段触发了 alert 或 metric 异常的实例; Normal server: 同服务下未受影响的同伴实例; Bilateral: 双边对比, 这里指 anomalous 集 vs normal 集的对比; 前置: 为什么 raw log 不能直接喂给 RCA 系统 云服务一次 incident 的 log 量级通常是百万到亿条, 真正与故障有因果关系的可能只有几十条; 中间夹着大量噪声:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:58+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Onion - Identifying Incident-indicating Logs for Cloud Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因; OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人; Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行; Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等); CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧; In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考; 前置: cloud incident RCA 是个什么问题 云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后人接手:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:42+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
     </h2>
   </header>
@@ -327,6 +219,124 @@ attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34
 
 <span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">21. The Design and Implementation of a Log-Structured File System
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Design for File Systems of the 1990’s 文件系统的设计受到两种力量驱动:
+技术 (Technology): 提供基本的硬件能力与性能边界; 工作负载 (Workload): 决定系统需要高效完成的操作类型; 本节总结了 1990 年代的技术变迁及其对文件系统设计的影响, 并说明为何当时的传统文件系统难以适应这些变化, 从而引出了 Sprite LFS(Log-Structured File System) 的设计动机;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-10-06T13:07:17+08:00'>2025-10-06</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 21. The Design and Implementation of a Log-Structured File System" href="https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">20. Lottery Scheduling: Flexible Proportional-Share Resource Management
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Lottery Scheduling 基本机制 Resource Rights (资源权利) 彩票 (ticket) 表示资源权利, 具有 三个性质: 抽象 (abstract): 与具体机器细节无关; 相对 (relative): 票所代表的份额随竞争情况 (总彩票数量) 动态变化; 统一 (uniform): 异构资源都能抽象为 tickets; 比如各种 CPU, I/O 设备; Lotteries (抽签调度) 每次调度就是一次抽签, 任务的获胜概率: $p = \frac{t}{T}$, 其中 t = 本任务票数, T = 总票数;
+获胜次数服从 binomial distribution; 等待第一次获胜的时间服从 geometric distribution;
+长期看, 任务的资源份额 $\approx$ 票份额; 因此保证概率公平 (probabilistic fairness);
+任何持有 非零 票数的任务都会在有限时间内赢得抽签, 因此不会出现饿死 (starvation);
+问题: 如果一个任务的彩票数量很少, 为什么不会 starvation? 它被运行的概率不是应该很低吗?
+回答: 只要任务持有的票数大于零, 它在每次抽签中都有非零的获胜概率;虽然概率可能很小, 但等待时间服从几何分布, 期望为 1/p, 是有限的;因此平均响应时间有限, 任务最终一定会运行, 不会像传统优先级调度中那样被永久饿死;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-10-01T20:38:57+08:00'>2025-10-01</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 20. Lottery Scheduling: Flexible Proportional-Share Resource Management" href="https://www.whoami-wesleyyou.top/2025/10/01/computer_system_basics/os/historical/20.lottery_scheduling/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>背景 并行计算的效果, 取决于创建和管理并行的开销; 开销大的话即使 coarse grained parallelism 也不划算; 开销小的话, 即使 fine grained parallelism 也划算; 传统 UNIX 进程 = 单地址空间 &#43; 单执行流; 设计目标是单核多道程序环境(multiprogramming), 适合粗粒度并行, 不适合细粒度并行; 线程支持的两种方式 用户级线程 (User-level threads) 通过 runtime library 库实现(不改内核); 优点: 性能好: 上下文切换, 创建销毁的代价接近过程调用; 灵活: 可以按语言/应用需求定制; 缺点: 内核对线程不可见, 仍然只认识&#34;进程&#34;; 进程就像虚拟 CPU, 被内核调度到物理 CPU 上; 遇到 I/O 阻塞, 页面缺页, 多道并发 时, 线程库感知不到真实 CPU 情况, 导致性能下降甚至错误; 内核级线程 (Kernel threads) 内核直接提供多线程支持, 每个线程对内核可见, 内核负责调度;
+优点:
+与系统资源和调度机制直接集成, 没有&#34;virtual/real processor 错位&#34;的问题; 不会出现用户级线程那种 “一挂全挂”(比如一个线程阻塞整个进程); 缺点:
+内核操作比用户空间 heavyweight 得多; 性能明显比用户级线程差 (通常差一个数量级); 对于很多并行程序仍然&#34;太重&#34;; ULT 库会在程序启动时调用内核 API(比如现代系统里 pthread_create())来创建一批内核线程;
+数量一般与物理 CPU 数接近, 用来&#34;占位&#34;, 相当于&#34;虚拟 CPU 池&#34;; ULT 线程 绑定 在这些 KLT 上运行
+每个内核线程里跑的是用户线程库的调度循环; 库自己决定哪个用户线程在这个内核线程里执行; 所以用户线程确实是基于内核线程执行的; ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-30T21:23:07+08:00'>2025-09-30</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism" href="https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">18.vmware_esx_mem
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
+In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.
+machine addr: real hardware address physical addr: guest OS’s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -&gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制 ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-29T13:19:27+08:00'>2025-09-29</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 18.vmware_esx_mem" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">17.superpage
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 17.superpage" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">15.vm_lighter_than_container
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 背景
+容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
+结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
+分析 Xen 性能瓶颈, 重构控制面: 移除 XenStore (noxs), 消除中心化瓶颈; 新工具链 chaos/libchaos &#43; split toolstack; 提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel; 实现 LightVM ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-23T19:03:49+08:00'>2025-09-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 15.vm_lighter_than_container" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">14.turtle_IBM.md
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
+1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力&#34;复用&#34;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX &amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-22T12:50:08+08:00'>2025-09-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 14.turtle_IBM.md" href="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

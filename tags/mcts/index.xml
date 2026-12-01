@@ -26,7 +26,7 @@
 &lt;li&gt;Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;为什么要写这一篇&#34;&gt;为什么要写这一篇&lt;/h2&gt;
-&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&amp;#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/&#34;&gt;ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning&lt;/a&gt; 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
+&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

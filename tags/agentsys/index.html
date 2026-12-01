@@ -158,36 +158,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Effective context engineering for AI agents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语速查 / 黑称 context: 从 LLM 采样时塞进窗口的那一整坨 token —— system prompt, tools, MCP, 外部数据, message history 全算在内; attention budget: 模型的 “注意力预算”, 每多塞一个 token 就从里面扣一点, 不是免费的; context rot: context 越长, 模型越记不住前面说过啥 —— “上下文腐烂”, 每个模型都有这毛病; just-in-time: 不在 inference 前把数据全嚼碎喂进去, 而是让 agent 攥着轻量标识 (文件路径, query, 链接), 运行时按需 拉回 数据; progressive disclosure: agent 靠探索一点点把相关 context 挖出来 —— 文件大小暗示复杂度, 命名暗示用途, 时间戳暗示新鲜度; compaction: context 快满时, 把对话 压 成摘要, 拿摘要开一个新窗口接着跑; 前置直觉: 为什么 context 越长反而越笨 先讲个最朴素的画面: 人塞太多东西进脑子也会断片; LLM 一模一样;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-16T09:49:17+08:00'>2026-06-16</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Effective context engineering for AI agents" href="https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Tree of Thought: 不再是 left-to-right 单向思维架构
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 概念别名 thought: 一个&#34;思考单元&#34;, 不是单 token, 也不是一整道解, 而是介于两者之间的中间步骤; state $s$: 输入 &#43; 当前已有的 thought 序列 $[z_1, z_2, \dots, z_i]$; thought generator $G(p_\theta, s, k)$: 在 state $s$ 下产生 $k$ 个候选下一步 thought; state evaluator $V(p_\theta, S)$: 给一组 state 打分, 用来指导搜索; 为什么需要 Agent Planning 单纯 CoT 把推理当作&#34;一条链&#34;, 一旦中间某一步走错就没机会回头, 也没法在多个候选方案之间挑最好的; 对于需要 explore, lookahead, backtrack 的任务 (数学求解, 写作规划, 字谜填空), 我们需要让 LM 不止一次地, 沿着多条路径思考, 并且在每一步都做出&#34;哪条路更靠谱&#34;的判断;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-26T09:06:11+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Tree of Thought: 不再是 left-to-right 单向思维架构" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">0. 从 Minimax 到 MCTS - 经典博弈树搜索基础
     </h2>
   </header>
@@ -199,52 +169,6 @@
 
 <span title='2026-05-26T05:59:28+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 0. 从 Minimax 到 MCTS - 经典博弈树搜索基础" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 联读黑称 / 术语速查 ReAct 协议:
-thought: 模型自言自语写出的 reasoning trace, 不出现在环境里 action: 模型对外发出的工具调用 / 环境指令, 会被执行 observation: 工具或环境返回给模型的下一段输入 trajectory: thought $\rightarrow$ action $\rightarrow$ observation $\rightarrow$ thought $\rightarrow$ … 的整条交替序列 act-only: 没有 thought, 只对外发 action 的 baseline (WebGPT, SayCan 那一派) CoT-only: 全程在脑子里推, 不调外部工具的 baseline (Wei et al. 2022) Reflexion 协议:
-Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套了一层 ReAct 协议的 GPT Evaluator: 产生 reward signal 的判官, 可以是 ground-truth, heuristic, 或者另一个 LM Self-Reflection: 把 trajectory &#43; reward 翻译成自然语言 critique 的 LM short-term memory: 当前 episode 的 trajectory 本身 (thought / action / observation 序列) long-term memory: 跨 episode 累积的 reflection 文本, 拼到下一次 prompt 头部 verbal RL: 用自然语言 critique 代替梯度更新, 把 reward 从标量空间搬进语言空间 trial: 一个完整的 episode (尝试一次任务), 失败后做 reflection, 再开下一个 trial ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-21T04:09:00+08:00'>2026-05-21</span>&nbsp;·&nbsp;<span>20 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning" href="https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Onion - Identifying Incident-indicating Logs for Cloud Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 II-log: Incident-Indicating Log, 真正能告诉你故障在哪的那批 log; Log clique: 一组高度相似 / 频繁共现的 log template, 是 Onion 聚类的产物; Anomalous server: incident 时段触发了 alert 或 metric 异常的实例; Normal server: 同服务下未受影响的同伴实例; Bilateral: 双边对比, 这里指 anomalous 集 vs normal 集的对比; 前置: 为什么 raw log 不能直接喂给 RCA 系统 云服务一次 incident 的 log 量级通常是百万到亿条, 真正与故障有因果关系的可能只有几十条; 中间夹着大量噪声:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:58+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Onion - Identifying Incident-indicating Logs for Cloud Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因; OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人; Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行; Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等); CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧; In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考; 前置: cloud incident RCA 是个什么问题 云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后人接手:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:42+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 

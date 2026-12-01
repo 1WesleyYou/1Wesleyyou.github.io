@@ -143,74 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">7. 贪心算法 Greedy
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>排课问题 假设开学季的某一个下午多个社团都想要占用霍体开设招新活动，每个活动的时间长度各不相同且开始和结束的时间都各不相同，那么，学校方希望能尽可能多的开设活动，而并不考虑总活动时长的影响因素
-最早结束时间算法 Earliest Ending Time EET 将这些活动按照时间结束的早晚进行排序，然后选中最前面那个，然后去除所有重叠的活动，然后递归选取下一个
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-26T01:57:09+08:00'>2024-09-26</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 7. 贪心算法 Greedy" href="https://www.whoami-wesleyyou.top/2024/09/26/computer_system_basics/structure_algorithm/7.%20%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%20Greedy/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">10. 堆，优先队列与堆排序
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>堆 我们将一棵树变得更加特别，即限制其必须为完整的，即每一个树的层级都是满的，除了最后一层。
-然后，我们联想生活中的常见的堆型结构：稻草堆，其特征是上小下大，那么，我们就可以定义数据结构中堆的特性：具有一定的偏序关系(优先级)，且根节点的值总是该偏序关系的一端。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-24T13:42:44+08:00'>2024-09-24</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 10. 堆，优先队列与堆排序" href="https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">8. STL 的使用
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>std::move() 将参数转换为右值引用，在调用移动构造函数或移动赋值操作符时可以进行资源的转移而非拷贝，从而提高效率
-std::swap() 实现 template&lt;typename T&gt; void swap(T&amp; a, T&amp; b) { T temp = std::move(a); a = std::move(b); b = std::move(temp); } 功能 可以交换两个动态数组，但是实际上是交换两个数组的指针，操作量非常小，效率非常高
-也常常用于所谓需要 “copy” 的地方，特别是需要硬拷贝的类的赋值
-一般类的赋值涉及指针的时候，需要额外 new 一个新的指针进行等于，且在判断是否 new 的时候需要判断输入对象和执行对象不相同（相同的话在析构的时候会将当前的数组指针释放且会重复申请同一个数值的多个指针）
-使用这个 swap 函数进行 就不需要担心这个问题
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-19T22:57:01+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 8. STL 的使用" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/8.%20STL%20%E7%9A%84%E4%BD%BF%E7%94%A8/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">9. 图的最短路径
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>问题背景阐述以及分类 在一个有权有向图(weighted directed graph)中，我们想知道从一个节点到其他某一个节点的路径的权和，注意权重可能是负数，我们这里假设图本身没有形成环
-那么问题会被分成两类
-Single-Source Shortest Paths (SSSP): 单个源出发到达某一节点的最短路径 All-pairs Shortest Paths (ASAP): 任意一对节点之间的最短路径 两则引理 引理1 如果从 $s$ 到 $t$ 的最短路径经过 $v$ 节点，那么 $s$ 到 $v$ 和 $v$ 到 $t$ 均为最短路径
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-19T22:56:49+08:00'>2024-09-19</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 9. 图的最短路径" href="https://www.whoami-wesleyyou.top/2024/09/19/computer_system_basics/structure_algorithm/9.%20%E5%9B%BE%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">2. Multiplier
     </h2>
   </header>
@@ -340,6 +272,75 @@ def factorial(n, acc=1): if n == 0: return acc return factorial(n-1, acc*n) 那�
 
 <span title='2024-09-09T22:42:54+08:00'>2024-09-09</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 5. 分治算法 Divide and Conquer" href="https://www.whoami-wesleyyou.top/2024/09/09/computer_system_basics/structure_algorithm/6.%20%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%20Divide%20and%20Conquer/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">基本门电路图标识
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>
+gate_circuit.png
+</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-01T11:01:07+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 基本门电路图标识" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/0.%20%E5%9F%BA%E6%9C%AC%E9%97%A8%E7%94%B5%E8%B7%AF%E5%9B%BE%E6%A0%87%E8%AF%86/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Bit Manipulation
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>位操作 Bit Manipulation 如果我们要将一个十六进制数 0x2020 取出从低到高第二位的值，我们最直接的方法就是使用 mask, 即
+a = 0x2020; a = a &amp; 0x00F0; 如果要将这几位输出，我们就要 a = a &gt;&gt; 4; 就可以将数据向右 bit shift 4 位，然后我们就可以得到 0x0002 的值
+为什么不能用 (a « 8) » 12? 对于向右位移，我们可能会将超过长度的内容赋值 0, 但是向左位移则不是这样，向左的位移会被认为是 直接扩大数字
+如果是 int 数据类型向左位移 100 位，这个等价于 &lt;&lt; 100 % 32 因为 int 长 4 字节 32 位，编译器会将这一步截断到 4 位从而不为 0
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-01T10:39:31+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Bit Manipulation" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3. 基础容器的实现
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>在使用抽象数据类型的时候，我们往往会需要考虑数据结构的存取api的使用逻辑，这我就需要考虑栈和队列了
+数据的存储有两种形式: 连续的 array 型存储 和 离散的 linked list 型存储，我们接下来也会对比二者的效果
+栈 Stack 栈的存储顺序是 LIFO, 即 last in - first out
+需要两个指针: 指向栈底的 base_ptr 与 指向栈顶的 top_ptr , 其中 top_ptr 指向的是栈顶的下一个位置(悬空)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-08-31T13:03:55+08:00'>2024-08-31</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. 基础容器的实现" href="https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/structure_algorithm/3.%20%E5%9F%BA%E7%A1%80%E5%AE%B9%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. 指令集架构 Instruction Set Architecture, ISA
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>ISA 可以看作是连接汇编层代码和硬件的操控指令集合, 例如 汇编会有 ADD r1, r2, r3 的指令，我们利用 ISA 就会将指令转换为 r2 &#43; r3 -&gt; r1
+常见分类 Classification x86 架构 由 intel 公司开发，为 32 位处理器，一般在上世纪末的电脑中比较常见
+由于 $2^{32}\approx 2^2 \times 2^{30} = 4\times 1000^3 = 4GB$ 即地址循迹的范围小于等于 4GB, 也就是内存大小不超过 4G
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-08-31T13:03:24+08:00'>2024-08-31</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. 指令集架构 Instruction Set Architecture, ISA" href="https://www.whoami-wesleyyou.top/2024/08/31/computer_system_basics/computer_composition/1.%20%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84%20Instruction%20Set%20Architecture,%20ISA/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

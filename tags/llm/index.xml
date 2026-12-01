@@ -26,16 +26,6 @@
 &lt;p&gt;生成第 $t+1$ 个 token 时, KDA layer $l$ 接收两个输入: 当前 token 从上一层传来的 hidden vector $h_t^{(l)}$, 以及本层处理完上一个 token 后留下的 recurrent state $S_{t-1}^{(l)}$; 前者沿模型深度方向在 layers 之间传递, 后者沿 token 时间方向保留在同一个 KDA layer 内;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>4. Inference-Time Intervention (Steering 与 Rollback)</title>
-      <link>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</link>
-      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</guid>
-      <description>&lt;p&gt;模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?&lt;/p&gt;
-&lt;p&gt;这份笔记把&amp;quot;检测之后的动作&amp;quot;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 &amp;ldquo;continuous intervention&amp;rdquo;, A4/A5/A6 合并成 &amp;ldquo;generative rollback&amp;rdquo;, 更接近现有说法。&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-    </item>
-    <item>
       <title>3. Speculative Decoding</title>
       <link>https://www.whoami-wesleyyou.top/2026/07/23/mlsys/LanguageModel/3.speculativedecoding/</link>
       <pubDate>Thu, 23 Jul 2026 14:17:34 +0800</pubDate>
@@ -83,31 +73,6 @@
 &lt;p&gt;标准公式&lt;/p&gt;
 &lt;div class=&#34;math-display&#34;&gt;$$&amp;#10;y = \Sigma_{i=1}^{n} G_i(x) E_i(x)&amp;#10;$$&lt;/div&gt;
 &lt;p&gt;这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 experts 对应的输出用于表示权重; 这里 G 就是一个可训练的神经网络, 可以写作&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>0. transformer 架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</link>
-      <pubDate>Sun, 12 Jul 2026 16:34:25 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</title>
-      <link>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/</link>
-      <pubDate>Wed, 20 May 2026 06:09:42 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因;&lt;/li&gt;
-&lt;li&gt;OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人;&lt;/li&gt;
-&lt;li&gt;Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行;&lt;/li&gt;
-&lt;li&gt;Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等);&lt;/li&gt;
-&lt;li&gt;CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧;&lt;/li&gt;
-&lt;li&gt;In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-cloud-incident-rca-是个什么问题&#34;&gt;前置: cloud incident RCA 是个什么问题&lt;/h2&gt;
-&lt;p&gt;云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后&lt;strong&gt;人&lt;/strong&gt;接手:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

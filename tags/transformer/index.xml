@@ -34,12 +34,5 @@
 &lt;div class=&#34;math-display&#34;&gt;$$&amp;#10;y = \Sigma_{i=1}^{n} G_i(x) E_i(x)&amp;#10;$$&lt;/div&gt;
 &lt;p&gt;这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 experts 对应的输出用于表示权重; 这里 G 就是一个可训练的神经网络, 可以写作&lt;/p&gt;</description>
     </item>
-    <item>
-      <title>0. transformer 架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</link>
-      <pubDate>Sun, 12 Jul 2026 16:34:25 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</guid>
-      <description></description>
-    </item>
   </channel>
 </rss>

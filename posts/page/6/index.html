@@ -158,212 +158,221 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">3.PB-Replication &amp; Linearizability
+    <h2 class="entry-hint-parent">8.L4
     </h2>
   </header>
   <div class="entry-content">
-    <p>Visibility 可见性 这是分布式设计的一个核心概念, 也就是只有让用户看到的结果才是重要的, 无所谓系统内部在某一个时刻某一个进程/node 的状态是什么样的
-这篇笔记在讨论主备复制的情况的时候, 我们的目标是在拥有 2 台主机(不一定都可用)的单位分布式系统中维持 one fault-tolerant, 也就是说允许一个节点失败, 但是系统整体不宕机
+    <p>Motivation 和论文目标 守旧派往往认为, 第一代 $\mu$-kernel 微内核具有非常低的 performance/flexibility, 但是本文希望能测试第二代微内核的性能和灵活性, 实验手段是测试一些老的系统性能测试以及加上一些新的有针对的测试
+微内核的优点之一是, 内核小巧, 部件坏的概率小
+微内核只提供 mechanism 但是不提供 policy, 但是也需要上面一层安全控制的 pager, FS 等资源, 这些往往依赖于 UNIX Server 实现
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-25T21:20:55+08:00'>2025-09-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3.PB-Replication &amp; Linearizability" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/"></a>
+<span title='2025-09-08T16:30:05+08:00'>2025-09-08</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8.L4" href="https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">15.vm_lighter_than_container
+    <h2 class="entry-hint-parent">0. Golang Tutorial
     </h2>
   </header>
   <div class="entry-content">
-    <p>Introduction 背景
-容器(Docker/LXC)在工业界广泛应用: Google, AWS, Azure, GCP 都依赖容器; 容器优势: 快速实例化(毫秒~百毫秒) 高密度运行(单机可数千~上万实例) 内存占用小, 镜像体积小 问题 安全性不足: 容器暴露 400&#43; syscalls, 内核攻击面巨大; 隔离性不如 VM, 常需要&#34;容器运行在 VM 内&#34;来补强; 资源滥用(fork bomb, 文件描述符耗尽)可导致宿主机 DoS; 目标
-结合容器的轻量性与 VM 的强隔离; 需求: 毫秒级实例化 高密度运行 小镜像/低内存占用 快速挂起/恢复 保持 VM 的硬件隔离安全性 贡献
-分析 Xen 性能瓶颈, 重构控制面: 移除 XenStore (noxs), 消除中心化瓶颈; 新工具链 chaos/libchaos &#43; split toolstack; 提出 Tinyx 工具, 生成极小 Linux VM; 支持 unikernel; 实现 LightVM ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-23T19:03:49+08:00'>2025-09-23</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 15.vm_lighter_than_container" href="https://www.whoami-wesleyyou.top/2025/09/23/computer_system_basics/os/historical/15.vm_lighter_than_container/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">14.turtle_IBM.md
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Authors: Muli Ben-Yehuda et al., IBM Research / IBM Linux Technology Center
-1. 背景与动机 传统虚拟化 (single-level): 一个 hypervisor (L0) 管理多个 VM, 每个 VM 运行 OS; 嵌套虚拟化 (nested virtualization): 允许一个 hypervisor (L1) 作为 guest 运行, 并且还能继续运行自己的 VM (L2); 需求来源: 现代操作系统自带虚拟化功能(Windows XP mode in Win7, Linux 内置 KVM); IaaS 场景: 云提供商 (L0) 希望用户能运行自己的 hypervisor (L1), 自己管理 VM (L2); 研究和测试: 嵌套虚拟化方便调试/benchmark hypervisor; 安全性: 可以研究/防御 hypervisor-level rootkit; IaaS (Infrastructure as a Service) 云计算三层服务之一: IaaS / PaaS / SaaS; IaaS = 提供虚拟化的计算资源(VM, 存储, 网络); 例子: AWS EC2: 创业公司快速租用 VM, 按需扩展; Google Cloud GPU: 科研人员租用 A100 GPU VM; 与论文关系: 云提供商必须支持 nested virtualization, 才能让用户在 VM 内运行自己的 hypervisor; 2. 虚拟化理论基础 Popek–Goldberg (1974) 三大条件: 等价性 (equivalence), 资源控制 (resource control), 效率 (efficiency); 定理: 如果架构中所有 sensitive 指令 都是 privileged 指令, 则该架构是可虚拟化的; 影响: 解释了早期 x86 不可完全虚拟化 $\rightarrow$ VMware 使用二进制翻译绕过; 推动了 Intel/AMD 添加 VT-x / SVM 硬件扩展; 3. 两种嵌套虚拟化模型 1) Multi-level support 硬件直接支持多层 hypervisor; Trap 从 L2 直接交给 L1; 例子: IBM System z; 高效, 但硬件设计复杂; 且一般多层的支持都是有限的, 如只支持两层, 这篇论文是在理论上支持任意层数的嵌套虚拟化, 因此更高层的虚拟化实际上还是依赖于单层虚拟化的软件支持逻辑: compress 2) Single-level support 硬件只有一层 root mode (L0); 所有 trap(无论来自 L1, L2, L3)都掉到 L0; L0 决定是否转发给 L1; 例子: x86 的 Intel VT-x (VMX), AMD SVM; Multiplexing single-level: L0 将唯一的一层虚拟化能力&#34;复用&#34;, 对上层 L1/L2 进行模拟; 4. CPU 虚拟化 (VMX) VMX &amp; L0 VMX = Intel VT-x 的指令扩展集; L0 = 唯一运行在 VMX root mode 的 hypervisor; 所有 VMExit/VMEntry 都必须经过 L0; Trap 流程: Single-level support: L2 trap $\rightarrow$ L0 trap handler $\rightarrow$ L0 转发给 L1;
+    <p>Goroutine 在 java/c&#43;&#43; 中我们要实现并发编程的时候, 我们通常需要自己维护一个线程池, 并且需要自己去包装一个又一个的任务, 同时需要自己去调度线程执行任务并维护上下文切换, 这一切通常会耗费程序员大量的心智;那么能不能有一种机制, 程序员只需要定义很多个任务, 让系统去帮助我们把这些任务分配到 CPU 上实现并发执行呢?
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-22T12:50:08+08:00'>2025-09-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 14.turtle_IBM.md" href="https://www.whoami-wesleyyou.top/2025/09/22/computer_system_basics/os/historical/14.turtle_IBM/"></a>
+<span title='2025-08-31T14:37:15+08:00'>2025-08-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 0. Golang Tutorial" href="https://www.whoami-wesleyyou.top/2025/08/31/computer_system_basics/ds/0.go_tuto/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">13.x86virt_comp
+    <h2 class="entry-hint-parent">1.design_purpose
     </h2>
   </header>
   <div class="entry-content">
-    <p>The main technical contributions of this paper are:
-a review of VMware Workstation’s software VMM, focusing on performance properties of the virtual instruction execution engine; a review of the emerging hardware support, identifying performance trade-offs; a quantitative performance comparison of a software and a hardware VMM. Establishes three essential characteristics for system software to be considered a VMM
-Fidelity(保真性) Software on the VMM executes identically to its execution on hardware, barring timing effects. Performance(高性能) An overwhelming majority of guest instructions are executed by the hardware without the intervention of the VMM. Safety(安全性) The VMM manages all hardware resources. 1. 基础概念 VMM vs Hypervisor VMM (Virtual Machine Monitor):
-来自 Popek &amp; Goldberg (1974), 强调核心虚拟化功能(trap &amp; emulate, BT, shadow structures); 负责虚拟机执行控制; Hypervisor:
-工程上更常用的术语, 指整个虚拟化层; 包含 VMM, 同时提供调度, 资源分配, 设备模型, 管理接口; Type 1(bare-metal, 如 Xen, ESXi), Type 2(hosted, 如 VMware Workstation); ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-21T20:22:43+08:00'>2025-09-21</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 13.x86virt_comp" href="https://www.whoami-wesleyyou.top/2025/09/21/computer_system_basics/os/historical/13.x86virt_comp/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">12.xen
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>背景 应用设计需要一个稳定的环境, 而传统的 OS 隔离技术不足以支持这种要求, 比如一个程序消耗了大量的算力并且被 scheduler 赋予了非常高的优先级, 或者系统被程序攻击了, 从而被某个其他进程消耗了很多资源导致当前进程的性能受损, 因此需要更高层的 VM 设计来实现工业界需要的 isolation 级别
+    <p>什么是分布式系统? 一个分布式系统, 从物理上说是 用户 -network- 多台服务器主机 形成的一个特殊的系统
+如果对这个模型进行抽象, 其实就是 单个terminal 和 多个 process 之间的通信,
+其中, 这些 process 空间上分离, 通过网络进行通信, 不应该存在明显延迟, 并且命运不同(一台主机挂了不应该影响其他主机)
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-15T20:16:57+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 12.xen" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/12.xen/"></a>
+<span title='2025-08-30T18:13:48+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1.design_purpose" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/ds/1.design_purpose/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. Lamport Clock, RSM
+    <h2 class="entry-hint-parent">1. Database Management System
     </h2>
   </header>
   <div class="entry-content">
-    <p>Overview 本简报回顾了分布式系统中逻辑时钟的核心概念, 其在处理事件排序方面的必要性, 以及它如何解决传统时间戳的局限性;重点介绍了&#34;先行发生&#34; (Happens-Before) 关系, Lamport 逻辑时钟的构造与规则, 以及如何通过扩展逻辑时钟实现分布式系统中的全序 (Total Ordering);
+    <p>DBMS (Database Management System) A software package designed to store and manage databases. Often loosely called
+a database.
+传统的数据管理, 往往是结合 csv
+格式文件来将数据存储起来, 并且允许通过各种约束条件查找,
+但是假设存在一个学生数据库系统, 包括 姓名, 年龄, id,
+成绩等字段, 如果原始数据的存储方式是分成两个 文件, 一个存储 姓名到 id
+的映射, 另一个存储 id 到成绩的映射, 那么采用传统的 c&#43;&#43; 等语言来查找数据,
+会存在很多问题, 例如, atomic 的操作, 很难在确保 performance 的前提下能保证
+consistency
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-15T17:12:02+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. Lamport Clock, RSM" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/ds/2.lamport_clock/"></a>
+<span title='2025-08-30T16:39:30+08:00'>2025-08-30</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Database Management System" href="https://www.whoami-wesleyyou.top/2025/08/30/computer_system_basics/db/1.dbms/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">2. Relational Algebra to SQL Grammar
+    <h2 class="entry-hint-parent">7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems
     </h2>
   </header>
   <div class="entry-content">
-    <p>Relational Algebra 选择 (Selection), FROM 符号: S/$\sigma$ (sigma), $S_{\text{condition}}(\text{relation})$ 用法: 从关系中选择满足特定逻辑条件的行(元组)的子集; 条件构成: 条件是 bool combitation ($\wedge$ 表示 AND,$\vee$ 表示 OR)的项;每个项的形式为 Attr1 &lt;oper&gt; Attr2 或 Attr &lt;oper&gt; value, 其中 &lt;oper&gt; 包括 {&gt;, $\ge$, =, $\le$, &lt;}; 示例: $\sigma_{country=&#39;USA&#39; $\wedge$ sport=‘gymnastics’}(Athlete): 从 Athlete 关系中选择国家为 ‘USA’ 且运动为 ‘gymnastics’ 的运动员; 对应的SQL语句示例: SELECT * FROM Athlete WHERE sport = &#39;gymnastics&#39; AND country = &#39;USA&#39;; 投影 (Projection), SELECT 符号: $\pi$ (pi) 用法: 从关系中 选择特定的列 (attributes), 并舍弃不需要的列;此操作还会移除重复的元组, 因为经典关系模型是一个 Set, set 属性确保没有重复的; 语法: $\pi$ Attr_list(relation) 示例: $\pi_{sport, country}(Athlete)$: 从 Athlete 关系中选择 ‘sport’ 和 ‘country’ 列; 对应的SQL语句示例: SELECT sport, country FROM Athlete; 集合差 (Set-Difference) 符号: - (Minus) 用法: 返回属于第一个关系但不属于第二个关系的元组; 输入条件: 两个关系必须是 Union-Compatible 的, 即具有相同 number 和 type 的 attritbutes, 并且 same order; 结果字段名: 使用第一个输入关系的字段名; 语法: Relation1 - Relation2 示例: name - AthleteName: 返回 name 关系中的 record, 但不在 AthleteName 关系中, 即找出不是运动员的名字; 对应的SQL语句示例: SELECT * FROM name MINUS SELECT * FROM AthleteName; (在某些系统中也称为 EXCEPT); 并集 (Union) 符号: $\cup$ 用法: 返回属于第一个关系或属于第二个关系的元组; 输入条件: 同 Minus 的要求, 两个关系必须是 Union-Compatible; 语法: Relation1 $\cup$ Relation2 示例: $\sigma$color=&#39;red&#39; Boats $\cup$ $\sigma$color=&#39;green&#39; Boats: 返回颜色为红色或绿色的船只; 重命名 (Rename) 符号: r/$\rho$ (rho) 用法: 用于重命名关系或关系中的属性; 用例: 作为简写; 执行自连接(Self-joins), 也就是利用同一个表两次需要重命名; 当两个关系具有相同字段名时进行区分, 比如 Student.name 和 Employee.name 就需要重命名; 语法: $\rho_{AFTER}(BEFORE)$ 或 $\rho$(AFTER, BEFORE) (重命名关系); 也可以重命名列, 如 A1.aid name1; 示例: $\rho$(A1, Athlete) $\times$ $\rho$(A2, Athlete): 将 Athlete 关系重命名为 A1 和 A2, 用于自连接; 笛卡尔积 (Cross-Product / Cartesian Product) 符号: $\times$ 用法: 允许我们将两个关系组合起来;结果是第一个关系的每一行与第二个关系的每一行组合; 结果模式: 包含来自两个关系的所有字段, 名称默认继承(如果需要, 可以使用表名进行消歧); 语法: Relation1 $\times$ Relation2 示例: Athlete $\times$ Olympics: 将 Athlete 关系中的每一行与 Olympics 关系中的每一行组合; 连接 (Join) 符号: $\bowtie$ Conditional Join or $\Theta$-Join: R $\bowtie_{condition}$ S, 其中 c 是连接条件, 先做cross product, 然后在结果上应用一个选择条件 condition; Equijoin: R $\bowtie$ S, 其中连接条件是 R 和 S 之间所有 同名属性的相等;等价于 natural join; Natural Join: R $\bowtie$ S, 自动基于所有 同名属性 进行连接;如果没有同名属性, 则结果等价于笛卡尔积; 示例: $\pi$sname($\sigma$bid=103(Reserves) $\bowtie$ Sailors): 查找预订了船只 #103 的水手的名字;这里隐式地使用了连接, 将 Reserves 和 Sailors 根据共享属性 sid 进行连接; 交集 (Intersection) 符号: $\cap$ 用法: 从基本操作构建的附加操作, 非常有用;返回同时属于两个关系的元组; 语法: Relation1 $\cap$ Relation2 示例: $\pi$sname(Tempred $\cap$ Tempgreen $\bowtie$ Sailors): 查找预订了红色和绿色船只的水手的名字;Tempred 包含预订红色船只的水手 sid, Tempgreen 包含预订绿色船只的水手 sid; 除法 (Division) 符号: / 用法: 通常用于处理&#34;找到所有满足某个条件 (for all) 的实体&#34;这类查询;例如, “找到预订了所有船只的水手”; 定义: 如果关系 A 有两个字段 x 和 y, 关系 B 只有一个字段 y, 那么 A/B = { | $\forall$$\in$ B, &lt;x, y&gt;$\in$A}; 对于 B 中的每一个 y 元组(例如船只), A 中都存在一个 &lt;x,y&gt; 元组, 所有这样的 x 元组的集合; 语法: RelationA / RelationB 示例: 假设 sailor 表是一个 (sid, bid) 表示水手-船只租赁关系; $\rho_{sids}$($\pi_{sid}$, bid(Reserves) / $\pi$bid(Boats)) $\bowtie$ Sailors: 查找预订了所有船只的水手的名字;
-理解这些算符对于理解SQL查询处理至关重要; SQL Grammar Constraints 对于一个变量如果有数值要求, 可以使用 CHECK 约束;例如:
+    <p>Introduction 这篇文章系统性地提出并定义了云计算系统中的&#34;灰色故障&#34;(Gray Failure)问题, 认为它是当前云基础设施高可用性的一大障碍
+gray failure
+component failures whose manifestations are fairly subtle
+and thus defy quick and definitive detection
+系统某部分发生了轻微但持续的问题, 这些问题不易被传统故障检测机制发现, 但已经影响了应用层的性能和可用性;它不同于&#34;失败即停&#34; (fail-stop) 故障, 后者更易被监测和处理
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-15T14:27:17+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 2. Relational Algebra to SQL Grammar" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/db/2.sql/"></a>
+<span title='2025-06-01T17:16:15+08:00'>2025-06-01</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7. Gray Failure the Achilles&#39; Heel of Cloud-Scale Systems" href="https://www.whoami-wesleyyou.top/2025/06/01/computer_system_basics/os/OrderLab/7.%20Gray%20Failure%20the%20Achilles%27%20Heel%20of%20Cloud-Scale%20Systems/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">11.disco
+    <h2 class="entry-hint-parent">6. Fail Stutter Fault Tolerance
     </h2>
   </header>
   <div class="entry-content">
-    <p>这篇论文是 VMware 的基石论文
-历史背景和硬件 在上世纪 90 年代, 硬件设计已经非常厉害了, 但是多个商业系统跑在一个硬件机器上非常困难, 因此这篇论文设计了一个模式:
-在 hardware 和 os 之间添加一个中间层, 类似 于一个 vmm 来进行隔离
-这里的硬件背景:
-Stanford FLASH shared memory multiprocessor experimental cache coherent non-uniform memory architecture (ccNUMA) 传统的不足 硬件的革新需要 significant OS changes OS 本体代码量过大并不适合修改来适配硬件 buggy/incompatible system software can significantly impact the success of such machines commodity OS system software 具有 constraints &#43; inflexibility 的缺点 关键词 scalable: 设计的系统可以适配不同的(未来的)硬件 意味着系统设计能随着处理器数量的增加(几十到几百个 CPU)依然保持良好性能 传统系统只有少量 cpu 并且用一条总线通信, 但是随着 cpu 数量增加, 总线会成为瓶颈 UMA: 统一内存访问, 所有 cpu 访问内存的速度相同, 也就是用上文的总线通信, 随着 cpu 数量增加, 总线压力增大, 性能下降 NUMA: 非统一内存访问, 每个 cpu 有自己的本地内存, 访问本地内存速度快, 访问其他 cpu 的内存速度慢, 这样随着 cpu 数量增加, 性能下降不明显 ccNUMA 的 cc: cache-coherent, 每个 cpu 有自己的缓存, 但是缓存之间需要保持一致性, 这样可以提高性能,但是也增加了复杂度 常见方式是 目录协议 (directory-based coherence), 每个内存块有一个目录记录谁缓存了它, 当有更新时通知或失效这些缓存 flexible: 可以适配不同的 OS (注意 scalable 强调的是硬件的多样性, flexible 强调的是软件的多样性) 系统能支持多样化的使用场景, 工作负载和配置, 而不是只能针对单一情况优化 这里着重强调对 variety of workloads 的支持, 例如 cpu 密集型, io 密集型, 内存密集型等 commodity OS: 现成的, 广泛使用的操作系统, 例如 Linux, Windows, 能应对各种应用场景, 但缺乏针对特定硬件的优化 specialized OS: 针对特定硬件或应用场景优化的操作系统, 例如实时操作系统, 嵌入式系统, 但缺乏通用性 shared memory multiprocessor: 多个处理器可以访问同一块内存 所有处理器访问 同一个全局内存地址空间(不像分布式系统那样各有独立内存); 好处: 编程模型更简单(多个 CPU 看起来就像在同一个大内存上操作); 问题: 容易出现 内存访问冲突 和 一致性问题; FLASH 硬件: 多个节点, 每个节点有 CPU, 内存和 I/O, 通过高速互连组成; 采用目录协议保持缓存一致性, 因此对软件呈现的是一个 共享内存多处理器, 带有 NUMA 特性 VM 方案的缺点 Overheads(性能开销) 需要软件模拟特权指令, 虚拟化 I/O, 带来额外异常处理和执行开销; 每个 VM 都要复制 OS 和应用的代码/数据, 还会重复维护大内存结构(如文件系统 buffer cache), 导致内存浪费; Resource Management (资源管理问题) VMM 缺乏操作系统的高层语义, 只能&#34;盲目&#34;调度; 例如无法区分 idle loop (busy waiting 对 vmm 层透明) 与有效计算, 可能浪费 CPU 时间; 也无法知道某页内存是否已不再使用, 导致内存分配效率低; Communication and Sharing(通信与共享困难) 不同 VM 之间的文件, 磁盘, 应用难以共享; 例如在 VM/370 上, 一个用户的虚拟磁盘若被一个 VM 占用, 另一个 VM 无法访问; 作者观点: 虽然这些缺点依然存在, 但通过结合现代操作系统对分布式环境的支持, 以及 VMM 的新设计技巧, 它们的影响可以大大减轻;
+    <p>Introduction 背景问题缺陷 Byzantine 模型假设组件可能出现任意错误甚至恶意行为, 过于复杂难以实施; Fail-stop 模型假设组件要么正常工作, 要么完全停止, 虽然简单易用, 但忽视了现代硬件中常见的&#34;性能故障&#34;; 本文特点 Fail-Stutter 模型: a realistic and yet tractable fault model that accounts for both absolute failure and a new range of performance failures common in modern components.
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-15T13:17:28+08:00'>2025-09-15</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 11.disco" href="https://www.whoami-wesleyyou.top/2025/09/15/computer_system_basics/os/historical/11.disco/"></a>
+<span title='2025-05-31T18:32:49+08:00'>2025-05-31</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. Fail Stutter Fault Tolerance" href="https://www.whoami-wesleyyou.top/2025/05/31/computer_system_basics/os/OrderLab/6.%20Fail%20Stutter%20Fault%20Tolerance%202001/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">6.Mach
+    <h2 class="entry-hint-parent">5. Fail-Slow at Scale
     </h2>
   </header>
   <div class="entry-content">
-    <p>Mach System 硬件平台 (Hardware) Mach 最初运行在 DEC VAX 系列机器上, 后来被移植到 IBM RT PC, Sun-3 (68k), Encore Multimax, Sequent Symmetry 等多处理器系统;
-这些平台通常配备 数 MB 到数十 MB 的内存 (RAM), 数百 MB 到数 GB 的磁盘存储, 以当时标准算是中高端配置;
-通过这些硬件, Mach 展示了良好的可移植性和对对称多处理器 (SMP) 的支持, 并能在有限资源下探索虚拟内存与分布式操作系统的先进机制;
+    <p>Introduction 这篇论文 Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems 由Haryadi S. Gunawi等人发表在第16届USENIX文件与存储技术会议(FAST 2018)上
+系统性地揭示了在大规模生产系统中&#34;fail-slow&#34;(故障-缓慢)硬件现象的存在与影响;这类故障指的是硬件仍在运行, 但其性能严重退化, 未达到应有的标准;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-13T16:04:59+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6.Mach" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/6.Mach/"></a>
+<span title='2025-05-27T15:11:00+08:00'>2025-05-27</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Fail-Slow at Scale" href="https://www.whoami-wesleyyou.top/2025/05/27/computer_system_basics/os/OrderLab/5.%20Fail-Slow%20at%20Scale/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">7.micro-Kernel
+    <h2 class="entry-hint-parent">3. Metastable Failures in Distributed Systems
     </h2>
   </header>
   <div class="entry-content">
-    <p>On $\mu$-Kernel Construction 传统观点是, 微内核是 inefficient 和 not sufficiently flexible 的, 但是本文说明相反观点, 并展示微内核可以达到 macro kernel 的 efficiency
-以及为什么当前已有的 measurement 很难说明这一点
-设计目标 微内核支持 modular 外部系统可以使用 micro kernel 提供的 mechanism 微内核系统更加 flexible 和 tailorable 明确 target 决定整个 $\mu$-kernel 的能力的不应该是 performance, 而应该是 functionality 也就是说尽量不要把指令放进内核, 除非纯外部执行无法完成指定任务 系统应该能支持 protection independence principle: 不同 sub system 之间不应该有任何互相影响和 corruption 这里的子系统指的是进程, 也就是用户态的资源分割单位 integrity principle: 不同子系统之间应该有 address 联系, 也就是进程能通过地址来互相通信 Address Space 从硬件来看地址空间就是 virtual addr 到 physical addr 的映射, 这是通过 TLB 和 page table 来实现的
+    <p>Introduction metastable failures 亚稳态故障
+a failure pattern in distributed systems
+Currently, metastable failures manifest themselves as black swan events(黑天鹅事故)
+they are outliers(异常事故) because nothing in the past points to their possibility have a severe impact much easier to explain in hindsight(事后) than to predict. Although instances of metastable failures can look different at the surface, deeper analysis shows that they can be understood within the same framework.
+By reviewing experiences from a decade of operating hyperscale distributed systems, we identify a class of failures that can disrupt them, even when there are no hardware failures, configuration errors, or software bugs.
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-13T16:04:51+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 7.micro-Kernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/7.micro-Kernel/"></a>
+<span title='2025-05-22T21:38:11+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. Metastable Failures in Distributed Systems" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/3.%20Metastable%20Failures%20in%20Distributed%20Systems/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">9.exokernel
+    <h2 class="entry-hint-parent">4. Metastable Failures in the Wild
     </h2>
   </header>
   <div class="entry-content">
-    <p>Exokernel: An Operating System Architecture for Application-Level Resource Management “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)
-Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化
+    <p>Introduction 这篇文章是基于 MetaStable Failures in Distributed Systems 的升级, in the wild 指的是不可控的实际世界
+In this work, we study the prevalence(患病率) of such failures in the wild by scouring(冲刷) over publicly available incident reports from many organizations, ranging from hyperscalers to small companies
+In this paper, we make four contributions that extend the work of Bronson et al. and increase our understanding of metastable failures:
+A study of metastable failures in the wild that confirms metastable failures are universally observed and comprise a substantial fraction of the most severe outages (Section 2). An improved model that categorizes two types of triggers and two types of amplification mechanisms, which better explains how metastable failures happen (Section 3). An insider view at Twitter of a new type of metastable failure where garbage collection acts as an amplification mechanism (Section 4). Three example applications on which metastable failures are experimentally reproduced, which helps researchers propose and test solutions to metastable failures (Section 5). Metastability in the Wild 这一段主要讲了作者对近年来各大小厂的故障并且进行了原因分析和类型总结概括:
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-13T16:04:42+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 9.exokernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/"></a>
+<span title='2025-05-22T21:33:26+08:00'>2025-05-22</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Metastable Failures in the Wild" href="https://www.whoami-wesleyyou.top/2025/05/22/computer_system_basics/os/OrderLab/4.%20Metastable%20Failures%20in%20the%20Wild/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">5.Plan9_9P
+    <h2 class="entry-hint-parent">2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions
     </h2>
   </header>
   <div class="entry-content">
-    <p>Plan 9 System (Bell Lab) 硬件设备 目标环境: 便宜的小型机(办公室个人使用)&#43; 集中管理的大型服务器(file server, cpu server)
-分布式环境设计, 强调网络互联和资源共享
-UTF-8
-/proc
-rfork
-硬件存储抽象
-软件文件系统抽象
-包括网络的分布式一致性
-创新点
-设计目标 maintainence: 分布式的个人 pc 进行 administer 一个系统的开销太大太困难了
-也就是通过 centralized administration 来实现集中管理 统一接口: 一切皆文件, 通过 9P 协议访问
-每个进程拥有独立的命名空间, 可通过 bind 和 mount 重新组合
-支持透明分布式: 远程资源与本地资源无差别
-简洁内核, 核心任务是 9P 消息的 multiplex/demultiplex
+    <p>When a failure occurs in production systems, the highest priority is to quickly mitigate(缓解) it.
+Failure Mitigation (FM) is done in a reactive and ad-hoc way, namely taking some fixed actions only after a severe symptom is observed.
+Propose a preventive and adaptive failure mitigation service, NARYA, that is integraed in a production cloud, Microsoft Azure’s compute platform
+Narya predicts imminent(迫在眉睫的) host failures based on multi-layer system signals then decides smart mitigation actions goal: avert(避免) VM failures Narya’s decision engine takes a novel online experimentation approach to continually explore the best mitigation action. enhances the adaptive decision capability through reinforcement learning. Introduction key question
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-09-13T16:04:35+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5.Plan9_9P" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/5.Plan9_9P/"></a>
+<span title='2025-05-13T16:01:27+08:00'>2025-05-13</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Predictive and Adaptive Failure Mitigation to Avert Production Cloud VM Interruptions" href="https://www.whoami-wesleyyou.top/2025/05/13/computer_system_basics/os/OrderLab/2.%20Predictive%20and%20Adaptive%20Failure%20Mitigation%20to%20Avert%20Production%20Cloud%20VM%20Interruptions/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>AI for IT Operations (AIOps) aims to automate complex operational tasks, such as fault localization and root cause analysis
+traditional: ddressing isolated operational tasks LLM and AI agents: enabling end-to-end and multitask automation Target: self-healing cloud systems, a paradigm we term AgentOps
+AIOpsLab a framework that not only deploys micro-service cloud environments, injects faults, generates workloads, and exports telemetry(遥测得的) data but also orchestrates these components and provides interfaces for interacting with and evaluating agents.
+The ultimate goal of AIOps(different from AgentOps) is to create autonomous self-healing clouds, where AI-driven approaches can detect, localize, and mitigate faults with minimal human intervention.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-05-12T22:03:24+08:00'>2025-05-12</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds" href="https://www.whoami-wesleyyou.top/2025/05/12/computer_system_basics/os/OrderLab/1.%20AIOpsLab%20A%20Holistic%20Framework%20to%20Evaluate%20AI%20Agents%20for%20Enabling%20Autonomous%20Clouds/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 数字取证 Digital-Forensics
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>数字取证流程(Digital Forensics Process) 四个核心阶段 识别(Identification) 确定存储关键数据的物理/数字对象(如计算机, 硬盘, 移动设备, 外接媒体等); 收集(Collection) 保护证据完整性, 建立链式监管(Chain of Custody), 记录证据哈希(Hash of Image)以验证来源; 分析(Analysis) 检查文件系统, 日志, 内存等, 恢复删除文件(Deleted Files)或残留数据(Slack Space); 报告(Reporting) 形成专家报告, 提供法律证据(Legal Evidence); 数据收集与保存(Data Collection &amp; Preservation) 数据来源 computer other harddrive monitor keyboard and mouse media (dvd, cd, usb) printer digital forensics did not replace traditional (physical) forensic analysis 需要确保数据的原始性, 任何经过操作的数据都不能完全展示当时的情况, 因此需要创建
+forensic image (carefully created copy) 来进行保存 Principle for collecting evidence Maintain a chain of custody physically secure items of evidence track possession step by step keep documentation (hash image) to trace evidence to the src Priotize collection by volatility 脆弱的数据首先保存 RAM &gt; disk &gt; external media 2.1 法医镜像(Forensic Image) 定义: 全盘位对位拷贝(Bit-for-Bit Copy), 保留所有数据(包括删除文件, slack/internal fragmentation 空间); 工具: dd if=/path/to/forensic/src of=/path/to/store 需使用 写阻止器(Write-Blocker) 防止修改原始数据; (只允许 read) 从而防止分析的 pc 篡改数据 一般会额外计算一个 hash 来确保数据的完整性 2.2 内存取证(Live-Memory Forensics) 只将 ram 里面的数据进行复制 利用了 thunderbolt
+(由英特尔(Intel)和苹果(Apple)共同开发的一种高速数据传输接口技术, 它集数据传输, 视频输出和供电于一体) 冷启动攻击(Cold-Boot Attack): 通过物理重启并快速镜像未擦除的RAM数据; 一般情况下电脑重启会擦除 RAM 中的数据 虚拟化快照(VM Snapshot): 同时捕获内存与磁盘状态; 对于不可以重启的OS, 可以考虑 freeze disk&#43;ram (mem chip) 并且移存至其他硬件设备 2.3 移动设备取证(Mobile Device Forensics) 挑战: 可能会被 无线电波 radio 连接进行数据篡改 远程擦除防御: 使用 法拉第袋(Faraday Bag) 屏蔽无线信号; 硬件级加密(Hardware-Backed Security)与取证工具对抗; 3. 存储结构与取证线索(Storage Structure &amp; Clues) 低级别存储(Low-Level Storage) 块(Blocks): 存储设备基本单元(通常4KB); 文件系统(Filesystem): 通过 索引节点(I-Node) 管理文件元数据(Metadata)与块指针; 删除与残留数据 删除文件: 仅移除I-Node, 实际数据保留至被覆盖; 碎片(Fragmentation): 文件扩展导致的数据块分散, 可能暴露历史操作痕迹; 通过读取这些残留数据, 可以获得以前的数据, 这也是为什么可以删除恢复的原因 取证工具与技术(Forensic Tools &amp; Techniques) 取证的起始步 如果当前设备开机了: 不能关机, 直接 image 当前状态 关机会导致部分有用的数据丢失 如果当前设备关机了: 不能开机, 直接用 write-blocker
+等设备和额外的存储设备将当前数据转存复制 常用工具 Encase: 商业级取证软件, 支持快速搜索与分析; Autopsy: 开源工具, 提供案例管理与数据恢复功能; 数据隐藏技术(Data Hiding Techniques) 加密(Encryption): 需密钥解密数据(如全盘加密); 混淆(Obfuscation): 修改代码结构以隐藏功能(常见于恶意软件), 使其难以被人类或自动化工具理解或分析; 通过改变代码结构, 插入无关逻辑, 打乱变量名等手段来干扰逆向工程 隐写术(Steganography): 在图像/音频的LSB(Least Significant Bits)中嵌入隐藏信息; 文件的&#34;冗余&#34;或&#34;最低有效位&#34;里嵌入信息;表面上文件看似正常, 但实际包含了隐藏内容 水印(Watermarking): 在文件中添加抗移除标记(用于追踪或反盗版); 在文件中嵌入可追溯的标记或&#34;签名&#34;, 即使文件被复制或部分修改, 也能识别其来源或所有者 反取证技术(Anti-Forensic Techniques) 安全删除(Secure Deletion) 挑战: 闪存(Flash)因磨损均衡(Wear-Leveling)难以完全覆盖历史数据; 即使使用&#34;安全擦除&#34;或&#34;覆盖写&#34;等方法, 也可能在某些缓存, 日志, 交换分区, 备份或未覆盖到的磁盘扇区里留下残留 磨损均衡: flash 可用范围会大于 os (一些 os 认为无法写入的内存可以被 flash
+访问) 策略: 加密数据后丢弃密钥; 这样没有 erase key 的困难 与其事后再尝试彻底删除数据, 不如在一开始就尽量避免数据被写入存储设备; 例如使用只在内存中运行, 不落盘的应用; 或采用端到端加密并减少日志记录; 或使用一次性匿名账号等方式, 尽量减少数据在系统上留下痕迹 物理销毁介质(如研磨芯片); 全盘加密(Full Disk Encryption, FDE) 实现: protects data at rest by encrypting every sector of a storage partition
+using a secret key 风险: 冷启动攻击可窃取内存中的解密密钥; 攻击模型: 当物理设备被控制, 攻击者拥有物理权限但是没有key Windows Bitlocker MacOS FileVault similar iOS and Android Features 如何存储密钥? 密钥存储: 通过密码派生函数(KDF)或可信平台模块(TPM)保护密钥; KDF: $key = E_{kdf(p)}(k)$, 其中 p 为用户指定的 PIN, 而 k 表示给硬盘
+sector 加密的密钥 缺点: 如果 boot 分区被加密了 OS 无法打开直到用户输入了 pin, OS
+不开启则用户用不了 gui; server 没有 interface, os
+没有开启则用户无法远程访问之 TPM: 给密钥加密通过一个可以信赖的中间平台 (trusted platform module),
+这个平台防篡改, 并且测量 boot-time code, 这个平台只有在 kernel
+没有被更改的情况下会发送key 缺点: 启动的时候会将密钥复制到 ram 中, 会被 cold-boot attack 预防数据记录 Tails Linux: 默认只读模式, 避免写入敏感数据; 浏览器无痕模式(Incognito Mode): 不保存历史与缓存; </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-04-02T16:45:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 数字取证 Digital-Forensics" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

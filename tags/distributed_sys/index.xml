@@ -28,13 +28,6 @@
 &lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>0. 分布式系统编年史: 2000-2020</title>
-      <link>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</link>
-      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</guid>
-      <description>&lt;p&gt;这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&amp;quot;撑爆&amp;quot;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>Google Chubby: 解耦控制数据平面的分布式锁系统</title>
       <link>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</link>
       <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>

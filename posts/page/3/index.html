@@ -158,161 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">0. 分布式系统编年史: 2000-2020
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&#34;撑爆&#34;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-11T23:18:42+08:00'>2026-06-11</span>&nbsp;·&nbsp;<span>14 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. 分布式系统编年史: 2000-2020" href="https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Google Chubby: 解耦控制数据平面的分布式锁系统
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 cell: 一个故障隔离单元, 通常 1 master &#43; 5 replica; coarse-grained lock: 粗粒度锁, 持有时间小时/天级 (典型如&#34;我是这个集群的 master&#34;), 跟毫秒级临界区互斥的 fine-grained lock 相对; advisory lock: 建议锁, 系统不强制, 靠&#34;守规矩的应用&#34;自觉遵守; safety / liveness: 安全性(“坏事永不发生”, 比如绝不脑裂) / 活性(“好事最终发生”, 比如最终能达成决定); 论文定位 Mike Burrows, “The Chubby lock service for loosely-coupled distributed systems”, OSDI 2006, Google;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-10T00:22:06+08:00'>2026-06-10</span>&nbsp;·&nbsp;<span>17 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Google Chubby: 解耦控制数据平面的分布式锁系统" href="https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">etcd: 把 Raft 包装成 k8s 的事实数据源
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 etcd: 一个分布式、强一致、高可用的 KV 存储, 底层用 Raft 做共识, Go 写的, 现属 CNCF, 是 k8s 唯一的事实数据源 (source of truth); revision: etcd 集群级、全局单调递增的版本号, 每次成功的写/事务 &#43;1, 是整个 keyspace 的&#34;全局时钟&#34;; MVCC: Multi-Version Concurrency Control, 多版本并发控制, 写不覆盖旧值而是生成新版本, 让读写互不阻塞; Watch: 订阅某个 key/区间从指定 revision 起的变更, 按序、不丢地推给客户端; Lease: 带 TTL 的 key, 客户端要不断续约 (keepalive), 断了自动删, 拿来做心跳/选主; Txn: etcd 的迷你事务, If/Then/Else, 本质是基于 revision 的 CAS (compare-and-swap); compaction: 压缩, 丢弃某 revision 之前的历史版本来回收空间, 压缩点同时也是 Watch 能回放的最早边界; reconcile: 调谐, 比较&#34;期望状态&#34;和&#34;实际状态&#34;、采取动作把差距抹平的幂等操作; List-Watch: 先全量拉一次基线 (List) 再持续追增量 (Watch) 的模式, k8s informer 的核心范式; 从 Raft 到 etcd: 中间多了什么 上回书我们学完了 Raft, 知道 Raft 解决的是「一组节点如何就一条有序日志达成一致」; 它是个 replicated state machine 的框架, 但它不规定状态机到底是什么, 只保证所有副本以相同顺序看到相同的 log entry;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-09T22:57:07+08:00'>2026-06-09</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to etcd: 把 Raft 包装成 k8s 的事实数据源" href="https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>这篇把两段东西并在一起读：
-上半场（理论与动机） 是读 WireGuard 论文（NDSS 2017）整理出来的——VPN 三代演进、论文怎么把 IPsec 当反派批判、为什么 VPN 必须走 UDP、为什么 Go 也能写出一个完整 VPN；
-下半场（动手实现） 是顺着这套理论真正写起来的个人项目 mini-vpn-go（用户态 VPN，从零手写、逐 phase 演进，最终对标 WireGuard），目前跑通到 Phase 2 的明文 IP-in-UDP 隧道。
-源码：~/Desktop/tun_example/phase2/（仓库名是 tun_example，但 Go module 是 github.com/1WesleyYou/mini-vpn-go）。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-31T18:10:00+08:00'>2026-05-31</span>&nbsp;·&nbsp;<span>12 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Vpn from WireGuard Impl — 从论文批判到 Go 手写隧道" href="https://www.whoami-wesleyyou.top/2026/05/31/computer_system_basics/network/security/Vpn%20from%20WireGuard%20Impl/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Tree of Thought: 不再是 left-to-right 单向思维架构
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 概念别名 thought: 一个&#34;思考单元&#34;, 不是单 token, 也不是一整道解, 而是介于两者之间的中间步骤; state $s$: 输入 &#43; 当前已有的 thought 序列 $[z_1, z_2, \dots, z_i]$; thought generator $G(p_\theta, s, k)$: 在 state $s$ 下产生 $k$ 个候选下一步 thought; state evaluator $V(p_\theta, S)$: 给一组 state 打分, 用来指导搜索; 为什么需要 Agent Planning 单纯 CoT 把推理当作&#34;一条链&#34;, 一旦中间某一步走错就没机会回头, 也没法在多个候选方案之间挑最好的; 对于需要 explore, lookahead, backtrack 的任务 (数学求解, 写作规划, 字谜填空), 我们需要让 LM 不止一次地, 沿着多条路径思考, 并且在每一步都做出&#34;哪条路更靠谱&#34;的判断;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-26T09:06:11+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Tree of Thought: 不再是 left-to-right 单向思维架构" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">0. 从 Minimax 到 MCTS - 经典博弈树搜索基础
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 博弈树搜索黑称 game tree (博弈树): 把所有可能走法画成的有根树, 每个 node 是 state, 每条 edge 是 action zero-sum game: 一方 gain = 另一方 loss, 两边目标完全对立 Minimax: 假设对手最优时自己能保证拿到的最佳 outcome Alpha-Beta Pruning: Minimax 的剪枝加速版 MCTS (Monte Carlo Tree Search): 用随机采样 &#43; 统计估计替代完整树搜索 UCT (Upper Confidence bounds for Trees): MCTS 的 Selection 阶段公式 rollout / playout / simulation: 从 leaf 出发 random play 到终局, 拿 1 个 noisy sample Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个 为什么要写这一篇 读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning 后续补 LATS 段做的前置阅读;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-26T05:59:28+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. 从 Minimax 到 MCTS - 经典博弈树搜索基础" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Unix 电源管理
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>状态机心智模型 任何 sleep / lock / logout / hibernate 操作, 本质都是在调 4 个开关的不同组合; 判断&#34;这个操作干了什么&#34;只要看这 4 件事:
-用户进程还在不在? (Chrome, IDE, SSH 连接是否还活着); CPU 还在不在执行指令?; RAM 还通不通电?; 磁盘上有没有内存镜像? (用来还原的); 对照表 (从轻到重) 操作 用户进程 CPU RAM 磁盘镜像 唤醒/恢复 功耗 典型场景 熄屏 (DPMS) 跑 跑 通电 — 瞬间 (动鼠标) 省 ~10W (只关显示器) 短暂离开几分钟 锁屏 (lock) 跑 跑 通电 — 输密码 同平时 离开座位防别人乱碰 Suspend (S3 / s2idle) 冻结 停 自刷新通电 — 1-3s 电池 1-3%/小时 合盖, 临时离开 Hibernate (S4) 冻结 停 断电 整块写到 swap 10-30s 0 过夜, 长时间不用 Hybrid sleep 冻结 停 通电 同时写盘 RAM 没掉就秒开, 掉了从盘恢复 1-3%/小时 &#43; 一次写入 台式机怕断电 Logout 全部杀掉 跑 通电 — 重新登录, 所有 app 从头开 同平时 换用户用机器 Shutdown (S5) 全杀 停 断电 — 完整冷启动 30s&#43; 0 不用了 / 要搬动 容易混的几对 Suspend vs Hibernate — 同是&#34;睡眠&#34;, 但断电后果完全不同:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-25T00:00:00+08:00'>2026-05-25</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Unix 电源管理" href="https://www.whoami-wesleyyou.top/2026/05/25/computer_system_basics/os/7.%20Unix%20%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 联读黑称 / 术语速查 ReAct 协议:
-thought: 模型自言自语写出的 reasoning trace, 不出现在环境里 action: 模型对外发出的工具调用 / 环境指令, 会被执行 observation: 工具或环境返回给模型的下一段输入 trajectory: thought $\rightarrow$ action $\rightarrow$ observation $\rightarrow$ thought $\rightarrow$ … 的整条交替序列 act-only: 没有 thought, 只对外发 action 的 baseline (WebGPT, SayCan 那一派) CoT-only: 全程在脑子里推, 不调外部工具的 baseline (Wei et al. 2022) Reflexion 协议:
-Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套了一层 ReAct 协议的 GPT Evaluator: 产生 reward signal 的判官, 可以是 ground-truth, heuristic, 或者另一个 LM Self-Reflection: 把 trajectory &#43; reward 翻译成自然语言 critique 的 LM short-term memory: 当前 episode 的 trajectory 本身 (thought / action / observation 序列) long-term memory: 跨 episode 累积的 reflection 文本, 拼到下一次 prompt 头部 verbal RL: 用自然语言 critique 代替梯度更新, 把 reward 从标量空间搬进语言空间 trial: 一个完整的 episode (尝试一次任务), 失败后做 reflection, 再开下一个 trial ...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-21T04:09:00+08:00'>2026-05-21</span>&nbsp;·&nbsp;<span>20 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning" href="https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Onion - Identifying Incident-indicating Logs for Cloud Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 II-log: Incident-Indicating Log, 真正能告诉你故障在哪的那批 log; Log clique: 一组高度相似 / 频繁共现的 log template, 是 Onion 聚类的产物; Anomalous server: incident 时段触发了 alert 或 metric 异常的实例; Normal server: 同服务下未受影响的同伴实例; Bilateral: 双边对比, 这里指 anomalous 集 vs normal 集的对比; 前置: 为什么 raw log 不能直接喂给 RCA 系统 云服务一次 incident 的 log 量级通常是百万到亿条, 真正与故障有因果关系的可能只有几十条; 中间夹着大量噪声:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:58+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Onion - Identifying Incident-indicating Logs for Cloud Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因; OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人; Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行; Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等); CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧; In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考; 前置: cloud incident RCA 是个什么问题 云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后人接手:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:42+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
     </h2>
   </header>
@@ -338,6 +183,182 @@ Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套
 
 <span title='2026-05-20T06:00:30+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to ZeRO - memory optimizations toward training trillion parameter models" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/ZeRO%20-%20memory%20optimizations%20toward%20training%20trillion%20parameter%20models/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
+包括了:
+对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T06:00:23+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Attention 计算的线性代数问题 attention 和 FFN 的关系 如果记某层输入为 x, 那么可以粗略理解成:
+attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34; FFN 输出: 给 x 补充局部计算后的新特征, - 像&#34;你自己在脑子里消化, 归纳, 形成判断&#34;
+如果我们尝试把一个 FFN 层变成一个 attention 层, 结果就是可能会更加适合长距离语义传输但是缺少本地语义特征变换器 多层 attention-FFN 结构 可以理解为不断重复&#34;交换信息 $\rightarrow$ 消化信息 $\rightarrow$ 再交换 $\rightarrow$ 再消化&#34;
+也就是说各自对本 token 处于上下文的含义理解之后再次进行交换分享，让整体的文意理解更加深刻
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T05:34:48+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Megatron-LM%20-%20Training%20Multi-Billion%20Parameter%20Language%20Models%20Using%20Model%20Parallelism/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">GPipe - efficient training of giant neural networks using pipeline parallelism
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>神经网络基础 如图是一个基础的神经网络结构, 我们这里首先要明确几个函数:
+每一层内部的计算是 $h_i := \sigma(z_i)$, $z_i := W_i h_{i-1} &#43; b_i$ 我们最终的输出函数是 $L :=$loss(sample; forward) forward: 指的是从输入样本数据 $h_0$ 到 最终输出 $\sigma(z_2)$ 的所有计算过程 backward: 从 $L$ 开始不断计算每一层中的 $\frac{\partial L}{\partial W_i}$ 和 $\frac{\partial L}{\partial b_i}$ 的方向梯度, 然后用这个来不断更新 $W_i,\ b_i$ 现在来拆解一下反向传播的过程: 基本根据的是莱布尼茨链式法则 (chain-rule)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">6. Unix ping 与 ICMP 协议
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-04-25T13:50:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. Unix ping 与 ICMP 协议" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Docker 网络栈协议
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-04-24T16:44:13+08:00'>2026-04-24</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Docker 网络栈协议" href="https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Distributed Data Parallel
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DDP 是什么 DDP(Distributed Data Parallel)是 PyTorch 官方提供的分布式数据并行训练机制;
+它的核心思想是:
+让多个训练进程各自持有同一个模型的副本, 分别处理不同的数据子集, 并在反向传播阶段自动同步梯度, 从而保持所有模型副本的一致更新;
+DDP 要解决什么问题 深度学习训练通常面临两个核心限制:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-03-19T12:45:37+08:00'>2026-03-19</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Distributed Data Parallel" href="https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">0. 基本 GPU 架构
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Data-Level Parallelism (DLP) 在前面的工作中我们主要学习的 并行架构 就是 pipelining
+简单的做法就是并行使用多个 核 core 或者使用多个硬件结构实现并行, 但是这里要讨论的是 数据层面的并行
+在固有的处理器中, 我们计算如下公式
+for(i = 0; i &lt; 100; i&#43;&#43;) z[i] = A * x[i] &#43; y[i]; 很显然这一步可以用矩阵和向量等式进行优化
+即表达式 $\vec z = A\cdot \vec x &#43; \vec y$
+那么接下来的问题就是如何用硬件快速计算向量
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-01-14T13:52:09+08:00'>2026-01-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 0. 基本 GPU 架构" href="https://www.whoami-wesleyyou.top/2026/01/14/mlsys/0.%20%E5%9F%BA%E6%9C%AC%20GPU%20%E6%9E%B6%E6%9E%84/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">10. Tradeoffs btw
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>平衡的背景 利用冗余(replicas)来降低尾延迟(tail latency), 以及它和 Paxos 共识, load / sharding 之间的关系;
+核心是: 复制本来是为了容错/可用性, 但你也可以把它当成&#34;多条独立路径/多台机器&#34;的并行机会, 用来对抗偶发慢请求;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-14T17:02:26+08:00'>2025-12-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 10. Tradeoffs btw" href="https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8. Sharding, Facebook and Implementation
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分片 (Sharding) 分片是分布式系统设计中的一个关键概念, 它与复制(Replication)一起, 构成了构建大规模系统的基础;
+分片的本质与目标 分片的本质在于解决单一机器的限制和不可靠性问题,;
+复制(Replication): 通过复制数据来使机器可靠(reliable), 提高容错性; 分片(Sharding): 通过分割数据来提高机器的容量限制 (raise the machine’s limits); 分片适用于任何存储系统, 通常是通过将 键空间(key space) 分割到多个复制对(例如主/备份对)来实现; Facebook 架构中的分片应用 复制存储: 数据库在所有数据中心之间进行复制(replicated), 可以想象每个数据中心都包含一份完整的数据拷贝,; 数据库分割: 数据库被分割成多个分片(shards), 每个数据元素都属于一个特定的分片,;
+- 领导者/跟随者: 每个分片都有一个数据中心作为其领导者(leader), 其余的中心是跟随者(followers);
+- 数量: 分片的数量通常远多于(many more)数据中心的数量;
+- 负载均衡: 分片被分配到不同的数据中心以实现负载均衡(load balance); 写入和排序:
+- 对某一元素的更新操作总是发送给该元素所在分片的领导者(shard leader);
+- 分片领导者负责提供写入的排序(write ordering) 和 序列化(serialized);
+- sync: 写入 领导者的操作是同步(synchronous) 的, 当写入返回时, 对象就被持久存储了;
+- async: 领导者会将更新发送给跟随者, 但这是 异步(asynchronously) 进行的; 这种分片和异步复制的结合, 使得 Facebook 能够实现低延迟的写入, 但同时也意味着其他数据中心(跟随者)可能会看到旧值(old values), 这 不具备线性一致性;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T20:25:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>15 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. Sharding, Facebook and Implementation" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">7. Eventual Consistency
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>简单介绍 最终一致性位于一致性谱系的末端, 比线性一致性(Linearizability), 顺序一致性和因果一致性都要弱;
+如果对某一数据项不再有新的更新写入, 那么在经过一段时间后, 所有未来的读取操作都将反映最新的写入结果
+没有时间限制: 系统对收敛到一致状态所需的时间没有界限,;这个时间长短取决于通信模式的可用性(例如, 如果节点长期不通信, 收敛时间就会很长); 保证最终顺序: EC 仍然要求更新最终以相同的顺序应用到所有副本上,;这通常是通过逻辑时钟等机制来实现的, 允许更新先作为临时更新本地应用, 然后在同步时根据逻辑时间戳进行回滚和重放,; Bayou 模型 (SOSP 1995) 没有中心化存储: 所有的节点都被视为客户端,; 始终接受更新: 客户端总是接受用户发出的更新操作, 这保证了高可用性和活性; 日志记录: 所有更新都会被记录在本地日志中; 点对点同步: 客户端之间会定期进行 成对(pair-wise) 的更新交换; 临时更新: 更新通常是暂时的(tentative), 可以解决它们之间的冲突; 举例说明最终一致性 假设有一个房间日程安排应用程序(Room scheduler app running on smartphones)
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-12-13T17:00:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 7. Eventual Consistency" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

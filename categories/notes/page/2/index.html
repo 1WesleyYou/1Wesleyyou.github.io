@@ -143,52 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">0. 从 Minimax 到 MCTS - 经典博弈树搜索基础
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 博弈树搜索黑称 game tree (博弈树): 把所有可能走法画成的有根树, 每个 node 是 state, 每条 edge 是 action zero-sum game: 一方 gain = 另一方 loss, 两边目标完全对立 Minimax: 假设对手最优时自己能保证拿到的最佳 outcome Alpha-Beta Pruning: Minimax 的剪枝加速版 MCTS (Monte Carlo Tree Search): 用随机采样 &#43; 统计估计替代完整树搜索 UCT (Upper Confidence bounds for Trees): MCTS 的 Selection 阶段公式 rollout / playout / simulation: 从 leaf 出发 random play 到终局, 拿 1 个 noisy sample Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个 为什么要写这一篇 读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning 后续补 LATS 段做的前置阅读;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-26T05:59:28+08:00'>2026-05-26</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. 从 Minimax 到 MCTS - 经典博弈树搜索基础" href="https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Unix 电源管理
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>状态机心智模型 任何 sleep / lock / logout / hibernate 操作, 本质都是在调 4 个开关的不同组合; 判断&#34;这个操作干了什么&#34;只要看这 4 件事:
-用户进程还在不在? (Chrome, IDE, SSH 连接是否还活着); CPU 还在不在执行指令?; RAM 还通不通电?; 磁盘上有没有内存镜像? (用来还原的); 对照表 (从轻到重) 操作 用户进程 CPU RAM 磁盘镜像 唤醒/恢复 功耗 典型场景 熄屏 (DPMS) 跑 跑 通电 — 瞬间 (动鼠标) 省 ~10W (只关显示器) 短暂离开几分钟 锁屏 (lock) 跑 跑 通电 — 输密码 同平时 离开座位防别人乱碰 Suspend (S3 / s2idle) 冻结 停 自刷新通电 — 1-3s 电池 1-3%/小时 合盖, 临时离开 Hibernate (S4) 冻结 停 断电 整块写到 swap 10-30s 0 过夜, 长时间不用 Hybrid sleep 冻结 停 通电 同时写盘 RAM 没掉就秒开, 掉了从盘恢复 1-3%/小时 &#43; 一次写入 台式机怕断电 Logout 全部杀掉 跑 通电 — 重新登录, 所有 app 从头开 同平时 换用户用机器 Shutdown (S5) 全杀 停 断电 — 完整冷启动 30s&#43; 0 不用了 / 要搬动 容易混的几对 Suspend vs Hibernate — 同是&#34;睡眠&#34;, 但断电后果完全不同:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-25T00:00:00+08:00'>2026-05-25</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Unix 电源管理" href="https://www.whoami-wesleyyou.top/2026/05/25/computer_system_basics/os/7.%20Unix%20%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">1. JVM GC 工作思路
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 GC: Garbage Collection, 自动垃圾回收; STW: Stop-The-World, GC 期间所有应用线程被 JVM 冻住; Heap: JVM 管理的对象内存区, 所有 new 出来的东西都在这里; GC Roots: 一组&#34;一定还活着&#34;的引用起点, 可达性分析的种子; 前置: 为什么 Java 需要 GC C/C&#43;&#43; 程序员是手动管内存的, 你 malloc 一块就要负责 free 一块, 漏了就内存泄漏, 重复 free 就 double-free crash; Java 把这个负担拿走了, 程序员只负责 new Foo(), 永远不主动释放;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-04-25T14:30:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 1. JVM GC 工作思路" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">6. Unix ping 与 ICMP 协议
     </h2>
   </header>
@@ -215,20 +169,6 @@
 
 <span title='2026-04-24T16:44:13+08:00'>2026-04-24</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 5. Docker 网络栈协议" href="https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">kubernetes
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Load Balance</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-03-29T15:35:50+08:00'>2026-03-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to kubernetes" href="https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -341,6 +281,72 @@ for(i = 0; i &lt; 100; i&#43;&#43;) z[i] = A * x[i] &#43; y[i]; 很显然这一�
 
 <span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">9. 分布式事务系统与 Spanner
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>分布式事务系统 Distributed Transaction 根据分布式数据库系统的类似要求, 我们设计的分布式系统要支持 ACID 准则:
+Atomicity (原子性): 事务要么全部完成, 要么全部不做; Consistency (一致性): 事务执行前后, 数据库必须处于一致状态; Isolation (隔离性): 并发执行的事务彼此隔离, 互不干扰; Durability (持久性): 一旦事务提交, 其结果是永久性的, 即使系统崩溃也不会丢失; 如何区分 Linearizability 和 Serializability? Linearizability (线性一致性): 每个操作看起来像是瞬间发生的, 并且所有的 read 都会反映已经发生的所有 write 的结果 Serializability (可串行化): 并发执行的事务的结果与某个串行执行的顺序相同 Strict Serializability: 结合了线性一致性和可串行化的概念 也就是外界看到的顺序和实际执行的顺序是一致的 Isolation 问题与二相锁 (2PL) 一个常见的 isolation 冲突问题: 两个 client 处理线程同时尝试修改一个 entry, 可能会互相影响, 在传统 OS 思路上, 应该用 mutex 来保护这个 entry; 但是这个和我们的 OS 设计有很大不同:
+回忆 482 p4 的文件系统中锁的使用: 用了读写锁来保护每个 block, 并不需要担心太多, 这是因为我们的文件系统实际上是一个 tree 结构, 而 tree 其天然就是一个 acyclic graph 结构, 也就是有向无环图, 所以其不容易产生死锁; 而如果一个数据库系统中, tuple 本身的存放并不符合一个 tree 结构, 那么就很容易产生死锁问题; 所以在分布式存储系统中, 为了解决这个 “无序上锁导致死锁” 的问题, 工程界引入了 二相锁 (Two-Phase Locking, 2PL) 的概念:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-11-28T20:55:08+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 分布式事务系统与 Spanner" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Transaction and ACID DB
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>ACID 准则 在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: ACID 准则.
+Atomicity (原子性): 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做; Consistency (一致性): 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态; Isolation (隔离性): 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见; 两个事务并发的时候不能互相冲突 Durability (持久性): 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失. 更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 Recovery 章节 并发控制的数据库系统 并发控制与隔离性的基础 事务 (Transaction): 事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能; 事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),…); 事务始于 BEGIN 命令, 止于 COMMIT(保存所有更改)或 ABORT(撤销所有更改, 如同从未执行过); 并发的动机: 允许独立事务并发执行是一种(潜在地)更好的方法; 目标是为了减少用户的响应时间和提高资源利用率/吞吐量; 隔离性 (Isolation): 是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(“as if alone”); DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发; 并发的挑战: 操作的任意交错可能导致永久不一致性(这是不好的);
+II. 调度的形式化与正确性标准 调度 (Schedule) 的正确性标准: 判断调度的正确性在于它是否等价于某种串行执行; 串行调度 (Serial Schedule): 不交错不同事务动作的调度; 等价调度 (Equivalent Schedules): 对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的; 可串行化调度 (Serializable Schedule): 等价于某些串行执行的调度; 如果每个事务都保持一致性, 则每个可串行化调度也保持一致性; 可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性; 并发控制协议: 这是 DBMS 决定来自多个事务的操作的正确交错方式的机制; 协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类; 冲突与冲突可串行化 Conflict Serializable 冲突操作 (Conflicting Operations): 实现高效等价性的形式化概念依赖于&#34;冲突&#34;操作; 两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作; 交错执行异常 (Interleaved Execution Anomalies): 读-写冲突 (R-W Conflicts): 例如, 不可重复读 (Unrepeatable Reads); 写-读冲突 (W-R Conflicts): 例如, 读取未提交数据(“脏读”, Dirty Reads); 写-写冲突 (W-W Conflicts): 例如, 覆盖未提交数据 (Overwriting Uncommitted Data); 冲突等价 (Conflict Equivalent): 两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同; 冲突可串行化 (Conflict Serializability): 调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的; 直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的; 大多数 DBMS 尝试支持冲突可串行化; 依赖图与视图可串行化 Precedence Graph 前驱图 (Precedence Graph): 用于快速判断冲突可串行化的算法; 图中的每个事务是一个节点; 判定规则: 一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题; 视图可串行化 (View Serializability): 可串行化的另一种(较弱的)概念; 视图等价 (View Equivalent): 需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变; 视图可串行化允许比冲突可串行化略多的调度, 包括&#34;盲写 (blind writes)&#34;; 实践限制: 视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化; 二相锁 2 Phase Locking (2PL) Log 日志结构 恢复 Recovery Non-Fuzzy Checkpointing 也就是最基本的 checkpointing 机制, 其步骤如下:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-11-28T16:50:38+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Transaction and ACID DB" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. Database Storage Structure
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Database Storage Disk-Based Architecture(磁盘架构) DBMS 假定数据库的主存储位置在非易失性磁盘 (Disk / SSD);
+系统组件负责在 volatile memory(主存) 与 non-volatile storage(磁盘) 之间移动数据;
+Storage Hierarchy(存储层次) CPU Registers &lt; CPU Cache &lt; DRAM &lt; SSD &lt; HDD &lt; Network Storage
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-11-06T20:46:22+08:00'>2025-11-06</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Database Storage Structure" href="https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">5. Consensus: Paxos Made Simple (not to me)
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Introduction 上回书我们说到, PB 复制存储的设计对比 Replicated State Machine (RSM) 有 Fault Tolerant 方向的极大优点, 也就是 RSM 在某个节点卡住的时候会导致整个系统卡顿, 因为 RSM 利用了 Lamport Clock 逻辑顺序的 握手机制来达到实际上的全局一致顺序, 如果局部卡死我们这里的握手就无法达成, 逻辑链就断掉了
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-10-16T19:22:07+08:00'>2025-10-16</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Consensus: Paxos Made Simple (not to me)" href="https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

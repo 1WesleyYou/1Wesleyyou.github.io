@@ -78,13 +78,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;先讲怎么来的; 我们把一段长度为 $t$ 的时间切成 $n$ 个极小的格子, 每个格子里最多发生一次事件, 发生的概率是 $p$; 既然平均下来这段时间要发生 $\lambda t$ 次, 那么每格的概率就是&lt;/p&gt;</description>
     </item>
     <item>
-      <title>0. transformer 架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</link>
-      <pubDate>Sun, 12 Jul 2026 16:34:25 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>ZooKeeper: 不发钥匙, 改立公告板的协调服务</title>
       <link>https://www.whoami-wesleyyou.top/2026/06/20/computer_system_basics/ds/13.zookeeper/</link>
       <pubDate>Sat, 20 Jun 2026 14:30:00 +0800</pubDate>
@@ -102,13 +95,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;定位-三家放一起-真正的分水岭在哪&#34;&gt;定位: 三家放一起, 真正的分水岭在哪&lt;/h2&gt;
 &lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>0. 分布式系统编年史: 2000-2020</title>
-      <link>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</link>
-      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</guid>
-      <description>&lt;p&gt;这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&amp;quot;撑爆&amp;quot;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Google Chubby: 解耦控制数据平面的分布式锁系统</title>
@@ -177,7 +163,7 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;li&gt;Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;为什么要写这一篇&#34;&gt;为什么要写这一篇&lt;/h2&gt;
-&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&amp;#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/&#34;&gt;ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning&lt;/a&gt; 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
+&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Unix 电源管理</title>
@@ -283,22 +269,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;&lt;strong&gt;Suspend vs Hibernate&lt;/strong&gt; — 同是&amp;quot;睡眠&amp;quot;, 但&lt;strong&gt;断电后果完全不同&lt;/strong&gt;:&lt;/p&gt;</description>
     </item>
     <item>
-      <title>1. JVM GC 工作思路</title>
-      <link>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/</link>
-      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;GC: Garbage Collection, 自动垃圾回收;&lt;/li&gt;
-&lt;li&gt;STW: Stop-The-World, GC 期间所有应用线程被 JVM 冻住;&lt;/li&gt;
-&lt;li&gt;Heap: JVM 管理的对象内存区, 所有 &lt;code&gt;new&lt;/code&gt; 出来的东西都在这里;&lt;/li&gt;
-&lt;li&gt;GC Roots: 一组&amp;quot;一定还活着&amp;quot;的引用起点, 可达性分析的种子;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-为什么-java-需要-gc&#34;&gt;前置: 为什么 Java 需要 GC&lt;/h2&gt;
-&lt;p&gt;C/C++ 程序员是手动管内存的, 你 &lt;code&gt;malloc&lt;/code&gt; 一块就要负责 &lt;code&gt;free&lt;/code&gt; 一块, 漏了就内存泄漏, 重复 free 就 double-free crash; Java 把这个负担拿走了, 程序员只负责 &lt;code&gt;new Foo()&lt;/code&gt;, &lt;strong&gt;永远不主动释放&lt;/strong&gt;;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>6. Unix ping 与 ICMP 协议</title>
       <link>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/</link>
       <pubDate>Sat, 25 Apr 2026 13:50:00 +0800</pubDate>
@@ -332,13 +302,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h2&gt;
 &lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>kubernetes</title>
-      <link>https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/</link>
-      <pubDate>Sun, 29 Mar 2026 15:35:50 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/</guid>
-      <description>&lt;h2 id=&#34;load-balance&#34;&gt;Load Balance&lt;/h2&gt;</description>
     </item>
     <item>
       <title>1. Distributed Data Parallel</title>

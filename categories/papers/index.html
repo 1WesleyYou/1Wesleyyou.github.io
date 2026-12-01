@@ -192,37 +192,6 @@ KDA layer 的输入, 状态更新与输出 生成第 $t&#43;1$ 个 token 时, KD
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Inference-Time Intervention (Steering 与 Rollback)
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?
-这份笔记把&#34;检测之后的动作&#34;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。
-分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 “continuous intervention”, A4/A5/A6 合并成 “generative rollback”, 更接近现有说法。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-09-01T10:00:00+08:00'>2026-09-01</span>&nbsp;·&nbsp;<span>16 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Inference-Time Intervention (Steering 与 Rollback)" href="https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">8.deepseekv2
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Multi-Head Latent Attention Low-Rank Key-Value Joint Compression DeepseekMoE</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-29T16:43:19+08:00'>2026-07-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 8.deepseekv2" href="https://www.whoami-wesleyyou.top/2026/07/29/mlsys/InferenceEngine/8.deepseekv2/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">3. Speculative Decoding
     </h2>
   </header>
@@ -331,6 +300,38 @@ Frontend with DSL Runtime (Radix Attention) 解决的问题 还是针对 KV cach
 
 <span title='2026-07-07T23:27:49+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 3. PagedAttention and the vLLM Engine" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. Orca: Iteration Level Scheduling and Selective Batching
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Prefill 阶段的计算复杂度 工业常见 dense LLM 的 hidden dimension 大概是 4K 到 16K 量级
+无法 batch 的几种情况 其实卡住 batch 的原因都是在 attention 模块的计算部分
+两个进程都在 prefill 阶段但是二者张量的形状不同; prefill 阶段二者都要计算完整的 $softmax(\frac{QK^t}{\sqrt{d_k}})V$, 如果要一起计算就需要 $X.shape(-1)$ 和 $X.shape(-2)$ 分别相等，也就是张量形状一致; 两个进程都在 decode 阶段但是二者的 token id 不同; decode 阶段计算是最后一个 token 对应的 query 去和前面所有的 K 和 V 做匹配，如果二者的 index 不同，说明其前面的 K 和 V 的行数 (sequence id/维度) 不同，从而导致形状不同 两个进程处在不同的 p/d 阶段; 计算量不同，一个是矩阵 times 向量; 一个是矩阵 times 矩阵 Orca 的局限性 Orca 的设计目的是实现 iteration level scheduling 的问题，一次 iteration 就是 transformer 完整的模块吐出一个 token 的粒度，那么在这个粒度内部，如果存在 prefill 和 decode 并行的情况，那么我们会注意到问题:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-07T14:04:10+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. Orca: Iteration Level Scheduling and Selective Batching" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/2.orca/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

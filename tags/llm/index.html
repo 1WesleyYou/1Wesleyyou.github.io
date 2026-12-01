@@ -177,23 +177,6 @@ KDA layer 的输入, 状态更新与输出 生成第 $t&#43;1$ 个 token 时, KD
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">4. Inference-Time Intervention (Steering 与 Rollback)
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?
-这份笔记把&#34;检测之后的动作&#34;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。
-分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 “continuous intervention”, A4/A5/A6 合并成 “generative rollback”, 更接近现有说法。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-09-01T10:00:00+08:00'>2026-09-01</span>&nbsp;·&nbsp;<span>16 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 4. Inference-Time Intervention (Steering 与 Rollback)" href="https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">3. Speculative Decoding
     </h2>
   </header>
@@ -255,35 +238,6 @@ $$ 这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 ex
 
 <span title='2026-07-14T11:05:09+08:00'>2026-07-14</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 1. MoE 架构" href="https://www.whoami-wesleyyou.top/2026/07/14/mlsys/LanguageModel/1.moe/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">0. transformer 架构
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p></p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-12T16:34:25+08:00'>2026-07-12</span>&nbsp;·&nbsp;<span>0 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. transformer 架构" href="https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 术语别名 RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因; OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人; Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行; Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等); CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧; In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考; 前置: cloud incident RCA 是个什么问题 云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后人接手:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:42+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/"></a>
 </article>
     </main>
     

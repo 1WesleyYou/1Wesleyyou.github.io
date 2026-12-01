@@ -158,21 +158,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">0. 分布式系统编年史: 2000-2020
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&#34;撑爆&#34;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-06-11T23:18:42+08:00'>2026-06-11</span>&nbsp;·&nbsp;<span>14 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. 分布式系统编年史: 2000-2020" href="https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">Google Chubby: 解耦控制数据平面的分布式锁系统
     </h2>
   </header>
@@ -341,6 +326,22 @@ failure 导致的不一致问题以及编码实现的复杂性, 我们可以通�
 
 <span title='2025-10-13T11:05:15+08:00'>2025-10-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 4. Primary-Backup Storage System Design and Implementation (PBSSDI)" href="https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">3.PB-Replication &amp; Linearizability
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Visibility 可见性 这是分布式设计的一个核心概念, 也就是只有让用户看到的结果才是重要的, 无所谓系统内部在某一个时刻某一个进程/node 的状态是什么样的
+这篇笔记在讨论主备复制的情况的时候, 我们的目标是在拥有 2 台主机(不一定都可用)的单位分布式系统中维持 one fault-tolerant, 也就是说允许一个节点失败, 但是系统整体不宕机
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-25T21:20:55+08:00'>2025-09-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3.PB-Replication &amp; Linearizability" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

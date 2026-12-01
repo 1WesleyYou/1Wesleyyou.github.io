@@ -158,207 +158,204 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve
+    <h2 class="entry-hint-parent">6. 从 FLP 不可能到 CAP 和 PACELC
     </h2>
   </header>
   <div class="entry-content">
-    <p>Prefill vs. Decode Prefill 阶段做了什么 prefill = 对整个 prompt 做一次完整的 transformer forward。
-包括了:
-对所有输入 token 一起做 embedding 过每一层的 attention 过每一层的 FFN 同时把每层对应的 K/V 写入 KV cache 最后根据最后位置的 hidden state 过 lm head，得到 next-token logits 采样 / greedy / top-k / top-p，选出第一个输出 token 这个过程由于是有了所有的输入参数的计算，所以其可以在输入启动阶段就做所有启动处理，结果是 compute-bound.
+    <p>分布式系统的不稳定性 综合我们前几个章节的内容, 我们可以总结出分布式系统中的不稳定性主要源于以下几个方面:
+故障模型 (Failure Model) 在这个模型中, 对节点和网络特性的定义如下:
+节点(Nodes): 它们可以无限期地失败; 它们在恢复时不会丢失持久状态; 对任何特定的计算, 它们都没有时间限制; 网络(Network): 网络可以丢弃 drop 或延迟 latency 消息; 消息可能被无限期地延迟; 网络也可能对消息进行重新排序; 异步模型 (Asynchronous Model) 上述的故障模型被称为异步模型; 在该模型下, 核心挑战在于:
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-05-20T06:00:23+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Taming%20Throughput-Latency%20Tradeoff%20in%20LLM%20Inference%20with%20Sarathi-Serve/"></a>
+<span title='2025-12-13T16:12:15+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 6. 从 FLP 不可能到 CAP 和 PACELC" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/6.cap/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism
+    <h2 class="entry-hint-parent">9. 分布式事务系统与 Spanner
     </h2>
   </header>
   <div class="entry-content">
-    <p>Attention 计算的线性代数问题 attention 和 FFN 的关系 如果记某层输入为 x, 那么可以粗略理解成:
-attention 输出: 给 x 补充上下文信息, 像&#34;开会听别人说话&#34; FFN 输出: 给 x 补充局部计算后的新特征, - 像&#34;你自己在脑子里消化, 归纳, 形成判断&#34;
-如果我们尝试把一个 FFN 层变成一个 attention 层, 结果就是可能会更加适合长距离语义传输但是缺少本地语义特征变换器 多层 attention-FFN 结构 可以理解为不断重复&#34;交换信息 $\rightarrow$ 消化信息 $\rightarrow$ 再交换 $\rightarrow$ 再消化&#34;
-也就是说各自对本 token 处于上下文的含义理解之后再次进行交换分享，让整体的文意理解更加深刻
+    <p>分布式事务系统 Distributed Transaction 根据分布式数据库系统的类似要求, 我们设计的分布式系统要支持 ACID 准则:
+Atomicity (原子性): 事务要么全部完成, 要么全部不做; Consistency (一致性): 事务执行前后, 数据库必须处于一致状态; Isolation (隔离性): 并发执行的事务彼此隔离, 互不干扰; Durability (持久性): 一旦事务提交, 其结果是永久性的, 即使系统崩溃也不会丢失; 如何区分 Linearizability 和 Serializability? Linearizability (线性一致性): 每个操作看起来像是瞬间发生的, 并且所有的 read 都会反映已经发生的所有 write 的结果 Serializability (可串行化): 并发执行的事务的结果与某个串行执行的顺序相同 Strict Serializability: 结合了线性一致性和可串行化的概念 也就是外界看到的顺序和实际执行的顺序是一致的 Isolation 问题与二相锁 (2PL) 一个常见的 isolation 冲突问题: 两个 client 处理线程同时尝试修改一个 entry, 可能会互相影响, 在传统 OS 思路上, 应该用 mutex 来保护这个 entry; 但是这个和我们的 OS 设计有很大不同:
+回忆 482 p4 的文件系统中锁的使用: 用了读写锁来保护每个 block, 并不需要担心太多, 这是因为我们的文件系统实际上是一个 tree 结构, 而 tree 其天然就是一个 acyclic graph 结构, 也就是有向无环图, 所以其不容易产生死锁; 而如果一个数据库系统中, tuple 本身的存放并不符合一个 tree 结构, 那么就很容易产生死锁问题; 所以在分布式存储系统中, 为了解决这个 “无序上锁导致死锁” 的问题, 工程界引入了 二相锁 (Two-Phase Locking, 2PL) 的概念:
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-05-20T05:34:48+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Megatron-LM - Training Multi-Billion Parameter Language Models Using Model Parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/Megatron-LM%20-%20Training%20Multi-Billion%20Parameter%20Language%20Models%20Using%20Model%20Parallelism/"></a>
+<span title='2025-11-28T20:55:08+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 9. 分布式事务系统与 Spanner" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/ds/9.spanner/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">GPipe - efficient training of giant neural networks using pipeline parallelism
+    <h2 class="entry-hint-parent">5. Transaction and ACID DB
     </h2>
   </header>
   <div class="entry-content">
-    <p>神经网络基础 如图是一个基础的神经网络结构, 我们这里首先要明确几个函数:
-每一层内部的计算是 $h_i := \sigma(z_i)$, $z_i := W_i h_{i-1} &#43; b_i$ 我们最终的输出函数是 $L :=$loss(sample; forward) forward: 指的是从输入样本数据 $h_0$ 到 最终输出 $\sigma(z_2)$ 的所有计算过程 backward: 从 $L$ 开始不断计算每一层中的 $\frac{\partial L}{\partial W_i}$ 和 $\frac{\partial L}{\partial b_i}$ 的方向梯度, 然后用这个来不断更新 $W_i,\ b_i$ 现在来拆解一下反向传播的过程: 基本根据的是莱布尼茨链式法则 (chain-rule)
+    <p>ACID 准则 在讨论支持并发的文件系统 (包括 482 p4 NFS, DBMS 等) 的时候, 我们往往会提到一个非常核心的准则: ACID 准则.
+Atomicity (原子性): 事务是一个不可分割的工作单位, 要么全部完成, 要么全部不做; Consistency (一致性): 事务的执行必须使数据库从一个一致性状态转变到另一个一致性状态; Isolation (隔离性): 并发执行的事务彼此之间是隔离的, 一个事务的中间状态对其他事务不可见; 两个事务并发的时候不能互相冲突 Durability (持久性): 一旦事务提交, 它对数据库的修改就是永久性的, 即使系统崩溃也不会丢失. 更多是从 recovery 恢复角度来讲的, 也就是尽量能在任何崩溃情况下都不丢数据;具体看 [Logging](#Log 日志结构) 章节和 Recovery 章节 并发控制的数据库系统 并发控制与隔离性的基础 事务 (Transaction): 事务是 DBMS 中变化的基本单位;它是在数据库上执行的一系列操作(如 SQL 查询), 以完成某种高级功能; 事务的抽象视图是读取和写入操作序列(例如 R(A),W(B),…); 事务始于 BEGIN 命令, 止于 COMMIT(保存所有更改)或 ABORT(撤销所有更改, 如同从未执行过); 并发的动机: 允许独立事务并发执行是一种(潜在地)更好的方法; 目标是为了减少用户的响应时间和提高资源利用率/吞吐量; 隔离性 (Isolation): 是 ACID 属性之一, 要求事务的执行必须表现得像是单独运行一样(“as if alone”); DBMS 通过交错事务的动作(对数据库对象的读/写)来实现并发; 并发的挑战: 操作的任意交错可能导致永久不一致性(这是不好的);
+II. 调度的形式化与正确性标准 调度 (Schedule) 的正确性标准: 判断调度的正确性在于它是否等价于某种串行执行; 串行调度 (Serial Schedule): 不交错不同事务动作的调度; 等价调度 (Equivalent Schedules): 对于任何数据库状态, 执行第一个调度的效果与执行第二个调度的效果是相同的; 可串行化调度 (Serializable Schedule): 等价于某些串行执行的调度; 如果每个事务都保持一致性, 则每个可串行化调度也保持一致性; 可串行化提供了 DBMS 在调度操作时额外的灵活性, 而更大的灵活性意味着更好的并行性; 并发控制协议: 这是 DBMS 决定来自多个事务的操作的正确交错方式的机制; 协议分为悲观 (Pessimistic)(事先防止问题)和乐观 (Optimistic)(假设冲突罕见, 事后处理)两类; 冲突与冲突可串行化 Conflict Serializable 冲突操作 (Conflicting Operations): 实现高效等价性的形式化概念依赖于&#34;冲突&#34;操作; 两个操作冲突必须满足三个条件: 它们来自不同的事务; 它们作用于同一个对象; 并且其中至少有一个是写入操作; 交错执行异常 (Interleaved Execution Anomalies): 读-写冲突 (R-W Conflicts): 例如, 不可重复读 (Unrepeatable Reads); 写-读冲突 (W-R Conflicts): 例如, 读取未提交数据(“脏读”, Dirty Reads); 写-写冲突 (W-W Conflicts): 例如, 覆盖未提交数据 (Overwriting Uncommitted Data); 冲突等价 (Conflict Equivalent): 两个调度冲突等价, 当且仅当它们涉及相同事务的相同动作, 并且每对冲突动作的排序方式相同; 冲突可串行化 (Conflict Serializability): 调度 S 如果与某个串行调度冲突等价, 则 S 是冲突可串行化的; 直观上, 如果可以通过交换不冲突的连续操作将调度 S 转换为串行调度, 则 S 是冲突可串行化的; 大多数 DBMS 尝试支持冲突可串行化; 依赖图与视图可串行化 Precedence Graph 前驱图 (Precedence Graph): 用于快速判断冲突可串行化的算法; 图中的每个事务是一个节点; 判定规则: 一个调度是冲突可串行化的, 当且仅当它的依赖图是无环的 (acyclic);图中的环揭示了问题; 视图可串行化 (View Serializability): 可串行化的另一种(较弱的)概念; 视图等价 (View Equivalent): 需满足三个条件: 1. 事务读取的初始值保持不变; 2. 事务读取的由另一个事务写入的值保持不变; 3. 事务写入的最终值保持不变; 视图可串行化允许比冲突可串行化略多的调度, 包括&#34;盲写 (blind writes)&#34;; 实践限制: 视图可串行化难以高效地强制执行;来源指出, 没有 DBMS 可以支持视图可串行化; 二相锁 2 Phase Locking (2PL) Log 日志结构 恢复 Recovery Non-Fuzzy Checkpointing 也就是最基本的 checkpointing 机制, 其步骤如下:
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-05-20T05:34:29+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to GPipe - efficient training of giant neural networks using pipeline parallelism" href="https://www.whoami-wesleyyou.top/2026/05/20/mlsys/Paper/GPipe%20-%20efficient%20training%20of%20giant%20neural%20networks%20using%20pipeline%20parallelism/"></a>
+<span title='2025-11-28T16:50:38+08:00'>2025-11-28</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Transaction and ACID DB" href="https://www.whoami-wesleyyou.top/2025/11/28/computer_system_basics/db/5.transaction/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">1. JVM GC 工作思路
+    <h2 class="entry-hint-parent">4. Database Storage Structure
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 GC: Garbage Collection, 自动垃圾回收; STW: Stop-The-World, GC 期间所有应用线程被 JVM 冻住; Heap: JVM 管理的对象内存区, 所有 new 出来的东西都在这里; GC Roots: 一组&#34;一定还活着&#34;的引用起点, 可达性分析的种子; 前置: 为什么 Java 需要 GC C/C&#43;&#43; 程序员是手动管内存的, 你 malloc 一块就要负责 free 一块, 漏了就内存泄漏, 重复 free 就 double-free crash; Java 把这个负担拿走了, 程序员只负责 new Foo(), 永远不主动释放;
+    <p>Database Storage Disk-Based Architecture(磁盘架构) DBMS 假定数据库的主存储位置在非易失性磁盘 (Disk / SSD);
+系统组件负责在 volatile memory(主存) 与 non-volatile storage(磁盘) 之间移动数据;
+Storage Hierarchy(存储层次) CPU Registers &lt; CPU Cache &lt; DRAM &lt; SSD &lt; HDD &lt; Network Storage
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-25T14:30:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 1. JVM GC 工作思路" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/"></a>
+<span title='2025-11-06T20:46:22+08:00'>2025-11-06</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Database Storage Structure" href="https://www.whoami-wesleyyou.top/2025/11/06/computer_system_basics/db/4.storage/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">6. Unix ping 与 ICMP 协议
+    <h2 class="entry-hint-parent">5. Consensus: Paxos Made Simple (not to me)
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 ICMP: Internet Control Message Protocol, IP 层的&#34;控制/反馈&#34;协议; RTT: Round-Trip Time, 一来一回的总时延; Echo Request / Echo Reply: ICMP type 8 / type 0, 就是 ping 用到的两种报文; 前置: ICMP 在协议栈中的位置 ICMP 经常被人当成&#34;网络层之上的小协议&#34;, 但它实际上是 IP 协议的一个直接附庸, 跑在 IP 之上, 但属于 network layer 的控制平面;
+    <p>Introduction 上回书我们说到, PB 复制存储的设计对比 Replicated State Machine (RSM) 有 Fault Tolerant 方向的极大优点, 也就是 RSM 在某个节点卡住的时候会导致整个系统卡顿, 因为 RSM 利用了 Lamport Clock 逻辑顺序的 握手机制来达到实际上的全局一致顺序, 如果局部卡死我们这里的握手就无法达成, 逻辑链就断掉了
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-25T13:50:00+08:00'>2026-04-25</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 6. Unix ping 与 ICMP 协议" href="https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/"></a>
+<span title='2025-10-16T19:22:07+08:00'>2025-10-16</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 5. Consensus: Paxos Made Simple (not to me)" href="https://www.whoami-wesleyyou.top/2025/10/16/computer_system_basics/ds/5.paxos/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">5. Docker 网络栈协议
+    <h2 class="entry-hint-parent">4. Primary-Backup Storage System Design and Implementation (PBSSDI)
     </h2>
   </header>
   <div class="entry-content">
-    <p> 术语别名 NIC: Network Interface Card, 物理网卡, 真正的硬件; net_device: Linux 内核里描述&#34;一张网卡&#34;的统一抽象, 虚拟和物理共用同一个数据结构; 虚拟网卡: 没有对应物理硬件、纯软件模拟的 net_device, 例如 lo / veth / tap / tun / bridge; tap / tun: 给用户态进程收发包用的虚拟网卡, VM 和 VPN 的标配; netns: Linux network namespace, 内核提供的网络栈隔离机制; veth pair: virtual ethernet pair, 一对虚拟网卡, 一端发, 另一端收, 是连接两个 netns 的通道; bridge: 内核虚拟二层交换机, 把若干网卡拉到同一广播域; DNAT / SNAT: destination / source NAT, iptables 用来改包的 dst/src IP, 是端口映射和&#34;出口走主机 IP&#34;的核心; 前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么 聊 Docker 网络之前必须先把&#34;网卡&#34;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;
+    <p>本文是针对 UMich EECS491 (这课抄了致敬 MIT CS 6.824) 的 project2 的设计思路和实现的总结, 也可以作为一般的 primary-backup 1-fault-tolerant distributed storage system 的设计参考.
+本文不会涉及具体的实现细节, 只会涉及一些 high-level 的设计思路 如果有 JI/GC 同学当了 IA/GSI 希望不要举报我
+Lexical Confinement: 串行逻辑链 在分布式系统的高并发请求中并不会完全像我们在单机操作系统中看到的 performance
+是最重要的, 在分布式系统中 consistency 才是最重要的, 为了避免各种不同步的分布式
+failure 导致的不一致问题以及编码实现的复杂性, 我们可以通过串行化的方式来简化
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-24T16:44:13+08:00'>2026-04-24</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 5. Docker 网络栈协议" href="https://www.whoami-wesleyyou.top/2026/04/24/computer_system_basics/network/5.%20Docker%20%E7%BD%91%E7%BB%9C%E6%A0%88%E5%8D%8F%E8%AE%AE/"></a>
+<span title='2025-10-13T11:05:15+08:00'>2025-10-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. Primary-Backup Storage System Design and Implementation (PBSSDI)" href="https://www.whoami-wesleyyou.top/2025/10/13/computer_system_basics/ds/4.lexical_pb_vs/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">kubernetes
+    <h2 class="entry-hint-parent">21. The Design and Implementation of a Log-Structured File System
     </h2>
   </header>
   <div class="entry-content">
-    <p>Load Balance</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-03-29T15:35:50+08:00'>2026-03-29</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to kubernetes" href="https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">1. Distributed Data Parallel
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>DDP 是什么 DDP(Distributed Data Parallel)是 PyTorch 官方提供的分布式数据并行训练机制;
-它的核心思想是:
-让多个训练进程各自持有同一个模型的副本, 分别处理不同的数据子集, 并在反向传播阶段自动同步梯度, 从而保持所有模型副本的一致更新;
-DDP 要解决什么问题 深度学习训练通常面临两个核心限制:
+    <p>Design for File Systems of the 1990’s 文件系统的设计受到两种力量驱动:
+技术 (Technology): 提供基本的硬件能力与性能边界; 工作负载 (Workload): 决定系统需要高效完成的操作类型; 本节总结了 1990 年代的技术变迁及其对文件系统设计的影响, 并说明为何当时的传统文件系统难以适应这些变化, 从而引出了 Sprite LFS(Log-Structured File System) 的设计动机;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-03-19T12:45:37+08:00'>2026-03-19</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 1. Distributed Data Parallel" href="https://www.whoami-wesleyyou.top/2026/03/19/mlsys/1.%20Distributed%20Data%20Parallel/"></a>
+<span title='2025-10-06T13:07:17+08:00'>2025-10-06</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 21. The Design and Implementation of a Log-Structured File System" href="https://www.whoami-wesleyyou.top/2025/10/06/computer_system_basics/os/historical/21.lfs/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">0. 基本 GPU 架构
+    <h2 class="entry-hint-parent">3. Normalization
     </h2>
   </header>
   <div class="entry-content">
-    <p>Data-Level Parallelism (DLP) 在前面的工作中我们主要学习的 并行架构 就是 pipelining
-简单的做法就是并行使用多个 核 core 或者使用多个硬件结构实现并行, 但是这里要讨论的是 数据层面的并行
-在固有的处理器中, 我们计算如下公式
-for(i = 0; i &lt; 100; i&#43;&#43;) z[i] = A * x[i] &#43; y[i]; 很显然这一步可以用矩阵和向量等式进行优化
-即表达式 $\vec z = A\cdot \vec x &#43; \vec y$
-那么接下来的问题就是如何用硬件快速计算向量
+    <p>为什么需要规范化 坏表的典型问题 冗余 redundancy: 比如 供应商地址, 商品描述被重复存储 插入异常: 插入供应商必须附带商品信息, 关联不大的两个信息要一起插入 删除异常: 删除商品时可能导致供应商信息丢失 更新异常: 修改供应商地址需要更新多行 Normalization 目标: 避免冗余, 找到不同属性之间的依赖性和继承关系
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-01-14T13:52:09+08:00'>2026-01-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 0. 基本 GPU 架构" href="https://www.whoami-wesleyyou.top/2026/01/14/mlsys/0.%20%E5%9F%BA%E6%9C%AC%20GPU%20%E6%9E%B6%E6%9E%84/"></a>
+<span title='2025-10-02T21:43:37+08:00'>2025-10-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. Normalization" href="https://www.whoami-wesleyyou.top/2025/10/02/computer_system_basics/db/3.normalization/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">10. Tradeoffs btw
+    <h2 class="entry-hint-parent">20. Lottery Scheduling: Flexible Proportional-Share Resource Management
     </h2>
   </header>
   <div class="entry-content">
-    <p>平衡的背景 利用冗余(replicas)来降低尾延迟(tail latency), 以及它和 Paxos 共识, load / sharding 之间的关系;
-核心是: 复制本来是为了容错/可用性, 但你也可以把它当成&#34;多条独立路径/多台机器&#34;的并行机会, 用来对抗偶发慢请求;
+    <p>Lottery Scheduling 基本机制 Resource Rights (资源权利) 彩票 (ticket) 表示资源权利, 具有 三个性质: 抽象 (abstract): 与具体机器细节无关; 相对 (relative): 票所代表的份额随竞争情况 (总彩票数量) 动态变化; 统一 (uniform): 异构资源都能抽象为 tickets; 比如各种 CPU, I/O 设备; Lotteries (抽签调度) 每次调度就是一次抽签, 任务的获胜概率: $p = \frac{t}{T}$, 其中 t = 本任务票数, T = 总票数;
+获胜次数服从 binomial distribution; 等待第一次获胜的时间服从 geometric distribution;
+长期看, 任务的资源份额 $\approx$ 票份额; 因此保证概率公平 (probabilistic fairness);
+任何持有 非零 票数的任务都会在有限时间内赢得抽签, 因此不会出现饿死 (starvation);
+问题: 如果一个任务的彩票数量很少, 为什么不会 starvation? 它被运行的概率不是应该很低吗?
+回答: 只要任务持有的票数大于零, 它在每次抽签中都有非零的获胜概率;虽然概率可能很小, 但等待时间服从几何分布, 期望为 1/p, 是有限的;因此平均响应时间有限, 任务最终一定会运行, 不会像传统优先级调度中那样被永久饿死;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-12-14T17:02:26+08:00'>2025-12-14</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 10. Tradeoffs btw" href="https://www.whoami-wesleyyou.top/2025/12/14/computer_system_basics/ds/10.tradeoff/"></a>
+<span title='2025-10-01T20:38:57+08:00'>2025-10-01</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 20. Lottery Scheduling: Flexible Proportional-Share Resource Management" href="https://www.whoami-wesleyyou.top/2025/10/01/computer_system_basics/os/historical/20.lottery_scheduling/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">8. Sharding, Facebook and Implementation
+    <h2 class="entry-hint-parent">19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism
     </h2>
   </header>
   <div class="entry-content">
-    <p>分片 (Sharding) 分片是分布式系统设计中的一个关键概念, 它与复制(Replication)一起, 构成了构建大规模系统的基础;
-分片的本质与目标 分片的本质在于解决单一机器的限制和不可靠性问题,;
-复制(Replication): 通过复制数据来使机器可靠(reliable), 提高容错性; 分片(Sharding): 通过分割数据来提高机器的容量限制 (raise the machine’s limits); 分片适用于任何存储系统, 通常是通过将 键空间(key space) 分割到多个复制对(例如主/备份对)来实现; Facebook 架构中的分片应用 复制存储: 数据库在所有数据中心之间进行复制(replicated), 可以想象每个数据中心都包含一份完整的数据拷贝,; 数据库分割: 数据库被分割成多个分片(shards), 每个数据元素都属于一个特定的分片,;
-- 领导者/跟随者: 每个分片都有一个数据中心作为其领导者(leader), 其余的中心是跟随者(followers);
-- 数量: 分片的数量通常远多于(many more)数据中心的数量;
-- 负载均衡: 分片被分配到不同的数据中心以实现负载均衡(load balance); 写入和排序:
-- 对某一元素的更新操作总是发送给该元素所在分片的领导者(shard leader);
-- 分片领导者负责提供写入的排序(write ordering) 和 序列化(serialized);
-- sync: 写入 领导者的操作是同步(synchronous) 的, 当写入返回时, 对象就被持久存储了;
-- async: 领导者会将更新发送给跟随者, 但这是 异步(asynchronously) 进行的; 这种分片和异步复制的结合, 使得 Facebook 能够实现低延迟的写入, 但同时也意味着其他数据中心(跟随者)可能会看到旧值(old values), 这 不具备线性一致性;
-...</p>
+    <p>背景 并行计算的效果, 取决于创建和管理并行的开销; 开销大的话即使 coarse grained parallelism 也不划算; 开销小的话, 即使 fine grained parallelism 也划算; 传统 UNIX 进程 = 单地址空间 &#43; 单执行流; 设计目标是单核多道程序环境(multiprogramming), 适合粗粒度并行, 不适合细粒度并行; 线程支持的两种方式 用户级线程 (User-level threads) 通过 runtime library 库实现(不改内核); 优点: 性能好: 上下文切换, 创建销毁的代价接近过程调用; 灵活: 可以按语言/应用需求定制; 缺点: 内核对线程不可见, 仍然只认识&#34;进程&#34;; 进程就像虚拟 CPU, 被内核调度到物理 CPU 上; 遇到 I/O 阻塞, 页面缺页, 多道并发 时, 线程库感知不到真实 CPU 情况, 导致性能下降甚至错误; 内核级线程 (Kernel threads) 内核直接提供多线程支持, 每个线程对内核可见, 内核负责调度;
+优点:
+与系统资源和调度机制直接集成, 没有&#34;virtual/real processor 错位&#34;的问题; 不会出现用户级线程那种 “一挂全挂”(比如一个线程阻塞整个进程); 缺点:
+内核操作比用户空间 heavyweight 得多; 性能明显比用户级线程差 (通常差一个数量级); 对于很多并行程序仍然&#34;太重&#34;; ULT 库会在程序启动时调用内核 API(比如现代系统里 pthread_create())来创建一批内核线程;
+数量一般与物理 CPU 数接近, 用来&#34;占位&#34;, 相当于&#34;虚拟 CPU 池&#34;; ULT 线程 绑定 在这些 KLT 上运行
+每个内核线程里跑的是用户线程库的调度循环; 库自己决定哪个用户线程在这个内核线程里执行; 所以用户线程确实是基于内核线程执行的; ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-12-13T20:25:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>15 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 8. Sharding, Facebook and Implementation" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/8.sharding/"></a>
+<span title='2025-09-30T21:23:07+08:00'>2025-09-30</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 19. Scheduler Activations: Effective Kernel Support  for the User-Level Management of Parallelism" href="https://www.whoami-wesleyyou.top/2025/09/30/computer_system_basics/os/historical/19.scheduler_activation/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">7. Eventual Consistency
+    <h2 class="entry-hint-parent">18.vmware_esx_mem
     </h2>
   </header>
   <div class="entry-content">
-    <p>简单介绍 最终一致性位于一致性谱系的末端, 比线性一致性(Linearizability), 顺序一致性和因果一致性都要弱;
-如果对某一数据项不再有新的更新写入, 那么在经过一段时间后, 所有未来的读取操作都将反映最新的写入结果
-没有时间限制: 系统对收敛到一致状态所需的时间没有界限,;这个时间长短取决于通信模式的可用性(例如, 如果节点长期不通信, 收敛时间就会很长); 保证最终顺序: EC 仍然要求更新最终以相同的顺序应用到所有副本上,;这通常是通过逻辑时钟等机制来实现的, 允许更新先作为临时更新本地应用, 然后在同步时根据逻辑时间戳进行回滚和重放,; Bayou 模型 (SOSP 1995) 没有中心化存储: 所有的节点都被视为客户端,; 始终接受更新: 客户端总是接受用户发出的更新操作, 这保证了高可用性和活性; 日志记录: 所有更新都会被记录在本地日志中; 点对点同步: 客户端之间会定期进行 成对(pair-wise) 的更新交换; 临时更新: 更新通常是暂时的(tentative), 可以解决它们之间的冲突; 举例说明最终一致性 假设有一个房间日程安排应用程序(Room scheduler app running on smartphones)
-...</p>
+    <p>Introduction VMware ESX Server is a thin software layer designed to multiplex hardware resources efficiently among virtual machines. The current system virtualizes the Intel IA-32 architecture
+In contrast, ESX Server manages system hardware directly, providing significantly higher I/O performance and complete control over resource management.
+machine addr: real hardware address physical addr: guest OS’s address pmap: data structure for each VM that maps physical addr to machine addr (ppn -&gt; mpn) 注意这就是 EPT 的功能, 只是 2002 年 Intel 还没有 EPT 技术 Reclamation Mechanisms 每个虚拟机都会有一个 constant max size (Virtual Mem), 也就是一旦启动之后就不会变了 Overcommit: 过量使用后收回页替换机制 如果出现 ESX 宿主机承诺了过量的内存页使用量, 就会出现问题: 如何回收? 如果使用基于 pmap 的额外页表机制, 就还要改一下接口, 也就是撤回的页必须以 (VM, Vaddr) 这样的 tuple 形式才能让 ESX 实现页的撤回, 也就是 Meta-level Page Replacement 但是 ESX/VMM 层并不能知道哪个页更适合 evict, 这只有 guest OS 才知道 Double Paging Problem: 这样设计也会导致 double paging 的问题, VMM 撤回了某个特定的 (VM, page), 但是该 VM 在同时也在对应 page 写入了新的内容, 这样就会出现 inconsistency Balloon 机制 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2025-12-13T17:00:03+08:00'>2025-12-13</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 7. Eventual Consistency" href="https://www.whoami-wesleyyou.top/2025/12/13/computer_system_basics/ds/7.eventual_consistency/"></a>
+<span title='2025-09-29T13:19:27+08:00'>2025-09-29</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 18.vmware_esx_mem" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">17.superpage
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 17.superpage" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

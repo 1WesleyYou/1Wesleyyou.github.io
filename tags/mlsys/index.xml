@@ -42,16 +42,6 @@
 &lt;p&gt;但是, 完整 expert pool 仍然可能远大于 GPU 显存, 因此需要主要保存在 host memory 中; FreeToken 希望把个人电脑的 GPU, CPU, memory 和 interconnect 组合成一个完整的 serving system; 当需要的 expert 没有命中 GPU cache 时, 系统可以将 expert weights 搬到 GPU 上计算, 也可以将较小的 activation tensor 传到 CPU 侧直接计算;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>4. Inference-Time Intervention (Steering 与 Rollback)</title>
-      <link>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</link>
-      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</guid>
-      <description>&lt;p&gt;模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?&lt;/p&gt;
-&lt;p&gt;这份笔记把&amp;quot;检测之后的动作&amp;quot;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 &amp;ldquo;continuous intervention&amp;rdquo;, A4/A5/A6 合并成 &amp;ldquo;generative rollback&amp;rdquo;, 更接近现有说法。&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-    </item>
-    <item>
       <title>6. sglang</title>
       <link>https://www.whoami-wesleyyou.top/2026/07/11/mlsys/InferenceEngine/6.sglang/</link>
       <pubDate>Sat, 11 Jul 2026 20:57:19 +0800</pubDate>

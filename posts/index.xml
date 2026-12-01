@@ -57,18 +57,6 @@
 &lt;p&gt;以 A 向 B 发送一条消息为例, B 先准备接收 buffer, 将这段内存注册成 MR, 再往 QP 的 RQ 中提交接收请求. 消息到达后, B 的网卡根据请求把数据写入 buffer, 并向 CQ 写入完成记录. B 的应用取出完成结果后, 就可以处理 buffer 中的数据.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>prims_simple.h</title>
-      <link>https://www.whoami-wesleyyou.top/2026/09/21/notes/network/nccl/prims_simple.h/</link>
-      <pubDate>Mon, 21 Sep 2026 21:12:56 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/09/21/notes/network/nccl/prims_simple.h/</guid>
-      <description>&lt;h2 id=&#34;recvreducesend-reduce-scatter-本地实现&#34;&gt;&lt;code&gt;recvReduceSend()&lt;/code&gt; reduce-scatter 本地实现&lt;/h2&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;n&#34;&gt;__device__&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;__forceinline__&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;recvReduceSend&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;intptr_t&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;inpIx&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;int&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eltN&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;bool&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;postOp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;nb&#34;&gt;false&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;genericOp&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Input&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;inpIx&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eltN&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;postOp&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	&lt;span class=&#34;c1&#34;&gt;// DirectRecv1, DirectSend1, Recv, Send, SrcBuf, DstBuf
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;direct 这里指的是可以直接访问到 peer 的 gpu 显存，但是这里并不一定是远程 gpu 可能是同一个 server 内部的不同 gpu 设备&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>Kimi Linear: An Expressive, Efficient Attention Architecture</title>
       <link>https://www.whoami-wesleyyou.top/2026/09/02/mlsys/LanguageModel/10.kimi-linear/</link>
       <pubDate>Wed, 02 Sep 2026 23:43:10 +0800</pubDate>
@@ -86,25 +74,6 @@
       <description>&lt;h2 id=&#34;背景&#34;&gt;背景&lt;/h2&gt;
 &lt;p&gt;MoE 模型的总参数量虽然很大, 但每个 token 实际只会激活其中少量 experts, 因此 active parameters 远小于总参数量, 这个现象称为 sparse activation; 它让消费级 GPU 具备了计算大规模 MoE 模型的可能性, 因为 GPU 只需要执行当前激活的部分, 不需要同时计算完整的 expert pool;&lt;/p&gt;
 &lt;p&gt;但是, 完整 expert pool 仍然可能远大于 GPU 显存, 因此需要主要保存在 host memory 中; FreeToken 希望把个人电脑的 GPU, CPU, memory 和 interconnect 组合成一个完整的 serving system; 当需要的 expert 没有命中 GPU cache 时, 系统可以将 expert weights 搬到 GPU 上计算, 也可以将较小的 activation tensor 传到 CPU 侧直接计算;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>4. Inference-Time Intervention (Steering 与 Rollback)</title>
-      <link>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</link>
-      <pubDate>Tue, 01 Sep 2026 10:00:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/09/01/mlsys/LanguageModel/4.inference-time-intervention/</guid>
-      <description>&lt;p&gt;模型生成到一半被发现越狱了, 或者被发现在编事实。这一刻你能做什么?&lt;/p&gt;
-&lt;p&gt;这份笔记把&amp;quot;检测之后的动作&amp;quot;整理成八类, 梳理 steering 和 rollback 两条主线的谱系、当前 SOTA 和还没被解决的问题。文献覆盖 2023.06 – 2026.08, 约 60 篇。&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;分类学是我为回答这个问题归纳的, 不是文献里的既有共识。要写进 related work 的话, 建议把 A1/A2 合并成 &amp;ldquo;continuous intervention&amp;rdquo;, A4/A5/A6 合并成 &amp;ldquo;generative rollback&amp;rdquo;, 更接近现有说法。&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-    </item>
-    <item>
-      <title>8.deepseekv2</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/29/mlsys/InferenceEngine/8.deepseekv2/</link>
-      <pubDate>Wed, 29 Jul 2026 16:43:19 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/29/mlsys/InferenceEngine/8.deepseekv2/</guid>
-      <description>&lt;h2 id=&#34;multi-head-latent-attention&#34;&gt;Multi-Head Latent Attention&lt;/h2&gt;
-&lt;h3 id=&#34;low-rank-key-value-joint-compression&#34;&gt;Low-Rank Key-Value Joint Compression&lt;/h3&gt;
-&lt;h2 id=&#34;deepseekmoe&#34;&gt;DeepseekMoE&lt;/h2&gt;</description>
     </item>
     <item>
       <title>1. 时序概率建模: 从 Binomial 到 Weibull</title>
@@ -182,13 +151,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;标准公式&lt;/p&gt;
 &lt;div class=&#34;math-display&#34;&gt;$$&amp;#10;y = \Sigma_{i=1}^{n} G_i(x) E_i(x)&amp;#10;$$&lt;/div&gt;
 &lt;p&gt;这里的 $G$ 指的是 gating, 用于将输入的 x 向量映射到 n 个 experts 对应的输出用于表示权重; 这里 G 就是一个可训练的神经网络, 可以写作&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>0. transformer 架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</link>
-      <pubDate>Sun, 12 Jul 2026 16:34:25 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/07/12/mlsys/LanguageModel/0.%20transformer%20%E6%9E%B6%E6%9E%84/</guid>
-      <description></description>
     </item>
     <item>
       <title>6. sglang</title>
@@ -286,31 +248,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;这篇接着 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/&#34;&gt;11.chubby&lt;/a&gt; 和 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/06/09/computer_system_basics/ds/12.etcd/&#34;&gt;12.etcd&lt;/a&gt; 往下说; 把 Chubby, ZooKeeper, etcd 摆到一张桌子上, 第一直觉会想&amp;quot;它们内部共识协议不一样啊, Paxos / Zab / Raft&amp;quot;, 但这恰恰&lt;strong&gt;不是&lt;/strong&gt;最该盯的地方; 三家内部都是同一套路子: leader-based replicated state machine, 都要全局顺序 + quorum commit 来护住自己那点 metadata;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Effective context engineering for AI agents</title>
-      <link>https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/</link>
-      <pubDate>Tue, 16 Jun 2026 09:49:17 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/06/16/agentsys/context_engineering/Effective%20context%20engineering%20for%20AI%20agents/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语速查 / 黑称&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;context&lt;/strong&gt;: 从 LLM 采样时塞进窗口的那一整坨 token —— system prompt, tools, MCP, 外部数据, message history 全算在内;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;attention budget&lt;/strong&gt;: 模型的 &amp;ldquo;注意力预算&amp;rdquo;, 每多塞一个 token 就从里面扣一点, 不是免费的;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;context rot&lt;/strong&gt;: context 越长, 模型越记不住前面说过啥 —— &amp;ldquo;上下文腐烂&amp;rdquo;, 每个模型都有这毛病;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;just-in-time&lt;/strong&gt;: 不在 inference 前把数据全嚼碎喂进去, 而是让 agent 攥着轻量标识 (文件路径, query, 链接), 运行时按需 &lt;strong&gt;拉回&lt;/strong&gt; 数据;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;progressive disclosure&lt;/strong&gt;: agent 靠探索一点点把相关 context 挖出来 —— 文件大小暗示复杂度, 命名暗示用途, 时间戳暗示新鲜度;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;compaction&lt;/strong&gt;: context 快满时, 把对话 &lt;strong&gt;压&lt;/strong&gt; 成摘要, 拿摘要开一个新窗口接着跑;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置直觉-为什么-context-越长反而越笨&#34;&gt;前置直觉: 为什么 context 越长反而越笨&lt;/h2&gt;
-&lt;p&gt;先讲个最朴素的画面: 人塞太多东西进脑子也会断片; LLM 一模一样;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>0. 分布式系统编年史: 2000-2020</title>
-      <link>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</link>
-      <pubDate>Thu, 11 Jun 2026 23:18:42 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/06/11/computer_system_basics/ds/0.ds_history/</guid>
-      <description>&lt;p&gt;这二十年其实是同一个故事在反复上演: 数据先撑爆了存储和计算, 然后撑爆了数据库, 接着业务拆成微服务又撑爆了运维; 每一次&amp;quot;撑爆&amp;quot;都把某家公司摁在地上摩擦, 而它们挣扎着爬起来时顺手造的那个轮子, 转头就成了全行业的地基; 这篇严格按时间从上往下串成一个故事, 每个轮子只记三件事: 哪年、谁家、被啥需求逼的; 它同时也是 ds/ 这一摞笔记的索引页, 相关的都挂了内链;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>Google Chubby: 解耦控制数据平面的分布式锁系统</title>
       <link>https://www.whoami-wesleyyou.top/2026/06/10/computer_system_basics/ds/11.chubby/</link>
       <pubDate>Wed, 10 Jun 2026 00:22:06 +0800</pubDate>
@@ -360,22 +297,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;/blockquote&gt;</description>
     </item>
     <item>
-      <title>Tree of Thought: 不再是 left-to-right 单向思维架构</title>
-      <link>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/</link>
-      <pubDate>Tue, 26 May 2026 09:06:11 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/planning/0.tree-of-thought/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;概念别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;thought: 一个&amp;quot;思考单元&amp;quot;, 不是单 token, 也不是一整道解, 而是介于两者之间的中间步骤;&lt;/li&gt;
-&lt;li&gt;state $s$: 输入 + 当前已有的 thought 序列 $[z_1, z_2, \dots, z_i]$;&lt;/li&gt;
-&lt;li&gt;thought generator $G(p_\theta, s, k)$: 在 state $s$ 下产生 $k$ 个候选下一步 thought;&lt;/li&gt;
-&lt;li&gt;state evaluator $V(p_\theta, S)$: 给一组 state 打分, 用来指导搜索;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;为什么需要-agent-planning&#34;&gt;为什么需要 Agent Planning&lt;/h2&gt;
-&lt;p&gt;单纯 CoT 把推理当作&amp;quot;一条链&amp;quot;, 一旦中间某一步走错就没机会回头, 也没法在多个候选方案之间挑最好的; 对于需要 explore, lookahead, backtrack 的任务 (数学求解, 写作规划, 字谜填空), 我们需要让 LM &lt;strong&gt;不止一次地, 沿着多条路径思考&lt;/strong&gt;, 并且在每一步都做出&amp;quot;哪条路更靠谱&amp;quot;的判断;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>0. 从 Minimax 到 MCTS - 经典博弈树搜索基础</title>
       <link>https://www.whoami-wesleyyou.top/2026/05/26/agentsys/orchestration/0.mcts/</link>
       <pubDate>Tue, 26 May 2026 05:59:28 +0800</pubDate>
@@ -393,7 +314,7 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;li&gt;Markov property: 给定当前 state, 未来跟历史无关 — MCTS / minimax 都依赖这个&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;为什么要写这一篇&#34;&gt;为什么要写这一篇&lt;/h2&gt;
-&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 &lt;a href=&#34;https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&amp;#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/&#34;&gt;ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning&lt;/a&gt; 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
+&lt;p&gt;读 LATS (Language Agent Tree Search) 之前必须先理解 MCTS, 而 MCTS 的设计逻辑只有放在 minimax / alpha-beta 的演化脉络里看才看得透; 这篇是为读 ReAct + Reflexion - Reasoning Acting and Verbal Reinforcement Learning 后续补 LATS 段做的前置阅读;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Unix 电源管理</title>
@@ -497,69 +418,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;/table&gt;
 &lt;h3 id=&#34;容易混的几对&#34;&gt;容易混的几对&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Suspend vs Hibernate&lt;/strong&gt; — 同是&amp;quot;睡眠&amp;quot;, 但&lt;strong&gt;断电后果完全不同&lt;/strong&gt;:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>ReAct &#43; Reflexion - Reasoning Acting and Verbal Reinforcement Learning</title>
-      <link>https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/</link>
-      <pubDate>Thu, 21 May 2026 04:09:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/05/21/agentsys/Paper/ReAct%20&#43;%20Reflexion%20-%20Reasoning%20Acting%20and%20Verbal%20Reinforcement%20Learning/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;联读黑称 / 术语速查&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;p&gt;ReAct 协议:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;thought: 模型自言自语写出的 reasoning trace, 不出现在环境里&lt;/li&gt;
-&lt;li&gt;action: 模型对外发出的工具调用 / 环境指令, 会被执行&lt;/li&gt;
-&lt;li&gt;observation: 工具或环境返回给模型的下一段输入&lt;/li&gt;
-&lt;li&gt;trajectory: thought $\rightarrow$ action $\rightarrow$ observation $\rightarrow$ thought $\rightarrow$ &amp;hellip; 的整条交替序列&lt;/li&gt;
-&lt;li&gt;act-only: 没有 thought, 只对外发 action 的 baseline (WebGPT, SayCan 那一派)&lt;/li&gt;
-&lt;li&gt;CoT-only: 全程在脑子里推, 不调外部工具的 baseline (Wei et al. 2022)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Reflexion 协议:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Actor: 真正生成 action 的 policy LM, 在 Reflexion 实验里基本就是套了一层 ReAct 协议的 GPT&lt;/li&gt;
-&lt;li&gt;Evaluator: 产生 reward signal 的判官, 可以是 ground-truth, heuristic, 或者另一个 LM&lt;/li&gt;
-&lt;li&gt;Self-Reflection: 把 trajectory + reward 翻译成自然语言 critique 的 LM&lt;/li&gt;
-&lt;li&gt;short-term memory: 当前 episode 的 trajectory 本身 (thought / action / observation 序列)&lt;/li&gt;
-&lt;li&gt;long-term memory: 跨 episode 累积的 reflection 文本, 拼到下一次 prompt 头部&lt;/li&gt;
-&lt;li&gt;verbal RL: 用自然语言 critique 代替梯度更新, 把 reward 从标量空间搬进语言空间&lt;/li&gt;
-&lt;li&gt;trial: 一个完整的 episode (尝试一次任务), 失败后做 reflection, 再开下一个 trial&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;</description>
-    </item>
-    <item>
-      <title>Onion - Identifying Incident-indicating Logs for Cloud Systems</title>
-      <link>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/</link>
-      <pubDate>Wed, 20 May 2026 06:09:58 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/onion/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;II-log: Incident-Indicating Log, 真正能告诉你故障在哪的那批 log;&lt;/li&gt;
-&lt;li&gt;Log clique: 一组高度相似 / 频繁共现的 log template, 是 Onion 聚类的产物;&lt;/li&gt;
-&lt;li&gt;Anomalous server: incident 时段触发了 alert 或 metric 异常的实例;&lt;/li&gt;
-&lt;li&gt;Normal server: 同服务下未受影响的同伴实例;&lt;/li&gt;
-&lt;li&gt;Bilateral: 双边对比, 这里指 anomalous 集 vs normal 集的对比;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-为什么-raw-log-不能直接喂给-rca-系统&#34;&gt;前置: 为什么 raw log 不能直接喂给 RCA 系统&lt;/h2&gt;
-&lt;p&gt;云服务一次 incident 的 log 量级通常是&lt;strong&gt;百万到亿条&lt;/strong&gt;, 真正与故障有因果关系的可能只有几十条; 中间夹着大量噪声:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>RCACopilot - Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</title>
-      <link>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/</link>
-      <pubDate>Wed, 20 May 2026 06:09:42 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/05/20/agentsys/rca/rcacopilot/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;RCA: Root Cause Analysis, 根因分析, 找到事故的真正起因;&lt;/li&gt;
-&lt;li&gt;OCE: On-Call Engineer, 轮值工程师, 收到告警的那个人;&lt;/li&gt;
-&lt;li&gt;Handler: 一段事先写好的诊断流程, 由 OCE 编写, 系统按 alert 类型匹配执行;&lt;/li&gt;
-&lt;li&gt;Diagnostic Information: handler 收集到的所有运行时证据 (logs / metrics / traces / configs 等);&lt;/li&gt;
-&lt;li&gt;CoT: Chain-of-Thought, 让 LLM 先一步步推理再下结论的 prompt 技巧;&lt;/li&gt;
-&lt;li&gt;In-context Learning / Few-shot: 在 prompt 里给 LLM 几条相似历史例子作为参考;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-cloud-incident-rca-是个什么问题&#34;&gt;前置: cloud incident RCA 是个什么问题&lt;/h2&gt;
-&lt;p&gt;云服务一旦出事 (latency 飙高、error rate 飙升、磁盘炸了、配置错了), 监控系统会在毫秒到秒级吐出一条 incident 警报, 然后&lt;strong&gt;人&lt;/strong&gt;接手:&lt;/p&gt;</description>
     </item>
     <item>
       <title>MemGPT - Towards LLMs as Operating Systems</title>
@@ -704,22 +562,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;p&gt;现在来拆解一下反向传播的过程: 基本根据的是莱布尼茨链式法则 (chain-rule)&lt;/p&gt;</description>
     </item>
     <item>
-      <title>1. JVM GC 工作思路</title>
-      <link>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/</link>
-      <pubDate>Sat, 25 Apr 2026 14:30:00 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/pl/java/1.%20JVM%20GC%20%E5%B7%A5%E4%BD%9C%E6%80%9D%E8%B7%AF/</guid>
-      <description>&lt;aside class=&#34;note-callout callout-note&#34;&gt;
-    &lt;div class=&#34;callout-title&#34;&gt;术语别名&lt;/div&gt;
-    &lt;div class=&#34;callout-body&#34;&gt;&lt;ul&gt;
-&lt;li&gt;GC: Garbage Collection, 自动垃圾回收;&lt;/li&gt;
-&lt;li&gt;STW: Stop-The-World, GC 期间所有应用线程被 JVM 冻住;&lt;/li&gt;
-&lt;li&gt;Heap: JVM 管理的对象内存区, 所有 &lt;code&gt;new&lt;/code&gt; 出来的东西都在这里;&lt;/li&gt;
-&lt;li&gt;GC Roots: 一组&amp;quot;一定还活着&amp;quot;的引用起点, 可达性分析的种子;&lt;/li&gt;
-&lt;/ul&gt;&lt;/div&gt;
-  &lt;/aside&gt;&lt;h2 id=&#34;前置-为什么-java-需要-gc&#34;&gt;前置: 为什么 Java 需要 GC&lt;/h2&gt;
-&lt;p&gt;C/C++ 程序员是手动管内存的, 你 &lt;code&gt;malloc&lt;/code&gt; 一块就要负责 &lt;code&gt;free&lt;/code&gt; 一块, 漏了就内存泄漏, 重复 free 就 double-free crash; Java 把这个负担拿走了, 程序员只负责 &lt;code&gt;new Foo()&lt;/code&gt;, &lt;strong&gt;永远不主动释放&lt;/strong&gt;;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>6. Unix ping 与 ICMP 协议</title>
       <link>https://www.whoami-wesleyyou.top/2026/04/25/computer_system_basics/network/6.%20Unix%20ping%20%E4%B8%8E%20ICMP%20%E5%8D%8F%E8%AE%AE/</link>
       <pubDate>Sat, 25 Apr 2026 13:50:00 +0800</pubDate>
@@ -753,13 +595,6 @@ Weibull(k, λ)        &amp;#34;会老化 / 会磨合的那种失效&amp;#34;
 &lt;/ul&gt;&lt;/div&gt;
   &lt;/aside&gt;&lt;h2 id=&#34;前置-a-物理网卡-nic-与虚拟网卡到底是什么&#34;&gt;前置 A: 物理网卡 (NIC) 与虚拟网卡到底是什么&lt;/h2&gt;
 &lt;p&gt;聊 Docker 网络之前必须先把&amp;quot;网卡&amp;quot;这个词拆开, 否则后面 veth, tap, bridge 这些会一片混乱;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>kubernetes</title>
-      <link>https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/</link>
-      <pubDate>Sun, 29 Mar 2026 15:35:50 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2026/03/29/computer_system_basics/ds/Kubernetes/</guid>
-      <description>&lt;h2 id=&#34;load-balance&#34;&gt;Load Balance&lt;/h2&gt;</description>
     </item>
     <item>
       <title>1. Distributed Data Parallel</title>
