@@ -5,11 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Memory_management | Yuchen You</title>
+<title>Gpu_vram | Yuchen You</title>
 <meta name="keywords" content="">
 <meta name="description" content="Notes on ML systems, distributed computing, and research.">
 <meta name="author" content="Yuchen You">
-<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/memory_management/">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/gpu_vram/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
@@ -18,8 +18,8 @@
 <link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/memory_management/index.xml" title="rss">
-<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/memory_management/">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/gpu_vram/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/gpu_vram/">
 <noscript>
     <style>
         #theme-toggle,
@@ -65,15 +65,15 @@
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/memory_management/">
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/gpu_vram/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="Memory_management">
+  <meta property="og:title" content="Gpu_vram">
   <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Memory_management">
+  <meta name="twitter:title" content="Gpu_vram">
   <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
 
 </head>
@@ -137,38 +137,23 @@
 <main class="main"> 
 <header class="page-header">
   <h1>
-    Memory_management
+    Gpu_vram
   </h1>
 </header>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
+    <h2 class="entry-hint-parent">3. PagedAttention and the vLLM Engine
     </h2>
   </header>
   <div class="entry-content">
-    <p> Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);
+    <p>KV Cache 优化的讨论 对于一个 Transformer Block, 我们应该有 token tensor -&gt; projection -&gt; attention -&gt; FFN 这几个核心步骤; 那么使用 kv cache 的话在 decode 阶段可以把 attention 计算的复杂度降低到 $O(N)$，并且这个可以同时利好 projection 和后续的 ffn 让其不再需要处理完整的 prompt 而是只有最后一个新的 token; 因此 kv cache 的 存在 可以极大地优化一个 decode 推理流程;
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
+<span title='2026-07-07T23:27:49+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 3. PagedAttention and the vLLM Engine" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/"></a>
 </article>
     </main>
     

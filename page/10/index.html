@@ -153,22 +153,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">10. 堆，优先队列与堆排序
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>堆 我们将一棵树变得更加特别，即限制其必须为完整的，即每一个树的层级都是满的，除了最后一层。
-然后，我们联想生活中的常见的堆型结构：稻草堆，其特征是上小下大，那么，我们就可以定义数据结构中堆的特性：具有一定的偏序关系(优先级)，且根节点的值总是该偏序关系的一端。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-24T13:42:44+08:00'>2024-09-24</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 10. 堆，优先队列与堆排序" href="https://www.whoami-wesleyyou.top/2024/09/24/computer_system_basics/structure_algorithm/10.%20%E5%A0%86%EF%BC%8C%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%B8%8E%E5%A0%86%E6%8E%92%E5%BA%8F/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">8. STL 的使用
     </h2>
   </header>
@@ -350,6 +334,24 @@ gate_circuit.png
 
 <span title='2024-09-01T11:01:07+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 基本门电路图标识" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/0.%20%E5%9F%BA%E6%9C%AC%E9%97%A8%E7%94%B5%E8%B7%AF%E5%9B%BE%E6%A0%87%E8%AF%86/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">1. Bit Manipulation
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>位操作 Bit Manipulation 如果我们要将一个十六进制数 0x2020 取出从低到高第二位的值，我们最直接的方法就是使用 mask, 即
+a = 0x2020; a = a &amp; 0x00F0; 如果要将这几位输出，我们就要 a = a &gt;&gt; 4; 就可以将数据向右 bit shift 4 位，然后我们就可以得到 0x0002 的值
+为什么不能用 (a « 8) » 12? 对于向右位移，我们可能会将超过长度的内容赋值 0, 但是向左位移则不是这样，向左的位移会被认为是 直接扩大数字
+如果是 int 数据类型向左位移 100 位，这个等价于 &lt;&lt; 100 % 32 因为 int 长 4 字节 32 位，编译器会将这一步截断到 4 位从而不为 0
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-09-01T10:39:31+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 1. Bit Manipulation" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

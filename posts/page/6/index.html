@@ -158,23 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">8.L4
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Motivation 和论文目标 守旧派往往认为, 第一代 $\mu$-kernel 微内核具有非常低的 performance/flexibility, 但是本文希望能测试第二代微内核的性能和灵活性, 实验手段是测试一些老的系统性能测试以及加上一些新的有针对的测试
-微内核的优点之一是, 内核小巧, 部件坏的概率小
-微内核只提供 mechanism 但是不提供 policy, 但是也需要上面一层安全控制的 pager, FS 等资源, 这些往往依赖于 UNIX Server 实现
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-08T16:30:05+08:00'>2025-09-08</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 8.L4" href="https://www.whoami-wesleyyou.top/2025/09/08/computer_system_basics/os/historical/8.L4/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">0. Golang Tutorial
     </h2>
   </header>
@@ -373,6 +356,20 @@ sector 加密的密钥 缺点: 如果 boot 分区被加密了 OS 无法打开直
 
 <span title='2025-04-02T16:45:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 9. 数字取证 Digital-Forensics" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/security/9.%20%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81%20Digital-Forensics/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">4. 数据链路层
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>性质 基本职能 成帧 Framing: encapsulate network layer data 数据链路层会将来自网络层(第三层)的数据进行分组, 添加头部和尾部信息, 以形成一个个帧(Frame) 链路访问 Link Access: Medium access control (MAC) protocol defines when to transmit frames 在多点接入的介质 (例如共享式以太网, 无线网络等) 中, 多个设备可能需要同时传输数据 需要负责决定什么时候由哪一个设备向链路发送数据 可靠交付 Reliable Delivery: Primarily for mediums with high error rates (wireless) 某些网络环境中可能会受到干扰而导致帧丢失或损坏 数据链路层可以提供重传, 确认等机制, 确保帧能可靠地到达接收方 虽然TCP/IP协议栈中大多由传输层(TCP)来保证可靠性, 但一些链路层协议(如PPP)也会提供基本的可靠性功能 差错检测与纠正 Error detection and correction 帧的尾部通常会包含检错码(例如CRC校验), 用于检测帧在传输过程中是否出错 ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-04-02T13:31:08+08:00'>2025-04-02</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 4. 数据链路层" href="https://www.whoami-wesleyyou.top/2025/04/02/computer_system_basics/network/4.%20%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

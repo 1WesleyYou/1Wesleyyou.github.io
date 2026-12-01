@@ -153,23 +153,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">3. HTTP 攻击防御
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>TLS Transport Layer Security 在传输层中 tcp 协议并不能保证信息的 confidentiality, integrity, authenticity 因此在 传输层和应用层之间加了一层专门用来保护安全的协议
-tls 协议假设用户端和服务器端是安全的，而沟通信道 network 是危险的 (malicious) 并且在网络上有两种攻击模式:
-passive: only eavesdrops active: can see inject modify or block TLS 功能 confidentiality and integrity protection for app data client 可以确保服务器的身份 (authenticate) 无法做到 用户端/服务器内病毒 应用软件本身脆弱性 社会工程学等信息泄漏 浏览记录、网页元数据分析 Denial of Service (DoS) 攻击 发展历史 现代 tls 拥有超过 30 年的研制历史
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-02-13T16:49:47+08:00'>2025-02-13</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. HTTP 攻击防御" href="https://www.whoami-wesleyyou.top/2025/02/13/computer_system_basics/network/security/3.%20HTTP%20%E6%94%BB%E5%87%BB%E9%98%B2%E5%BE%A1/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">2. Web 攻击与防御
     </h2>
   </header>
@@ -369,6 +352,25 @@ $L\in$ NP $L$ is NP-hard 证明方法: polynomial-time mapping reduction 定义�
 
 <span title='2024-10-31T14:15:45+08:00'>2024-10-31</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 17. 二叉树和自平衡二叉搜索树" href="https://www.whoami-wesleyyou.top/2024/10/31/computer_system_basics/structure_algorithm/17.%20%E4%BA%8C%E5%8F%89%E6%A0%91%E5%92%8C%E8%87%AA%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">8. 缓存 cache
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>SRAM, DRAM, SSD SRAM 静态随机访问内存 由六个三极管组成 脆弱volatile：需要常量的电压来保存数据 快速: 1ns 左右的数据访问时间 空间占用率低: 只能在芯片上存储 MB 大小的数据
+DRAM 动态随机访问内存 每一个 bit 用一个 三极管和一个电容组成 需要常量的电压来保存数据 缓慢: 大约 50 ns 的访问时间 便宜，可以提供 GB 单位的内存空间
+现代硬件结构中这个往往被用作是主要内存硬盘 Disk 光盘 硬件将数据存储在 磁电,通过光盘的旋转来进行数据获取
+数据获取非常缓慢，约 3ms 的访问时间
+不脆弱：即使没有电压也可以保存数据
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-10-29T21:45:09+08:00'>2024-10-29</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 8. 缓存 cache" href="https://www.whoami-wesleyyou.top/2024/10/29/computer_system_basics/computer_composition/8.%20%E7%BC%93%E5%AD%98%20cache/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

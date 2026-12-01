@@ -1056,17 +1056,6 @@ failure 导致的不一致问题以及编码实现的复杂性, 我们可以通�
 &lt;p&gt;&lt;img alt=&#34;esx_balloon.png&#34; loading=&#34;lazy&#34; src=&#34;https://www.whoami-wesleyyou.top/images/esx_balloon.png&#34;&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>17.superpage</title>
-      <link>https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/</link>
-      <pubDate>Sun, 28 Sep 2025 16:35:17 +0800</pubDate>
-      <guid>https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/</guid>
-      <description>&lt;h2 id=&#34;概念&#34;&gt;概念&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;TLB coverage&lt;/strong&gt; is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB&lt;/li&gt;
-&lt;li&gt;A &lt;strong&gt;superpage&lt;/strong&gt; is a memory page of larger size than an ordinary page (henceforth called a base page).&lt;/li&gt;
-&lt;/ul&gt;</description>
-    </item>
-    <item>
       <title>3.PB-Replication &amp; Linearizability</title>
       <link>https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/</link>
       <pubDate>Thu, 25 Sep 2025 21:20:55 +0800</pubDate>

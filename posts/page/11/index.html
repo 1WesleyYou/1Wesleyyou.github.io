@@ -158,24 +158,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">1. Bit Manipulation
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>位操作 Bit Manipulation 如果我们要将一个十六进制数 0x2020 取出从低到高第二位的值，我们最直接的方法就是使用 mask, 即
-a = 0x2020; a = a &amp; 0x00F0; 如果要将这几位输出，我们就要 a = a &gt;&gt; 4; 就可以将数据向右 bit shift 4 位，然后我们就可以得到 0x0002 的值
-为什么不能用 (a « 8) » 12? 对于向右位移，我们可能会将超过长度的内容赋值 0, 但是向左位移则不是这样，向左的位移会被认为是 直接扩大数字
-如果是 int 数据类型向左位移 100 位，这个等价于 &lt;&lt; 100 % 32 因为 int 长 4 字节 32 位，编译器会将这一步截断到 4 位从而不为 0
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2024-09-01T10:39:31+08:00'>2024-09-01</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 1. Bit Manipulation" href="https://www.whoami-wesleyyou.top/2024/09/01/computer_system_basics/computer_composition/lab_coding/1.%20Bit%20Manipulation/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">3. 基础容器的实现
     </h2>
   </header>

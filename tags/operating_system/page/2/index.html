@@ -143,22 +143,6 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">9.exokernel
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Exokernel: An Operating System Architecture for Application-Level Resource Management “Dawson R. Engler, M. Frans Kaashoek, and James O’Toole Jr. M.I.T. Laboratory for Computer Science” (Engler 等, p. 251) (pdf)
-Motivation 传统的 general OS kernel 只能提供给最广泛的用户态程序一个中庸的最优解，然而随着软件界的发展，越来越需要一种对各种不同的软件有各自 customized 方案的特殊化优化
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-13T16:04:42+08:00'>2025-09-13</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 9.exokernel" href="https://www.whoami-wesleyyou.top/2025/09/13/computer_system_basics/os/historical/9.exokernel/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">5.Plan9_9P
     </h2>
   </header>
@@ -361,6 +345,24 @@ semaphore sem(0); // 线程A taskA(); sem.up(); // 线程B sem.down(); taskB(); 
 
 <span title='2025-02-18T23:04:25+08:00'>2025-02-18</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 3. 信号量 Semaphore" href="https://www.whoami-wesleyyou.top/2025/02/18/computer_system_basics/os/3.%20%E4%BF%A1%E5%8F%B7%E9%87%8F%20Semaphore/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">2. 线程调度的实现
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Resource Acquisition Is Initialization (RAII) Resource 资源 定义: 持有价值昂贵的，可以被获取和释放的对象为资源，常见的有 Memory, Mutex, File
+Lifetime 生命周期 一个变量通过调用构造函数来实现 introduction 和 initialization
+在退出 {} 的时候，系统会按照与定义相反的方向进行析构函数
+RAII 定义: 利用变量的生命周期来实现资源的构造和析构管理
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-02-09T16:18:53+08:00'>2025-02-09</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to 2. 线程调度的实现" href="https://www.whoami-wesleyyou.top/2025/02/09/computer_system_basics/os/2.%20%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9A%84%E5%AE%9E%E7%8E%B0/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

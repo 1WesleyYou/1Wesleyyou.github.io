@@ -5,15 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>17.superpage | Yuchen You</title>
-<meta name="keywords" content="operating_system, memory">
-<meta name="description" content="概念
-
-TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB
-A superpage is a memory page of larger size than an ordinary page (henceforth called a base page).
-">
+<title>Agent_memory | Yuchen You</title>
+<meta name="keywords" content="">
+<meta name="description" content="Notes on ML systems, distributed computing, and research.">
 <meta name="author" content="Yuchen You">
-<link rel="canonical" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/agent_memory/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
@@ -22,7 +18,8 @@ A superpage is a memory page of larger size than an ordinary page (henceforth ca
 <link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/agent_memory/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/agent_memory/">
 <noscript>
     <style>
         #theme-toggle,
@@ -68,80 +65,19 @@ A superpage is a memory page of larger size than an ordinary page (henceforth ca
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script><link rel="stylesheet" href="/vendor/katex/katex.min.css">
-<script defer src="/vendor/katex/katex.min.js"></script>
-<script defer src="/vendor/katex/contrib/auto-render.min.js"></script><script defer src="/js/math.min.71162d4010dfad24f393ed13d2fa420ce541b66fe3a58c864b84883e68bd5072.js" integrity="sha256-cRYtQBDfrSTzk&#43;0T0vpCDOVBtm/jpYyGS4SIPmi9UHI="></script><meta property="og:url" content="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/">
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/agent_memory/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="17.superpage">
-  <meta property="og:description" content="概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page).">
+  <meta property="og:title" content="Agent_memory">
+  <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2025-09-28T16:35:17+08:00">
-    <meta property="article:modified_time" content="2025-09-28T16:35:17+08:00">
-    <meta property="article:tag" content="Operating_system">
-    <meta property="article:tag" content="Memory">
+  <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="17.superpage">
-  <meta name="twitter:description" content="概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page).">
+  <meta name="twitter:title" content="Agent_memory">
+  <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position":  1 ,
-      "name": "Posts",
-      "item": "https://www.whoami-wesleyyou.top/posts/"
-    }, 
-    {
-      "@type": "ListItem",
-      "position":  2 ,
-      "name": "17.superpage",
-      "item": "https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "17.superpage",
-  "name": "17.superpage",
-  "description": "概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). ",
-  "keywords": [
-    "operating_system", "memory"
-  ],
-  "articleBody": "概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). ",
-  "wordCount" : "41",
-  "inLanguage": "en",
-  "datePublished": "2025-09-28T16:35:17+08:00",
-  "dateModified": "2025-09-28T16:35:17+08:00",
-  "author":{
-    "@type": "Person",
-    "name": "Yuchen You"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Yuchen You",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.whoami-wesleyyou.top/favicon.svg"
-    }
-  }
-}
-</script>
 </head>
-<body id="top">
+<body class="list" id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
@@ -198,58 +134,41 @@ A superpage is a memory page of larger size than an ordinary page (henceforth ca
         </ul>
     </nav>
 </header>
-<main class="main">
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Agent_memory
+  </h1>
+</header>
 
-<article class="post-single">
-  <header class="post-header">
-    
-    <h1 class="post-title entry-hint-parent">
-      17.superpage
-    </h1>
-    <div class="post-meta">
-
-<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span>
-
-</div>
-  </header> <details class="toc" >
-    <summary accesskey="c" title="(Alt + C)">
-        <span class="title">Table of Contents</span>
-    </summary>
-
-    <div class="inner"><ul>
-            <li>
-                <a href="#%e6%a6%82%e5%bf%b5" aria-label="概念">概念</a>
-            </li>
-        </ul>
-    </div>
-</details>
-
-  <div class="post-content md-content"><h2 id="概念">概念<a hidden class="anchor" aria-hidden="true" href="#概念">#</a></h2>
-<ul>
-<li><strong>TLB coverage</strong> is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB</li>
-<li>A <strong>superpage</strong> is a memory page of larger size than an ordinary page (henceforth called a base page).</li>
-</ul>
-
-
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> Mem0 记忆管线的黑话 extraction phase: 从新一轮对话里提炼候选事实, 写入路径的第一步 update phase: 候选事实和已有记忆对账, 决定 ADD / UPDATE / DELETE / NOOP $\Omega$: extraction 吐出的候选记忆集合 $S$: 异步刷新的全局对话摘要, 提供&#34;远景&#34; tool call: LLM 自己选操作并执行的 function-calling 接口 Mem0$^g$: 把记忆表示从自然语言换成知识图谱的变体 Mem0 在 memory 光谱里的位置 agent memory 这一堆框架, 区分它们最有用的是两个轴: 记忆的表示 (自然语言 / 向量 / 图 / 时序图) 和记忆的生命周期 (写入 $\rightarrow$ 检索 $\rightarrow$ 更新 $\rightarrow$ 遗忘);
+...</p>
   </div>
+  <footer class="entry-footer">
 
-  <footer class="post-footer">
-    <ul class="post-tags">
-      <li><a href="https://www.whoami-wesleyyou.top/tags/operating_system/">Operating_system</a></li>
-      <li><a href="https://www.whoami-wesleyyou.top/tags/memory/">Memory</a></li>
-    </ul>
-<nav class="paginav">
-  <a class="prev" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/">
-    <span class="title">« Prev</span>
-    <span>18.vmware_esx_mem</span>
-  </a>
-  <a class="next" href="https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/">
-    <span class="title">Next »</span>
-    <span>3.PB-Replication &amp; Linearizability</span>
-  </a>
-</nav>
+<span title='2026-06-26T03:09:58+08:00'>2026-06-26</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to Mem0 - Building Production-Ready AI Agents with Scalable Long-Term Memory" href="https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/"></a>
+</article>
 
-  </footer>
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">MemGPT - Towards LLMs as Operating Systems
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> MemGPT 的 OS 类比词典 main context: LLM 的 context window, 类比物理 RAM external context: 向量库 / 关系库 / 日志, 类比 disk function call: 模型主动触发的 I/O, 类比 system call queue manager: FIFO 驱逐器, 类比 page replacement policy heartbeat: 定时唤醒, 类比 timer interrupt Context Window 的硬上限 现有商用 LLM 每次 forward 能看到的 token 数是有限的, 比如 GPT-4 turbo 是 128K, Llama-2-chat 是 4K; 一旦 input &#43; output 超出这个窗口, 后续内容要么被截断, 要么只能靠外部检索 (classic RAG) 在推理前硬塞进去;
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-20T06:09:26+08:00'>2026-05-20</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
+  <a class="entry-link" aria-label="post link to MemGPT - Towards LLMs as Operating Systems" href="https://www.whoami-wesleyyou.top/2026/05/20/agentsys/memory/MemGPT%20-%20Towards%20LLMs%20as%20Operating%20Systems/"></a>
 </article>
     </main>
     
@@ -348,53 +267,6 @@ A superpage is a memory page of larger size than an ordinary page (henceforth ca
         }
     })
 
-</script>
-<script>
-    document.querySelectorAll('pre > code').forEach((codeblock) => {
-        const container = codeblock.parentNode.parentNode;
-
-        const copybutton = document.createElement('button');
-        copybutton.classList.add('copy-code');
-        copybutton.innerHTML = 'copy';
-
-        function copyingDone() {
-            copybutton.innerHTML = 'copied!';
-            setTimeout(() => {
-                copybutton.innerHTML = 'copy';
-            }, 2000);
-        }
-
-        copybutton.addEventListener('click', (cb) => {
-            if ('clipboard' in navigator) {
-                navigator.clipboard.writeText(codeblock.textContent);
-                copyingDone();
-                return;
-            }
-
-            const range = document.createRange();
-            range.selectNodeContents(codeblock);
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
-            try {
-                document.execCommand('copy');
-                copyingDone();
-            } catch (e) { };
-            selection.removeRange(range);
-        });
-
-        if (container.classList.contains("highlight")) {
-            container.appendChild(copybutton);
-        } else if (container.parentNode.firstChild == container) {
-            
-        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
-            
-            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
-        } else {
-            
-            codeblock.parentNode.appendChild(copybutton);
-        }
-    });
 </script>
 </body>
 

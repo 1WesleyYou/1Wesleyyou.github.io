@@ -137,7 +137,7 @@
     <loc>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/</loc>
     <lastmod>2026-07-07T23:27:49+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/memory/</loc>
+    <loc>https://www.whoami-wesleyyou.top/tags/gpu_vram/</loc>
     <lastmod>2026-07-07T23:27:49+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/vllm/</loc>
@@ -146,13 +146,13 @@
     <loc>https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/2.orca/</loc>
     <lastmod>2026-07-07T14:04:10+08:00</lastmod>
   </url><url>
+    <loc>https://www.whoami-wesleyyou.top/tags/agent_memory/</loc>
+    <lastmod>2026-06-26T03:09:58+08:00</lastmod>
+  </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/agentsys/</loc>
     <lastmod>2026-06-26T03:09:58+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2026/06/26/agentsys/memory/Mem0%20-%20Building%20Production-Ready%20AI%20Agents%20with%20Scalable%20Long-Term%20Memory/</loc>
-    <lastmod>2026-06-26T03:09:58+08:00</lastmod>
-  </url><url>
-    <loc>https://www.whoami-wesleyyou.top/tags/memory_management/</loc>
     <lastmod>2026-06-26T03:09:58+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/tags/consensus/</loc>
@@ -302,8 +302,8 @@
     <loc>https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/</loc>
     <lastmod>2025-09-29T13:19:27+08:00</lastmod>
   </url><url>
-    <loc>https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/</loc>
-    <lastmod>2025-09-28T16:35:17+08:00</lastmod>
+    <loc>https://www.whoami-wesleyyou.top/tags/os_memory/</loc>
+    <lastmod>2025-09-29T13:19:27+08:00</lastmod>
   </url><url>
     <loc>https://www.whoami-wesleyyou.top/2025/09/25/computer_system_basics/ds/3.PB-Replication%20&amp;%20Linearizability/</loc>
     <lastmod>2025-09-25T21:20:55+08:00</lastmod>

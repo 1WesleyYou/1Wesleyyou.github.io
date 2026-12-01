@@ -5,11 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Memory | Yuchen You</title>
+<title>Os_memory | Yuchen You</title>
 <meta name="keywords" content="">
 <meta name="description" content="Notes on ML systems, distributed computing, and research.">
 <meta name="author" content="Yuchen You">
-<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/memory/">
+<link rel="canonical" href="https://www.whoami-wesleyyou.top/tags/os_memory/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a6a316a668f5c2b5f3b1ee090502cd22666bf0d29a6198712045ca3e4a4564dc.css" integrity="sha256-pqMWpmj1wrXzse4JBQLNImZr8NKaYZhxIEXKPkpFZNw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.whoami-wesleyyou.top/favicon.svg">
@@ -18,8 +18,8 @@
 <link rel="mask-icon" href="https://www.whoami-wesleyyou.top/favicon.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/memory/index.xml" title="rss">
-<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/memory/">
+<link rel="alternate" type="application/rss+xml" href="https://www.whoami-wesleyyou.top/tags/os_memory/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.whoami-wesleyyou.top/tags/os_memory/">
 <noscript>
     <style>
         #theme-toggle,
@@ -65,15 +65,15 @@
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/memory/">
+</script><meta property="og:url" content="https://www.whoami-wesleyyou.top/tags/os_memory/">
   <meta property="og:site_name" content="Yuchen You">
-  <meta property="og:title" content="Memory">
+  <meta property="og:title" content="Os_memory">
   <meta property="og:description" content="Notes on ML systems, distributed computing, and research.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Memory">
+  <meta name="twitter:title" content="Os_memory">
   <meta name="twitter:description" content="Notes on ML systems, distributed computing, and research.">
 
 </head>
@@ -137,24 +137,9 @@
 <main class="main"> 
 <header class="page-header">
   <h1>
-    Memory
+    Os_memory
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">3. PagedAttention and the vLLM Engine
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>KV Cache 优化的讨论 对于一个 Transformer Block, 我们应该有 token tensor -&gt; projection -&gt; attention -&gt; FFN 这几个核心步骤; 那么使用 kv cache 的话在 decode 阶段可以把 attention 计算的复杂度降低到 $O(N)$，并且这个可以同时利好 projection 和后续的 ffn 让其不再需要处理完整的 prompt 而是只有最后一个新的 token; 因此 kv cache 的 存在 可以极大地优化一个 decode 推理流程;
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-07T23:27:49+08:00'>2026-07-07</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 3. PagedAttention and the vLLM Engine" href="https://www.whoami-wesleyyou.top/2026/07/07/mlsys/InferenceEngine/3.vllm/"></a>
-</article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
@@ -170,20 +155,6 @@ machine addr: real hardware address physical addr: guest OS’s address pmap: da
 
 <span title='2025-09-29T13:19:27+08:00'>2025-09-29</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
   <a class="entry-link" aria-label="post link to 18.vmware_esx_mem" href="https://www.whoami-wesleyyou.top/2025/09/29/computer_system_basics/os/historical/18.vmware_esx_mem/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">17.superpage
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>概念 TLB coverage is defined as the amount of memory accessible through these cached mappings, i.e., without incurring misses in the TLB A superpage is a memory page of larger size than an ordinary page (henceforth called a base page). </p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-09-28T16:35:17+08:00'>2025-09-28</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Yuchen You</span></footer>
-  <a class="entry-link" aria-label="post link to 17.superpage" href="https://www.whoami-wesleyyou.top/2025/09/28/computer_system_basics/os/historical/17.superpage/"></a>
 </article>
     </main>
     
